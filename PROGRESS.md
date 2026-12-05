@@ -714,3 +714,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - GitHub Actions run `47581282535` passou para `938b0ea`; artifact Linux/X11 baixado e SHA-256 validado. Executável canônico local: 101592000 bytes, hash `0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7`.
 - Evidência `.agent/evidence/github-actions-build-0178.md`; GATE-08 e Goal continuam abertos.
+
+## 2026-12-05 — Controles de combate em Casual/Free
+
+- Casos de movimento mapeado e ataque leve foram verificados em Casual e Free pelo pipeline normal de entrada/simulação. Smoke focal e suíte integral passaram.
+- Evidência `.agent/evidence/casual-free-player-input-routing-v1.md`; build Actions desta revisão pendente. Tarefas-pai e GATE-08 seguem ativos.

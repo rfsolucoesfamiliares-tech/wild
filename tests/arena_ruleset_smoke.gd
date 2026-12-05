@@ -59,6 +59,9 @@ func _run() -> void:
 	assert(arena.casual_arena_mode and arena.active_arena_ruleset == "casual" and not arena.competitive_trial_active and arena._simulation_state_hash() == casual_hash, "direct Competitive Trial start must not transition Casual or alter its state hash")
 	_verify_alternative_mode_starters_rejected(arena, "casual", casual_hash)
 	assert(arena._simulation_state_hash() == casual_hash, "blocked Casual entrypoints must preserve the ruleset state hash")
+	_verify_player_input_routes(arena, "Casual")
+	assert(arena._start_arena_ruleset("casual") and arena.active_arena_ruleset == "casual" and arena.player.position == Vector2(190.0, 270.0) and not arena.player_attack_pending, "Casual input coverage should reset to its starting position with no attack left pending")
+	casual_hash = arena._simulation_state_hash()
 	assert(arena.profile_store.level_for("ember_fox") == 8, "entering Casual must not change persisted progression")
 	var casual_matches_before := int(arena.profile_store.get_progress("ember_fox").matches)
 	var casual_wins_before := int(arena.profile_store.get_progress("ember_fox").wins)
@@ -109,6 +112,7 @@ func _run() -> void:
 	assert(arena.free_arena_mode and arena.active_arena_ruleset == "free" and not arena.competitive_trial_active and arena._simulation_state_hash() == free_hash, "direct Competitive Trial start must not transition Free or alter its state hash")
 	_verify_alternative_mode_starters_rejected(arena, "free", free_hash)
 	assert(arena._simulation_state_hash() == free_hash, "blocked Free entrypoints must preserve the ruleset state hash")
+	_verify_player_input_routes(arena, "Free")
 	assert(arena.profile_store.level_for("ember_fox") == 8, "entering Free must not alter the stored level")
 	var matches_before := int(arena.profile_store.get_progress("ember_fox").matches)
 	var xp_before := int(arena.profile_store.get_progress("ember_fox").xp_total)
@@ -231,6 +235,23 @@ func _verify_alternative_mode_starters_rejected(arena: Node, ruleset_id: String,
 	arena._set_ai_only_mode()
 	assert(arena.active_arena_ruleset == ruleset_id and arena._simulation_state_hash() == expected_hash, "direct alternative mode starters must not transition %s or alter its simulation hash" % ruleset_id)
 	assert(arena.arena_team_size == 1 and not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and not arena.free_training_mode and not arena.ai_only_mode, "direct alternative mode starters must leave %s mode flags unchanged" % ruleset_id)
+
+
+func _verify_player_input_routes(arena: Node, ruleset_label: String) -> void:
+	var start_position: Vector2 = arena.player.position
+	Input.action_press("move_right")
+	var movement_snapshot: Dictionary = arena._capture_input_snapshot()
+	Input.action_release("move_right")
+	var captured_move: Vector2 = movement_snapshot.get("move", Vector2.ZERO)
+	assert(captured_move.x > 0.0, "%s should capture the mapped player movement input" % ruleset_label)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, movement_snapshot)
+	assert(arena.player.position.x > start_position.x, "%s movement input should move the player through the shared combat tick" % ruleset_label)
+	var attack_event := InputEventAction.new()
+	attack_event.action = "light"
+	attack_event.pressed = true
+	arena._unhandled_input(attack_event)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, arena._capture_input_snapshot())
+	assert(int(arena.match_telemetry.blue_attack_starts) > 0, "%s should route the mapped light attack into combat" % ruleset_label)
 
 
 func _sha256(path: String) -> String:

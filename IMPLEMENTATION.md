@@ -1001,3 +1001,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Run `47581282535` compilou `938b0eaddec713a15d477f353ea4a0f5750eaab4` e aprovou export, runtime empacotado, checksum, manifesto e upload. Binário de 101592000 bytes, SHA-256 `0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7`.
 - Evidência `.agent/evidence/github-actions-build-0178.md`, checkpoint 0179. Uma build local em `build/`; gates e Goal seguem abertos.
+
+## 2026-12-05 — Entrada do jogador em Casual e Free
+
+- Smoke focado percorre `Input` para `move_right` e o handler normal de `light` em ambos os modos, confirmando movimento e ataque real. Reiniciar Casual restaura a posição inicial e limpa ataque pendente.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-player-input-routing-v1.md`, checkpoint 0180. Sem alegação de latência/balanceamento; GATE-08 aberto.

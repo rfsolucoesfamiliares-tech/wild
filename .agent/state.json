@@ -214,7 +214,8 @@
     "arena.casual_free_exhibition_ui_exit_v1",
     "distribution.github_actions_build_0176",
     "arena.casual_match_reward_persistence_v1",
-    "distribution.github_actions_build_0178"
+    "distribution.github_actions_build_0178",
+    "arena.casual_free_player_input_routing_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -232,8 +233,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0179-actions-build-casual-reward.md",
-  "next_action": "Continue the remaining Casual/Free acceptance and PROJECT_SPEC.md section 14 arena requirements. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open; retain only the canonical owner-test build and clean temporary caches.",
+  "last_checkpoint": ".agent/checkpoints/0180-casual-free-player-input-routing.md",
+  "next_action": "Push checkpoint 0180 to GitHub main; verify Actions export, packaged smoke, uploaded artifact and checksum; continue Casual/Free and PROJECT_SPEC.md section 14. Keep parent tasks, GATE-08 and the Goal open; retain one canonical build and remove temporary caches.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -662,7 +663,9 @@
     "GitHub Actions run 47574883238: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest generation, artifact download and SHA-256 verification.",
     "2026-12-05: arena_ruleset_smoke verified an engaged Casual win persists matches +1, wins +1 and 125 XP, and Casual re-entry retains progression level 8 (log .agent/logs/arena-ruleset-casual-reward-v1.log).",
     "2026-12-05: complete make test passed with Godot 4.6.1 and pinned Go SDK; summary .agent/logs/make-test-casual-match-reward-v1-summary.log.",
-    "GitHub Actions run 47581282535: Godot 4.6.1 Linux/X11 export, packaged smoke, checksum/manifest and artifact upload/download verification passed; SHA-256 0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7."
+    "GitHub Actions run 47581282535: Godot 4.6.1 Linux/X11 export, packaged smoke, checksum/manifest and artifact upload/download verification passed; SHA-256 0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7.",
+    "2026-12-05: arena_ruleset_smoke routed mapped move_right and light attack into real combat in Casual and Free; Casual reset cleared transient movement/attack state (log .agent/logs/arena-ruleset-input-routing-v1.log).",
+    "2026-12-05: complete make test passed with Godot 4.6.1 and pinned Go SDK; summary .agent/logs/make-test-casual-free-player-input-v1-summary.log."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -2896,14 +2899,14 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796512560,
-  "latest_operational_checkpoint": ".agent/checkpoints/0179-actions-build-casual-reward.md",
+  "updated_at": 1796513187,
+  "latest_operational_checkpoint": ".agent/checkpoints/0180-casual-free-player-input-routing.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0178",
-    "status": "complete",
-    "checkpoint": ".agent/checkpoints/0179-actions-build-casual-reward.md",
-    "evidence": ".agent/evidence/github-actions-build-0178.md",
-    "verification": "PASS: Actions run 47581282535; artifact SHA-256 0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7."
+    "id": "distribution.github_actions_build_0180",
+    "status": "in_progress",
+    "checkpoint": ".agent/checkpoints/0180-casual-free-player-input-routing.md",
+    "evidence": ".agent/evidence/casual-free-player-input-routing-v1.md",
+    "verification": "Focused smoke and full make test passed; Actions build pending."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7"
