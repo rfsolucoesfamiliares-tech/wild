@@ -4374,6 +4374,21 @@
       "acceptance": "Keep the visible ruleset selector enabled in Casual and Free; verify the player can choose Exhibition without test-side re-enabling and that the canonical roster is restored.",
       "evidence": ".agent/evidence/casual-free-exhibition-ui-exit-v1.md",
       "verification": "PASS: focused arena_ruleset_smoke and complete make test; actual selector was enabled in Casual/Free and Exhibition exit restored the base roster."
+    },
+    {
+      "id": "distribution.github_actions_build_0176",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_exhibition_ui_exit_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0176.md"
+      ],
+      "acceptance": "Compile and smoke-test the actual Casual/Free Exhibition UI exit with GitHub Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
+      "evidence": ".agent/evidence/github-actions-build-0176.md",
+      "verification": "PASS: Actions run 47580267244 for a90cec077879ee6baf938bd390a4fa4f80a8be24; packaged smokes/upload passed; artifact SHA-256 2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891 (101591408 bytes)."
     }
   ]
 }

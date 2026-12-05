@@ -986,3 +986,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - O seletor de regraset permanece habilitado ao entrar em Casual ou Free; o jogador pode sair para Exhibition pela interface e restaurar o roster canônico. O smoke verifica o estado real do controle sem reativação manual.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-exhibition-ui-exit-v1.md`, checkpoint 0176. A aceitação global e GATE-08 permanecem abertos.
+
+## 2026-12-05 — Build Actions da saída Exhibition Casual/Free
+
+- O seletor de regraset permanece utilizável nos dois modos para restaurar Exhibition; smoke focal e `make test` integral passaram. Actions run `47580267244` exportou e smoke-testou o commit `a90cec077879ee6baf938bd390a4fa4f80a8be24`.
+- Binário: 101591408 bytes, SHA-256 `2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891`. Evidência `.agent/evidence/github-actions-build-0176.md`; checkpoint 0177. A matriz global e GATE-08 continuam abertos.

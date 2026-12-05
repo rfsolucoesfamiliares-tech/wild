@@ -699,3 +699,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - O controle visível de regraset fica habilitado em Casual/Free, permitindo saída para Exhibition sem ajuste programático. Smoke e `make test` integral passaram.
 - Evidência `.agent/evidence/casual-free-exhibition-ui-exit-v1.md`; checkpoint 0176. Próxima ação: build Actions e continuação da matriz; Goal/GATE-08 seguem abertos.
+
+## Retomada — build Actions 0177
+
+- Saída Exhibition via seletor Casual/Free compilada no run `47580267244`; export e smokes empacotados passaram. Artefato verificado: 101591408 bytes, SHA-256 `2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891`.
+- Próxima ação: continuar aceitação Casual/Free e seção 14; GATE-08 e Goal permanecem ativos.
