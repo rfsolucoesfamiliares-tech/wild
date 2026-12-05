@@ -1,0 +1,47 @@
+{
+	"candidate_order": [
+		"experience-band distance",
+		"equipment-band distance",
+		"power-band status and distance",
+		"creature ID"
+	],
+	"cases": [
+		{
+			"case": "experience-band-first",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		},
+		{
+			"case": "equipment-band-second",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		},
+		{
+			"case": "closest-in-band-power",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		},
+		{
+			"case": "stable-creature-id-tiebreak",
+			"expected": "amber_beetle",
+			"pass": true,
+			"repeat_match": "amber_beetle",
+			"selected": "amber_beetle"
+		},
+		{
+			"case": "nearest-available-fallback",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		}
+	],
+	"schema_version": 1,
+	"scope": "local matcher ordering diagnostic; not global balance"
+}

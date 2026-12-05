@@ -765,7 +765,7 @@
         ".agent/checkpoints/0049-casual-free-local-rulesets.md"
       ],
       "acceptance": "Implement a distinct Arena Casual that uses actual level/equipment strata to form reproducible power/experience bands and a distinct Arena Free that uses unnormalized persisted progression/equipment and presents a clear warning before entry. Keep Competitive fully normalized; preserve the public tournament; verify legal transitions, correct inputs/no rewards, visible warning, profile persistence policy and mode-specific state hashes with focused smokes and full regression suite.",
-      "evidence": "PARTIAL: `.agent/evidence/arena-pve-balance-analysis-v3.md` records 1,512 Casual/Free AI-only matches across unnormalized progression/equipment. After runtime parity correction, v3 reports 804 blue / 708 red wins and same-side winners in 156/756 mirrored pairs. The focused Casual trace confirms hitstun parity; follow-up gameplay experiments regressed `ai_only_smoke` and were reverted. This does not establish human/global balance or complete legal transitions/profile persistence policy/full regression; keep parent and GATE-08 open.",
+      "evidence": "PARTIAL: `.agent/evidence/arena-pve-balance-analysis-v3.md` records 1,512 Casual/Free AI-only matches across unnormalized progression/equipment. After runtime parity correction, v3 reports 804 blue / 708 red wins and same-side winners in 156/756 mirrored pairs. The focused Casual trace confirms hitstun parity; follow-up gameplay experiments regressed `ai_only_smoke` and were reverted. This does not establish human/global balance or complete legal transitions/profile persistence policy/full regression; keep parent and GATE-08 open.; .agent/evidence/casual-matchmaking-order-matrix-v1.md (local ordering diagnostic; no global balance claim)",
       "verification": "PASS for measured diagnostic only: v3 completed 1,512/1,512, zero timeouts in 178.903528 s; report hash and stratification recorded. The exact arena source SHA remains the v3 input SHA after reverting exploratory gameplay edits. Focused parity regressions passed before the reverted experiment. `make test` deferred due preserved PID 273373; parent acceptance and GATE-08 remain open."
     },
     {
@@ -4151,6 +4151,23 @@
       "acceptance": "Compile the verified local AI melee-evasion fix with GitHub Actions, run packaged headless and graphical smoke checks, upload the Linux/X11 debug executable/checksum/manifest, then download and verify the artifact.",
       "evidence": ".agent/evidence/github-actions-build-0160.md",
       "verification": "PASS: Actions run 47572085557 for 871f0a1f00264cd163bde194928edd8fb3412e1e; all build/smoke/checksum/upload steps passed; downloaded artifact SHA-256 0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077 (101586016 bytes)."
+    },
+    {
+      "id": "arena.casual_matchmaking_order_matrix_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.competitive_casual_free_modes"
+      ],
+      "files": [
+        "tests/arena_ruleset_smoke.gd",
+        ".agent/evidence/casual-matchmaking-order-matrix-v1.json"
+      ],
+      "acceptance": "Verify deterministic local Casual matchmaking priority across experience-band distance, equipment-band distance, in/out-of-band power proximity, stable creature-ID tie-break and nearest-available fallback; record the five selections without making a global balance claim.",
+      "evidence": [
+        ".agent/evidence/casual-matchmaking-order-matrix-v1.md",
+        ".agent/evidence/casual-matchmaking-order-matrix-v1.json"
+      ],
+      "verification": "PASS: five controlled fixtures selected and repeated the expected candidate; focused arena_ruleset_smoke and complete make test passed."
     }
   ]
 }

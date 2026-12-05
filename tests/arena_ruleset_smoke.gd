@@ -40,6 +40,7 @@ func _run() -> void:
 	assert(arena.active_arena_ruleset == "casual" and not arena.unified_capacity_normalization_enabled, "Casual must use real growth without competitive normalization")
 	assert(arena._uses_rival_profile_stats(), "Casual opponent should resolve its actual persisted fighter profile")
 	assert(int(arena.rival_team[0].fighter_index) == 2, "Casual should prefer the closest experience band, then the same equipped rarity band, then power match")
+	var matchmaking_matrix := _verify_casual_matchmaking_order(arena)
 	var baseline_ember: Dictionary = arena._growth_adjusted_fighter(arena._base_arena_roster[0], 8, false)
 	assert(int(arena.arena_roster[0]._arena_progression_level) == 8 and float(arena.arena_roster[0].max_hp) > float(baseline_ember.max_hp), "Casual should add the equipped moon-shell life modifier to actual progression growth")
 	assert(float(arena.arena_roster[0].speed) < float(baseline_ember.speed), "Casual should apply the equipped charm's unnormalized speed tradeoff")
@@ -96,7 +97,7 @@ func _run() -> void:
 	var rules_hash := _sha256("res://content/arena_matchmaking_rules.json")
 	var reloaded_inventory = InventoryScript.new(inventory_path)
 	assert(str(reloaded_inventory.equipment_for("ember_fox").equipment_id) == "moon_shell", "equipped charm identity should survive inventory reload")
-	var evidence := {"schema_version": 2, "status": "implementation_verified_local_smoke", "scope": "local AI prototype; no network matchmaking", "rules_sha256": rules_hash, "profile_levels": {"ember_fox": 8, "moss_badger": 9, "river_otter": 9, "amber_beetle": 10}, "equipped_item": "moon_shell", "casual_rival": str(arena.arena_roster[2].id), "hashes_distinct": {"exhibition_casual": exhibition_hash != casual_hash, "casual_free": casual_hash != free_hash}, "warning_visible_and_cancelable": true, "free_progression_and_equipment_persisted": true, "normalization_enabled": false, "equipment_matching": "Casual prefers the same persisted rarity band after experience-band distance; power index includes equipped modifier magnitude; Casual/Free apply unnormalized equipment effects"}
+	var evidence := {"schema_version": 3, "status": "implementation_verified_local_smoke", "scope": "local AI prototype; no network matchmaking or global balance claim", "rules_sha256": rules_hash, "profile_levels": {"ember_fox": 8, "moss_badger": 9, "river_otter": 9, "amber_beetle": 10}, "equipped_item": "moon_shell", "casual_rival": str(arena.arena_roster[2].id), "matchmaking_matrix": matchmaking_matrix, "hashes_distinct": {"exhibition_casual": exhibition_hash != casual_hash, "casual_free": casual_hash != free_hash}, "warning_visible_and_cancelable": true, "free_progression_and_equipment_persisted": true, "normalization_enabled": false, "equipment_matching": "Casual prefers the persisted experience band, then equipment rarity band, in-band power proximity and creature ID; nearest available candidate is the deterministic fallback. Casual/Free apply unnormalized equipment effects"}
 	var evidence_file := FileAccess.open("res://.agent/evidence/arena-rulesets-equipment-v1.json", FileAccess.WRITE)
 	assert(evidence_file != null, "could not write ruleset smoke evidence")
 	evidence_file.store_string(JSON.stringify(evidence, "\t") + "\n")
@@ -125,6 +126,51 @@ func _run() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	print("arena_ruleset_smoke: PASS exhibition=%s casual=%s free=%s" % [exhibition_hash, casual_hash, free_hash])
 	quit(0)
+
+
+func _verify_casual_matchmaking_order(arena: Node) -> Array[Dictionary]:
+	var original_roster: Array = arena.arena_roster.duplicate(true)
+	var original_progress: Dictionary = arena.profile_store.creatures.duplicate(true)
+	var scenarios: Array[Dictionary] = [
+		{"name":"experience-band-first", "levels":[10,11,9,30], "gear":[4,4,0,4], "hp":[100.0,100.0,100.0,100.0], "expected":"river_otter"},
+		{"name":"equipment-band-second", "levels":[20,19,20,25], "gear":[3,2,3,5], "hp":[100.0,100.0,100.0,100.0], "expected":"river_otter"},
+		{"name":"closest-in-band-power", "levels":[20,20,20,20], "gear":[3,3,3,3], "hp":[100.0,500.0,105.0,120.0], "expected":"river_otter"},
+		{"name":"stable-creature-id-tiebreak", "levels":[10,10,10,10], "gear":[4,4,4,4], "hp":[100.0,100.0,100.0,100.0], "expected":"amber_beetle"},
+		{"name":"nearest-available-fallback", "levels":[10,10,10,10], "gear":[4,4,4,4], "hp":[100.0,600.0,250.0,400.0], "expected":"river_otter"}
+	]
+	var results: Array[Dictionary] = []
+	var failures: Array[String] = []
+	for scenario in scenarios:
+		arena.arena_roster = original_roster.duplicate(true)
+		for index in arena.arena_roster.size():
+			var fighter_id := str(arena.arena_roster[index].id)
+			var reference_profile: Dictionary = original_roster[0]
+			for stat_key in ["class_id", "base_damage", "special_damage", "speed", "reach"]:
+				arena.arena_roster[index][stat_key] = reference_profile[stat_key]
+			var progress: Dictionary = arena.profile_store.get_progress(fighter_id)
+			progress.level = int(scenario.levels[index])
+			arena.profile_store.creatures[fighter_id] = progress
+			arena.arena_roster[index]._pve_equipment_band = int(scenario.gear[index])
+			arena.arena_roster[index]._pve_equipment_power = 0.0
+			arena.arena_roster[index].max_hp = float(scenario.hp[index])
+		var selected_index: int = arena._casual_rival_for(0)
+		var selected_id := str(arena.arena_roster[selected_index].id)
+		var repeat_index: int = arena._casual_rival_for(0)
+		var repeat_id := str(arena.arena_roster[repeat_index].id)
+		var case_passed := selected_id == str(scenario.expected) and repeat_index == selected_index
+		if selected_id != str(scenario.expected):
+			failures.append("%s expected %s but selected %s" % [str(scenario.name), str(scenario.expected), selected_id])
+		if repeat_index != selected_index:
+			failures.append("%s selected differently on repeat: %s vs %s" % [str(scenario.name), selected_id, repeat_id])
+		results.append({"case":str(scenario.name), "expected":str(scenario.expected), "selected":selected_id, "repeat_match":repeat_id, "pass":case_passed})
+	arena.arena_roster = original_roster
+	arena.profile_store.creatures = original_progress
+	assert(failures.is_empty(), "Casual matchmaking matrix failed: %s" % "; ".join(failures))
+	var matrix_file := FileAccess.open("res://.agent/evidence/casual-matchmaking-order-matrix-v1.json", FileAccess.WRITE)
+	assert(matrix_file != null, "could not write Casual matchmaking matrix evidence")
+	matrix_file.store_string(JSON.stringify({"schema_version":1, "scope":"local matcher ordering diagnostic; not global balance", "candidate_order":["experience-band distance", "equipment-band distance", "power-band status and distance", "creature ID"], "cases":results}, "\t") + "\n")
+	matrix_file.close()
+	return results
 
 
 func _sha256(path: String) -> String:

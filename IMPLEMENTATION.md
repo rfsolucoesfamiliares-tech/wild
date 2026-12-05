@@ -931,3 +931,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Actions run `47572085557` compilou `871f0a1f00264cd163bde194928edd8fb3412e1e` em Linux/X11 x86_64; smokes empacotados headless/OpenGL, checksum, manifesto e upload passaram.
 - Binário baixado: 101586016 bytes; SHA-256 `0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077`. Cópia para teste em `build/anima-wilds-linux-debug.x86_64`; evidência `.agent/evidence/github-actions-build-0160.md`. Ainda é build debug, não release nem versão 1.0.
+
+## 2026-12-05 — Matriz de ordenação do matchmaking Casual
+
+- O smoke agora isola cinco regras do seletor local: prioridade da faixa de nível, prioridade da faixa de equipamento, proximidade de poder dentro do limite, desempate estável por criatura e fallback para candidato mais próximo. Cada cenário foi repetido e produziu a mesma escolha.
+- `arena_ruleset_smoke`, `make test` integral e `git diff --check` passaram. Resultado: `.agent/evidence/casual-matchmaking-order-matrix-v1.json`; relatório `.agent/evidence/casual-matchmaking-order-matrix-v1.md`; checkpoint 0162. Não é evidência de equilíbrio global nem fecha GATE-08.

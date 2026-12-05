@@ -6,7 +6,7 @@
 - A configuração do Codex Cloud e o workflow GitHub Actions estão publicados; a execução Actions `47558923128` passou e produziu um artefato por 30 dias. O runtime está conectado.
 - O repositório `rfsolucoesfamiliares-tech/wild` está configurado em `.agent/checkpoints/0152-github-repository-migration.md`. O proprietário autorizou enviar o próximo commit compilável ao `main` e publicar o build pela Actions; o primeiro run no repositório migrado já passou.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`). Não declarar gates globais sem evidência.
-- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0159-actions-support-reset-build.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
+- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0162-casual-matchmaking-order-matrix.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Unidade 0110 — temporização de ataque nos registros de equipe
@@ -555,3 +555,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A correção de evasão IA foi compilada na `main` pelo run 47572085557 e todos os checks de exportação e runtime empacotado passaram. Artefato baixado: 101586016 bytes, SHA-256 `0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077`; build debug local em `build/anima-wilds-linux-debug.x86_64`. Evidência `.agent/evidence/github-actions-build-0160.md`.
 - Próxima ação: retomar `arena.multifighter_modes` e os requisitos restantes da seção 14. GATE-08 e o Goal 1.0 continuam abertos.
+
+## Retomada — unidade 0162
+
+- A ordenação do matchmaking Casual tem cinco fixtures determinísticos cobrindo faixas de nível/equipamento, poder, desempate e fallback. `arena_ruleset_smoke`, suíte `make test` integral e validadores passaram. Evidências `.agent/evidence/casual-matchmaking-order-matrix-v1.md` e `.agent/evidence/casual-matchmaking-order-matrix-v1.json`.
+- Próxima ação: enviar para GitHub Actions e verificar executável, manifesto e checksum. O diagnóstico não aprova equilíbrio global. A matriz de modos, GATE-08 e Goal 1.0 continuam abertos.
