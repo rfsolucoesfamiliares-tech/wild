@@ -550,3 +550,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A IA local agora escapa de um golpe terrestre em Casual: decisão antecipada, hurtbox compacta em voo e impacto resolvido sem dano. O smoke executa o cenário real; `make test` integral passou. Evidência `.agent/evidence/local-ai-jump-melee-evasion-v1.md`.
 - Próxima ação: publicar no GitHub Actions e conferir executável, checksum e manifesto. A matriz da seção 14, GATE-08 e o Goal 1.0 seguem abertos.
+
+## Retomada — build Actions 0161
+
+- A correção de evasão IA foi compilada na `main` pelo run 47572085557 e todos os checks de exportação e runtime empacotado passaram. Artefato baixado: 101586016 bytes, SHA-256 `0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077`; build debug local em `build/anima-wilds-linux-debug.x86_64`. Evidência `.agent/evidence/github-actions-build-0160.md`.
+- Próxima ação: retomar `arena.multifighter_modes` e os requisitos restantes da seção 14. GATE-08 e o Goal 1.0 continuam abertos.

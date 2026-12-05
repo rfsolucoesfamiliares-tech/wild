@@ -926,3 +926,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Corrigido o conflito entre salto e colisão: a decisão de evasão aceita até 0,32 s de aviso e a hurtbox aérea compacta acompanha a posição elevada, permitindo que um melee no chão erre durante o arco.
 - `team_arena_smoke`, `make test` integral e `git diff --check` passaram. Evidência `.agent/evidence/local-ai-jump-melee-evasion-v1.md`; checkpoint 0160. GATE-08 e Goal continuam abertos.
+
+## 2026-12-05 — Build Actions da evasão local
+
+- Actions run `47572085557` compilou `871f0a1f00264cd163bde194928edd8fb3412e1e` em Linux/X11 x86_64; smokes empacotados headless/OpenGL, checksum, manifesto e upload passaram.
+- Binário baixado: 101586016 bytes; SHA-256 `0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077`. Cópia para teste em `build/anima-wilds-linux-debug.x86_64`; evidência `.agent/evidence/github-actions-build-0160.md`. Ainda é build debug, não release nem versão 1.0.

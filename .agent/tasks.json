@@ -4136,6 +4136,21 @@
       "acceptance": "Verify a species-profile defensive jump in local Casual/Free evades an actual grounded P1 melee attack through airborne hurtbox geometry and adequate warning time; preserve AI-only/Competitive Trial policy and landing/replay coverage.",
       "evidence": ".agent/evidence/local-ai-jump-melee-evasion-v1.md",
       "verification": "PASS: team_arena_smoke simulated a grounded P1 attack in Casual and confirmed the AI was airborne at impact, took no damage, and landed into recovery; complete make test passed."
+    },
+    {
+      "id": "distribution.github_actions_build_0160",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_ai_jump_melee_evasion_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0160.md"
+      ],
+      "acceptance": "Compile the verified local AI melee-evasion fix with GitHub Actions, run packaged headless and graphical smoke checks, upload the Linux/X11 debug executable/checksum/manifest, then download and verify the artifact.",
+      "evidence": ".agent/evidence/github-actions-build-0160.md",
+      "verification": "PASS: Actions run 47572085557 for 871f0a1f00264cd163bde194928edd8fb3412e1e; all build/smoke/checksum/upload steps passed; downloaded artifact SHA-256 0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077 (101586016 bytes)."
     }
   ]
 }

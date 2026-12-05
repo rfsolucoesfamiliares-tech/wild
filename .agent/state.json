@@ -195,7 +195,8 @@
     "distribution.github_actions_build_0156",
     "arena.local_support_jump_reset_v1",
     "distribution.github_actions_build_0158",
-    "arena.local_ai_jump_melee_evasion_v1"
+    "arena.local_ai_jump_melee_evasion_v1",
+    "distribution.github_actions_build_0160"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -213,8 +214,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0160-local-ai-jump-melee-evasion.md",
-  "next_action": "Publish the verified local AI melee-evasion change on main through GitHub Actions, download and verify its executable, checksum and manifest; then continue the remaining PROJECT_SPEC.md section 14 mode matrix without closing GATE-08 or the overall Goal.",
+  "last_checkpoint": ".agent/checkpoints/0161-actions-build-ai-jump-evasion.md",
+  "next_action": "Continue arena.multifighter_modes through the remaining PROJECT_SPEC.md section 14 mode matrix; keep GATE-08 and the overall Goal open until their full acceptance evidence exists.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -635,7 +636,8 @@
     "arena.local_support_jump_reset_v1: bilateral support AI jump, rematch reset of trajectory/recovery/cooldown and spawn pose",
     "make test after support jump reset fix",
     "GitHub Actions run 47570439975: pinned Godot export, packaged headless/OpenGL smoke, artifact upload and SHA-256 verification",
-    "2026-12-05: team_arena_smoke verified local Casual AI jump evades a grounded P1 melee hit; complete make test passed (log .agent/logs/make-test-ai-jump-evasion-0160.log)."
+    "2026-12-05: team_arena_smoke verified local Casual AI jump evades a grounded P1 melee hit; complete make test passed (log .agent/logs/make-test-ai-jump-evasion-0160.log).",
+    "GitHub Actions run 47572085557: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest, artifact download and SHA-256 verification."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -2842,7 +2844,7 @@
     ".agent/evidence/local-linux-debug-build-v1.txt": "e3b1fcc142b3262bbded769c413c91f203aba8219c1db0f2add3bf61a5a6f16c",
     "export_presets.cfg": "70690299ec110aace67c52d15c17ed83cf34f6dc0918bd201c5b0c6d6e249d55",
     "README.md": "519d2539b573b568d55108e0ff8f8b0f5601f675863755655741a911a41191bb",
-    "build/anima-wilds-linux-debug.x86_64": "5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160",
+    "build/anima-wilds-linux-debug.x86_64": "0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077",
     ".agent/logs/export-linux-debug.log": "ae8139c8bc6d0dbb76353ffd241f0f30ea7590c1611257d66eda752fd72605b4",
     ".agent/logs/local-linux-debug-headless-smoke.log": "f4c12d2bacb9c3dc42732906e2c8ca54d21c793344083599a8429b044159ebc4",
     ".agent/logs/local-linux-debug-graphical-smoke.log": "85a7bb0f080980eb1bb3ca0147c0012a8803c10de13cad9e6642b378bf903ee0",
@@ -2867,16 +2869,16 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796506485,
-  "latest_operational_checkpoint": ".agent/checkpoints/0160-local-ai-jump-melee-evasion.md",
+  "updated_at": 1796506710,
+  "latest_operational_checkpoint": ".agent/checkpoints/0161-actions-build-ai-jump-evasion.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0158",
+    "id": "distribution.github_actions_build_0160",
     "status": "complete",
-    "checkpoint": ".agent/checkpoints/0159-actions-support-reset-build.md",
-    "evidence": ".agent/evidence/github-actions-build-0158.md",
-    "verification": "PASS: Actions run 47570439975, commit 48321be0fec55bd6f6e461d84cdc214de2e23ca5; all jobs passed and downloaded artifact SHA-256 edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d verified."
+    "checkpoint": ".agent/checkpoints/0161-actions-build-ai-jump-evasion.md",
+    "evidence": ".agent/evidence/github-actions-build-0160.md",
+    "verification": "PASS: Actions run 47572085557 compiled commit 871f0a1f00264cd163bde194928edd8fb3412e1e; downloaded executable verified at SHA-256 0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077."
   },
   "operational_hashes": {
-    "build/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d"
+    "build/anima-wilds-linux-debug.x86_64": "0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077"
   }
 }

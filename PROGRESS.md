@@ -610,3 +610,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Corrigido e coberto em simulação Casual real: a IA salta com antecedência suficiente e sua hurtbox compacta elevada evita a hitbox de um ataque terrestre; a IA não perde HP e aterrissa em recuperação. AI-only e Competitive Trial preservam sua política.
 - `team_arena_smoke`, `make test` integral e `git diff --check` passaram. Evidência `.agent/evidence/local-ai-jump-melee-evasion-v1.md`; checkpoint `.agent/checkpoints/0160-local-ai-jump-melee-evasion.md`.
 - Próximo passo: enviar a versão ao GitHub Actions e verificar o build distribuível para teste. `arena.multifighter_modes`, GATE-08 e o Goal 1.0 permanecem incompletos.
+
+## 2026-12-05 — Build compilável 0161
+
+- Publicado na `main` e compilado pelo GitHub Actions: commit `871f0a1f00264cd163bde194928edd8fb3412e1e`, run `47572085557` concluído com sucesso. Export Linux/X11, smokes empacotados headless/OpenGL, manifesto, checksum e upload passaram.
+- Artefato baixado e validado: 101586016 bytes, SHA-256 `0c1d2cf65026a920df89df12df1697744f1d283e391f366dd2f0ccdfd519d077`; executável local `build/anima-wilds-linux-debug.x86_64`. Evidência `.agent/evidence/github-actions-build-0160.md`.
+- Próxima unidade: continuar `arena.multifighter_modes`. GATE-08 e o Goal 1.0 seguem incompletos.
