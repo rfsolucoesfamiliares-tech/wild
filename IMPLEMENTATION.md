@@ -971,3 +971,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Os setters alternativos protegidos passaram no smoke local e na suíte integral. Actions run `47578799196` compilou o commit `45d127f502b8c936179c62f693cc48a36df8f326`; export Linux/X11, runtime empacotado, checksum e upload passaram.
 - Binário: 101590624 bytes, SHA-256 `2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3`. Evidência `.agent/evidence/github-actions-build-0172.md`; checkpoint 0173. Não fecha a matriz global nem GATE-08.
+
+## 2026-12-05 — Confirmação obrigatória antes da Arena Free
+
+- A entrada em Free agora usa uma concessão de confirmação de uso único ligada ao prompt pendente. Início direto, confirmação sem prompt e repetição pós-entrada não contornam o aviso; confirmação explícita segue funcional.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/free-arena-confirmation-entry-guard-v1.md`, checkpoint 0174. Não demonstra equilíbrio global nem fecha GATE-08.

@@ -684,3 +684,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Guards dos setters alternativos Casual/Free compilados no run `47578799196`; exportação e smokes empacotados passaram. Build verificada: 101590624 bytes, SHA-256 `2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3`.
 - Próxima ação: avançar a aceitação Casual/Free e seção 14; GATE-08 e Goal continuam ativos.
+
+## Retomada — unidade 0174
+
+- Arena Free exige concessão de uso único do aviso confirmado. Início direto ou handler chamado sem prompt não entra; cancelamento limpa a concessão. Smoke focal e `make test` integral passaram.
+- Evidência `.agent/evidence/free-arena-confirmation-entry-guard-v1.md`; checkpoint 0174. Próxima ação: build Actions e continuação da matriz. GATE-08/Goal continuam abertos.

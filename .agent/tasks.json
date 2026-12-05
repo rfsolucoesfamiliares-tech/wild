@@ -4331,6 +4331,20 @@
       "acceptance": "Compile and smoke-test the direct Casual/Free alternative mode setter guards with GitHub Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0172.md",
       "verification": "PASS: Actions run 47578799196 for 45d127f502b8c936179c62f693cc48a36df8f326; packaged smokes and upload passed; artifact SHA-256 2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3 (101590624 bytes)."
+    },
+    {
+      "id": "arena.free_entry_requires_confirmation_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_alternative_mode_starter_guards_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "Require the visible Free confirmation flow before any direct or UI entry; cancel and direct confirmation calls without a pending prompt must leave Casual intact; confirmed entry remains functional and is one-shot.",
+      "evidence": ".agent/evidence/free-arena-confirmation-entry-guard-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and full make test; direct start/confirm without prompt were rejected, confirmed dialog entered Free, repeated direct start was rejected."
     }
   ]
 }

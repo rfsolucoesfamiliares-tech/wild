@@ -616,3 +616,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A proteção dos setters de modo Casual/Free está compilada no commit `45d127f`; run Actions `47578799196` aprovou export e smokes. SHA-256 da build `2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3` (101590624 bytes).
 - Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; GATE-08 e Goal 1.0 permanecem abertos.
+
+## Retomada — unidade 0174
+
+- O prompt Free passou a ser obrigatório também contra chamadas internas diretas; teste cobre cancelamento, confirmação sem prompt, confirmação real e replay do start. `make test` integral passou.
+- Próxima ação: Actions e continuação de Casual/Free/section 14. Evidência `.agent/evidence/free-arena-confirmation-entry-guard-v1.md`; Goal e GATE-08 seguem abertos.

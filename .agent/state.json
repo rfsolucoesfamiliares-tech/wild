@@ -208,7 +208,8 @@
     "arena.casual_free_tournament_competitive_entry_matrix_v1",
     "distribution.github_actions_build_0170",
     "arena.casual_free_alternative_mode_starter_guards_v1",
-    "distribution.github_actions_build_0172"
+    "distribution.github_actions_build_0172",
+    "arena.free_entry_requires_confirmation_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -226,8 +227,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0173-actions-build-casual-free-mode-setters.md",
-  "next_action": "Continue remaining Casual/Free acceptance and PROJECT_SPEC.md section 14 arena requirements. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open.",
+  "last_checkpoint": ".agent/checkpoints/0174-free-arena-confirmation-entry-guard.md",
+  "next_action": "Publish and verify the mandatory Free warning confirmation guard using GitHub Actions; continue remaining Casual/Free and section 14 acceptance. Keep both parent arena tasks, GATE-08 and the Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2887,14 +2888,14 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796510934,
-  "latest_operational_checkpoint": ".agent/checkpoints/0173-actions-build-casual-free-mode-setters.md",
+  "updated_at": 1796511271,
+  "latest_operational_checkpoint": ".agent/checkpoints/0174-free-arena-confirmation-entry-guard.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0172",
-    "status": "complete",
-    "checkpoint": ".agent/checkpoints/0173-actions-build-casual-free-mode-setters.md",
-    "evidence": ".agent/evidence/github-actions-build-0172.md",
-    "verification": "PASS: Actions run 47578799196 compiled and smoke-tested Linux/X11; downloaded artifact SHA-256 2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3."
+    "id": "distribution.github_actions_build_0174",
+    "status": "in_progress",
+    "checkpoint": ".agent/checkpoints/0174-free-arena-confirmation-entry-guard.md",
+    "evidence": ".agent/evidence/github-actions-build-0174.md",
+    "verification": "Pending Actions compilation and artifact verification."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3"

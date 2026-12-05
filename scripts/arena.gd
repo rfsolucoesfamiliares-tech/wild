@@ -111,6 +111,8 @@ var free_training_mode := false
 var casual_arena_mode := false
 var free_arena_mode := false
 var active_arena_ruleset := "exhibition"
+var _free_arena_confirmation_pending := false
+var _free_arena_confirmation_granted := false
 var arena_matchmaking_rules: Dictionary = {}
 var progression_combat_growth: Dictionary = {}
 var arena_ruleset_option: OptionButton
@@ -2781,9 +2783,13 @@ func _on_arena_ruleset_selected(option_index: int) -> void:
 		"exhibition":
 			_restore_exhibition_arena()
 		"casual":
+			_free_arena_confirmation_pending = false
+			_free_arena_confirmation_granted = false
 			if not _start_arena_ruleset("casual"):
 				_restore_arena_ruleset_selection()
 		"free":
+			_free_arena_confirmation_pending = true
+			_free_arena_confirmation_granted = false
 			free_arena_warning.popup_centered()
 		_:
 			_restore_arena_ruleset_selection()
@@ -2799,15 +2805,26 @@ func _restore_arena_ruleset_selection() -> void:
 
 
 func _confirm_free_arena() -> void:
-	if not _start_arena_ruleset("free"):
+	if not _free_arena_confirmation_pending:
+		_restore_arena_ruleset_selection()
+		return
+	_free_arena_confirmation_pending = false
+	_free_arena_confirmation_granted = true
+	var started := _start_arena_ruleset("free")
+	_free_arena_confirmation_granted = false
+	if not started:
 		_restore_arena_ruleset_selection()
 
 
 func _cancel_free_arena_warning() -> void:
+	_free_arena_confirmation_pending = false
+	_free_arena_confirmation_granted = false
 	_restore_arena_ruleset_selection()
 
 
 func _restore_exhibition_arena() -> void:
+	_free_arena_confirmation_pending = false
+	_free_arena_confirmation_granted = false
 	if active_arena_ruleset == "exhibition" and not casual_arena_mode and not free_arena_mode:
 		return
 	arena_roster = _base_arena_roster.duplicate(true)
@@ -3009,7 +3026,7 @@ func _casual_rival_for(player_index: int) -> int:
 
 
 func _start_arena_ruleset(ruleset_id: String) -> bool:
-	if ruleset_id not in ["casual", "free"] or local_duel_mode or tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
+	if ruleset_id not in ["casual", "free"] or (ruleset_id == "free" and not _free_arena_confirmation_granted) or local_duel_mode or tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
 		return false
 	if _base_arena_roster.size() < 2:
 		return false
