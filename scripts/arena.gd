@@ -3722,7 +3722,7 @@ func _update_team_combatants(delta: float) -> void:
 			if float(combatant.attack_windup) == 0.0:
 				var strike_box := _make_melee_hitbox(node.position, float(combatant.facing), float(fighter.reach), 54.0)
 				target_position.y -= float(target.get("air_height", 0.0))
-				if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position)):
+				if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position, float(target.get("air_height", 0.0)) > 0.0)):
 					_damage_combatant(target, float(combatant.get("attack_damage", 7.0)), 0.75, 0.18, "light", node.position)
 			combatant.animation_time = float(combatant.animation_time) + delta * 1.6
 			sprite.position = Vector2(6.0 * float(combatant.facing), -52.0)
@@ -3779,7 +3779,7 @@ func _support_attack_threatens(combatant: Dictionary) -> bool:
 		time_to_impact = windup - rival_attack_elapsed
 		var reach := float(fighter.reach) + (COMBO_FOLLOWUP_REACH_BONUS if rival_combo_step > 0 else 0.0) + (18.0 if heavy else 0.0)
 		attack_box = _make_melee_hitbox(rival.position, rival_facing, reach, 58.0, int(rival_team[0].get("attack_vertical_direction", 0)))
-	return time_to_impact >= 0.0 and time_to_impact <= 0.14 and attack_box.intersects(_make_hurtbox(target_position))
+	return time_to_impact >= 0.0 and time_to_impact <= 0.14 and attack_box.intersects(_make_hurtbox(target_position, float(combatant.get("air_height", 0.0)) > 0.0))
 
 
 func _maybe_local_support_jump(combatant: Dictionary) -> bool:
@@ -4336,7 +4336,7 @@ func _maybe_rival_ai_jump(distance: float) -> bool:
 	if distance > threat_range:
 		return false
 	var time_to_impact := maxf(0.0, player_attack_windup - player_attack_elapsed)
-	if time_to_impact > 0.14:
+	if time_to_impact > 0.32:
 		return false
 	var jump_profile: Dictionary = fighter.jump_profile
 	combatant.jump_velocity = float(jump_profile.velocity)
@@ -4369,7 +4369,7 @@ func _update_rival(delta: float) -> void:
 	var rival_facing := signf(offset.x) if not is_zero_approx(offset.x) else self.rival_facing
 	var rival_reach := float(rival_fighter.reach) if _uses_rival_profile_stats() else RIVAL_REACH
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
-	var target_box := _make_hurtbox(target_position)
+	var target_box := _make_hurtbox(target_position, float(target.get("air_height", 0.0)) > 0.0)
 	var can_strike := attack_box.intersects(target_box)
 	if _maybe_rival_ai_jump(distance):
 		rival_facing = -1.0 if offset.x < 0.0 else 1.0
@@ -4739,9 +4739,9 @@ func _resolve_player_melee_impact() -> void:
 	var best_distance := INF
 	for combatant in _active_enemy_combatants(_combatant_for_node(player)):
 		var target_position := _combatant_position(combatant)
-		if local_duel_mode:
+		if local_duel_mode or (_rival_ai_jump_enabled() and combatant.node == rival):
 			target_position.y -= float(combatant.get("air_height", 0.0))
-		if not attack_box.intersects(_make_hurtbox(target_position)):
+		if not attack_box.intersects(_make_hurtbox(target_position, float(combatant.get("air_height", 0.0)) > 0.0)):
 			continue
 		var distance := player.position.distance_squared_to(target_position)
 		if distance < best_distance:
@@ -4802,7 +4802,7 @@ func _resolve_rival_melee_impact() -> void:
 	var target_position := _combatant_position(target)
 	if local_duel_mode:
 		target_position.y -= float(target.get("air_height", 0.0))
-	if not attack_box.intersects(_make_hurtbox(target_position)):
+	if not attack_box.intersects(_make_hurtbox(target_position, float(target.get("air_height", 0.0)) > 0.0)):
 		return
 	_telemetry_add("red_hits", 1)
 	if bool(target.primary) and player_air_height >= 36.0:
@@ -5027,7 +5027,9 @@ func _make_melee_hitbox(position: Vector2, facing: float, reach: float, height: 
 	return Rect2(left, position.y + top_offset, reach, height)
 
 
-func _make_hurtbox(position: Vector2) -> Rect2:
+func _make_hurtbox(position: Vector2, airborne: bool = false) -> Rect2:
+	if airborne:
+		return Rect2(position + Vector2(-HURTBOX_SIZE.x * 0.5, -84.0), Vector2(HURTBOX_SIZE.x, 44.0))
 	return Rect2(position + Vector2(-HURTBOX_SIZE.x * 0.5, -88.0), HURTBOX_SIZE)
 
 

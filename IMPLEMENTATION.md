@@ -921,3 +921,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Actions run `47570439975` compilou `48321be0fec55bd6f6e461d84cdc214de2e23ca5` e passou nos smokes Linux/X11 empacotados e no upload. Artefato verificado: 101585168 bytes, SHA-256 `edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d`.
 - Build debug de 30 dias; `arena.multifighter_modes`, GATE-08 e Goal permanecem abertos. `.agent/evidence/github-actions-build-0158.md`.
+
+## 2026-12-05 — Evasão aérea da IA contra melee no chão
+
+- Corrigido o conflito entre salto e colisão: a decisão de evasão aceita até 0,32 s de aviso e a hurtbox aérea compacta acompanha a posição elevada, permitindo que um melee no chão erre durante o arco.
+- `team_arena_smoke`, `make test` integral e `git diff --check` passaram. Evidência `.agent/evidence/local-ai-jump-melee-evasion-v1.md`; checkpoint 0160. GATE-08 e Goal continuam abertos.

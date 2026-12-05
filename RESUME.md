@@ -545,3 +545,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - O reset do salto dos apoios está compilado no commit `48321be0fec55bd6f6e461d84cdc214de2e23ca5`. Actions run `47570439975` passou em export, smokes headless/OpenGL, manifesto, checksum e upload. Binário baixado e verificado: 101585168 bytes, SHA-256 `edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d`; executável principal em `build/anima-wilds-linux-debug.x86_64`.
 - Evidência `.agent/evidence/github-actions-build-0158.md`. Próxima tarefa: continuar `arena.multifighter_modes`; GATE-08 e o Goal permanecem abertos.
+
+## Retomada — unidade 0160
+
+- A IA local agora escapa de um golpe terrestre em Casual: decisão antecipada, hurtbox compacta em voo e impacto resolvido sem dano. O smoke executa o cenário real; `make test` integral passou. Evidência `.agent/evidence/local-ai-jump-melee-evasion-v1.md`.
+- Próxima ação: publicar no GitHub Actions e conferir executável, checksum e manifesto. A matriz da seção 14, GATE-08 e o Goal 1.0 seguem abertos.

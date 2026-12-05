@@ -4122,6 +4122,20 @@
       "acceptance": "Build the local support-jump reset fix on GitHub Actions, run the packaged headless and Xvfb/OpenGL smoke checks, upload the Linux/X11 executable/checksum/manifest, and verify the downloaded artifact checksum.",
       "evidence": ".agent/evidence/github-actions-build-0158.md",
       "verification": "PASS: Actions run 47570439975, commit 48321be0fec55bd6f6e461d84cdc214de2e23ca5; all jobs passed and downloaded artifact SHA-256 edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d verified."
+    },
+    {
+      "id": "arena.local_ai_jump_melee_evasion_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_ai_jump_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Verify a species-profile defensive jump in local Casual/Free evades an actual grounded P1 melee attack through airborne hurtbox geometry and adequate warning time; preserve AI-only/Competitive Trial policy and landing/replay coverage.",
+      "evidence": ".agent/evidence/local-ai-jump-melee-evasion-v1.md",
+      "verification": "PASS: team_arena_smoke simulated a grounded P1 attack in Casual and confirmed the AI was airborne at impact, took no damage, and landed into recovery; complete make test passed."
     }
   ]
 }

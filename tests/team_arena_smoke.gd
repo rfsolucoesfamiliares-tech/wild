@@ -667,25 +667,38 @@ func _run() -> void:
 	assert(arena._start_arena_ruleset("casual"), "the local AI jump check should start from an actual Casual profile")
 	arena.player.position = Vector2(330.0, 250.0)
 	arena.rival.position = Vector2(400.0, 250.0)
-	arena.player_attack_windup = 0.24
-	arena.player_attack_elapsed = 0.16
+	arena.player_facing = 1.0
+	arena.rival_facing = -1.0
+	arena.player_attack_windup = 0.38
+	arena.player_attack_elapsed = 0.08
+	arena.player_attack_duration = 0.62
+	arena.player_attack_flash = arena.player_attack_duration - arena.player_attack_elapsed
 	arena.player_attack_pending = true
 	arena.player_attack_resolved = false
+	arena.player_attack_connected = false
+	arena.rival_attack_cd = 10.0
+	arena.rival_special_cd = 10.0
+	var ai_hp_before_attack: float = arena.rival_hp
 	var ai_jump_start_hash: String = arena._simulation_state_hash()
-	arena._update_rival(arena.COMBAT_TICK_DELTA)
-	assert(float(arena.rival_team[0].jump_velocity) > 0.0 and is_equal_approx(float(arena.rival_team[0].ai_jump_cooldown), 2.0), "local AI should deterministically jump in response to nearby attack startup")
+	var ai_peak_height := 0.0
+	var ai_height_at_impact := 0.0
+	for _tick in 40:
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false})
+		ai_peak_height = maxf(ai_peak_height, float(arena.rival_team[0].air_height))
+		if arena.player_attack_resolved:
+			ai_height_at_impact = float(arena.rival_team[0].air_height)
+			break
+	assert(arena.player_attack_resolved and float(arena.rival_team[0].ai_jump_cooldown) > 0.0, "local AI should begin a deterministic jump before a slow attack reaches impact")
 	assert(arena._simulation_state_hash() != ai_jump_start_hash, "AI jump trajectory and recovery cooldown should participate in the deterministic state hash")
+	assert(ai_peak_height > 50.0 and ai_height_at_impact > 50.0, "local AI should rise above the grounded melee hurtbox before a slow attack impacts")
+	assert(is_equal_approx(arena.rival_hp, ai_hp_before_attack) and not arena.player_attack_connected, "the rival airborne hurtbox should evade the grounded player attack in Casual")
 	arena.player_attack_pending = false
 	arena.player_attack_flash = 0.0
-	var ai_peak_height := 0.0
-	var ai_landed := false
 	for _tick in 80:
 		arena._tick_rival_jump(arena.COMBAT_TICK_DELTA)
-		ai_peak_height = maxf(ai_peak_height, float(arena.rival_team[0].air_height))
 		if arena.rival_team[0].air_height == 0.0 and arena.rival_team[0].landing_timer > 0.0:
-			ai_landed = true
 			break
-	assert(ai_peak_height > 32.0 and ai_landed, "local AI should complete its species-profile jump and enter the landing window")
+	assert(is_zero_approx(float(arena.rival_team[0].air_height)) and float(arena.rival_team[0].landing_timer) > 0.0, "local AI should complete its species-profile jump and enter the landing window")
 	arena.ai_only_mode = true
 	assert(not arena._rival_ai_jump_enabled(), "AI-only benchmark mode must retain its established decision policy")
 	arena.ai_only_mode = false

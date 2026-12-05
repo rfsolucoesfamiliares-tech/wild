@@ -604,3 +604,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - A correção do reset de salto dos apoios foi compilada no commit `48321be0fec55bd6f6e461d84cdc214de2e23ca5`. Actions run `47570439975` passou em export Linux/X11, smokes headless/OpenGL, manifesto, checksum e upload. Artefato verificado: 101585168 bytes, SHA-256 `edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d`.
 - GATE-08 e o Goal continuam abertos. Checkpoint `.agent/checkpoints/0159-actions-support-reset-build.md`.
+
+## 2026-12-05 — Unidade 0160: salto da IA evita melee no chão
+
+- Corrigido e coberto em simulação Casual real: a IA salta com antecedência suficiente e sua hurtbox compacta elevada evita a hitbox de um ataque terrestre; a IA não perde HP e aterrissa em recuperação. AI-only e Competitive Trial preservam sua política.
+- `team_arena_smoke`, `make test` integral e `git diff --check` passaram. Evidência `.agent/evidence/local-ai-jump-melee-evasion-v1.md`; checkpoint `.agent/checkpoints/0160-local-ai-jump-melee-evasion.md`.
+- Próximo passo: enviar a versão ao GitHub Actions e verificar o build distribuível para teste. `arena.multifighter_modes`, GATE-08 e o Goal 1.0 permanecem incompletos.

@@ -194,7 +194,8 @@
     "arena.local_support_ai_jump_v1",
     "distribution.github_actions_build_0156",
     "arena.local_support_jump_reset_v1",
-    "distribution.github_actions_build_0158"
+    "distribution.github_actions_build_0158",
+    "arena.local_ai_jump_melee_evasion_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -212,8 +213,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0159-actions-support-reset-build.md",
-  "next_action": "Continue arena.multifighter_modes after verifying bilateral support-jump reset; advance the full PROJECT_SPEC.md mode matrix without closing GATE-08 or the overall Goal.",
+  "last_checkpoint": ".agent/checkpoints/0160-local-ai-jump-melee-evasion.md",
+  "next_action": "Publish the verified local AI melee-evasion change on main through GitHub Actions, download and verify its executable, checksum and manifest; then continue the remaining PROJECT_SPEC.md section 14 mode matrix without closing GATE-08 or the overall Goal.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -633,7 +634,8 @@
     "GitHub Actions run 47569425110: pinned Godot export, packaged 120-frame headless and OpenGL/Xvfb smoke, checksum/manifest generation, artifact download",
     "arena.local_support_jump_reset_v1: bilateral support AI jump, rematch reset of trajectory/recovery/cooldown and spawn pose",
     "make test after support jump reset fix",
-    "GitHub Actions run 47570439975: pinned Godot export, packaged headless/OpenGL smoke, artifact upload and SHA-256 verification"
+    "GitHub Actions run 47570439975: pinned Godot export, packaged headless/OpenGL smoke, artifact upload and SHA-256 verification",
+    "2026-12-05: team_arena_smoke verified local Casual AI jump evades a grounded P1 melee hit; complete make test passed (log .agent/logs/make-test-ai-jump-evasion-0160.log)."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1817,8 +1819,8 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "81e06d65f104775d0d9b3db4e3637c20db32812658a6c4c0e5a0a1651ad98211",
-    "tests/team_arena_smoke.gd": "f5b03373427d7e9abd2a933d1e9f101dbd68689969ed0ccf3c8041d6cefe1661",
+    "scripts/arena.gd": "2d1919fa60bf6f53d247c0032ebc8d8a7696ca345fbb5f78633cc245ce6874e8",
+    "tests/team_arena_smoke.gd": "76cab9f34ba2f35e13ab6bd0026de17b8eefe0f3386150a6291b81b9c0fd9123",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
@@ -2211,7 +2213,7 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "1e7209ea9dd255cb1a64827e019ddee9b10e975e28d3798a2fb03fb8d6daac34",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "81e06d65f104775d0d9b3db4e3637c20db32812658a6c4c0e5a0a1651ad98211",
+    "scripts/arena.gd": "2d1919fa60bf6f53d247c0032ebc8d8a7696ca345fbb5f78633cc245ce6874e8",
     "tests/arena_ruleset_smoke.gd": "ecfc6baa9b9c8e6c6e8efaecc3eda35b7bb9ee6e26b159dca485f00d34ad8e07",
     "tools/validate_content.py": "72c2caa4a7a0590df661ecf33fdf23a7e0f41720ad624c4c8d4e22ad1200a1d3",
     "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
@@ -2535,7 +2537,7 @@
     ".agent/evidence/primary-attack-timing-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
     ".agent/evidence/primary-attack-timing-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
     ".agent/checkpoints/0110-primary-attack-timing-team-state.md": "5f4c7fd2078a6fe49f02c65b6ebaf5581abdb75e22c07ce0eed83414e9238f9b",
-    "tests/team_arena_smoke.gd": "f5b03373427d7e9abd2a933d1e9f101dbd68689969ed0ccf3c8041d6cefe1661",
+    "tests/team_arena_smoke.gd": "76cab9f34ba2f35e13ab6bd0026de17b8eefe0f3386150a6291b81b9c0fd9123",
     ".agent/evidence/primary-attack-flags-team-state-v1.md": "9a1d983a1f2249095cd71cda39ef52e3222400613e6200c0eb8a97041c2f6d0e",
     ".agent/evidence/primary-attack-flags-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
     ".agent/evidence/primary-attack-flags-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
@@ -2865,8 +2867,8 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796505669,
-  "latest_operational_checkpoint": ".agent/checkpoints/0159-actions-support-reset-build.md",
+  "updated_at": 1796506485,
+  "latest_operational_checkpoint": ".agent/checkpoints/0160-local-ai-jump-melee-evasion.md",
   "operational_task": {
     "id": "distribution.github_actions_build_0158",
     "status": "complete",
