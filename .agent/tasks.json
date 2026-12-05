@@ -4229,6 +4229,21 @@
       "acceptance": "Reject direct tournament and Competitive Trial handler/starter calls while local P1/P2 Exhibition is active; prove no match, trial popup, or tournament record side effect.",
       "evidence": ".agent/evidence/local-duel-competitive-mode-isolation-v1.md",
       "verification": "PASS: focused arena_ruleset_smoke and full make test; all four direct entrypoints left the local duel in Exhibition with no tournament/trial activity."
+    },
+    {
+      "id": "distribution.github_actions_build_0166",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_duel_competitive_mode_isolation_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0166.md"
+      ],
+      "acceptance": "Compile and smoke-test the tournament/Competitive Trial local-duel guards with GitHub Actions; upload the Linux/X11 debug artifact, checksum and manifest, then download and verify it.",
+      "evidence": ".agent/evidence/github-actions-build-0166.md",
+      "verification": "PASS: Actions run 47576210588 for e6a3ab1630abd4efed8e4acc9ab6aaf3c657b67c; packaged headless/graphical smokes, checksum and upload passed; downloaded artifact SHA-256 98c163be12f64243c23e2c9d822e1876222bdbe065115be8481209714d06302c (101589632 bytes)."
     }
   ]
 }

@@ -646,3 +646,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - As entradas diretas de torneio e Competitive Trial agora são bloqueadas durante duelos locais P1/P2; interface e chamadas internas mantêm Exhibition, sem abrir popup ou persistir chaveamento.
 - `arena_ruleset_smoke` e `make test` integral passaram com o SDK Go instalado no ambiente e caches em `/tmp`. Evidências `.agent/evidence/local-duel-competitive-mode-isolation-v1.md` e `.agent/logs/make-test-local-duel-modes-v1.log`.
 - Próxima ação: compilar e publicar artefato via GitHub Actions; depois seguir seção 14. A matriz geral, GATE-08 e Goal 1.0 continuam abertos.
+
+## Retomada — build Actions 0167
+
+- Actions run `47576210588` compilou e smoke-testou a guarda local de torneio/Competitive Trial. Artefato Linux/X11 verificado: 101589632 bytes, SHA-256 `98c163be12f64243c23e2c9d822e1876222bdbe065115be8481209714d06302c`; binário canônico em `build/anima-wilds-linux-debug.x86_64`. Evidência `.agent/evidence/github-actions-build-0166.md`.
+- A próxima ação volta à seção 14. A matriz de modos, GATE-08 e Goal 1.0 seguem abertos.

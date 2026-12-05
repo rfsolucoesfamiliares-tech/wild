@@ -581,3 +581,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - `_on_tournament_button_pressed`, `_start_local_tournament`, `_on_competitive_trial_button_pressed` e `_start_competitive_trial` rejeitam chamadas diretas durante duelo local P1/P2. O smoke confirmou ausência de estado de torneio/Trial ou popup; nenhuma gravação de torneio foi criada.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/local-duel-competitive-mode-isolation-v1.md` e logs `.agent/logs/casual-local-duel-transition-v2.log`, `.agent/logs/make-test-local-duel-modes-v1.log`.
 - Próxima ação: publicar pela GitHub Actions e verificar executável/checksum; continuar `arena.multifighter_modes`. GATE-08 e Goal 1.0 permanecem abertos.
+
+## Retomada — build Actions 0167
+
+- O isolamento competitivo em duelo local está compilado em `e6a3ab1`; Actions run `47576210588` passou exportação e smokes empacotados. SHA-256 da build `98c163be12f64243c23e2c9d822e1876222bdbe065115be8481209714d06302c` (101589632 bytes). Evidência `.agent/evidence/github-actions-build-0166.md`.
+- Próxima unidade: continuar requisitos restantes de `arena.multifighter_modes`, especialmente aceitação Casual/Free e seção 14; GATE-08 e Goal permanecem abertos.
