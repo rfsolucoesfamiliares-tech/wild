@@ -642,3 +642,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - `arena_ruleset_smoke` confirmou persistência de `matches +1`, `wins +1` e `125 XP` em vitória Casual engajada, com nível preservado ao reentrar. Suíte `make test` integral passou.
 - Evidência `.agent/evidence/casual-match-reward-persistence-v1.md`; build Actions desta alteração ainda precisa ser compilada e verificada.
 - Próxima ação: publicar pelo GitHub Actions e continuar os critérios restantes de Casual/Free e seção 14. GATE-08 e Goal permanecem ativos.
+
+## Retomada — build Actions 0179
+
+- Run `47581282535` compilou e smoke-testou o commit `938b0ea`. Artifact baixado: 101592000 bytes, SHA-256 `0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7`.
+- Uma build canônica em `build/anima-wilds-linux-debug.x86_64`, checksum e manifesto. Evidência `.agent/evidence/github-actions-build-0178.md`.
+- Próxima ação: continuar Casual/Free e critérios da seção 14, mantendo GATE-08 e Goal ativos.

@@ -996,3 +996,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - `arena_ruleset_smoke` agora confere que vitória Casual engajada salva `matches +1`, `wins +1` e `125 XP`; reentrada confirma o nível persistido. Smoke focal e `make test` integral passaram.
 - Evidência `.agent/evidence/casual-match-reward-persistence-v1.md`, checkpoint 0178. É cobertura da política local de recompensa, sem alegar balanceamento global; GATE-08 segue aberto.
+
+## 2026-12-05 — Build Actions da persistência Casual
+
+- Run `47581282535` compilou `938b0eaddec713a15d477f353ea4a0f5750eaab4` e aprovou export, runtime empacotado, checksum, manifesto e upload. Binário de 101592000 bytes, SHA-256 `0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7`.
+- Evidência `.agent/evidence/github-actions-build-0178.md`, checkpoint 0179. Uma build local em `build/`; gates e Goal seguem abertos.

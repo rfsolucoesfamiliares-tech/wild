@@ -709,3 +709,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Resultado Casual engajado agora está explicitamente coberto: histórico e vitória incrementam, o prêmio padrão é 125 XP e a reentrada mantém o nível salvo. Smoke focal e suíte integral passaram.
 - Evidência `.agent/evidence/casual-match-reward-persistence-v1.md`; checkpoint 0178. A política online, análise global de balanceamento e GATE-08 continuam pendentes.
+
+## 2026-12-05 — Distribuição da verificação de recompensa Casual
+
+- GitHub Actions run `47581282535` passou para `938b0ea`; artifact Linux/X11 baixado e SHA-256 validado. Executável canônico local: 101592000 bytes, hash `0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7`.
+- Evidência `.agent/evidence/github-actions-build-0178.md`; GATE-08 e Goal continuam abertos.

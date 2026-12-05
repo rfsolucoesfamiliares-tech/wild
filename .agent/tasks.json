@@ -4405,7 +4405,7 @@
     },
     {
       "id": "distribution.github_actions_build_0178",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.casual_match_reward_persistence_v1",
         "distribution.github_actions_linux_debug_v1"
@@ -4416,7 +4416,7 @@
       ],
       "acceptance": "Compile and smoke-test the Casual reward persistence regression with GitHub Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0178.md",
-      "verification": "Pending Actions run for the pushed code checkpoint."
+      "verification": "PASS: Actions run 47581282535 for 938b0eaddec713a15d477f353ea4a0f5750eaab4; packaged Linux/X11 export/smoke/upload passed; downloaded artifact SHA-256 0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7 (101592000 bytes)."
     }
   ]
 }
