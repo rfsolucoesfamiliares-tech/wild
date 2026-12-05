@@ -573,5 +573,5 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 ## 2026-12-05 — Migração do GitHub para a nova conta
 
-- SSH autenticou como `rfsolucoesfamiliares-tech`; destino novo confirmado vazio inicialmente. O histórico `main` e o workflow de build serão enviados integralmente para `rfsolucoesfamiliares-tech/wild`.
-- `.codex/CLOUD_ENVIRONMENT.md` e README agora selecionam o novo repositório. O ambiente Cloud deverá ser publicado na interface conectada à conta nova; a workflow Actions será conferida após a migração. Goal de gameplay mantido pausado. Evidência `.agent/evidence/github-repository-migration-v1.txt`.
+- SSH autenticou como `rfsolucoesfamiliares-tech`; histórico completo de `main` enviado a `rfsolucoesfamiliares-tech/wild` e upstream configurado.
+- `.codex/CLOUD_ENVIRONMENT.md` e README agora selecionam o novo repositório. Actions run `47561856506` passou e anexou o build artifact. O ambiente Cloud deverá ser publicado na interface conectada à conta nova; Goal de gameplay mantido pausado. Evidência `.agent/evidence/github-repository-migration-v1.txt`.

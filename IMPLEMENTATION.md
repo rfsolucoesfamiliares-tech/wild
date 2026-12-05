@@ -879,5 +879,5 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 ## Migração do repositório GitHub
 
-- Conta autenticada via SSH como `rfsolucoesfamiliares-tech`; origem preparada como `git@github-rfsolucoesfamiliares:rfsolucoesfamiliares-tech/wild.git`, preservando o histórico local completo da branch `main`.
-- O guia do Codex Cloud foi atualizado para o repositório novo. A publicação do ambiente na conta ainda depende da UI. O workflow existente acompanha o histórico e será validado no primeiro push ao repositório novo. O Goal continua pausado. Checkpoint `.agent/checkpoints/0152-github-repository-migration.md`.
+- Conta autenticada via SSH como `rfsolucoesfamiliares-tech`; `origin` agora usa `git@github.com:rfsolucoesfamiliares-tech/wild.git`, com o histórico completo de `main` enviado e upstream configurado.
+- O guia do Codex Cloud foi atualizado para o repositório novo. O primeiro Actions run passou e publicou o artefato. A publicação do ambiente na conta ainda depende da UI. O Goal continua pausado. Checkpoint `.agent/checkpoints/0152-github-repository-migration.md`.

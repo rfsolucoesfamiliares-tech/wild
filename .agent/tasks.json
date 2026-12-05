@@ -4036,7 +4036,7 @@
         ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
         ".agent/evidence/cloud-github-actions-build-v1.txt"
       ],
-      "verification": "GitHub SSH authenticates as rfsolucoesfamiliares-tech; target repo has no main ref. Updated Codex Cloud recipe for rfsolucoesfamiliares-tech/wild. Migration push and first Actions run pending; Cloud environment publication requires account UI. Native Anima Wilds Goal remains paused."
+      "verification": "PASS: origin migrated to git@github.com:rfsolucoesfamiliares-tech/wild.git; SSH authenticates as rfsolucoesfamiliares-tech; full main history pushed and upstream set. GitHub Actions run 47561856506 passed all steps and uploaded the Linux debug artifact. Codex Cloud recipe points to the new repo; account environment still awaits publication in the Codex UI. Native game Goal remains paused."
     }
   ]
 }

@@ -2811,25 +2811,25 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796500109,
+  "updated_at": 1796500381,
   "latest_operational_checkpoint": ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
   "operational_task": {
     "id": "distribution.github_actions_linux_debug_v1",
     "status": "in_progress",
     "scope": "Codex Cloud setup recipe and GitHub Actions Linux debug build automation; game Goal remains paused",
-    "cloud_environment_status": "prepared_for_new_repo_pending_account_ui_publish",
-    "github_actions_status": "success",
+    "cloud_environment_status": "prepared_for_rfsolucoesfamiliares-tech_wild_pending_account_ui_publish",
+    "github_actions_status": "success_on_new_repository",
     "evidence": [
       ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
       ".agent/evidence/cloud-github-actions-build-v1.txt"
     ],
     "local_smoke": "PASS: make smoke-linux-debug, 120 frames headless and Xvfb/OpenGL",
-    "github_actions_run": "https://github.com/igorhaf/wild/actions/runs/47558923128",
+    "github_actions_run": "https://github.com/rfsolucoesfamiliares-tech/wild/actions/runs/47561856506",
     "github_actions_artifact": "anima-wilds-linux-debug-61f87b3b69e874a711047446ab6541aa7c92884b",
     "github_actions_artifact_expires_at": "2027-01-04T19:20:36Z",
-    "migration_target": "git@github-rfsolucoesfamiliares:rfsolucoesfamiliares-tech/wild.git",
+    "migration_target": "git@github.com:rfsolucoesfamiliares-tech/wild.git",
     "migration_auth": "PASS: SSH authenticated as rfsolucoesfamiliares-tech",
-    "migration_status": "pending_push"
+    "migration_status": "complete"
   },
   "operational_hashes": {
     ".github/workflows/build-linux-debug.yml": "8cbff834538ad28b82b67bff48558e798bc943f72945b39050fdccd79495c152",
@@ -2839,10 +2839,10 @@
     ".agent/evidence/cloud-github-actions-build-v1.txt": "97903e137352b0c420d8e2e049be41bc351a7d1ebd62e0c625bd5f3bbd8c0893",
     "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
     "README.md": "9cc2d35ee9c4eb50ad6795a5f2f11c854b240f8fc55130e25dcbc2939b576524",
-    "IMPLEMENTATION.md": "8cf70f8cb9acc0ba8e2ee3d916fbb034801d02c60668f25dd61edc313928a267",
-    "PROGRESS.md": "9b5337b92df8ffa8ad1ede6054ecaaf2ba9992c970b2937ee2f928f132564433",
-    "RESUME.md": "1e090bd45deb31dbd50e48b20e5c0e44006596a376fc55e5c8565ecd4387488e",
-    ".agent/checkpoints/0152-github-repository-migration.md": "6628adca76f96be21c6320508c6504b2c7d903b2d70ccf7d524bd084b6bbee35",
-    ".agent/evidence/github-repository-migration-v1.txt": "b8fdbf45bcc878ffb0f75956167fb215510729450cfc77daa4f67281d8e0d888"
+    "IMPLEMENTATION.md": "4742c10af0176dd598e1e97d6b35969f8783732d8244b7c4ed76b8538ef91ea8",
+    "PROGRESS.md": "659e7d20cac8942efb1ea02755168decf1d2cb2fd4e912ee61dbd0462b35bde5",
+    "RESUME.md": "0b6738a16e292db564ad267205157a924fe0a67c861b8d78b780251025084bf7",
+    ".agent/checkpoints/0152-github-repository-migration.md": "12f0f0a7bff3e21cc6195ce42077f7cdd026557e79832f5b55cfc2c434063ef7",
+    ".agent/evidence/github-repository-migration-v1.txt": "18395b286e95e4e236af12d52265b05aa31529279e6c5700d8a7a4641112f148"
   }
 }

@@ -1,12 +1,13 @@
 unit=distribution.github_repository_migration_v1
 native_goal_status=paused
-new_remote=git@github-rfsolucoesfamiliares:rfsolucoesfamiliares-tech/wild.git
-ssh_host_alias=github-rfsolucoesfamiliares
+new_remote=git@github.com:rfsolucoesfamiliares-tech/wild.git
+ssh_config=github.com uses dedicated rfsolucoesfamiliares key; alias retained
 ssh_authentication=PASS as rfsolucoesfamiliares-tech
 new_remote_initial_state=empty (no refs/heads/main)
 local_branch=main; history_preserved
 codex_cloud_recipe=.codex/CLOUD_ENVIRONMENT.md updated for rfsolucoesfamiliares-tech/wild
 github_actions_workflow=.github/workflows/build-linux-debug.yml; existing pipeline retained
-first_new_repository_push=pending
-first_new_repository_actions_run=pending
+first_new_repository_push=PASS; main history preserved and upstream set
+first_new_repository_actions_run=PASS https://github.com/rfsolucoesfamiliares-tech/wild/actions/runs/47561856506
+first_new_repository_artifact=uploaded by workflow step; 30-day retention
 cloud_environment_publish=pending account UI
