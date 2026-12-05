@@ -689,3 +689,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Arena Free exige concessão de uso único do aviso confirmado. Início direto ou handler chamado sem prompt não entra; cancelamento limpa a concessão. Smoke focal e `make test` integral passaram.
 - Evidência `.agent/evidence/free-arena-confirmation-entry-guard-v1.md`; checkpoint 0174. Próxima ação: build Actions e continuação da matriz. GATE-08/Goal continuam abertos.
+
+## Retomada — build Actions 0175
+
+- Confirmação Free compilada no run `47579533450`; exportação e smokes empacotados passaram. Build canônica verificada: 101591408 bytes, SHA-256 `16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4`.
+- Próxima ação: continuar a aceitação Casual/Free e seção 14; GATE-08 e Goal continuam ativos.

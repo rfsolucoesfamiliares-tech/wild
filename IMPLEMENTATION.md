@@ -976,3 +976,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - A entrada em Free agora usa uma concessão de confirmação de uso único ligada ao prompt pendente. Início direto, confirmação sem prompt e repetição pós-entrada não contornam o aviso; confirmação explícita segue funcional.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/free-arena-confirmation-entry-guard-v1.md`, checkpoint 0174. Não demonstra equilíbrio global nem fecha GATE-08.
+
+## 2026-12-05 — Build Actions da confirmação obrigatória Free
+
+- A concessão de entrada Free de uso único está compilada no run Actions `47579533450`; export Linux/X11, smokes empacotados, checksum, manifesto e upload passaram.
+- Binário local: 101591408 bytes, SHA-256 `16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4`. Evidência `.agent/evidence/github-actions-build-0174.md`; checkpoint 0175. A matriz global e GATE-08 continuam abertos.

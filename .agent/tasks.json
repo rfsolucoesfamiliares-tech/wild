@@ -4345,6 +4345,21 @@
       "acceptance": "Require the visible Free confirmation flow before any direct or UI entry; cancel and direct confirmation calls without a pending prompt must leave Casual intact; confirmed entry remains functional and is one-shot.",
       "evidence": ".agent/evidence/free-arena-confirmation-entry-guard-v1.md",
       "verification": "PASS: focused arena_ruleset_smoke and full make test; direct start/confirm without prompt were rejected, confirmed dialog entered Free, repeated direct start was rejected."
+    },
+    {
+      "id": "distribution.github_actions_build_0174",
+      "status": "complete",
+      "depends_on": [
+        "arena.free_entry_requires_confirmation_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0174.md"
+      ],
+      "acceptance": "Compile and smoke-test the required Free confirmation guard via GitHub Actions; upload and verify the Linux/X11 build, checksum and manifest.",
+      "evidence": ".agent/evidence/github-actions-build-0174.md",
+      "verification": "PASS: Actions run 47579533450 for 57aca2a245fea847ce5753fa85de1f6ca69978b8; packaged smokes/upload passed; downloaded artifact SHA-256 16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4 (101591408 bytes)."
     }
   ]
 }

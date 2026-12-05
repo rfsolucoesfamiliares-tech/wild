@@ -621,3 +621,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - O prompt Free passou a ser obrigatório também contra chamadas internas diretas; teste cobre cancelamento, confirmação sem prompt, confirmação real e replay do start. `make test` integral passou.
 - Próxima ação: Actions e continuação de Casual/Free/section 14. Evidência `.agent/evidence/free-arena-confirmation-entry-guard-v1.md`; Goal e GATE-08 seguem abertos.
+
+## Retomada — build Actions 0175
+
+- A entrada Free agora exige confirmação explícita. Run `47579533450` aprovou export e smokes; SHA-256 `16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4` (101591408 bytes). Evidência `.agent/evidence/github-actions-build-0174.md`.
+- Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; GATE-08 e Goal 1.0 seguem abertos.
