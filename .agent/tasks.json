@@ -4302,6 +4302,20 @@
       "acceptance": "Compile and smoke-test the Casual/Free entrypoint matrix regression with GitHub Actions; upload and verify the Linux/X11 debug artifact, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0170.md",
       "verification": "PASS: Actions run 47577989981 for 6477faa225a982fc36694d6c2b02d9a87eaf892f; packaged smokes and upload passed; downloaded artifact SHA-256 78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566 (101589872 bytes)."
+    },
+    {
+      "id": "arena.casual_free_alternative_mode_starter_guards_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_tournament_competitive_entry_matrix_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "Reject direct alternative arena mode setter calls during Casual/Free; verify mode flags, team size and simulation hash stay unchanged across both rulesets.",
+      "evidence": ".agent/evidence/casual-free-alternative-mode-starter-guards-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and complete make test; team size, FFA, survival, boss solo/co-op, training and AI-only setters were inert in Casual and Free."
     }
   ]
 }

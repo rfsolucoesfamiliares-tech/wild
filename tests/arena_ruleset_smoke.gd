@@ -56,6 +56,7 @@ func _run() -> void:
 	assert(not arena.tournament_active and not arena.competitive_trial_active and not arena.competitive_loadout_popup.visible and arena.tournament_record_path.is_empty(), "direct tournament and Competitive Trial entrypoints must stay inert in Casual")
 	arena._start_competitive_trial()
 	assert(arena.casual_arena_mode and arena.active_arena_ruleset == "casual" and not arena.competitive_trial_active and arena._simulation_state_hash() == casual_hash, "direct Competitive Trial start must not transition Casual or alter its state hash")
+	_verify_alternative_mode_starters_rejected(arena, "casual", casual_hash)
 	assert(arena._simulation_state_hash() == casual_hash, "blocked Casual entrypoints must preserve the ruleset state hash")
 	assert(arena.profile_store.level_for("ember_fox") == 8, "entering Casual must not change persisted progression")
 	arena.player.position = Vector2(190.0, 270.0)
@@ -91,6 +92,7 @@ func _run() -> void:
 	assert(not arena.tournament_active and not arena.competitive_trial_active and not arena.competitive_loadout_popup.visible and arena.tournament_record_path.is_empty(), "direct tournament and Competitive Trial entrypoints must stay inert in Free")
 	arena._start_competitive_trial()
 	assert(arena.free_arena_mode and arena.active_arena_ruleset == "free" and not arena.competitive_trial_active and arena._simulation_state_hash() == free_hash, "direct Competitive Trial start must not transition Free or alter its state hash")
+	_verify_alternative_mode_starters_rejected(arena, "free", free_hash)
 	assert(arena._simulation_state_hash() == free_hash, "blocked Free entrypoints must preserve the ruleset state hash")
 	assert(arena.profile_store.level_for("ember_fox") == 8, "entering Free must not alter the stored level")
 	var matches_before := int(arena.profile_store.get_progress("ember_fox").matches)
@@ -202,6 +204,18 @@ func _verify_casual_matchmaking_order(arena: Node) -> Array[Dictionary]:
 	matrix_file.store_string(JSON.stringify({"schema_version":1, "scope":"local matcher ordering diagnostic; not global balance", "candidate_order":["experience-band distance", "equipment-band distance", "power-band status and distance", "creature ID"], "cases":results}, "\t") + "\n")
 	matrix_file.close()
 	return results
+
+
+func _verify_alternative_mode_starters_rejected(arena: Node, ruleset_id: String, expected_hash: String) -> void:
+	arena._set_arena_team_size(2)
+	arena._set_free_for_all()
+	arena._set_survival_mode()
+	arena._set_boss_challenge_mode()
+	arena._set_boss_challenge_mode(true)
+	arena._set_free_training_mode()
+	arena._set_ai_only_mode()
+	assert(arena.active_arena_ruleset == ruleset_id and arena._simulation_state_hash() == expected_hash, "direct alternative mode starters must not transition %s or alter its simulation hash" % ruleset_id)
+	assert(arena.arena_team_size == 1 and not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and not arena.free_training_mode and not arena.ai_only_mode, "direct alternative mode starters must leave %s mode flags unchanged" % ruleset_id)
 
 
 func _sha256(path: String) -> String:

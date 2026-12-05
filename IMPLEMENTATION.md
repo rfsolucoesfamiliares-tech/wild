@@ -961,3 +961,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - A matriz de entradas diretas para torneio e Competitive Trial em Casual/Free passou no smoke focado e na suíte integral `make test`. Actions run `47577989981` compilou o commit `6477faa225a982fc36694d6c2b02d9a87eaf892f` e aprovou export Linux/X11, runtime empacotado, checksum e upload.
 - Binário: 101589872 bytes, SHA-256 `78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566`. Evidência `.agent/evidence/github-actions-build-0170.md`, checkpoint 0171; não é aprovação global de modos nem GATE-08.
+
+## 2026-12-05 — Guards dos setters de modo Casual/Free
+
+- Setters de equipe, FFA, sobrevivência, chefe solo/co-op, treinamento livre e AI-only agora rejeitam entradas diretas enquanto Casual/Free estão ativos. O smoke cobre todas as transições em ambos os regrasets e confirma flags, tamanho de equipe e hash inalterados.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-alternative-mode-starter-guards-v1.md`, checkpoint 0172. A matriz global de modos e GATE-08 seguem abertos.

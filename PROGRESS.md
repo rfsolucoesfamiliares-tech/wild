@@ -673,3 +673,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - A matriz de entradas Casual/Free está compilada e smoke-testada em Actions run `47577989981`. Artefato verificado: 101589872 bytes, SHA-256 `78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566`; cópia canônica local em `build/anima-wilds-linux-debug.x86_64`.
 - Próxima ação: continuar os critérios restantes de Casual/Free e seção 14. Gates e Goal permanecem abertos.
+
+## Retomada — unidade 0172
+
+- Setters internos para equipe, FFA, sobrevivência, chefe, treinamento e AI-only bloqueiam chamadas diretas durante Casual/Free. A matriz testada preserva modo, flags, tamanho e hash.
+- Smoke focal e `make test` integral passaram. Evidência `.agent/evidence/casual-free-alternative-mode-starter-guards-v1.md`; checkpoint 0172.
+- Próxima ação: Actions e depois continuar os critérios de Casual/Free e seção 14; GATE-08 e Goal seguem ativos.

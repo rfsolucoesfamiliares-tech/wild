@@ -606,3 +606,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Actions run `47577989981` exportou e smoke-testou o commit `6477faa`; artefato Linux/X11 verificado, SHA-256 `78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566` (101589872 bytes). Evidência `.agent/evidence/github-actions-build-0170.md`.
 - Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; Goal ativo e GATE-08 aberto.
+
+## Retomada — unidade 0172
+
+- Setters de modos alternativos recusam chamadas durante Casual/Free; as entradas testadas não alteram flags nem hash. `arena_ruleset_smoke` e `make test` integral passaram.
+- Próxima ação: build Actions e continuação de `arena.competitive_casual_free_modes`/`arena.multifighter_modes`. Evidência `.agent/evidence/casual-free-alternative-mode-starter-guards-v1.md`; Goal e GATE-08 abertos.

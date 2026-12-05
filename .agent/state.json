@@ -206,7 +206,8 @@
     "arena.casual_free_competitive_trial_entry_guard_v1",
     "distribution.github_actions_build_0168",
     "arena.casual_free_tournament_competitive_entry_matrix_v1",
-    "distribution.github_actions_build_0170"
+    "distribution.github_actions_build_0170",
+    "arena.casual_free_alternative_mode_starter_guards_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -224,8 +225,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0171-actions-build-casual-free-entrypoint-matrix.md",
-  "next_action": "Continue remaining Casual/Free acceptance and PROJECT_SPEC.md section 14 arena requirements. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open.",
+  "last_checkpoint": ".agent/checkpoints/0172-casual-free-alternative-mode-starter-guards.md",
+  "next_action": "Publish the direct Casual/Free alternative mode starter guards with GitHub Actions and verify the artifact; continue remaining Casual/Free and PROJECT_SPEC.md section 14 acceptance. Keep both parent arena tasks, GATE-08 and the Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2885,14 +2886,14 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796510384,
-  "latest_operational_checkpoint": ".agent/checkpoints/0171-actions-build-casual-free-entrypoint-matrix.md",
+  "updated_at": 1796510785,
+  "latest_operational_checkpoint": ".agent/checkpoints/0172-casual-free-alternative-mode-starter-guards.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0170",
-    "status": "complete",
-    "checkpoint": ".agent/checkpoints/0171-actions-build-casual-free-entrypoint-matrix.md",
-    "evidence": ".agent/evidence/github-actions-build-0170.md",
-    "verification": "PASS: Actions run 47577989981 compiled and smoke-tested Linux/X11; downloaded SHA-256 78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566."
+    "id": "distribution.github_actions_build_0172",
+    "status": "in_progress",
+    "checkpoint": ".agent/checkpoints/0172-casual-free-alternative-mode-starter-guards.md",
+    "evidence": ".agent/evidence/github-actions-build-0172.md",
+    "verification": "Pending GitHub Actions compilation and artifact verification."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566"

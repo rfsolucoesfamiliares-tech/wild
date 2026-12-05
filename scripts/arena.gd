@@ -2147,6 +2147,8 @@ func _populate_team_supports() -> void:
 
 
 func _set_arena_team_size(requested_size: int) -> void:
+	if casual_arena_mode or free_arena_mode:
+		return
 	var new_size := clampi(requested_size, 1, 4)
 	if new_size == arena_team_size and not local_duel_mode and not free_for_all_mode and not survival_mode and not boss_challenge_mode and not ai_only_mode and not free_training_mode and not competitive_trial_active:
 		return
@@ -2188,6 +2190,8 @@ func _set_arena_team_size(requested_size: int) -> void:
 
 
 func _set_free_for_all() -> void:
+	if casual_arena_mode or free_arena_mode:
+		return
 	_reset_match()
 	for team in [player_team, rival_team]:
 		for index in range(1, team.size()):
@@ -2220,6 +2224,8 @@ func _set_free_for_all() -> void:
 
 
 func _set_survival_mode() -> void:
+	if casual_arena_mode or free_arena_mode:
+		return
 	_reset_match()
 	survival_minigame_completed = false
 	for team in [player_team, rival_team]:
@@ -2253,6 +2259,8 @@ func _set_survival_mode() -> void:
 
 
 func _set_boss_challenge_mode(cooperative: bool = false) -> void:
+	if casual_arena_mode or free_arena_mode:
+		return
 	if cooperative:
 		_set_arena_team_size(2)
 	else:
@@ -2303,6 +2311,8 @@ func _set_boss_challenge_mode(cooperative: bool = false) -> void:
 
 
 func _set_free_training_mode() -> void:
+	if casual_arena_mode or free_arena_mode:
+		return
 	_set_arena_team_size(1)
 	free_training_mode = true
 	training_dummy_recovery_timer = 0.0
@@ -2320,6 +2330,8 @@ func _set_free_training_mode() -> void:
 
 
 func _set_ai_only_mode(blue_fighter_index: int = -1, red_fighter_index: int = -1, blue_style: String = "aggressive", red_style: String = "aggressive", agent_seed: int = 1, requested_team_size: int = 1) -> void:
+	if casual_arena_mode or free_arena_mode:
+		return
 	_set_arena_team_size(requested_team_size)
 	free_for_all_mode = false
 	survival_mode = false
