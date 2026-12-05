@@ -651,3 +651,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Actions run `47576210588` compilou e smoke-testou a guarda local de torneio/Competitive Trial. Artefato Linux/X11 verificado: 101589632 bytes, SHA-256 `98c163be12f64243c23e2c9d822e1876222bdbe065115be8481209714d06302c`; binário canônico em `build/anima-wilds-linux-debug.x86_64`. Evidência `.agent/evidence/github-actions-build-0166.md`.
 - A próxima ação volta à seção 14. A matriz de modos, GATE-08 e Goal 1.0 seguem abertos.
+
+## Retomada — unidade 0168
+
+- A entrada interna do Competitive Trial agora só inicia em Exhibition. Chamadas diretas em Casual/Free mantêm modo, hash e estado Trial; a interface continua bloqueada nesses modos.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-competitive-entry-guard-v1.md` e logs focado/integral em `.agent/logs`.
+- Próxima ação: compilação na Actions e, em seguida, continuar aceitação Casual/Free. Equilíbrio global, GATE-08 e Goal 1.0 seguem abertos.

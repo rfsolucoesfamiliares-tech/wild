@@ -4244,6 +4244,20 @@
       "acceptance": "Compile and smoke-test the tournament/Competitive Trial local-duel guards with GitHub Actions; upload the Linux/X11 debug artifact, checksum and manifest, then download and verify it.",
       "evidence": ".agent/evidence/github-actions-build-0166.md",
       "verification": "PASS: Actions run 47576210588 for e6a3ab1630abd4efed8e4acc9ab6aaf3c657b67c; packaged headless/graphical smokes, checksum and upload passed; downloaded artifact SHA-256 98c163be12f64243c23e2c9d822e1876222bdbe065115be8481209714d06302c (101589632 bytes)."
+    },
+    {
+      "id": "arena.casual_free_competitive_trial_entry_guard_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_local_duel_transition_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "Reject direct Competitive Trial start calls while Casual or Free is active; verify mode, simulation hash and Trial state stay unchanged.",
+      "evidence": ".agent/evidence/casual-free-competitive-entry-guard-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and complete make test; direct trial starts during Casual and Free preserved their rulesets and hashes."
     }
   ]
 }

@@ -586,3 +586,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - O isolamento competitivo em duelo local está compilado em `e6a3ab1`; Actions run `47576210588` passou exportação e smokes empacotados. SHA-256 da build `98c163be12f64243c23e2c9d822e1876222bdbe065115be8481209714d06302c` (101589632 bytes). Evidência `.agent/evidence/github-actions-build-0166.md`.
 - Próxima unidade: continuar requisitos restantes de `arena.multifighter_modes`, especialmente aceitação Casual/Free e seção 14; GATE-08 e Goal permanecem abertos.
+
+## Retomada — unidade 0168
+
+- `_start_competitive_trial()` rejeita modo diferente de Exhibition. O smoke verificou chamadas diretas em Casual e Free sem alterar regraset, hash ou ativar Trial; `make test` integral passou.
+- Próxima ação: publicar build via Actions e avançar `arena.competitive_casual_free_modes` e a seção 14. Evidência `.agent/evidence/casual-free-competitive-entry-guard-v1.md`; GATE-08 e Goal permanecem abertos.
