@@ -198,7 +198,8 @@
     "arena.local_ai_jump_melee_evasion_v1",
     "distribution.github_actions_build_0160",
     "arena.casual_matchmaking_order_matrix_v1",
-    "distribution.github_actions_build_0162"
+    "distribution.github_actions_build_0162",
+    "arena.casual_free_local_duel_transition_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -216,8 +217,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0163-actions-build-casual-matrix.md",
-  "next_action": "Continue the remaining PROJECT_SPEC.md section 14 arena modes and full Casual/Free acceptance; keep arena.multifighter_modes, GATE-08, and the overall Goal open until their complete acceptance evidence exists.",
+  "last_checkpoint": ".agent/checkpoints/0164-casual-local-duel-transition.md",
+  "next_action": "Publish the local Casual/Free transition guard through GitHub Actions, download and verify the Linux/X11 executable, then continue remaining PROJECT_SPEC.md section 14 requirements; keep the full Casual/Free task, arena.multifighter_modes, GATE-08 and the Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -641,7 +642,8 @@
     "2026-12-05: team_arena_smoke verified local Casual AI jump evades a grounded P1 melee hit; complete make test passed (log .agent/logs/make-test-ai-jump-evasion-0160.log).",
     "GitHub Actions run 47572085557: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest, artifact download and SHA-256 verification.",
     "2026-12-05: five-case Casual matchmaking ordering/fallback matrix; arena_ruleset_smoke PASS; complete make test PASS (logs .agent/logs/casual-matchmaking-order-matrix-v1.log and .agent/logs/make-test-casual-matchmaking-matrix-v1.log).",
-    "GitHub Actions run 47573504076: pinned Godot export, packaged headless/OpenGL smoke, checksum/manifest, artifact download and SHA-256 verification."
+    "GitHub Actions run 47573504076: pinned Godot export, packaged headless/OpenGL smoke, checksum/manifest, artifact download and SHA-256 verification.",
+    "2026-12-05: arena_ruleset_smoke verified direct and selected Casual/Free transitions are rejected during local P1/P2 duel; full make test and git diff --check passed."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1825,7 +1827,7 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "2d1919fa60bf6f53d247c0032ebc8d8a7696ca345fbb5f78633cc245ce6874e8",
+    "scripts/arena.gd": "658fd299df438da25a801899c70ad0d5b7152219e2261326d8ca9a9ee560b75a",
     "tests/team_arena_smoke.gd": "76cab9f34ba2f35e13ab6bd0026de17b8eefe0f3386150a6291b81b9c0fd9123",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
@@ -2219,8 +2221,8 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "1e7209ea9dd255cb1a64827e019ddee9b10e975e28d3798a2fb03fb8d6daac34",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "2d1919fa60bf6f53d247c0032ebc8d8a7696ca345fbb5f78633cc245ce6874e8",
-    "tests/arena_ruleset_smoke.gd": "41a2b238d4776a1db1d631301998bae2fff98f2bf7b76643fc847ac776e5c7e2",
+    "scripts/arena.gd": "658fd299df438da25a801899c70ad0d5b7152219e2261326d8ca9a9ee560b75a",
+    "tests/arena_ruleset_smoke.gd": "fbd67b20aa6368bd9b558029afd8a00d4f148227332c1ab517deb3a85abc818c",
     "tools/validate_content.py": "72c2caa4a7a0590df661ecf33fdf23a7e0f41720ad624c4c8d4e22ad1200a1d3",
     "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
     ".agent/evidence/arena-rulesets-local-v1.json": "4a1f7beffacc1c46680d57de1a4672d4cade8ee1481659c1e2197146c14e33ae",
@@ -2862,7 +2864,7 @@
     "build/actions-47569425110/anima-wilds-linux-debug.x86_64": "30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6",
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
-    ".agent/evidence/arena-rulesets-equipment-v1.json": "a45504ecd9803928734451cf65cb7231a70fe912478c31a3e8e52d6c89de5c3c"
+    ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a"
   },
   "active_execution": {
     "task_id": "distribution.local_linux_debug_build_v1",
@@ -2875,8 +2877,8 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796507936,
-  "latest_operational_checkpoint": ".agent/checkpoints/0163-actions-build-casual-matrix.md",
+  "updated_at": 1796508305,
+  "latest_operational_checkpoint": ".agent/checkpoints/0164-casual-local-duel-transition.md",
   "operational_task": {
     "id": "distribution.github_actions_build_0162",
     "status": "complete",

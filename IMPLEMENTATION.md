@@ -941,3 +941,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Commit `53b411100854b1a2ea97019d6c20a55b70e3b60e` compilado pelo Actions run `47573504076`; export Linux/X11, smokes empacotados headless/OpenGL, checksum, manifesto e upload passaram.
 - Artefato verificado: 101588512 bytes, SHA-256 `bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1`. Build debug de teste em `build/anima-wilds-linux-debug.x86_64`; evidência `.agent/evidence/github-actions-build-0162.md`. Nenhum gate global aprovado.
+
+## 2026-12-05 — Isolamento de Casual/Free no duelo local
+
+- Os handlers internos agora rejeitam mudanças para Casual/Free durante o duelo P1/P2, mesmo quando chamados sem passar pela interface desativada. O smoke confirma que a seleção retorna a Exhibition, não abre o aviso Free e o ciclo local sai corretamente.
+- `arena_ruleset_smoke`, `make test` integral e `git diff --check` passaram. Evidência `.agent/evidence/casual-local-duel-transition-v1.md`; checkpoint 0164. Equilíbrio global e GATE-08 continuam pendentes.

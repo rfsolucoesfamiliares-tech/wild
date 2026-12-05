@@ -2761,7 +2761,7 @@ func _toggle_local_duel_mode() -> void:
 
 
 func _on_arena_ruleset_selected(option_index: int) -> void:
-	if tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
+	if local_duel_mode or tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
 		_restore_arena_ruleset_selection()
 		return
 	var selected_ruleset := str(arena_ruleset_option.get_item_metadata(option_index))
@@ -2997,7 +2997,7 @@ func _casual_rival_for(player_index: int) -> int:
 
 
 func _start_arena_ruleset(ruleset_id: String) -> bool:
-	if ruleset_id not in ["casual", "free"] or tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
+	if ruleset_id not in ["casual", "free"] or local_duel_mode or tournament_active or competitive_trial_active or ai_only_mode or boss_challenge_mode or survival_mode or free_for_all_mode or free_training_mode:
 		return false
 	if _base_arena_roster.size() < 2:
 		return false

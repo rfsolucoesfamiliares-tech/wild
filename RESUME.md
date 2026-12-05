@@ -6,7 +6,7 @@
 - A configuração do Codex Cloud e o workflow GitHub Actions estão publicados; a execução Actions `47558923128` passou e produziu um artefato por 30 dias. O runtime está conectado.
 - O repositório `rfsolucoesfamiliares-tech/wild` está configurado em `.agent/checkpoints/0152-github-repository-migration.md`. O proprietário autorizou enviar o próximo commit compilável ao `main` e publicar o build pela Actions; o primeiro run no repositório migrado já passou.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`). Não declarar gates globais sem evidência.
-- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0163-actions-build-casual-matrix.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
+- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0164-casual-local-duel-transition.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Unidade 0110 — temporização de ataque nos registros de equipe
@@ -565,3 +565,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - O smoke Casual de cinco cenários e `make test` integral passaram; Actions run `47573504076` compilou o commit `53b411100854b1a2ea97019d6c20a55b70e3b60e`. Artefato baixado: 101588512 bytes, SHA-256 `bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1`, disponível localmente em `build/anima-wilds-linux-debug.x86_64`.
 - Próxima ação: seguir a seção 14. A matriz não fecha Casual/Free, `arena.multifighter_modes`, GATE-08 ou Goal 1.0.
+
+## Retomada — unidade 0164
+
+- Guardas internos impedem entrada em Casual/Free durante duelo local P1/P2; seleção permanece em Exhibition, sem abrir o aviso Free. Smoke focado e `make test` integral passaram. Evidência `.agent/evidence/casual-local-duel-transition-v1.md`.
+- Próxima ação: compilar na GitHub Actions e verificar o pacote; depois continuar a seção 14. Goal e GATE-08 seguem abertos.

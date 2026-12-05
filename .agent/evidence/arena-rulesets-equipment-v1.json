@@ -7,6 +7,7 @@
 		"casual_free": true,
 		"exhibition_casual": true
 	},
+	"local_duel_ruleset_isolation": true,
 	"matchmaking_matrix": [
 		{
 			"case": "experience-band-first",
@@ -52,7 +53,7 @@
 		"river_otter": 9
 	},
 	"rules_sha256": "1e7209ea9dd255cb1a64827e019ddee9b10e975e28d3798a2fb03fb8d6daac34",
-	"schema_version": 3,
+	"schema_version": 4,
 	"scope": "local AI prototype; no network matchmaking or global balance claim",
 	"status": "implementation_verified_local_smoke",
 	"warning_visible_and_cancelable": true

@@ -628,3 +628,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - A unidade de ordenação Casual foi publicada na `main` e compilada no Actions run `47573504076`; export Linux/X11, smokes headless/OpenGL empacotados, manifesto, checksum e upload passaram.
 - Artefato baixado e verificado: 101588512 bytes; SHA-256 `bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1`. Evidência `.agent/evidence/github-actions-build-0162.md`.
 - A matriz é somente diagnóstica. `arena.competitive_casual_free_modes`, `arena.multifighter_modes`, GATE-08 e Goal 1.0 permanecem incompletos.
+
+## 2026-12-05 — Unidade 0164: transição local Casual/Free bloqueada
+
+- Corrigidos os guardas dos handlers internos: Casual e Free não podem ser iniciados/selecionados durante o duelo local P1/P2. A regressão confirma retorno a Exhibition sem abrir a confirmação Free e saída válida do ciclo de modos locais.
+- `arena_ruleset_smoke`, suíte completa `make test` e `git diff --check` passaram. Evidência `.agent/evidence/casual-local-duel-transition-v1.md`; checkpoint `.agent/checkpoints/0164-casual-local-duel-transition.md`.
+- A matriz completa Casual/Free, `arena.multifighter_modes`, GATE-08 e o Goal permanecem abertos.

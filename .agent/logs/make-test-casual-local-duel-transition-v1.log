@@ -1,0 +1,242 @@
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/editor-import.log --headless --editor --path . --quit
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/network-protocol-smoke.log --headless --path . --script res://tests/network_protocol_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_protocol_smoke: PASS (AW v1/v2/v3/v4 framing, four-slot team schemas, public rooms, spectator/replay, strict malformed/version/kind/sequence/size rejection)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/ai-adaptive-boundary-smoke.log --headless --path . --script res://tests/ai_adaptive_boundary_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+ai_adaptive_boundary_smoke: PASS (full-space case tick 636 hits=9/3 hash=19b444459a9408ec4c2ac515ec0fddd284a4bdc48b57aa589986705c3716398d; partial-boundary matrix case tick 321 hits=1/8 hash=e97fc1c66744d0dfe9614cc150c627a3c1ab1b2e68031c6df4e2a803bd8fd9d4)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2641)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/network-endpoint-policy-smoke.log --headless --path . --script res://tests/network_endpoint_policy_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_endpoint_policy_smoke: PASS (loopback ws and remote wss accepted; plaintext remote and malformed endpoints rejected)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/community-server-directory-smoke.log --headless --path . --script res://tests/community_server_directory_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+community_server_directory_smoke: PASS (loopback and wss save; unsafe, duplicate and malformed addresses rejected; persistence/removal verified)
+cd server && /workspace/.local/toolchains/go/bin/go test ./...
+go: downloading github.com/coder/websocket v1.8.15
+?   	anima-wilds/server/cmd/lobby	[no test files]
+ok  	anima-wilds/server/internal/lobby	13.464s
+ok  	anima-wilds/server/internal/protocol	0.002s
+ok  	anima-wilds/server/internal/simulation/arena	0.018s
+ok  	anima-wilds/server/internal/simulation/cooperative	0.003s
+cd server && /workspace/.local/toolchains/go/bin/go test -count=10 -run TestCooperativeFaultScheduleAndReconnectRejectsReplayedSequence ./internal/lobby
+ok  	anima-wilds/server/internal/lobby	1.450s
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/local-lobby-server-smoke.log --headless --path . --script res://tests/local_lobby_server_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+READY ws_url=ws://127.0.0.1:34251/ws
+local_lobby_server_smoke: PASS (bundled Linux binary, loopback health readiness, managed process start/stop)
+GO_BIN="/workspace/.local/toolchains/go/bin/go" bash tools/run_network_lobby_smoke.sh
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_lobby_smoke: PASS (public/private discovery, active co-op reconnect, fixed-tick inputs, authoritative result, shared hash c7f073e3f2e824280894af17107b4ca48f484db0e17e702fb5c883e106f42244)
+GO_BIN="/workspace/.local/toolchains/go/bin/go" GODOT_BIN="/workspace/.local/bin/godot" bash tools/run_network_arena_smoke.sh
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_arena_client_smoke: PASS (two Godot clients, shared AW v3 state, paused disconnect, slot-preserving reconnect and token rotation; fd4bcc94db0833de5fc09b0f64f644a226200c18f6ca0c3c1b815832e9d27acd)
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_arena_scene_smoke: PASS (two arena scenes, host rejection, animal rendering, shared ACK 5769a75ce5349c192e325b67baae9ae67309d3a8b0944742832d0a26b59e4194, paused disconnect and same-slot reconnect)
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+READY ws_url=ws://127.0.0.1:34989/ws
+network_arena_scene_smoke: PASS (bundled packaged server, host rejection, animal rendering, shared ACK b512f657c568920b4e9bf80d0bb4ec4614be9f3f5d9730b943b223610a5ee0dd, paused disconnect and same-slot reconnect)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/network-coop-lab-smoke.log --headless --path . --script res://tests/network_coop_lab_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+network_coop_lab_smoke: PASS (2D board renders server coordinates and terminal result)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/arena-smoke.log --headless --path . --script res://tests/arena_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_smoke: PASS (roster, combat/fusions/statuses, XP save-load, AI, run/jump/aerial hits, timed counters, hitboxes, animation states, rematch)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/arena-attack-visual-smoke.log --headless --path . --script res://tests/arena_attack_visual_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_attack_visual_smoke: PASS (four species-specific attack strips, four attack frames each, idle restore, rival selection, unchanged simulation hashes)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/arena-special-visual-smoke.log --headless --path . --script res://tests/arena_special_visual_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_special_visual_smoke: PASS (four species-specific special strips, charge/release/impact/recovery, player and rival selection, idle restore, unchanged simulation hashes)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/arena-hit-reaction-visual-smoke.log --headless --path . --script res://tests/arena_hit_reaction_visual_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_hit_reaction_visual_smoke: PASS (four animal hit strips, four timed frames, player/rival priority, recovery and hash isolation)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/combat-determinism-smoke.log --headless --path . --script res://tests/combat_determinism_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+combat_determinism_smoke: PASS (fixed 60 Hz, 90-tick 1v1-team, local P1/P2 and mixed 2v2–4v4, FFA, survival, boss, training and co-op boss replays, per-tick SHA-256)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/impact-state-smoke.log --headless --path . --script res://tests/impact_state_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+impact_state_smoke: PASS (hitstop, stagger threshold, knockdown, timer freeze, buffered input and recovery invulnerability)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/team-arena-smoke.log --headless --path . --script res://tests/team_arena_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel, mixed 2v2–4v4, local AI jumps)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/tournament-bracket-smoke.log --headless --path . --script res://tests/tournament_bracket_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+tournament_bracket_smoke: PASS (version-pinned rules, seeded four-entrant elimination, legal results, champion and local record validation)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/tournament-flow-smoke.log --headless --path . --script res://tests/tournament_flow_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+tournament_flow_smoke: PASS (human match, AI-only semifinal, human final, no progression rewards and persisted verified champion)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/ai-only-smoke.log --headless --path . --script res://tests/ai_only_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+ai_only_smoke: PASS (deterministic telemetry={"blue_ai_style":"aggressive","blue_class_fusion_id":"","blue_class_id":"warrior","blue_creature":"ember_fox","blue_element_fusion_id":"","blue_element_id":"fire","duration_seconds":6.55,"metrics":{"blue_attack_starts":12.0,"blue_damage":99.282524,"blue_guard_ticks":0.0,"blue_healing":0.0,"blue_hits":10.0,"blue_projectile_hits":0.0,"blue_projectile_starts":0.0,"blue_special_energy_spent":60.0,"blue_special_hits":2.0,"blue_special_interruptions":1.0,"blue_special_starts":2.0,"blue_support_actions":0.0,"red_attack_starts":8.0,"red_damage":48.636,"red_healing":0.0,"red_hits":5.0,"red_projectile_hits":0.0,"red_projectile_starts":0.0,"red_special_energy_spent":60.0,"red_special_hits":0.0,"red_special_interruptions":1.0,"red_special_starts":2.0,"red_support_actions":0.0,"ticks":393.0},"mode":"AI ONLY","red_ai_style":"aggressive","red_class_fusion_id":"","red_class_id":"guardian","red_creature":"moss_badger","red_element_fusion_id":"","red_element_id":"water","schema_version":1.0,"simulation":"fixed_60_hz","winner":"blue"}; mirrored={"blue_ai_style":"aggressive","blue_class_fusion_id":"","blue_class_id":"guardian","blue_creature":"moss_badger","blue_element_fusion_id":"","blue_element_id":"water","duration_seconds":6.6,"metrics":{"blue_attack_starts":8.0,"blue_damage":46.4744,"blue_guard_ticks":0.0,"blue_healing":0.0,"blue_hits":6.0,"blue_projectile_hits":0.0,"blue_projectile_starts":0.0,"blue_special_energy_spent":60.0,"blue_special_hits":0.0,"blue_special_interruptions":1.0,"blue_special_starts":2.0,"blue_support_actions":0.0,"red_attack_starts":10.0,"red_damage":99.377095,"red_healing":0.0,"red_hits":9.0,"red_projectile_hits":0.0,"red_projectile_starts":0.0,"red_special_energy_spent":60.0,"red_special_hits":2.0,"red_special_interruptions":0.0,"red_special_starts":2.0,"red_support_actions":0.0,"ticks":396.0},"mode":"AI ONLY","red_ai_style":"aggressive","red_class_fusion_id":"","red_class_id":"warrior","red_creature":"ember_fox","red_element_fusion_id":"","red_element_id":"fire","schema_version":1.0,"simulation":"fixed_60_hz","winner":"red"}; mixed styles={"blue_ai_style":"beginner","blue_class_fusion_id":"","blue_class_id":"warrior","blue_creature":"ember_fox","blue_element_fusion_id":"","blue_element_id":"fire","duration_seconds":6.916667,"metrics":{"blue_attack_starts":16.0,"blue_damage":100.0,"blue_guard_ticks":0.0,"blue_healing":0.0,"blue_hits":16.0,"blue_projectile_hits":0.0,"blue_projectile_starts":0.0,"blue_special_energy_spent":0.0,"blue_special_hits":0.0,"blue_special_interruptions":0.0,"blue_special_starts":0.0,"blue_support_actions":0.0,"red_attack_starts":9.0,"red_damage":48.636,"red_healing":0.0,"red_hits":4.0,"red_projectile_hits":0.0,"red_projectile_starts":0.0,"red_special_energy_spent":0.0,"red_special_hits":0.0,"red_special_interruptions":0.0,"red_special_starts":0.0,"red_support_actions":0.0,"ticks":415.0},"mode":"AI ONLY","red_ai_style":"opportunistic","red_class_fusion_id":"","red_class_id":"guardian","red_creature":"moss_badger","red_element_fusion_id":"","red_element_id":"water","schema_version":1.0,"simulation":"fixed_60_hz","winner":"blue"}; no profile rewards)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/progression-pvp-isolation-smoke.log --headless --path . --script res://tests/progression_pvp_isolation_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+progression_pvp_isolation_smoke: PASS level1=7ac746d4e4249ffdeaaee30084670f7913ed6b56b440df74ce4fb2b4aa728657 level100=7ac746d4e4249ffdeaaee30084670f7913ed6b56b440df74ce4fb2b4aa728657
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/control-settings-smoke.log --headless --path . --script res://tests/control_settings_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+control_settings_smoke: PASS (17 actions, keyboard/gamepad defaults, independent remap, persistence, paused UI and routed input)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/audio-settings-smoke.log --headless --path . --script res://tests/audio_settings_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+audio_settings_smoke: PASS (four buses, persistence, overlay, arena/boss/phase music routing and combat SFX)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/audio-effects-smoke.log --headless --path . --script res://tests/audio_effects_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+audio_effects_smoke: PASS (UI, attack, defense, dodge, power, element, fusion, evolution, victory/defeat and species vocalization)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/main-menu-smoke.log --headless --path . --script res://tests/main_menu_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+READY ws_url=ws://127.0.0.1:42393/ws
+main_menu_smoke: PASS (Continue/New World, quick/competitive arenas, Combat Lab, local P1/P2, bundled co-op lab, saved Community Servers route, RPG, race, twelve minigames, collection, credits, local support, sound and remappable controls)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/rpg-battle-ui-smoke.log --headless --path . --script res://tests/rpg_battle_ui_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+rpg_battle_ui_smoke: PASS (team/environment setup, legal targets, engine actions, deterministic tactical AI, terminal result and menu return)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/rpg-battle-ledger-smoke.log --headless --path . --script res://tests/rpg_battle_ledger_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+rpg_battle_ledger_smoke: PASS (versioned match record, requested/redirected targets, exact replay hash, reload, dedupe and profile migration/idempotency)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/rpg-battle-balance-smoke.log --headless --path . --script res://tests/rpg_battle_balance_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+rpg_battle_balance_smoke: PASS (1v1–4v4, three environments, terminal outcomes, stratified exposure and deterministic report hash)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/rpg-battle-smoke.log --headless --path . --script res://tests/rpg_battle_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+rpg_battle_smoke: PASS (1v1–4v4, initiative, guard/heal, formation, protection, swaps, elemental burn and class synergy, elimination and replay hashes)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/class-mechanics-smoke.log --headless --path . --script res://tests/class_mechanics_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+class_mechanics_smoke: PASS (12 unique signatures; Warrior, Guardian, Assassin, Elementalist, Mystic, Healer, Summoner, Berserker, Illusionist, Controller, Sharpshooter, Shapeshifter)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/competitive-capacity-smoke.log --headless --path . --script res://tests/competitive_capacity_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+competitive_capacity_smoke: PASS (15 dimensions, neutral preservation, 45-point conservation, bounds and determinism)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/unified-capacity-runtime-smoke.log --headless --path . --script res://tests/unified_capacity_runtime_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+unified_capacity_runtime_smoke: PASS (15 runtime dimensions; base/fused source mapping; combat, healing, energy and state hash)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/competitive-borrowed-loadout-smoke.log --headless --path . --script res://tests/competitive_borrowed_loadout_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+competitive_borrowed_loadout_smoke: PASS (borrowed equipment, real progression strata, mirrored fused sources, 45-point profiles, human-vs-AI combat and profile isolation)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/arena-ruleset-smoke.log --headless --path . --script res://tests/arena_ruleset_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+arena_ruleset_smoke: PASS exhibition=dde341540ad4920145239fac067bf299449ac848b6f91087ee1c1e794159ee59 casual=fe5ed78593b7534a7e3cbfe1384afa4683af318385675a8ff219ce621f55e994 free=7c8e5f54465083a2d62e4e735a742dea6f16a3615f54542946762620bfe789df
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/equipment-inventory-smoke.log --headless --path . --script res://tests/equipment_inventory_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+equipment_inventory_smoke: PASS (persistent ownership, claims, purchase, duplicate conversion, creature equipment and sale)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/exploration-shop-smoke.log --headless --path . --script res://tests/exploration_shop_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+exploration_shop_smoke: PASS (animal merchant, one-time friendship reward, purchase, per-creature equipment UI)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/exploration-smoke.log --headless --path . --script res://tests/exploration_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+exploration_smoke: PASS (deterministic grove, movement, shared roster, arena gate, autonomous animal)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/ground-race-smoke.log --headless --path . --script res://tests/ground_race_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+ground_race_smoke: PASS (animal racers, difficulty, win/loss, daily rewards, local record and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/treasure-hunt-smoke.log --headless --path . --script res://tests/treasure_hunt_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+treasure_hunt_smoke: PASS (daily deterministic caches, difficulty, animal, clues, dig, win/loss, rewards and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/precision-trial-smoke.log --headless --path . --script res://tests/precision_trial_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+precision_trial_smoke: PASS (animal, aim, moving targets, difficulty, score, win/loss, record, rewards and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/aquatic-race-smoke.log --headless --path . --script res://tests/aquatic_race_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+aquatic_race_smoke: PASS (animal, daily course, anatomy advantage, depth lanes, sprint, oxygen, pickups, rival, win/loss, record, idempotent rewards and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/aerial-circuit-smoke.log --headless --path . --script res://tests/aerial_circuit_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+aerial_circuit_smoke: PASS (animal, daily course, anatomy advantage, altitude, flapping, wing energy, rings, thermals, clouds, tuck dodge, rival, win/loss, record, idempotent rewards and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/obstacle-course-smoke.log --headless --path . --script res://tests/obstacle_course_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+obstacle_course_smoke: PASS (animal, daily course, anatomy-aware jump, stamina, log/gap/branch/boulder/berries, rival, win/loss, record, idempotent reward and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/flag-capture-smoke.log --headless --path . --script res://tests/flag_capture_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+flag_capture_smoke: PASS (animal teams, autonomous run/guard AI, flag theft/recovery, dash, scoring, timer draw, record, idempotent reward and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/survival-waves-smoke.log --headless --path . --script res://tests/survival_waves_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+survival_waves_smoke: PASS (real arena, tutorial pause, three difficulty tiers, ten finite waves, health carryover, victory/loss, best record, daily reward and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/creature-football-smoke.log --headless --path . --script res://tests/creature_football_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+creature_football_smoke: PASS (animal teams, difficulty, pass, rival shooting, goal/victory, draw, record, daily reward idempotency and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/knockout-arena-smoke.log --headless --path . --script res://tests/knockout_arena_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+knockout_arena_smoke: PASS (animal roster, tutorial, difficulty, strike, knockback, ring-out, victory, defeat, timer draw, record, daily reward and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/cooperative-expedition-smoke.log --headless --path . --script res://tests/cooperative_expedition_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+cooperative_expedition_smoke: PASS (animal companion, deterministic route, difficulty, slower solo assist, cooperative shrine clearance, victory, timeout, record, daily rewards and replay)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/scene-flow-smoke.log --headless --path . --script res://tests/scene_flow_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+scene_flow_smoke: PASS (arena, exploration, twelve minigames, shared selection and arena portal)
+GODOT_BIN="/workspace/.local/bin/godot" tools/run-godot-check.sh .agent/logs/elemental-memory-smoke.log --headless --path . --script res://tests/elemental_memory_smoke.gd
+Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
+
+elemental_memory_smoke: PASS (animal, deterministic pattern, difficulty, input, scoring, win/loss, record, idempotent reward and replay)
+python3 tools/validate_assets.py
+validate_assets: PASS (4 base, 2 evolved, 16 creature animation strips (16 runtime-integrated), 1 original bosses, 80 audio assets including loop-duration validation, Mosslight background, provenance hashes)
+python3 tools/validate_audio_catalog.py
+audio catalog: PASS (16 music tracks/15 categories, 32 SFX, 6 ambience loops; 12 minigame contexts/2 Rootback cues)
+python3 tools/validate_content.py
+validate_content: PASS (12 classes, 12 elements, 66+66 fusions, four arena roster/RPG fighter profiles, six animal-compatible equipment economy entries, versioned tournament rules)
+python3 tests/ai_combat_benchmark_unit.py
+ai_combat_benchmark_unit: PASS Wilson intervals, orientations, metrics and resumable aggregation

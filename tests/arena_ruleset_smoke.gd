@@ -94,10 +94,22 @@ func _run() -> void:
 	assert(arena.profile_store.level_for("ember_fox") == 8, "mode exit must preserve persisted progression")
 	var persisted := ProfileStoreScript.new(profile_path)
 	assert(persisted.level_for("ember_fox") == 8 and int(persisted.get_progress("ember_fox").matches) == matches_before + 1, "mode transitions and match reward policy must survive profile reload")
+	arena._toggle_local_duel_mode()
+	assert(arena.local_duel_mode and arena.active_arena_ruleset == "exhibition", "local P1/P2 duel should enter the separate Exhibition ruleset")
+	assert(not arena._start_arena_ruleset("casual") and not arena._start_arena_ruleset("free"), "Casual and Free direct starts must be rejected during a local duel")
+	arena.arena_ruleset_option.select(1)
+	arena._on_arena_ruleset_selected(1)
+	assert(arena.active_arena_ruleset == "exhibition" and arena.arena_ruleset_option.selected == 0, "a direct Casual selection must restore Exhibition while local duel is active")
+	arena.arena_ruleset_option.select(2)
+	arena._on_arena_ruleset_selected(2)
+	assert(arena.active_arena_ruleset == "exhibition" and arena.arena_ruleset_option.selected == 0 and not arena.free_arena_warning.visible, "a direct Free selection must restore Exhibition without showing its warning during local duel")
+	for _step in 4:
+		arena._toggle_local_duel_mode()
+	assert(not arena.local_duel_mode and arena.arena_team_size == 1 and arena.active_arena_ruleset == "exhibition", "local mode should cycle back to Exhibition before Casual/Free can be selected again")
 	var rules_hash := _sha256("res://content/arena_matchmaking_rules.json")
 	var reloaded_inventory = InventoryScript.new(inventory_path)
 	assert(str(reloaded_inventory.equipment_for("ember_fox").equipment_id) == "moon_shell", "equipped charm identity should survive inventory reload")
-	var evidence := {"schema_version": 3, "status": "implementation_verified_local_smoke", "scope": "local AI prototype; no network matchmaking or global balance claim", "rules_sha256": rules_hash, "profile_levels": {"ember_fox": 8, "moss_badger": 9, "river_otter": 9, "amber_beetle": 10}, "equipped_item": "moon_shell", "casual_rival": str(arena.arena_roster[2].id), "matchmaking_matrix": matchmaking_matrix, "hashes_distinct": {"exhibition_casual": exhibition_hash != casual_hash, "casual_free": casual_hash != free_hash}, "warning_visible_and_cancelable": true, "free_progression_and_equipment_persisted": true, "normalization_enabled": false, "equipment_matching": "Casual prefers the persisted experience band, then equipment rarity band, in-band power proximity and creature ID; nearest available candidate is the deterministic fallback. Casual/Free apply unnormalized equipment effects"}
+	var evidence := {"schema_version": 4, "status": "implementation_verified_local_smoke", "scope": "local AI prototype; no network matchmaking or global balance claim", "rules_sha256": rules_hash, "profile_levels": {"ember_fox": 8, "moss_badger": 9, "river_otter": 9, "amber_beetle": 10}, "equipped_item": "moon_shell", "casual_rival": str(arena.arena_roster[2].id), "matchmaking_matrix": matchmaking_matrix, "local_duel_ruleset_isolation": true, "hashes_distinct": {"exhibition_casual": exhibition_hash != casual_hash, "casual_free": casual_hash != free_hash}, "warning_visible_and_cancelable": true, "free_progression_and_equipment_persisted": true, "normalization_enabled": false, "equipment_matching": "Casual prefers the persisted experience band, then equipment rarity band, in-band power proximity and creature ID; nearest available candidate is the deterministic fallback. Casual/Free apply unnormalized equipment effects"}
 	var evidence_file := FileAccess.open("res://.agent/evidence/arena-rulesets-equipment-v1.json", FileAccess.WRITE)
 	assert(evidence_file != null, "could not write ruleset smoke evidence")
 	evidence_file.store_string(JSON.stringify(evidence, "\t") + "\n")
