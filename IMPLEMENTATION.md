@@ -956,3 +956,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - O smoke testa handlers e starters de torneio/Competitive Trial quando Casual e Free estão ativos. As quatro chamadas diretas deixam o hash de simulação e o modo intactos, não iniciam torneio/Trial, não selecionam caminho de registro e não abrem popup.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-entrypoint-transition-matrix-v1.md`; checkpoint 0170. É uma verificação de isolamento de transições locais; aceitação Casual/Free, matriz de modos, equilíbrio global e GATE-08 permanecem abertos.
+
+## 2026-12-05 — Build Actions da matriz Casual/Free
+
+- A matriz de entradas diretas para torneio e Competitive Trial em Casual/Free passou no smoke focado e na suíte integral `make test`. Actions run `47577989981` compilou o commit `6477faa225a982fc36694d6c2b02d9a87eaf892f` e aprovou export Linux/X11, runtime empacotado, checksum e upload.
+- Binário: 101589872 bytes, SHA-256 `78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566`. Evidência `.agent/evidence/github-actions-build-0170.md`, checkpoint 0171; não é aprovação global de modos nem GATE-08.

@@ -668,3 +668,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Em Casual e Free, o smoke agora testa as chamadas diretas dos handlers e starters de torneio e Competitive Trial. Modo/hash são preservados, nenhum modo paralelo começa, o popup não abre e nenhum caminho de recorde é atribuído.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-entrypoint-transition-matrix-v1.md`; checkpoint 0170.
 - Próxima ação: compilar via GitHub Actions e depois continuar a aceitação Casual/Free; equilíbrio global e GATE-08 seguem pendentes.
+
+## Retomada — build Actions 0171
+
+- A matriz de entradas Casual/Free está compilada e smoke-testada em Actions run `47577989981`. Artefato verificado: 101589872 bytes, SHA-256 `78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566`; cópia canônica local em `build/anima-wilds-linux-debug.x86_64`.
+- Próxima ação: continuar os critérios restantes de Casual/Free e seção 14. Gates e Goal permanecem abertos.

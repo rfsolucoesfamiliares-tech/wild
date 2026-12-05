@@ -4287,6 +4287,21 @@
       "acceptance": "For Casual and Free, verify direct tournament and Competitive Trial handlers/starters preserve the active mode and state hash, start no match/trial, create no tournament record path and open no popup.",
       "evidence": ".agent/evidence/casual-free-entrypoint-transition-matrix-v1.md",
       "verification": "PASS: focused arena_ruleset_smoke and full make test; all four direct entrypoints were inert in Casual and Free."
+    },
+    {
+      "id": "distribution.github_actions_build_0170",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_tournament_competitive_entry_matrix_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0170.md"
+      ],
+      "acceptance": "Compile and smoke-test the Casual/Free entrypoint matrix regression with GitHub Actions; upload and verify the Linux/X11 debug artifact, checksum and manifest.",
+      "evidence": ".agent/evidence/github-actions-build-0170.md",
+      "verification": "PASS: Actions run 47577989981 for 6477faa225a982fc36694d6c2b02d9a87eaf892f; packaged smokes and upload passed; downloaded artifact SHA-256 78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566 (101589872 bytes)."
     }
   ]
 }

@@ -601,3 +601,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A matriz local de entradas verifica em Casual e Free handlers/starters de torneio e Competitive Trial; transições diretas são inertes e conservam o hash. `arena_ruleset_smoke` e `make test` integral passaram.
 - Evidência `.agent/evidence/casual-free-entrypoint-transition-matrix-v1.md`; próxima ação é Actions e continuação de `arena.competitive_casual_free_modes`/`arena.multifighter_modes`. GATE-08 e Goal permanecem abertos.
+
+## Retomada — build Actions 0171
+
+- Actions run `47577989981` exportou e smoke-testou o commit `6477faa`; artefato Linux/X11 verificado, SHA-256 `78fc4d0e3b200c2ce05cb8fee228b920e587f308337f84a36c6542d1bc12f566` (101589872 bytes). Evidência `.agent/evidence/github-actions-build-0170.md`.
+- Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; Goal ativo e GATE-08 aberto.
