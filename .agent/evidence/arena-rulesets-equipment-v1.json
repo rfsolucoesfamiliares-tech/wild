@@ -1,12 +1,49 @@
 {
 	"casual_rival": "river_otter",
-	"equipment_matching": "Casual prefers the same persisted rarity band after experience-band distance; power index includes equipped modifier magnitude; Casual/Free apply unnormalized equipment effects",
+	"equipment_matching": "Casual prefers the persisted experience band, then equipment rarity band, in-band power proximity and creature ID; nearest available candidate is the deterministic fallback. Casual/Free apply unnormalized equipment effects",
 	"equipped_item": "moon_shell",
 	"free_progression_and_equipment_persisted": true,
 	"hashes_distinct": {
 		"casual_free": true,
 		"exhibition_casual": true
 	},
+	"matchmaking_matrix": [
+		{
+			"case": "experience-band-first",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		},
+		{
+			"case": "equipment-band-second",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		},
+		{
+			"case": "closest-in-band-power",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		},
+		{
+			"case": "stable-creature-id-tiebreak",
+			"expected": "amber_beetle",
+			"pass": true,
+			"repeat_match": "amber_beetle",
+			"selected": "amber_beetle"
+		},
+		{
+			"case": "nearest-available-fallback",
+			"expected": "river_otter",
+			"pass": true,
+			"repeat_match": "river_otter",
+			"selected": "river_otter"
+		}
+	],
 	"normalization_enabled": false,
 	"profile_levels": {
 		"amber_beetle": 10,
@@ -15,8 +52,8 @@
 		"river_otter": 9
 	},
 	"rules_sha256": "1e7209ea9dd255cb1a64827e019ddee9b10e975e28d3798a2fb03fb8d6daac34",
-	"schema_version": 2,
-	"scope": "local AI prototype; no network matchmaking",
+	"schema_version": 3,
+	"scope": "local AI prototype; no network matchmaking or global balance claim",
 	"status": "implementation_verified_local_smoke",
 	"warning_visible_and_cancelable": true
 }

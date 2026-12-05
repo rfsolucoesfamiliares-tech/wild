@@ -4160,12 +4160,14 @@
       ],
       "files": [
         "tests/arena_ruleset_smoke.gd",
-        ".agent/evidence/casual-matchmaking-order-matrix-v1.json"
+        ".agent/evidence/casual-matchmaking-order-matrix-v1.json",
+        ".agent/evidence/arena-rulesets-equipment-v1.json"
       ],
       "acceptance": "Verify deterministic local Casual matchmaking priority across experience-band distance, equipment-band distance, in/out-of-band power proximity, stable creature-ID tie-break and nearest-available fallback; record the five selections without making a global balance claim.",
       "evidence": [
         ".agent/evidence/casual-matchmaking-order-matrix-v1.md",
-        ".agent/evidence/casual-matchmaking-order-matrix-v1.json"
+        ".agent/evidence/casual-matchmaking-order-matrix-v1.json",
+        ".agent/evidence/arena-rulesets-equipment-v1.json"
       ],
       "verification": "PASS: five controlled fixtures selected and repeated the expected candidate; focused arena_ruleset_smoke and complete make test passed."
     },

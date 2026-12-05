@@ -14,3 +14,4 @@ O smoke local controla atributos e níveis para isolar a ordem configurada: prim
 - Teste: `tests/arena_ruleset_smoke.gd`; SHA-256 `41a2b238d4776a1db1d631301998bae2fff98f2bf7b76643fc847ac776e5c7e2`.
 
 A subunidade acrescenta cobertura da ordenação do seletor. A tarefa ampla Casual/Free, `arena.multifighter_modes`, GATE-08 e o Goal 1.0 permanecem em progresso.
+- O smoke integral também atualiza o snapshot existente `.agent/evidence/arena-rulesets-equipment-v1.json` com os cinco casos: SHA-256 `a45504ecd9803928734451cf65cb7231a70fe912478c31a3e8e52d6c89de5c3c`.
