@@ -60,6 +60,14 @@ func _run() -> void:
 	_verify_alternative_mode_starters_rejected(arena, "casual", casual_hash)
 	assert(arena._simulation_state_hash() == casual_hash, "blocked Casual entrypoints must preserve the ruleset state hash")
 	assert(arena.profile_store.level_for("ember_fox") == 8, "entering Casual must not change persisted progression")
+	var casual_matches_before := int(arena.profile_store.get_progress("ember_fox").matches)
+	var casual_wins_before := int(arena.profile_store.get_progress("ember_fox").wins)
+	var casual_xp_before := int(arena.profile_store.get_progress("ember_fox").xp_total)
+	arena.player_has_engaged = true
+	arena._finish_match(true)
+	assert(int(arena.profile_store.get_progress("ember_fox").matches) == casual_matches_before + 1 and int(arena.profile_store.get_progress("ember_fox").wins) == casual_wins_before + 1, "Casual results should persist match and win history")
+	assert(int(arena.profile_store.get_progress("ember_fox").xp_total) == casual_xp_before + 125, "an engaged Casual win should grant and persist the standard 125 XP reward")
+	assert(arena._start_arena_ruleset("casual") and arena.profile_store.level_for("ember_fox") == 8, "Casual reward persistence should retain progression without changing its current level")
 	arena.player.position = Vector2(190.0, 270.0)
 	arena.rival.position = Vector2(450.0, 270.0)
 	arena.ai_only_player_snapshot_position = Vector2.ZERO

@@ -4389,6 +4389,34 @@
       "acceptance": "Compile and smoke-test the actual Casual/Free Exhibition UI exit with GitHub Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0176.md",
       "verification": "PASS: Actions run 47580267244 for a90cec077879ee6baf938bd390a4fa4f80a8be24; packaged smokes/upload passed; artifact SHA-256 2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891 (101591408 bytes)."
+    },
+    {
+      "id": "arena.casual_match_reward_persistence_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.competitive_casual_free_modes"
+      ],
+      "files": [
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "Verify an engaged Casual win persists one match, one win and the standard 125 XP, then re-enter Casual without changing the saved progression level.",
+      "evidence": ".agent/evidence/casual-match-reward-persistence-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and full make test; match/win history +1, XP +125 and level remained 8 after Casual re-entry."
+    },
+    {
+      "id": "distribution.github_actions_build_0178",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.casual_match_reward_persistence_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0178.md"
+      ],
+      "acceptance": "Compile and smoke-test the Casual reward persistence regression with GitHub Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
+      "evidence": ".agent/evidence/github-actions-build-0178.md",
+      "verification": "Pending Actions run for the pushed code checkpoint."
     }
   ]
 }

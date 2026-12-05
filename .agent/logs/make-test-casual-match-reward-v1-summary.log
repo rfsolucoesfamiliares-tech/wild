@@ -1,0 +1,4 @@
+Command: HOME=/tmp/anima-0178-home XDG_DATA_HOME=/tmp/anima-0178-data XDG_CACHE_HOME=/tmp/anima-0178-cache GOPATH=/tmp/anima-0178-go/path GOMODCACHE=/tmp/anima-0178-go/mod GOCACHE=/tmp/anima-0178-gocache make test GODOT=/workspace/.local/bin/godot GO=/workspace/.local/toolchains/go/bin/go
+Result: exit 0
+Included: project import; Godot arena, network, UI, RPG, audio and minigame smokes; Go tests and repeated fault schedule; asset, audio and content validation; benchmark aggregation unit checks.
+Focused check: arena_ruleset_smoke PASS, including Casual match/win history +1, engaged win XP +125, and unchanged current level after restarting Casual.

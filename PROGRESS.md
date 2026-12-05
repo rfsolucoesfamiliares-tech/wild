@@ -704,3 +704,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Saída Exhibition via seletor Casual/Free compilada no run `47580267244`; export e smokes empacotados passaram. Artefato verificado: 101591408 bytes, SHA-256 `2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891`.
 - Próxima ação: continuar aceitação Casual/Free e seção 14; GATE-08 e Goal permanecem ativos.
+
+## 2026-12-05 — Persistência de vitórias Casual
+
+- Resultado Casual engajado agora está explicitamente coberto: histórico e vitória incrementam, o prêmio padrão é 125 XP e a reentrada mantém o nível salvo. Smoke focal e suíte integral passaram.
+- Evidência `.agent/evidence/casual-match-reward-persistence-v1.md`; checkpoint 0178. A política online, análise global de balanceamento e GATE-08 continuam pendentes.

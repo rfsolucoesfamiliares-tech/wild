@@ -636,3 +636,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - O seletor de modos continua disponível em Casual e Free, permitindo restaurar Exhibition. Build Actions `47580267244` passou; SHA-256 `2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891` (101591408 bytes). Evidência `.agent/evidence/github-actions-build-0176.md`.
 - Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; GATE-08 e Goal 1.0 abertos.
+
+## Retomada — unidade 0178
+
+- `arena_ruleset_smoke` confirmou persistência de `matches +1`, `wins +1` e `125 XP` em vitória Casual engajada, com nível preservado ao reentrar. Suíte `make test` integral passou.
+- Evidência `.agent/evidence/casual-match-reward-persistence-v1.md`; build Actions desta alteração ainda precisa ser compilada e verificada.
+- Próxima ação: publicar pelo GitHub Actions e continuar os critérios restantes de Casual/Free e seção 14. GATE-08 e Goal permanecem ativos.

@@ -991,3 +991,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - O seletor de regraset permanece utilizável nos dois modos para restaurar Exhibition; smoke focal e `make test` integral passaram. Actions run `47580267244` exportou e smoke-testou o commit `a90cec077879ee6baf938bd390a4fa4f80a8be24`.
 - Binário: 101591408 bytes, SHA-256 `2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891`. Evidência `.agent/evidence/github-actions-build-0176.md`; checkpoint 0177. A matriz global e GATE-08 continuam abertos.
+
+## 2026-12-05 — Recompensa da Arena Casual
+
+- `arena_ruleset_smoke` agora confere que vitória Casual engajada salva `matches +1`, `wins +1` e `125 XP`; reentrada confirma o nível persistido. Smoke focal e `make test` integral passaram.
+- Evidência `.agent/evidence/casual-match-reward-persistence-v1.md`, checkpoint 0178. É cobertura da política local de recompensa, sem alegar balanceamento global; GATE-08 segue aberto.

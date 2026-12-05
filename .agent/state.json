@@ -212,7 +212,8 @@
     "arena.free_entry_requires_confirmation_v1",
     "distribution.github_actions_build_0174",
     "arena.casual_free_exhibition_ui_exit_v1",
-    "distribution.github_actions_build_0176"
+    "distribution.github_actions_build_0176",
+    "arena.casual_match_reward_persistence_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -230,8 +231,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0177-actions-build-casual-free-exit.md",
-  "next_action": "Continue remaining Casual/Free acceptance and PROJECT_SPEC.md section 14 arena requirements. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open.",
+  "last_checkpoint": ".agent/checkpoints/0178-casual-match-reward-persistence.md",
+  "next_action": "Push checkpoint 0178 to GitHub main; wait for Actions export/package smoke/upload, download and verify the artifact, then continue remaining Casual/Free and section 14 acceptance. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -657,7 +658,9 @@
     "2026-12-05: five-case Casual matchmaking ordering/fallback matrix; arena_ruleset_smoke PASS; complete make test PASS (logs .agent/logs/casual-matchmaking-order-matrix-v1.log and .agent/logs/make-test-casual-matchmaking-matrix-v1.log).",
     "GitHub Actions run 47573504076: pinned Godot export, packaged headless/OpenGL smoke, checksum/manifest, artifact download and SHA-256 verification.",
     "2026-12-05: arena_ruleset_smoke verified direct and selected Casual/Free transitions are rejected during local P1/P2 duel; full make test and git diff --check passed.",
-    "GitHub Actions run 47574883238: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest generation, artifact download and SHA-256 verification."
+    "GitHub Actions run 47574883238: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest generation, artifact download and SHA-256 verification.",
+    "2026-12-05: arena_ruleset_smoke verified an engaged Casual win persists matches +1, wins +1 and 125 XP, and Casual re-entry retains progression level 8 (log .agent/logs/arena-ruleset-casual-reward-v1.log).",
+    "2026-12-05: complete make test passed with Godot 4.6.1 and pinned Go SDK; summary .agent/logs/make-test-casual-match-reward-v1-summary.log."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -2891,14 +2894,14 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796511897,
-  "latest_operational_checkpoint": ".agent/checkpoints/0177-actions-build-casual-free-exit.md",
+  "updated_at": 1796512425,
+  "latest_operational_checkpoint": ".agent/checkpoints/0178-casual-match-reward-persistence.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0176",
-    "status": "complete",
-    "checkpoint": ".agent/checkpoints/0177-actions-build-casual-free-exit.md",
-    "evidence": ".agent/evidence/github-actions-build-0176.md",
-    "verification": "PASS: Actions run 47580267244 compiled and smoke-tested Linux/X11; downloaded artifact SHA-256 2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891."
+    "id": "distribution.github_actions_build_0178",
+    "status": "in_progress",
+    "checkpoint": ".agent/checkpoints/0178-casual-match-reward-persistence.md",
+    "evidence": ".agent/evidence/casual-match-reward-persistence-v1.md",
+    "verification": "Focused smoke and complete make test passed; Actions publication pending."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "2cd8c4847e4fb1f6e96342b80c59ac517a7d9623af04cec349ea955dc74bd891"
