@@ -575,3 +575,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A guarda de transições Casual/Free durante duelo local foi compilada no run `47574883238`. Artefato baixado: 101589424 bytes; SHA-256 `08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39`; executável em `build/anima-wilds-linux-debug.x86_64`.
 - Próxima ação: avançar os requisitos restantes da seção 14. A matriz completa, GATE-08 e Goal 1.0 seguem abertos.
+
+## Retomada — unidade 0166
+
+- `_on_tournament_button_pressed`, `_start_local_tournament`, `_on_competitive_trial_button_pressed` e `_start_competitive_trial` rejeitam chamadas diretas durante duelo local P1/P2. O smoke confirmou ausência de estado de torneio/Trial ou popup; nenhuma gravação de torneio foi criada.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/local-duel-competitive-mode-isolation-v1.md` e logs `.agent/logs/casual-local-duel-transition-v2.log`, `.agent/logs/make-test-local-duel-modes-v1.log`.
+- Próxima ação: publicar pela GitHub Actions e verificar executável/checksum; continuar `arena.multifighter_modes`. GATE-08 e Goal 1.0 permanecem abertos.

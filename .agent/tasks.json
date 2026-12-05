@@ -4215,6 +4215,20 @@
       "acceptance": "Compile and smoke-test the local Casual/Free transition guard using GitHub Actions; upload the Linux/X11 debug binary, checksum and manifest, then verify the downloaded artifact.",
       "evidence": ".agent/evidence/github-actions-build-0164.md",
       "verification": "PASS: Actions run 47574883238 for e01584adaa2d1cebbe41f90c73fff9617cd6148e; all build, packaged smoke, checksum and upload steps passed; downloaded SHA-256 08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39, 101589424 bytes."
+    },
+    {
+      "id": "arena.local_duel_competitive_mode_isolation_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_local_duel_transition_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "Reject direct tournament and Competitive Trial handler/starter calls while local P1/P2 Exhibition is active; prove no match, trial popup, or tournament record side effect.",
+      "evidence": ".agent/evidence/local-duel-competitive-mode-isolation-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and full make test; all four direct entrypoints left the local duel in Exhibition with no tournament/trial activity."
     }
   ]
 }

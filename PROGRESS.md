@@ -640,3 +640,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Commit `e01584adaa2d1cebbe41f90c73fff9617cd6148e` compilado pelo Actions run `47574883238`; export, smokes empacotados headless/OpenGL, manifesto, checksum e upload passaram.
 - Artefato verificado: 101589424 bytes; SHA-256 `08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39`. Evidência `.agent/evidence/github-actions-build-0164.md`.
 - A correção cobre somente a transição de modo. A tarefa completa Casual/Free, matriz da arena, GATE-08 e Goal 1.0 permanecem abertos.
+
+## Retomada — unidade 0166
+
+- As entradas diretas de torneio e Competitive Trial agora são bloqueadas durante duelos locais P1/P2; interface e chamadas internas mantêm Exhibition, sem abrir popup ou persistir chaveamento.
+- `arena_ruleset_smoke` e `make test` integral passaram com o SDK Go instalado no ambiente e caches em `/tmp`. Evidências `.agent/evidence/local-duel-competitive-mode-isolation-v1.md` e `.agent/logs/make-test-local-duel-modes-v1.log`.
+- Próxima ação: compilar e publicar artefato via GitHub Actions; depois seguir seção 14. A matriz geral, GATE-08 e Goal 1.0 continuam abertos.

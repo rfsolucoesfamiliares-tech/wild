@@ -3050,7 +3050,7 @@ func _start_arena_ruleset(ruleset_id: String) -> bool:
 
 
 func _on_tournament_button_pressed() -> void:
-	if active_arena_ruleset != "exhibition" or casual_arena_mode or free_arena_mode:
+	if local_duel_mode or active_arena_ruleset != "exhibition" or casual_arena_mode or free_arena_mode:
 		return
 	if tournament_active:
 		if ended:
@@ -3179,6 +3179,8 @@ func _make_competitive_option(label_text: String) -> OptionButton:
 
 
 func _on_competitive_trial_button_pressed() -> void:
+	if local_duel_mode:
+		return
 	if competitive_trial_active:
 		_end_competitive_trial()
 		return
@@ -3201,7 +3203,7 @@ func _on_competitive_loadout_popup_hide() -> void:
 
 
 func _start_competitive_trial() -> void:
-	if tournament_active or competitive_trial_active or competitive_species_option.item_count == 0 or competitive_class_option.item_count == 0 or competitive_element_option.item_count == 0:
+	if local_duel_mode or tournament_active or competitive_trial_active or competitive_species_option.item_count == 0 or competitive_class_option.item_count == 0 or competitive_element_option.item_count == 0:
 		return
 	var selected_species_id := str(competitive_species_option.get_item_metadata(competitive_species_option.selected))
 	var class_id := str(competitive_class_option.get_item_metadata(competitive_class_option.selected))
@@ -3312,7 +3314,7 @@ func _end_competitive_trial() -> void:
 
 
 func _start_local_tournament() -> void:
-	if active_arena_ruleset != "exhibition" or casual_arena_mode or free_arena_mode:
+	if local_duel_mode or active_arena_ruleset != "exhibition" or casual_arena_mode or free_arena_mode:
 		return
 	var human_creature_id := str(_current_fighter().id)
 	var entrants: Array[Dictionary] = [{"participant_id":tournament_player_id, "creature_id":human_creature_id, "kind":"human"}]
