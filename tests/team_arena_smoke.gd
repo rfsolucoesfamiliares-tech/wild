@@ -616,6 +616,49 @@ func _run() -> void:
 	assert(arena.player.position.x > p1_before_4v4.x and arena.rival.position.x < p2_before_4v4.x, "P1 and P2 should retain independent primary control in 4v4")
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
 	assert(not arena.local_duel_mode and arena.arena_team_size == 1 and not arena.ui.get_node("ArenaRulesetOption").disabled, "local mode exit should restore standard arena controls after 4v4")
+	arena.ui.get_node("LocalDuelButton").pressed.emit()
+	arena.ui.get_node("ArenaModeButton").pressed.emit()
+	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2, "support jump coverage should run in an actual local mixed 2v2 match")
+	var jump_test_support: Dictionary = arena.rival_team[1]
+	arena.player.position = Vector2(330.0, 250.0)
+	arena.rival.position = Vector2(560.0, 250.0)
+	jump_test_support.node.position = Vector2(400.0, 250.0)
+	arena.player_facing = 1.0
+	arena.player_attack_windup = 0.24
+	arena.player_attack_elapsed = 0.16
+	arena.player_attack_pending = true
+	arena.player_attack_resolved = false
+	var support_jump_start_hash: String = arena._simulation_state_hash()
+	arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+	assert(float(jump_test_support.jump_velocity) > 0.0 and is_equal_approx(float(jump_test_support.ai_jump_cooldown), 2.0), "local mixed-team AI support should jump from the actual P1 attack startup")
+	assert(arena._simulation_state_hash() != support_jump_start_hash, "support jump trajectory and recovery should participate in deterministic state")
+	arena.player_attack_pending = false
+	arena.player_attack_flash = 0.0
+	var support_peak_height := 0.0
+	var support_landed := false
+	for _tick in 80:
+		arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+		support_peak_height = maxf(support_peak_height, float(jump_test_support.air_height))
+		if jump_test_support.air_height == 0.0 and jump_test_support.landing_timer > 0.0:
+			support_landed = true
+			break
+	assert(support_peak_height > 32.0 and support_landed, "local mixed-team AI support should complete a species-profile jump and enter landing recovery")
+	var blue_jump_test_support: Dictionary = arena.player_team[1]
+	arena.rival.position = Vector2(560.0, 250.0)
+	arena.rival_facing = -1.0
+	blue_jump_test_support.node.position = Vector2(490.0, 250.0)
+	var p2_fighter: Dictionary = arena.arena_roster[int(arena.rival_team[0].fighter_index)]
+	arena.rival_attack_elapsed = float(p2_fighter.attack_profile.windup) - 0.08
+	arena.rival_attack_pending = true
+	arena.rival_attack_resolved = false
+	arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
+	assert(float(blue_jump_test_support.jump_velocity) > 0.0, "local mixed-team AI support should also evade P2 primary attack startup symmetrically")
+	arena.rival_attack_pending = false
+	arena.rival_attack_flash = 0.0
+	for _step in 2:
+		arena.ui.get_node("ArenaModeButton").pressed.emit()
+	arena.ui.get_node("LocalDuelButton").pressed.emit()
+	assert(not arena.local_duel_mode and arena.arena_team_size == 1, "support jump match should exit cleanly back to standard arena")
 	assert(arena._start_arena_ruleset("casual"), "the local AI jump check should start from an actual Casual profile")
 	arena.player.position = Vector2(330.0, 250.0)
 	arena.rival.position = Vector2(400.0, 250.0)
@@ -641,7 +684,7 @@ func _run() -> void:
 	arena.ai_only_mode = true
 	assert(not arena._rival_ai_jump_enabled(), "AI-only benchmark mode must retain its established decision policy")
 	arena.ai_only_mode = false
-	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and mixed 2v2–4v4, local AI jump)")
+	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel, mixed 2v2–4v4, local AI jumps)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

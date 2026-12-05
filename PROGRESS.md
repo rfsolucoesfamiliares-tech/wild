@@ -578,3 +578,10 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Subunidade local concluída: IA adversária esquiva de ataques próximos em startup com salto determinístico, perfil por espécie e recuperação com cooldown. O hash cobre a trajetória e o cooldown; a hitbox do P1 considera a altura. AI-only e Competitive Trial não mudam. `team_arena_smoke` e `make test` passaram. A tarefa `arena.multifighter_modes` e GATE-08 permanecem em progresso; evidência `.agent/evidence/local-ai-jump-v1.md`, checkpoint 0154.
 - Build de depuração Linux/X11 publicada pela Actions no commit `b3dff5e`; smokes headless e gráficos passaram e o executável baixado conferiu SHA-256 (`2b4aa136…7e1d90a`, 101.580.544 bytes). O Goal 1.0 permanece ativo; evidência `.agent/evidence/github-actions-build-0155.md`.
+
+
+## 2026-12-05 — Unidade 0156: salto defensivo da IA de apoio local
+
+- Implementado em equipes mistas locais 2v2–4v4, com decisão por ataque primário iminente, física da espécie, altura física no hurtbox/animação/sombra e recuperação/cooldown incluídos no estado determinístico. AI-only e Competitive Trial preservam a política.
+- `team_arena_smoke`, suíte integral `make test` e exportação + smokes headless/OpenGL `make smoke-linux-debug` passaram. Build local: 101584800 bytes, SHA-256 `0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c`. Evidência `.agent/evidence/local-support-ai-jump-v1.md`.
+- `arena.multifighter_modes`, GATE-08 e Goal 1.0 seguem incompletos. Actions para o commit compilável são a próxima etapa. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`.

@@ -6,7 +6,7 @@
 - A configuração do Codex Cloud e o workflow GitHub Actions estão publicados; a execução Actions `47558923128` passou e produziu um artefato por 30 dias. O runtime está conectado.
 - O repositório `rfsolucoesfamiliares-tech/wild` está configurado em `.agent/checkpoints/0152-github-repository-migration.md`. O proprietário autorizou enviar o próximo commit compilável ao `main` e publicar o build pela Actions; o primeiro run no repositório migrado já passou.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`). Não declarar gates globais sem evidência.
-- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0153-local-p2-jump.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
+- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0156-local-support-ai-jump.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Unidade 0110 — temporização de ataque nos registros de equipe
@@ -519,3 +519,10 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - A política permanece desativada para AI-only e Competitive Trial, preservando os benchmarks anteriores. `team_arena_smoke` cobriu a decisão, trajetória, aterrissagem e hash. A unidade e o Goal continuam ativos; a matriz de modos e GATE-08 permanecem abertos.
 
 - Build Actions para `b3dff5e` publicada e checksum verificado: run `47566889699`, `.agent/evidence/github-actions-build-0155.md`.
+
+
+## Retomada — unidade 0156
+
+- `arena.local_support_ai_jump_v1` concluída. Aliados de IA dos times locais mistos saltam de forma determinística quando um ataque primário está próximo do impacto. A física segue o perfil da espécie, a altura afeta hurtbox/visual/sombra, cooldown e arco entram no hash, e AI-only/Competitive Trial preservam suas políticas.
+- `team_arena_smoke`, `make test` e `make smoke-linux-debug` passaram; o build local Linux/X11 de 101584800 bytes tem SHA-256 `0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c`. Evidência `.agent/evidence/local-support-ai-jump-v1.md`.
+- A próxima ação autorizada é enviar esta versão compilável à `main` do GitHub e conferir a execução Actions, artefato, checksum e manifesto. Em seguida, continuar `arena.multifighter_modes`; a matriz integral, GATE-08 e o Goal seguem abertos. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`.

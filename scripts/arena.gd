@@ -1935,6 +1935,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.get("jump_velocity", 0.0))),
 			_quantize_sim_value(float(combatant.get("jump_gravity", 920.0))),
 			_quantize_sim_value(float(combatant.get("landing_timer", 0.0))),
+			_quantize_sim_value(float(combatant.get("ai_jump_cooldown", 0.0))),
 			_quantize_sim_value(float(combatant.get("counter_window", 0.0))),
 			_quantize_sim_value(float(combatant.get("counter_flash", 0.0))),
 			int(combatant.get("class_stacks", 0)),
@@ -1951,8 +1952,6 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.get("support_cooldown", 0.0))),
 			int(combatant.support_agent.rng.state) if combatant.get("support_agent") != null else 0
 		]
-		if _rival_ai_jump_enabled() and combatant.node == rival:
-			combatant_signature.append(_quantize_sim_value(float(combatant.get("ai_jump_cooldown", 0.0))))
 		signature.append(combatant_signature)
 	return signature
 
@@ -3521,7 +3520,7 @@ func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vecto
 	var initial_facing := -1.0 if faces_left else 1.0
 	var support_agent = CombatAgentScript.new("support", _combat_agent_seed(str(fighter.id), "support_%s" % team_id, fighter_index + 1))
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":maximum_hp, "max_hp":maximum_hp, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0, "support_agent":support_agent, "support_cooldown":0.0}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "node":node, "sprite":sprite, "primary":false, "hp":maximum_hp, "max_hp":maximum_hp, "spawn_position":spawn, "initial_facing":initial_facing, "attack_cooldown":0.6, "attack_windup":0.0, "attack_damage":7.0, "hitstun":0.0, "facing":initial_facing, "animation_time":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "status_timers":{}, "burn_tick":0.0, "support_agent":support_agent, "support_cooldown":0.0, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "ai_jump_cooldown":0.0}
 
 
 func _combatant_hp(combatant: Dictionary) -> float:
@@ -3648,6 +3647,9 @@ func _update_team_combatants(delta: float) -> void:
 		if _combatant_hp(combatant) <= 0.0:
 			sprite.modulate = Color("#76787c")
 			continue
+		var support_air_active := _tick_support_jump(combatant, delta)
+		if support_air_active:
+			_update_support_jump_visual(combatant)
 		combatant.attack_cooldown = maxf(0.0, float(combatant.attack_cooldown) - delta)
 		combatant.hitstun = maxf(0.0, float(combatant.hitstun) - delta)
 		combatant.knockdown = maxf(0.0, float(combatant.knockdown) - delta)
@@ -3670,6 +3672,11 @@ func _update_team_combatants(delta: float) -> void:
 		else:
 			combatant.burn_tick = 0.0
 		if float(combatant.knockdown) > 0.0 or float(combatant.hitstun) > 0.0 or status_timers.has("root") or status_timers.has("stagger") or status_timers.has("interrupt"):
+			continue
+		if _maybe_local_support_jump(combatant):
+			_update_support_jump_visual(combatant)
+			continue
+		if support_air_active:
 			continue
 		var ally := _team_support_target(combatant)
 		if not ally.is_empty():
@@ -3714,6 +3721,7 @@ func _update_team_combatants(delta: float) -> void:
 			combatant.attack_windup = maxf(0.0, float(combatant.attack_windup) - delta)
 			if float(combatant.attack_windup) == 0.0:
 				var strike_box := _make_melee_hitbox(node.position, float(combatant.facing), float(fighter.reach), 54.0)
+				target_position.y -= float(target.get("air_height", 0.0))
 				if _combatant_hp(target) > 0.0 and strike_box.intersects(_make_hurtbox(target_position)):
 					_damage_combatant(target, float(combatant.get("attack_damage", 7.0)), 0.75, 0.18, "light", node.position)
 			combatant.animation_time = float(combatant.animation_time) + delta * 1.6
@@ -3743,6 +3751,83 @@ func _update_team_combatants(delta: float) -> void:
 			clampf(node.position.y, ARENA_RECT.position.y + 32.0, ARENA_RECT.end.y - 5.0)
 		)
 		node.position = clamped
+
+
+func _local_support_jump_enabled() -> bool:
+	return local_duel_mode and not ai_only_mode and not competitive_trial_active and player_team.size() > 1 and rival_team.size() > 1
+
+
+func _support_attack_threatens(combatant: Dictionary) -> bool:
+	if not _local_support_jump_enabled() or combatant.is_empty():
+		return false
+	var target_position := _combatant_position(combatant)
+	target_position.y -= float(combatant.get("air_height", 0.0))
+	var attack_box: Rect2
+	var time_to_impact := INF
+	if str(combatant.team) == "red":
+		if not player_attack_pending or player_attack_resolved:
+			return false
+		time_to_impact = player_attack_windup - player_attack_elapsed
+		var reach := float(_current_fighter().reach) + (COMBO_FOLLOWUP_REACH_BONUS if player_combo_step > 0 else 0.0) + (18.0 if player_attack_heavy else 0.0)
+		attack_box = _make_melee_hitbox(player.position, player_facing, reach, 56.0, player_attack_vertical_direction, player_air_height, player_air_height > 0.0)
+	else:
+		if not rival_attack_pending or rival_attack_resolved:
+			return false
+		var fighter: Dictionary = arena_roster[int(rival_team[0].fighter_index)]
+		var heavy := bool(rival_team[0].get("attack_heavy", false))
+		var windup := float(fighter.attack_profile.windup) + (0.1 if heavy else 0.0)
+		time_to_impact = windup - rival_attack_elapsed
+		var reach := float(fighter.reach) + (COMBO_FOLLOWUP_REACH_BONUS if rival_combo_step > 0 else 0.0) + (18.0 if heavy else 0.0)
+		attack_box = _make_melee_hitbox(rival.position, rival_facing, reach, 58.0, int(rival_team[0].get("attack_vertical_direction", 0)))
+	return time_to_impact >= 0.0 and time_to_impact <= 0.14 and attack_box.intersects(_make_hurtbox(target_position))
+
+
+func _maybe_local_support_jump(combatant: Dictionary) -> bool:
+	if not _local_support_jump_enabled() or bool(combatant.get("primary", true)) or float(combatant.get("ai_jump_cooldown", 0.0)) > 0.0 or float(combatant.get("air_height", 0.0)) > 0.0 or float(combatant.get("landing_timer", 0.0)) > 0.0:
+		return false
+	if float(combatant.get("hitstun", 0.0)) > 0.0 or float(combatant.get("knockdown", 0.0)) > 0.0 or float(combatant.get("attack_windup", 0.0)) > 0.0:
+		return false
+	if not _support_attack_threatens(combatant):
+		return false
+	var jump_profile: Dictionary = arena_roster[int(combatant.fighter_index)].jump_profile
+	combatant.jump_velocity = float(jump_profile.velocity)
+	combatant.jump_gravity = float(jump_profile.gravity)
+	combatant.landing_timer = 0.0
+	combatant.ai_jump_cooldown = 2.0
+	return true
+
+
+func _tick_support_jump(combatant: Dictionary, delta: float) -> bool:
+	if not _local_support_jump_enabled():
+		return false
+	combatant.ai_jump_cooldown = maxf(0.0, float(combatant.get("ai_jump_cooldown", 0.0)) - delta)
+	var air_height := float(combatant.get("air_height", 0.0))
+	var jump_velocity := float(combatant.get("jump_velocity", 0.0))
+	combatant.landing_timer = maxf(0.0, float(combatant.get("landing_timer", 0.0)) - delta)
+	if air_height > 0.0 or jump_velocity > 0.0:
+		combatant.air_height = maxf(0.0, air_height + jump_velocity * delta)
+		combatant.jump_velocity = jump_velocity - float(combatant.get("jump_gravity", 920.0)) * delta
+		if float(combatant.air_height) <= 0.0:
+			combatant.jump_velocity = 0.0
+			combatant.landing_timer = 0.12
+	else:
+		combatant.air_height = 0.0
+		combatant.jump_velocity = 0.0
+	return float(combatant.get("air_height", 0.0)) > 0.0 or float(combatant.get("landing_timer", 0.0)) > 0.0
+
+
+func _update_support_jump_visual(combatant: Dictionary) -> void:
+	var height := float(combatant.get("air_height", 0.0))
+	var landing := float(combatant.get("landing_timer", 0.0))
+	var sprite: Sprite2D = combatant.sprite
+	var facing := float(combatant.get("facing", 1.0))
+	if height > 0.0:
+		sprite.position = Vector2(-facing * 2.0, -52.0 - height)
+		sprite.rotation = -facing * 0.035 if float(combatant.get("jump_velocity", 0.0)) > 0.0 else facing * 0.065
+	else:
+		var strength := clampf(landing / 0.12, 0.0, 1.0)
+		sprite.position = Vector2(0.0, -52.0 + 5.0 * strength)
+		sprite.rotation = 0.0
 
 
 func fighter_speed_for_combatant(combatant: Dictionary) -> float:
@@ -4654,7 +4739,7 @@ func _resolve_player_melee_impact() -> void:
 	var best_distance := INF
 	for combatant in _active_enemy_combatants(_combatant_for_node(player)):
 		var target_position := _combatant_position(combatant)
-		if (local_duel_mode or _rival_ai_jump_enabled()) and combatant.node == rival:
+		if local_duel_mode:
 			target_position.y -= float(combatant.get("air_height", 0.0))
 		if not attack_box.intersects(_make_hurtbox(target_position)):
 			continue
@@ -4715,6 +4800,8 @@ func _resolve_rival_melee_impact() -> void:
 	if target.is_empty():
 		return
 	var target_position := _combatant_position(target)
+	if local_duel_mode:
+		target_position.y -= float(target.get("air_height", 0.0))
 	if not attack_box.intersects(_make_hurtbox(target_position)):
 		return
 	_telemetry_add("red_hits", 1)
@@ -5674,6 +5761,16 @@ func _draw() -> void:
 		draw_set_transform(rival.position + Vector2(0.0, -1.0), 0.0, Vector2(1.5 * rival_shadow_scale, 0.33 * rival_shadow_scale))
 		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35 * rival_shadow_scale))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		for combatant in all_combatants:
+			if bool(combatant.get("primary", false)):
+				continue
+			var support_air_height := float(combatant.get("air_height", 0.0))
+			if support_air_height <= 0.0:
+				continue
+			var support_shadow_scale := clampf(1.0 - support_air_height / 190.0, 0.42, 1.0)
+			draw_set_transform(_combatant_position(combatant) + Vector2(0.0, -1.0), 0.0, Vector2(1.4 * support_shadow_scale, 0.32 * support_shadow_scale))
+			draw_circle(Vector2.ZERO, 25.0, Color(0.0, 0.02, 0.04, 0.31 * support_shadow_scale))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if boss_challenge_mode and boss_telegraph_remaining > 0.0:
 			var telegraph_progress := 1.0 - boss_telegraph_remaining / (0.7 if boss_phase >= 3 else 0.92)
 			var warning_color := Color("#f4c76e", 0.2 + 0.32 * telegraph_progress)

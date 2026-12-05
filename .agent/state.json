@@ -190,7 +190,8 @@
     "arena.species_airborne_visuals_v1",
     "distribution.local_linux_debug_build_v1",
     "arena.local_p2_jump_v1",
-    "arena.local_ai_jump_v1"
+    "arena.local_ai_jump_v1",
+    "arena.local_support_ai_jump_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -208,8 +209,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0154-local-ai-jump.md",
-  "next_action": "Continue arena.multifighter_modes after local AI jump; preserve full PROJECT_SPEC.md scope and open gates. Owner authorized the next compile-ready commit to main and the GitHub Actions build artifact.",
+  "last_checkpoint": ".agent/checkpoints/0156-local-support-ai-jump.md",
+  "next_action": "Send this compile-ready checkpoint to rfsolucoesfamiliares-tech/wild main; verify GitHub Actions export, headless/OpenGL smoke, checksum, manifest and artifact. Continue arena.multifighter_modes afterward; keep GATE-08 and the full Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -622,7 +623,10 @@
     "team_arena_smoke: P2 jump initiation, deterministic arc, ascent/descent, landing window and replay command",
     "network_lobby_smoke: three consecutive authoritative reconnect/input runs after waiting for executed input_count",
     "make test with Godot 4.6.1 and Go 1.27.4: full suite and content/audio/asset validators",
-    "team_arena_smoke with local AI jump response/trajectory/recovery/hash coverage; full make test with Godot 4.6.1 and Go 1.27.4"
+    "team_arena_smoke with local AI jump response/trajectory/recovery/hash coverage; full make test with Godot 4.6.1 and Go 1.27.4",
+    "arena.local_support_ai_jump_v1: team_arena_smoke with real local 2v2 support threat/start/arc/landing/exit",
+    "make test: full Godot/Go suite after local support AI jump implementation",
+    "make smoke-linux-debug: Linux/X11 export plus packaged 120-frame headless and OpenGL/Xvfb runtime"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1123,7 +1127,10 @@
     "team_arena_smoke: PASS including P2 jump and local 1v1–4v4 regressions",
     "network_lobby_smoke: PASS on three consecutive runs",
     "make test: PASS",
-    "team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 and mixed teams, local AI jump)"
+    "team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 and mixed teams, local AI jump)",
+    "arena.local_support_ai_jump_v1: team_arena_smoke PASS; support jump, deterministic hash, full species arc and landing recovery",
+    "make test PASS after local support AI jump change",
+    "make smoke-linux-debug PASS after verified temporary Xvfb/Xauth dependency preparation"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1655,7 +1662,8 @@
     ".agent/checkpoints/0145-animation-roster-contact-sheet.md",
     ".agent/evidence/animation-roster-contact-sheet-v1.txt",
     ".agent/evidence/animation-roster-contact-sheet-v1.png",
-    ".agent/evidence/animation-roster-contact-sheet-v1.json"
+    ".agent/evidence/animation-roster-contact-sheet-v1.json",
+    ".agent/evidence/local-support-ai-jump-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2169,7 +2177,9 @@
     ".agent/checkpoints/0154-local-ai-jump.md": "baf47bf3c1a4fcfecfc1a103bd6b247ac116c4a038550725e9356cd8ed4cd08a",
     ".agent/evidence/local-ai-jump-v1.md": "0476033a250e1c92f02fb5280438537465b7561bbd2180b5e6b2b9e179e48c7a",
     ".agent/checkpoints/0155-actions-build-for-local-ai-jump.md": "652552c248b68d23cb2fd1f4a8214597b95d7b0e5f170d61ddedb3e7a7fce022",
-    ".agent/evidence/github-actions-build-0155.md": "ded536f31020d076566b8551430d4b598a14fe2bf11740b8a4f335e1ebc6f01b"
+    ".agent/evidence/github-actions-build-0155.md": "ded536f31020d076566b8551430d4b598a14fe2bf11740b8a4f335e1ebc6f01b",
+    "scripts/arena.gd@0156": "24e73551e6c0a4b361187778203b33ae77b8d03e8e33a7f40fa423abf098065c",
+    "tests/team_arena_smoke.gd@0156": "6e0c87b67ac95b6a6a602136928f28f897ed542acbfc413ef5b8505a34358723"
   },
   "last_implementation_commit": "2872b1c",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2820,7 +2830,8 @@
     ".agent/checkpoints/0154-local-ai-jump.md": "baf47bf3c1a4fcfecfc1a103bd6b247ac116c4a038550725e9356cd8ed4cd08a",
     ".agent/evidence/local-ai-jump-v1.md": "0476033a250e1c92f02fb5280438537465b7561bbd2180b5e6b2b9e179e48c7a",
     ".agent/checkpoints/0155-actions-build-for-local-ai-jump.md": "652552c248b68d23cb2fd1f4a8214597b95d7b0e5f170d61ddedb3e7a7fce022",
-    ".agent/evidence/github-actions-build-0155.md": "ded536f31020d076566b8551430d4b598a14fe2bf11740b8a4f335e1ebc6f01b"
+    ".agent/evidence/github-actions-build-0155.md": "ded536f31020d076566b8551430d4b598a14fe2bf11740b8a4f335e1ebc6f01b",
+    "build/anima-wilds-linux-debug.x86_64@0156": "0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c"
   },
   "active_execution": {
     "task_id": "distribution.local_linux_debug_build_v1",
@@ -2833,50 +2844,18 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796500109,
-  "latest_operational_checkpoint": ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
+  "updated_at": 1796504672,
+  "latest_operational_checkpoint": ".agent/checkpoints/0156-local-support-ai-jump.md",
   "operational_task": {
-    "id": "distribution.github_actions_linux_debug_v1",
+    "id": "arena.local_support_ai_jump_v1",
     "status": "complete",
-    "scope": "Codex Cloud environment published and connected; GitHub Actions Linux debug workflow; owner authorized the next commit and build artifact",
-    "cloud_environment_status": "published_and_connected",
-    "github_actions_status": "success",
-    "evidence": [
-      ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
-      ".agent/evidence/cloud-github-actions-build-v1.txt",
-      ".agent/checkpoints/0155-actions-build-for-local-ai-jump.md",
-      ".agent/evidence/github-actions-build-0155.md"
-    ],
-    "local_smoke": "PASS: make smoke-linux-debug, 120 frames headless and Xvfb/OpenGL",
-    "github_actions_run": "https://github.com/rfsolucoesfamiliares-tech/wild/actions/runs/47566889699",
-    "github_actions_artifact": "anima-wilds-linux-debug-b3dff5e2b9ced7dda1b08105aa6b2162e740ab1e",
-    "github_actions_artifact_expires_at": "2027-01-04T19:20:36Z",
-    "migration_target": "git@github.com:rfsolucoesfamiliares-tech/wild.git",
-    "migration_auth": "PASS: SSH authenticated as rfsolucoesfamiliares-tech",
-    "migration_status": "complete",
-    "github_actions_artifact_sha256": "2b4aa136374432784b762bd2036146d7ae2279eef295e5743af3004197e1d90a",
-    "github_actions_artifact_bytes": 101580544
+    "checkpoint": ".agent/checkpoints/0156-local-support-ai-jump.md",
+    "evidence": ".agent/evidence/local-support-ai-jump-v1.md",
+    "verification": "PASS: team_arena_smoke, full make test, and make smoke-linux-debug; local Linux/X11 debug executable 101584800 bytes SHA-256 0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c. GitHub Actions publication is the authorized next step."
   },
   "operational_hashes": {
-    ".github/workflows/build-linux-debug.yml": "8cbff834538ad28b82b67bff48558e798bc943f72945b39050fdccd79495c152",
-    "tools/setup_godot_4_6_1.sh": "9974bb461b04fe7b731769aac1051e6a3accabf5dc2edfee8dcb69f58905e998",
-    ".codex/CLOUD_ENVIRONMENT.md": "d8f644b2b92c1e837ab8857801e96b91a2edea9a6b53438d8788601c02ba1b9f",
-    ".agent/checkpoints/0151-cloud-and-github-actions-build.md": "bee9e16e58e56efd43f42a61f7c8470f5ab6dd3792d44b3b250923f28aa4e396",
-    ".agent/evidence/cloud-github-actions-build-v1.txt": "97903e137352b0c420d8e2e049be41bc351a7d1ebd62e0c625bd5f3bbd8c0893",
-    "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
-    "README.md": "519d2539b573b568d55108e0ff8f8b0f5601f675863755655741a911a41191bb",
-    "IMPLEMENTATION.md": "65a56216d41e32e4cad248cc04d5628d8f77adaaf431472978e981dda3a055f0",
-    "PROGRESS.md": "dad7643da596249cab797e8368f7c0a4d7db05e449c34c20180eda8c64a4c6f6",
-    "RESUME.md": "06f3f65ce27ba86f581f1a7d9e7861515c41760f44f65a7fdb7d9616fe70092f",
-    ".agent/checkpoints/0152-github-repository-migration.md": "12f0f0a7bff3e21cc6195ce42077f7cdd026557e79832f5b55cfc2c434063ef7",
-    ".agent/evidence/github-repository-migration-v1.txt": "18395b286e95e4e236af12d52265b05aa31529279e6c5700d8a7a4641112f148",
-    ".agent/checkpoints/0153-local-p2-jump.md": "60e56e71cd497f3d8fea03fb4a91b637d67f180d71e6322b2071d4abc0785117",
-    ".agent/evidence/local-p2-jump-v1.md": "7f7586703146076402b4f35d3c47d9084b441edcfae8604a8a73f3c2db9c7367",
-    ".agent/checkpoints/0154-local-ai-jump.md": "baf47bf3c1a4fcfecfc1a103bd6b247ac116c4a038550725e9356cd8ed4cd08a",
-    ".agent/evidence/local-ai-jump-v1.md": "0476033a250e1c92f02fb5280438537465b7561bbd2180b5e6b2b9e179e48c7a",
-    "scripts/arena.gd": "81e06d65f104775d0d9b3db4e3637c20db32812658a6c4c0e5a0a1651ad98211",
-    "tests/team_arena_smoke.gd": "f5b03373427d7e9abd2a933d1e9f101dbd68689969ed0ccf3c8041d6cefe1661",
-    ".agent/checkpoints/0155-actions-build-for-local-ai-jump.md": "652552c248b68d23cb2fd1f4a8214597b95d7b0e5f170d61ddedb3e7a7fce022",
-    ".agent/evidence/github-actions-build-0155.md": "ded536f31020d076566b8551430d4b598a14fe2bf11740b8a4f335e1ebc6f01b"
+    "scripts/arena.gd": "24e73551e6c0a4b361187778203b33ae77b8d03e8e33a7f40fa423abf098065c",
+    "tests/team_arena_smoke.gd": "6e0c87b67ac95b6a6a602136928f28f897ed542acbfc413ef5b8505a34358723",
+    "build/anima-wilds-linux-debug.x86_64": "0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c"
   }
 }

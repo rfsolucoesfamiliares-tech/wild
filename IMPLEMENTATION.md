@@ -896,3 +896,10 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 ## 2026-12-05 — Build Actions da unidade 0154
 
 - GitHub Actions run `47566889699` exportou a build Linux/X11, executou smokes headless e Xvfb/OpenGL e publicou o artefato. O download passou em SHA-256: `2b4aa136374432784b762bd2036146d7ae2279eef295e5743af3004197e1d90a` (101.580.544 bytes). É uma build de depuração, não release nem versão 1.0. Ver `.agent/evidence/github-actions-build-0155.md`.
+
+
+## 2026-12-05 — Salto defensivo da IA de apoio local
+
+- Aliados controlados por IA em equipes locais mistas 2v2–4v4 saltam diante de ataques primários próximos prestes a atingir. O salto usa física por espécie, cooldown, estado determinístico, hurtbox elevada, animação e sombra.
+- `team_arena_smoke`, `make test` e `make smoke-linux-debug` passaram. A build local tem 101584800 bytes e SHA-256 `0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c`; evidência `.agent/evidence/local-support-ai-jump-v1.md`.
+- A matriz completa de modos, GATE-08 e o Goal permanecem abertos. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`; build Actions autorizada em seguida.
