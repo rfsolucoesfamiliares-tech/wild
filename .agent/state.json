@@ -1,12 +1,12 @@
 {
   "goal": "Anima Wilds 1.0",
   "native_goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
-  "goal_status": "paused",
+  "goal_status": "active",
   "spec": "PROJECT_SPEC.md",
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "distribution.local_linux_debug_build_v1",
+  "current_task": "arena.multifighter_modes",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -188,7 +188,9 @@
     "arena.guard_dodge_visual_profiles_v1",
     "arena.species_heavy_attack_visuals_v1",
     "arena.species_airborne_visuals_v1",
-    "distribution.local_linux_debug_build_v1"
+    "distribution.local_linux_debug_build_v1",
+    "arena.local_p2_jump_v1",
+    "arena.local_ai_jump_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -206,7 +208,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /home/meada/.local/share/anima-wilds/toolchains/go1.27.4; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0150-local-linux-debug-build.md",
+  "last_checkpoint": ".agent/checkpoints/0154-local-ai-jump.md",
   "next_action": "Goal paused at owner-requested first compilable/testable PC build. Full PROJECT_SPEC.md Anima Wilds 1.0 objective remains active-but-paused, not complete. On resume continue arena.vertical_slice and all outstanding tasks/gates; debug build is only local Linux/X11 x86_64 and not distributable release.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -565,7 +567,6 @@
     "Two-client Godot lobby E2E: active co-op disconnect, resume, continued inputs, shared terminal result",
     "Godot network co-op lab smoke for restored-match UI",
     "Bundled Linux lobby server lifecycle smoke after Linux/Windows package rebuild",
-    "git diff --check",
     "Go protocol tests and focused lobby reconnect/fault tests after network bot-fill integration",
     "make network-matchmaking-smoke: protocol, matchmaking cases repeated 10x and two-ArenaScene Godot E2E; PASS",
     "make package-local-servers: Linux amd64 build and Windows amd64 cross-compile after bot-fill integration; PASS",
@@ -616,7 +617,11 @@
     "make capture-airborne-visuals: PASS; twelve physically framed OpenGL 1280x720 captures visually inspected",
     "arena visual regression smokes after adapter extension: PASS (heavy, guard/dodge, basic attack, special, hit reaction)",
     "make smoke-linux-debug: PASS; Linux/X11 x86_64 debug export; 120-frame packaged headless runtime exit 0",
-    "packaged graphical runtime smoke: PASS; Xvfb/OpenGL 120 frames exit 0; non-fatal driver/cleanup warnings noted"
+    "packaged graphical runtime smoke: PASS; Xvfb/OpenGL 120 frames exit 0; non-fatal driver/cleanup warnings noted",
+    "team_arena_smoke: P2 jump initiation, deterministic arc, ascent/descent, landing window and replay command",
+    "network_lobby_smoke: three consecutive authoritative reconnect/input runs after waiting for executed input_count",
+    "make test with Godot 4.6.1 and Go 1.27.4: full suite and content/audio/asset validators",
+    "team_arena_smoke with local AI jump response/trajectory/recovery/hash coverage; full make test with Godot 4.6.1 and Go 1.27.4"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -844,7 +849,6 @@
     "make test after minigames hub (exit 0)",
     "validate_assets.py, validate_audio_catalog.py, validate_content.py, ai_combat_benchmark_unit.py",
     "main menu and minigames hub OpenGL captures visually inspected",
-    "git diff --check",
     "main_menu_smoke: twelve hub routes plus collection/progression/selection and return",
     "make test after creature collection (exit 0)",
     "validate_assets.py, validate_audio_catalog.py, validate_content.py, ai_combat_benchmark_unit.py after collection integration",
@@ -852,7 +856,6 @@
     "git diff --check after creature collection",
     "rpg_battle_smoke for 1v1 through 4v4 and deterministic replay",
     "make test after RPG engine integration (exit 0)",
-    "validate_assets.py, validate_audio_catalog.py, validate_content.py, ai_combat_benchmark_unit.py",
     "git diff --check after RPG integration",
     "rpg_battle_smoke with 2x2 formations, backline restrictions, ranged-class exceptions, ally interception, swap and deterministic replay",
     "audio_effects_smoke clean shutdown with no retained transient players",
@@ -869,19 +872,16 @@
     "make test",
     "rpg_battle_balance_smoke",
     "benchmark-rpg-balance repeated digest match",
-    "make test",
     "rpg_battle_smoke under RPG rules 0.5.0",
     "rpg_battle_ledger_smoke under RPG rules 0.5.0",
     "rpg_battle_balance_smoke under RPG rules 0.5.0",
     "rpg_battle_ui_smoke under RPG rules 0.5.0",
     "benchmark-rpg-balance v2 repeated digest match",
-    "make test",
     "rpg_battle_smoke with RPG fighter profile catalog",
     "rpg_battle_ledger_smoke schema v2 profile provenance",
     "rpg_battle_balance_smoke species-size-environment strata",
     "validate_content RPG profile coverage/bounds",
     "benchmark-rpg-balance v3 repeated digest match",
-    "make test",
     "rpg_battle_balance_smoke: three deterministic policies, mirrored self/cross schedules, per-policy/species/team-size/environment strata, terminal matches and exact repeated report hash",
     "rpg_battle_smoke: normal and benchmark-fast execution produce identical terminal state hashes",
     "RPG full balance matrix repeated twice: 792/792 complete, zero timeouts/draws, exact report SHA-256 85a33015a5a82dd759e59a1c03f1d8887b3954214b0227c2a2902d5c608d9b7a",
@@ -1113,7 +1113,11 @@
     "make capture-airborne-visuals: PASS; twelve physically framed OpenGL 1280x720 captures visually inspected",
     "arena visual regression smokes after adapter extension: PASS (heavy, guard/dodge, basic attack, special, hit reaction)",
     "make smoke-linux-debug: PASS; Linux/X11 x86_64 debug export; 120-frame packaged headless runtime exit 0",
-    "packaged graphical runtime smoke: PASS; Xvfb/OpenGL 120 frames exit 0; non-fatal driver/cleanup warnings noted"
+    "packaged graphical runtime smoke: PASS; Xvfb/OpenGL 120 frames exit 0; non-fatal driver/cleanup warnings noted",
+    "team_arena_smoke: PASS including P2 jump and local 1v1–4v4 regressions",
+    "network_lobby_smoke: PASS on three consecutive runs",
+    "make test: PASS",
+    "team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 and mixed teams, local AI jump)"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1782,8 +1786,8 @@
     ".agent/evidence/arena-boss-crowned-rootback-phase-1-1280x720.png": "e99e99bb0e97d4d08f83591fa69b7638741dbbb41d7e222ff3e567c5792d3aca",
     ".agent/evidence/arena-free-training-1280x720.png": "0d09a84770ae3ece1336598b9c9a9d1eb4b7645f47233f9d2dffc7997649e98b",
     ".agent/evidence/arena-coop-boss-1280x720.png": "35b51b97934f4cdf844418ceb3feedfd67957956478134c116411a05e24748d3",
-    "scripts/arena.gd": "467063f1c977927c5ba3d2ca406818e57f4430669faa91820fd038d3d5ae6c94",
-    "tests/team_arena_smoke.gd": "47281d89104dd164c0bde09e4656bd305c9457c30d0047ce2d4a28f609c7bf17",
+    "scripts/arena.gd": "81e06d65f104775d0d9b3db4e3637c20db32812658a6c4c0e5a0a1651ad98211",
+    "tests/team_arena_smoke.gd": "f5b03373427d7e9abd2a933d1e9f101dbd68689969ed0ccf3c8041d6cefe1661",
     ".agent/evidence/cooperative-rootback-boss.md": "573184d7c13c02f4ff9bf09401ae5a75712b0f0ae16bcc53cf8e5f312c3ea2d5",
     "content/tournament_rules.json": "03db558c179896f884250b557f63127c48636ec07c7408c50d8693292a130af4",
     "scripts/tournament_bracket.gd": "e1834a2dad367e88611c90de4e7717ec0c2ec52e19eb9452067d1ad0155675a0",
@@ -2153,7 +2157,11 @@
     ".agent/checkpoints/network-live-arena-spectators-v1.md": "cec910d15c9d7f81216e3f658f31d815e9d972d623f3d63da311a2b711290764",
     ".agent/evidence/network-live-arena-spectators-v1.txt": "d47f27b4c1380a86e3bc99c1004080bb042e5bd44ee3ec1478506ef9a9c88aa7",
     ".agent/logs/network-spectator-smoke.log": "79a5b0e1c16704e89319b5877e942b09d4e20166.586a98da02fe89497cedd7e36",
-    ".agent/logs/network-spectator-protocol-smoke.log": "24eb544ce5e07c0f6a640d5591e5a1ea138beac4f9197e8676d4473bbe53002b"
+    ".agent/logs/network-spectator-protocol-smoke.log": "24eb544ce5e07c0f6a640d5591e5a1ea138beac4f9197e8676d4473bbe53002b",
+    ".agent/checkpoints/0153-local-p2-jump.md": "60e56e71cd497f3d8fea03fb4a91b637d67f180d71e6322b2071d4abc0785117",
+    ".agent/evidence/local-p2-jump-v1.md": "7f7586703146076402b4f35d3c47d9084b441edcfae8604a8a73f3c2db9c7367",
+    ".agent/checkpoints/0154-local-ai-jump.md": "baf47bf3c1a4fcfecfc1a103bd6b247ac116c4a038550725e9356cd8ed4cd08a",
+    ".agent/evidence/local-ai-jump-v1.md": "0476033a250e1c92f02fb5280438537465b7561bbd2180b5e6b2b9e179e48c7a"
   },
   "last_implementation_commit": "2872b1c",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2166,7 +2174,7 @@
     ".agent/evidence/competitive-loadout-source-analysis-v1.json": "b700d44d4f8cb8ef0f112d1f4cb45de64c101e5e72d59aa227cd57054eb4c312",
     "content/arena_matchmaking_rules.json": "1e7209ea9dd255cb1a64827e019ddee9b10e975e28d3798a2fb03fb8d6daac34",
     "content/progression_rules.json": "17254ffebd5dbfc0416e81249c4a383ca1cd48d1a3707f3bb303f5e542b63073",
-    "scripts/arena.gd": "467063f1c977927c5ba3d2ca406818e57f4430669faa91820fd038d3d5ae6c94",
+    "scripts/arena.gd": "81e06d65f104775d0d9b3db4e3637c20db32812658a6c4c0e5a0a1651ad98211",
     "tests/arena_ruleset_smoke.gd": "ecfc6baa9b9c8e6c6e8efaecc3eda35b7bb9ee6e26b159dca485f00d34ad8e07",
     "tools/validate_content.py": "72c2caa4a7a0590df661ecf33fdf23a7e0f41720ad624c4c8d4e22ad1200a1d3",
     "Makefile": "970f7816a552ee0e35e81d7dd13c8f9192239cb5a6d3eadc3ae12311b2a517bf",
@@ -2490,7 +2498,7 @@
     ".agent/evidence/primary-attack-timing-determinism-smoke-v1.txt": "337ae897e2d090bd057ea3cfe951f4d29371f81c317eb54cb2e74ac9782c3e31",
     ".agent/evidence/primary-attack-timing-ai-only-smoke-v1.txt": "75fa8718c6d4de29932bcade13f8c5cdddf53f84ca730ed6b7d48bc569f4a01c",
     ".agent/checkpoints/0110-primary-attack-timing-team-state.md": "5f4c7fd2078a6fe49f02c65b6ebaf5581abdb75e22c07ce0eed83414e9238f9b",
-    "tests/team_arena_smoke.gd": "47281d89104dd164c0bde09e4656bd305c9457c30d0047ce2d4a28f609c7bf17",
+    "tests/team_arena_smoke.gd": "f5b03373427d7e9abd2a933d1e9f101dbd68689969ed0ccf3c8041d6cefe1661",
     ".agent/evidence/primary-attack-flags-team-state-v1.md": "9a1d983a1f2249095cd71cda39ef52e3222400613e6200c0eb8a97041c2f6d0e",
     ".agent/evidence/primary-attack-flags-team-smoke-v1.txt": "a94cd6c7083c419d3e2ea20dcec4e79a8c9a3a34d93120827f00871d8d0ec47f",
     ".agent/evidence/primary-attack-flags-arena-smoke-v1.txt": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
@@ -2798,7 +2806,11 @@
     "build/anima-wilds-linux-debug.x86_64": "5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160",
     ".agent/logs/export-linux-debug.log": "ae8139c8bc6d0dbb76353ffd241f0f30ea7590c1611257d66eda752fd72605b4",
     ".agent/logs/local-linux-debug-headless-smoke.log": "f4c12d2bacb9c3dc42732906e2c8ca54d21c793344083599a8429b044159ebc4",
-    ".agent/logs/local-linux-debug-graphical-smoke.log": "85a7bb0f080980eb1bb3ca0147c0012a8803c10de13cad9e6642b378bf903ee0"
+    ".agent/logs/local-linux-debug-graphical-smoke.log": "85a7bb0f080980eb1bb3ca0147c0012a8803c10de13cad9e6642b378bf903ee0",
+    ".agent/checkpoints/0153-local-p2-jump.md": "60e56e71cd497f3d8fea03fb4a91b637d67f180d71e6322b2071d4abc0785117",
+    ".agent/evidence/local-p2-jump-v1.md": "7f7586703146076402b4f35d3c47d9084b441edcfae8604a8a73f3c2db9c7367",
+    ".agent/checkpoints/0154-local-ai-jump.md": "baf47bf3c1a4fcfecfc1a103bd6b247ac116c4a038550725e9356cd8ed4cd08a",
+    ".agent/evidence/local-ai-jump-v1.md": "0476033a250e1c92f02fb5280438537465b7561bbd2180b5e6b2b9e179e48c7a"
   },
   "active_execution": {
     "task_id": "distribution.local_linux_debug_build_v1",
@@ -2816,9 +2828,9 @@
   "operational_task": {
     "id": "distribution.github_actions_linux_debug_v1",
     "status": "in_progress",
-    "scope": "Codex Cloud setup recipe and GitHub Actions Linux debug build automation; game Goal remains paused",
-    "cloud_environment_status": "prepared_for_rfsolucoesfamiliares-tech_wild_pending_account_ui_publish",
-    "github_actions_status": "success_on_new_repository",
+    "scope": "Codex Cloud environment published and connected; GitHub Actions Linux debug workflow; owner authorized the next commit and build artifact",
+    "cloud_environment_status": "published_and_connected",
+    "github_actions_status": "previous_run_success; next authorized push pending",
     "evidence": [
       ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
       ".agent/evidence/cloud-github-actions-build-v1.txt"
@@ -2839,10 +2851,16 @@
     ".agent/evidence/cloud-github-actions-build-v1.txt": "97903e137352b0c420d8e2e049be41bc351a7d1ebd62e0c625bd5f3bbd8c0893",
     "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
     "README.md": "9cc2d35ee9c4eb50ad6795a5f2f11c854b240f8fc55130e25dcbc2939b576524",
-    "IMPLEMENTATION.md": "4742c10af0176dd598e1e97d6b35969f8783732d8244b7c4ed76b8538ef91ea8",
-    "PROGRESS.md": "659e7d20cac8942efb1ea02755168decf1d2cb2fd4e912ee61dbd0462b35bde5",
-    "RESUME.md": "0b6738a16e292db564ad267205157a924fe0a67c861b8d78b780251025084bf7",
-    ".agent/checkpoints/0152-github-repository-migration.md": "12f0f0a7bff3e21cc6195ce42077f7cdd026557e79832f5b55cfc2c434063ef7",
-    ".agent/evidence/github-repository-migration-v1.txt": "18395b286e95e4e236af12d52265b05aa31529279e6c5700d8a7a4641112f148"
+    "IMPLEMENTATION.md": "8cf70f8cb9acc0ba8e2ee3d916fbb034801d02c60668f25dd61edc313928a267",
+    "PROGRESS.md": "9b5337b92df8ffa8ad1ede6054ecaaf2ba9992c970b2937ee2f928f132564433",
+    "RESUME.md": "1e090bd45deb31dbd50e48b20e5c0e44006596a376fc55e5c8565ecd4387488e",
+    ".agent/checkpoints/0152-github-repository-migration.md": "6628adca76f96be21c6320508c6504b2c7d903b2d70ccf7d524bd084b6bbee35",
+    ".agent/evidence/github-repository-migration-v1.txt": "b8fdbf45bcc878ffb0f75956167fb215510729450cfc77daa4f67281d8e0d888",
+    ".agent/checkpoints/0153-local-p2-jump.md": "60e56e71cd497f3d8fea03fb4a91b637d67f180d71e6322b2071d4abc0785117",
+    ".agent/evidence/local-p2-jump-v1.md": "7f7586703146076402b4f35d3c47d9084b441edcfae8604a8a73f3c2db9c7367",
+    ".agent/checkpoints/0154-local-ai-jump.md": "baf47bf3c1a4fcfecfc1a103bd6b247ac116c4a038550725e9356cd8ed4cd08a",
+    ".agent/evidence/local-ai-jump-v1.md": "0476033a250e1c92f02fb5280438537465b7561bbd2180b5e6b2b9e179e48c7a",
+    "scripts/arena.gd": "81e06d65f104775d0d9b3db4e3637c20db32812658a6c4c0e5a0a1651ad98211",
+    "tests/team_arena_smoke.gd": "f5b03373427d7e9abd2a933d1e9f101dbd68689969ed0ccf3c8041d6cefe1661"
   }
 }

@@ -502,6 +502,21 @@ func _run() -> void:
 	for _tick in range(60):
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.LEFT})
 	assert(arena.rival.position.x < local_duel_start.x and arena.rival_input_direction == Vector2.LEFT, "P2 movement should update and move only the red primary combatant")
+	var p2_jump := InputEventKey.new()
+	p2_jump.keycode = KEY_O
+	p2_jump.physical_keycode = KEY_O
+	p2_jump.pressed = true
+	arena._unhandled_input(p2_jump)
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	assert(float(arena.rival_team[0].air_height) > 0.0 and float(arena.rival_team[0].jump_velocity) > 0.0, "P2 jump should begin a deterministic red-primary jump arc")
+	assert(_has_recorded_rival_command(arena.command_log, "jump"), "P2 jump input should be recorded in the local replay log")
+	for _tick in range(42):
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	assert(float(arena.rival_team[0].air_height) > 0.0 and float(arena.rival_team[0].jump_velocity) < 0.0, "P2 jump should transition from ascent to descent")
+	for _tick in range(6):
+		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.ZERO})
+	assert(is_zero_approx(float(arena.rival_team[0].air_height)) and float(arena.rival_team[0].landing_timer) > 0.0, "P2 jump should land and expose the landing recovery window")
 	arena.player.position = Vector2(280.0, 270.0)
 	arena.rival.position = Vector2(350.0, 270.0)
 	arena.rival_facing = -1.0
@@ -601,7 +616,32 @@ func _run() -> void:
 	assert(arena.player.position.x > p1_before_4v4.x and arena.rival.position.x < p2_before_4v4.x, "P1 and P2 should retain independent primary control in 4v4")
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
 	assert(not arena.local_duel_mode and arena.arena_team_size == 1 and not arena.ui.get_node("ArenaRulesetOption").disabled, "local mode exit should restore standard arena controls after 4v4")
-	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and mixed 2v2–4v4)")
+	assert(arena._start_arena_ruleset("casual"), "the local AI jump check should start from an actual Casual profile")
+	arena.player.position = Vector2(330.0, 250.0)
+	arena.rival.position = Vector2(400.0, 250.0)
+	arena.player_attack_windup = 0.24
+	arena.player_attack_elapsed = 0.16
+	arena.player_attack_pending = true
+	arena.player_attack_resolved = false
+	var ai_jump_start_hash: String = arena._simulation_state_hash()
+	arena._update_rival(arena.COMBAT_TICK_DELTA)
+	assert(float(arena.rival_team[0].jump_velocity) > 0.0 and is_equal_approx(float(arena.rival_team[0].ai_jump_cooldown), 2.0), "local AI should deterministically jump in response to nearby attack startup")
+	assert(arena._simulation_state_hash() != ai_jump_start_hash, "AI jump trajectory and recovery cooldown should participate in the deterministic state hash")
+	arena.player_attack_pending = false
+	arena.player_attack_flash = 0.0
+	var ai_peak_height := 0.0
+	var ai_landed := false
+	for _tick in 80:
+		arena._tick_rival_jump(arena.COMBAT_TICK_DELTA)
+		ai_peak_height = maxf(ai_peak_height, float(arena.rival_team[0].air_height))
+		if arena.rival_team[0].air_height == 0.0 and arena.rival_team[0].landing_timer > 0.0:
+			ai_landed = true
+			break
+	assert(ai_peak_height > 32.0 and ai_landed, "local AI should complete its species-profile jump and enter the landing window")
+	arena.ai_only_mode = true
+	assert(not arena._rival_ai_jump_enabled(), "AI-only benchmark mode must retain its established decision policy")
+	arena.ai_only_mode = false
+	print("team_arena_smoke: PASS (1v1–4v4, FFA, survival, boss/co-op, AI-only, local P1/P2 duel and mixed 2v2–4v4, local AI jump)")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

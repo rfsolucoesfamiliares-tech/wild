@@ -493,6 +493,18 @@
       "depends_on": [
         "foundation.godot_bootstrap"
       ]
+    },
+    {
+      "id": "arena.local_p2_jump_v1",
+      "depends_on": [
+        "foundation.godot_bootstrap"
+      ]
+    },
+    {
+      "id": "arena.local_ai_jump_v1",
+      "depends_on": [
+        "arena.local_p2_jump_v1"
+      ]
     }
   ],
   "operational_focus": {
@@ -513,6 +525,6 @@
       "section36_matchmaking_bots_spectators_replays",
       "GATE-09"
     ],
-    "note": "Owner requested pausing the active Goal once a buildable/testable version exists. Milestone achieved: local Linux/X11 x86_64 debug export passed headless and graphical runtime smokes. Goal remains full Anima Wilds 1.0 and is paused, not complete. Resume from arena.vertical_slice/full 1.0 roadmap; local debug binary is not a release."
+    "note": "Owner resumed the active full Anima Wilds 1.0 Goal. The next compile-ready repository commit is authorized for GitHub Actions artifact build; local debug artifacts are not a release."
   }
 }

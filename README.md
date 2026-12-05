@@ -4,7 +4,7 @@ RPG original de criaturas animais, exclusivamente 2D. O escopo obrigatório est�
 
 ## Estado atual
 
-A cena inicial agora é um menu 2D em pixel art, com acesso funcional à exploração de Mosslight, arena rápida, corrida terrestre, hub com os doze minigames, coleção das quatro espécies do elenco e configurações de áudio. A coleção mostra progresso local por criatura e permite escolher a ativa. O jogo ainda é uma fatia inicial, não a versão 1.0; o Goal único está pausado pelo proprietário após o marco da primeira build testável.
+A cena inicial agora é um menu 2D em pixel art, com acesso funcional à exploração de Mosslight, arena rápida, corrida terrestre, hub com os doze minigames, coleção das quatro espécies do elenco e configurações de áudio. A coleção mostra progresso local por criatura e permite escolher a ativa. O jogo ainda é uma fatia inicial, não a versão 1.0; o Goal único Anima Wilds 1.0 está ativo e segue em desenvolvimento.
 
 ## Executar
 

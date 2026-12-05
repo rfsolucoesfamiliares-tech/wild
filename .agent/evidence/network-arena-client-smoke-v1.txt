@@ -1,3 +1,3 @@
 Godot Engine v4.6.1.stable.official.14d19694e - https://godotengine.org
 
-network_arena_client_smoke: PASS (two Godot clients, shared AW v3 state, paused disconnect, slot-preserving reconnect and token rotation; 6f159be2fc35d7b37a13aae835fe520882fd61b1e7577921d4fd4fa6bc2164b4)
+network_arena_client_smoke: PASS (two Godot clients, shared AW v3 state, paused disconnect, slot-preserving reconnect and token rotation; 78d371f7cdcdbe54ebb46f2710059dfe91ffe1be8c6cc99339979e4da0158c6f)

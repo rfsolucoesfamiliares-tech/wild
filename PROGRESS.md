@@ -573,5 +573,7 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 ## 2026-12-05 — Migração do GitHub para a nova conta
 
-- SSH autenticou como `rfsolucoesfamiliares-tech`; histórico completo de `main` enviado a `rfsolucoesfamiliares-tech/wild` e upstream configurado.
-- `.codex/CLOUD_ENVIRONMENT.md` e README agora selecionam o novo repositório. Actions run `47561856506` passou e anexou o build artifact. O ambiente Cloud deverá ser publicado na interface conectada à conta nova; Goal de gameplay mantido pausado. Evidência `.agent/evidence/github-repository-migration-v1.txt`.
+- SSH autenticou como `rfsolucoesfamiliares-tech`; o histórico completo de `main` está em `rfsolucoesfamiliares-tech/wild`.
+- Actions run `47561856506` passou e anexou o build artifact; o ambiente Cloud está publicado e conectado.
+
+- Subunidade local concluída: IA adversária esquiva de ataques próximos em startup com salto determinístico, perfil por espécie e recuperação com cooldown. O hash cobre a trajetória e o cooldown; a hitbox do P1 considera a altura. AI-only e Competitive Trial não mudam. `team_arena_smoke` e `make test` passaram. A tarefa `arena.multifighter_modes` e GATE-08 permanecem em progresso; evidência `.agent/evidence/local-ai-jump-v1.md`, checkpoint 0154.

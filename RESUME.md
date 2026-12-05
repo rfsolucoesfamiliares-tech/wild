@@ -2,11 +2,11 @@
 
 ## Estado
 
-- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` está pausado pelo proprietário após a primeira build local testável; o objetivo completo Anima Wilds 1.0 permanece inalterado e incompleto. Checkpoint de pausa: `.agent/checkpoints/0150-local-linux-debug-build.md`.
-- A solicitação posterior preparou a configuração do Codex Cloud e o workflow GitHub Actions em `.agent/checkpoints/0151-cloud-and-github-actions-build.md`; isso não reativa a sequência de gameplay. A execução Actions `47558923128` passou e produziu o artefato por 30 dias. O Cloud requer publicação da configuração pela UI da conta.
-- O repositório foi migrado à conta `rfsolucoesfamiliares-tech` em `.agent/checkpoints/0152-github-repository-migration.md`; o Goal permanece pausado. Actions run `47561856506` passou no destino novo e publicou o artefato. O ambiente Cloud segue pendente de publicação pela UI da conta.
+- Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` está ativo por solicitação do proprietário; Anima Wilds 1.0 permanece o objetivo completo e incompleto. A build de depuração anterior é apenas um marco testável, não a conclusão do Goal.
+- A configuração do Codex Cloud e o workflow GitHub Actions estão publicados; a execução Actions `47558923128` passou e produziu um artefato por 30 dias. O runtime está conectado.
+- O repositório `rfsolucoesfamiliares-tech/wild` está configurado em `.agent/checkpoints/0152-github-repository-migration.md`. O proprietário autorizou enviar o próximo commit compilável ao `main` e publicar o build pela Actions; o primeiro run no repositório migrado já passou.
 - Escopo integral e requisitos: `PROJECT_SPEC.md` (SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`). Não declarar gates globais sem evidência.
-- Retomada planejada: `arena.vertical_slice`; checkpoint de pausa mais recente: `0150-local-linux-debug-build.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
+- Tarefa ativa: `arena.multifighter_modes`; checkpoint recente: `.agent/checkpoints/0153-local-p2-jump.md`. O benchmark AI-only v4 completou 100.224 partidas em 232 seeds, zero timeouts; análise e reprodução do seed final são registradas em `.agent/reports/ai-combat-benchmark-100k-v4.md`. Segue necessária investigação causal de classe/elemento/estilo e assimetria de equipes; GATE-07 e GATE-08 permanecem abertos. A especificação integral não foi reduzida.
 - GATE-14: `VERIFIED` (12/12), relatório `.agent/reports/gate-14-minigames-acceptance-v1.md`; snapshot `.agent/evidence/gate-progress-audit-v14.md`. Esse estado aprova somente o catálogo funcional dos minigames. Outros 15 gates seguem em progresso e 5 não iniciados; Goal ativo.
 
 ## Unidade 0110 — temporização de ataque nos registros de equipe
@@ -505,3 +505,15 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Adicionado preset Linux/X11 x86_64 e os alvos `make export-linux-debug` / `make smoke-linux-debug`. Build local `build/anima-wilds-linux-debug.x86_64` (101.575.856 bytes; SHA-256 `5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160`) abre o menu e roda 120 frames em runtime headless e OpenGL/Xvfb; ambos exit 0.
 - Esta é uma versão compilável/testável para o marco solicitado pelo proprietário, não um release nem a versão 1.0. Sem distribuição externa. A especificação integral permanece; o Goal foi pausado após registrar esta evidência. Ver `.agent/checkpoints/0150-local-linux-debug-build.md`.
+
+## Retomada — unidade 0153
+
+- `arena.local_p2_jump_v1` concluída. P2 salta com `O` nos modos locais usando a física do perfil por espécie; altura/velocidade/gravidade/aterrissagem entram no registro primário e no hash determinístico. A animação distingue subida, queda e aterrissagem, a sombra encolhe e o P1 considera a altura do alvo.
+- `team_arena_smoke` e `make test` passaram. O smoke do lobby teve uma corrida no harness, corrigida para aguardar a contagem autoritativa de ações executadas, e passou três vezes seguidas.
+- A próxima tarefa permanece `arena.multifighter_modes`, avançando a matriz da seção 14. Capturas específicas de P2, validação audiovisual integral e GATE-08 seguem pendentes. Ver `.agent/evidence/local-p2-jump-v1.md`.
+
+
+## 2026-12-05 — Salto defensivo da IA local
+
+- A IA adversária salta ao detectar um ataque próximo prestes a impactar nos modos locais de arena Casual/Free e exibição. A decisão usa estado determinístico por combatente, perfil de salto por espécie e cooldown; hitbox aérea, sombra, animação e hash acompanham a altura.
+- A política permanece desativada para AI-only e Competitive Trial, preservando os benchmarks anteriores. `team_arena_smoke` cobriu a decisão, trajetória, aterrissagem e hash. A unidade e o Goal continuam ativos; a matriz de modos e GATE-08 permanecem abertos.

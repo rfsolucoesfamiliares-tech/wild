@@ -1623,6 +1623,7 @@ func _simulate_tick(delta: float, input_snapshot: Dictionary) -> void:
 	if guard_just_pressed and not ended and player_hp > 0.0 and player_hitstun_timer <= 0.0:
 		counter_window_timer = 0.14
 	_tick_player_jump(delta)
+	_tick_rival_jump(delta)
 	_tick_player_dash_animation(delta)
 	special_cd = maxf(0.0, special_cd - delta)
 	rival_special_cd = maxf(0.0, rival_special_cd - delta)
@@ -1775,6 +1776,8 @@ func _consume_rival_combat_commands() -> Array[Dictionary]:
 				_start_local_rival_special()
 			"dash":
 				_local_rival_dash()
+			"jump":
+				_rival_jump()
 	return consumed
 
 
@@ -1886,7 +1889,7 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 		var position := _combatant_position(combatant)
 		var dash_direction: Vector2 = combatant.get("dash_direction", Vector2.ZERO)
 		var input_direction: Vector2 = combatant.get("input_direction", Vector2.ZERO)
-		signature.append([
+		var combatant_signature: Array = [
 			str(combatant.id), str(combatant.team), int(combatant.fighter_index), _quantize_sim_value(position.x), _quantize_sim_value(position.y),
 			bool(combatant.get("engaged", false)),
 			bool(combatant.get("guard_input_held", false)),
@@ -1947,7 +1950,10 @@ func _team_state_signature(team: Array[Dictionary]) -> Array:
 			_quantize_sim_value(float(combatant.get("burn_tick", 0.0))),
 			_quantize_sim_value(float(combatant.get("support_cooldown", 0.0))),
 			int(combatant.support_agent.rng.state) if combatant.get("support_agent") != null else 0
-		])
+		]
+		if _rival_ai_jump_enabled() and combatant.node == rival:
+			combatant_signature.append(_quantize_sim_value(float(combatant.get("ai_jump_cooldown", 0.0))))
+		signature.append(combatant_signature)
 	return signature
 
 
@@ -2060,9 +2066,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				_queue_rival_combat_command({"action":"special"})
 			KEY_U:
 				_queue_rival_combat_command({"action":"dash"})
+			KEY_O:
+				_queue_rival_combat_command({"action":"jump"})
 			_:
 				pass
-		if event.keycode in [KEY_J, KEY_K, KEY_L, KEY_U]:
+		if event.keycode in [KEY_J, KEY_K, KEY_L, KEY_U, KEY_O]:
 			get_viewport().set_input_as_handled()
 			return
 	if event.is_action_pressed("light", false, false):
@@ -2745,7 +2753,7 @@ func _toggle_local_duel_mode() -> void:
 	if is_instance_valid(competitive_trial_button):
 		competitive_trial_button.disabled = local_duel_mode
 	if is_instance_valid(controls_hint_label):
-		controls_hint_label.text = "P1 WASD move · SPACE light · ALT heavy · E special · SHIFT dash · C jump · CTRL guard\nP2 ARROWS move · J light · K heavy · L special · I guard · U dash" if local_duel_mode else "WASD / ARROWS OR GAMEPAD   ·   OPEN CONTROLS TO REMAP KEYBOARD / GAMEPAD"
+		controls_hint_label.text = "P1 WASD move · SPACE light · ALT heavy · E special · SHIFT dash · C jump · CTRL guard\nP2 ARROWS move · J light · K heavy · L special · I guard · U dash · O jump" if local_duel_mode else "WASD / ARROWS OR GAMEPAD   ·   OPEN CONTROLS TO REMAP KEYBOARD / GAMEPAD"
 		controls_hint_label.visible = local_duel_mode or arena_team_size <= 2 and not free_for_all_mode
 		controls_hint_label.add_theme_font_size_override("font_size", 8 if local_duel_mode else 9)
 	if local_duel_mode:
@@ -3492,7 +3500,7 @@ func _make_primary_combatant(node: Node2D, sprite: Sprite2D, team_id: String, fi
 	var fighter: Dictionary = arena_roster[fighter_index]
 	var maximum_hp := float(fighter.get("max_hp", 100.0))
 	var maximum_energy := float(fighter.get("max_energy", _energy_rules().get("maximum_energy", 100.0)))
-	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "engaged":false, "guard_input_held":false, "input_direction":Vector2.ZERO, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "burn_tick":0.0, "class_stacks":0, "evolved":false, "class_fused":false, "element_fused":false, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
+	return {"id":str(fighter.id), "team":team_id, "fighter_index":fighter_index, "engaged":false, "guard_input_held":false, "input_direction":Vector2.ZERO, "node":node, "sprite":sprite, "primary":true, "hp":maximum_hp, "max_hp":maximum_hp, "energy":maximum_energy, "spawn_position":node.position, "initial_facing":facing, "attack_cooldown":0.0, "attack_windup":0.0, "attack_elapsed":0.0, "attack_duration":0.0, "attack_startup":0.0, "attack_active":0.0, "attack_pending":false, "attack_resolved":false, "attack_connected":false, "attack_heavy":false, "attack_vertical_direction":0, "attack_damage_scale":1.0, "attack_combo_step":0, "attack_flash":0.0, "special_cooldown":0.0, "special_elapsed":0.0, "special_duration":0.0, "special_startup":0.0, "special_active":0.0, "special_pending":false, "special_flash":0.0, "dash_cooldown":0.0, "dash_invulnerability":0.0, "dash_animation_remaining":0.0, "dash_elapsed":0.0, "dash_direction":Vector2.ZERO, "dash_move_pending":false, "projectile_cooldown":0.0, "is_running":false, "air_height":0.0, "jump_velocity":0.0, "jump_gravity":920.0, "landing_timer":0.0, "ai_jump_cooldown":0.0, "counter_window":0.0, "counter_flash":0.0, "hit_flash":0.0, "hit_elapsed":0.0, "animation_state":FighterAnim.IDLE, "animation_time":0.0, "burn_tick":0.0, "class_stacks":0, "evolved":false, "class_fused":false, "element_fused":false, "hitstun":0.0, "knockdown":0.0, "recovery_invulnerability":0.0, "stagger_meter":0.0, "guarding":false, "status_timers":{}, "facing":facing}
 
 
 func _create_support_combatant(fighter_index: int, team_id: String, spawn: Vector2, faces_left: bool) -> Dictionary:
@@ -4195,6 +4203,66 @@ func _tick_player_jump(delta: float) -> void:
 		player_landing_timer = 0.12
 
 
+func _rival_jump() -> void:
+	if not local_duel_mode or ended or rival_hp <= 0.0 or float(_primary_combatant_field(rival_team, "air_height", 0.0)) > 0.0 or float(_primary_combatant_field(rival_team, "landing_timer", 0.0)) > 0.0 or rival_hitstun_timer > 0.0 or rival_attack_flash > 0.0 or rival_dash_invulnerability_timer > 0.0 or rival_special_pending or rival_guarding or rival_knockdown_timer > 0.0:
+		return
+	var jump_profile: Dictionary = arena_roster[int(rival_team[0].fighter_index)].jump_profile
+	_set_primary_combatant_field(rival_team, "jump_velocity", float(jump_profile.velocity))
+	_set_primary_combatant_field(rival_team, "jump_gravity", float(jump_profile.gravity))
+	_set_primary_combatant_field(rival_team, "landing_timer", 0.0)
+	rival_team[0].engaged = true
+
+
+func _tick_rival_jump(delta: float) -> void:
+	if (not local_duel_mode and not _rival_ai_jump_enabled()) or rival_team.is_empty():
+		return
+	var combatant: Dictionary = rival_team[0]
+	var air_height := float(combatant.get("air_height", 0.0))
+	var jump_velocity := float(combatant.get("jump_velocity", 0.0))
+	var landing_timer := float(combatant.get("landing_timer", 0.0))
+	combatant.ai_jump_cooldown = maxf(0.0, float(combatant.get("ai_jump_cooldown", 0.0)) - delta)
+	combatant.landing_timer = maxf(0.0, landing_timer - delta)
+	if air_height <= 0.0 and jump_velocity <= 0.0:
+		combatant.air_height = 0.0
+		combatant.jump_velocity = 0.0
+	else:
+		combatant.air_height = maxf(0.0, air_height + jump_velocity * delta)
+		combatant.jump_velocity = jump_velocity - float(combatant.get("jump_gravity", 920.0)) * delta
+		if float(combatant.air_height) <= 0.0:
+			combatant.jump_velocity = 0.0
+			combatant.landing_timer = 0.12
+	rival_team[0] = combatant
+
+
+func _rival_ai_jump_enabled() -> bool:
+	return not local_duel_mode and not ai_only_mode and not competitive_trial_active and not free_training_mode and not boss_challenge_mode and rival_team.size() == 1
+
+
+func _maybe_rival_ai_jump(distance: float) -> bool:
+	if ended or not _rival_ai_jump_enabled() or rival_team.is_empty() or not player_attack_pending or player_attack_resolved:
+		return false
+	var combatant: Dictionary = rival_team[0]
+	if float(combatant.get("ai_jump_cooldown", 0.0)) > 0.0 or float(combatant.get("air_height", 0.0)) > 0.0 or float(combatant.get("landing_timer", 0.0)) > 0.0:
+		return false
+	if rival_hitstun_timer > 0.0 or rival_attack_flash > 0.0 or rival_special_pending or rival_guarding or rival_knockdown_timer > 0.0:
+		return false
+	var fighter: Dictionary = arena_roster[int(combatant.fighter_index)]
+	var threat_range := float(fighter.reach) + 76.0
+	if distance > threat_range:
+		return false
+	var time_to_impact := maxf(0.0, player_attack_windup - player_attack_elapsed)
+	if time_to_impact > 0.14:
+		return false
+	var jump_profile: Dictionary = fighter.jump_profile
+	combatant.jump_velocity = float(jump_profile.velocity)
+	combatant.jump_gravity = float(jump_profile.gravity)
+	combatant.landing_timer = 0.0
+	combatant.ai_jump_cooldown = 2.0
+	combatant.engaged = true
+	rival_team[0] = combatant
+	return true
+
+
 func _update_rival(delta: float) -> void:
 	if local_duel_mode:
 		_update_local_rival(delta)
@@ -4218,6 +4286,10 @@ func _update_rival(delta: float) -> void:
 	var attack_box := _make_melee_hitbox(rival.position, rival_facing, rival_reach, 58.0)
 	var target_box := _make_hurtbox(target_position)
 	var can_strike := attack_box.intersects(target_box)
+	if _maybe_rival_ai_jump(distance):
+		rival_facing = -1.0 if offset.x < 0.0 else 1.0
+		rival_sprite.flip_h = rival_facing < 0.0
+		return
 	if rival_knockdown_timer > 0.0 or rival_hitstun_timer > 0.0 or rival_special_pending or (rival_attack_flash > 0.0 and (ai_only_mode or competitive_trial_active)):
 		pass
 	elif (rival_status_timers.has("stagger") or rival_status_timers.has("interrupt") or rival_status_timers.has("root") or rival_status_timers.has("blind")):
@@ -4364,11 +4436,15 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 		next_state = FighterAnim.DASH
 	elif is_player and player_air_height > 0.0:
 		next_state = FighterAnim.JUMP if player_jump_velocity > 0.0 else FighterAnim.FALL
+	elif not is_player and (local_duel_mode or _rival_ai_jump_enabled()) and float(_primary_combatant_field(rival_team, "air_height", 0.0)) > 0.0:
+		next_state = FighterAnim.JUMP if float(_primary_combatant_field(rival_team, "jump_velocity", 0.0)) > 0.0 else FighterAnim.FALL
 	elif (is_player and player_knockdown_timer > 0.0) or (not is_player and rival_knockdown_timer > 0.0):
 		next_state = FighterAnim.KNOCKED_DOWN
 	elif (is_player and player_recovery_invulnerability_timer > 0.0) or (not is_player and rival_recovery_invulnerability_timer > 0.0):
 		next_state = FighterAnim.RECOVER
 	elif is_player and player_landing_timer > 0.0:
+		next_state = FighterAnim.LAND
+	elif not is_player and (local_duel_mode or _rival_ai_jump_enabled()) and float(_primary_combatant_field(rival_team, "landing_timer", 0.0)) > 0.0:
 		next_state = FighterAnim.LAND
 	elif moving:
 		next_state = FighterAnim.RUN if is_player and player_is_running else FighterAnim.MOVE
@@ -4385,11 +4461,12 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 	else:
 		rival_animation_state = state
 		rival_animation_time = state_time
-	var base_y := (-63.0 - player_air_height) if is_player else -52.0
+	var rival_air_height := float(_primary_combatant_field(rival_team, "air_height", 0.0)) if (local_duel_mode or _rival_ai_jump_enabled()) and not is_player else 0.0
+	var base_y := (-63.0 - player_air_height) if is_player else (-52.0 - rival_air_height)
 	var facing := player_facing if is_player else rival_facing
 	sprite.position = Vector2.ZERO
 	sprite.rotation = 0.0
-	var fighter_content: Dictionary = _current_fighter() if is_player else arena_roster[1]
+	var fighter_content: Dictionary = _current_fighter() if is_player else arena_roster[int(rival_team[0].fighter_index)]
 	var movement_profile: Dictionary = fighter_content.movement_profile
 	var attack_profile: Dictionary = fighter_content.attack_profile
 	var base_scale := float(fighter_content.get("idle_scale", 0.24)) if sprite.hframes == 4 else 0.24
@@ -4471,7 +4548,8 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.scale += Vector2(0.025, -0.025)
 			sprite.rotation = facing * 0.065
 		FighterAnim.LAND:
-			var land_strength := clampf(player_landing_timer / 0.12, 0.0, 1.0)
+			var landing_timer := player_landing_timer if is_player else float(_primary_combatant_field(rival_team, "landing_timer", 0.0))
+			var land_strength := clampf(landing_timer / 0.12, 0.0, 1.0)
 			sprite.position = Vector2(0.0, base_y + 5.0 * land_strength)
 			sprite.scale += Vector2(0.035, -0.045) * land_strength
 		FighterAnim.COUNTER:
@@ -4576,6 +4654,8 @@ func _resolve_player_melee_impact() -> void:
 	var best_distance := INF
 	for combatant in _active_enemy_combatants(_combatant_for_node(player)):
 		var target_position := _combatant_position(combatant)
+		if (local_duel_mode or _rival_ai_jump_enabled()) and combatant.node == rival:
+			target_position.y -= float(combatant.get("air_height", 0.0))
 		if not attack_box.intersects(_make_hurtbox(target_position)):
 			continue
 		var distance := player.position.distance_squared_to(target_position)
@@ -5423,6 +5503,11 @@ func _reset_match() -> void:
 	player_jump_velocity = 0.0
 	player_jump_gravity = 920.0
 	player_landing_timer = 0.0
+	_set_primary_combatant_field(rival_team, "air_height", 0.0)
+	_set_primary_combatant_field(rival_team, "jump_velocity", 0.0)
+	_set_primary_combatant_field(rival_team, "jump_gravity", 920.0)
+	_set_primary_combatant_field(rival_team, "landing_timer", 0.0)
+	_set_primary_combatant_field(rival_team, "ai_jump_cooldown", 0.0)
 	counter_window_timer = 0.0
 	counter_attack_flash = 0.0
 	guard_input_held = false
@@ -5582,10 +5667,12 @@ func _draw() -> void:
 		draw_arc(projectile_position, float(projectile.radius) + 5.0, 0.0, TAU, 24, projectile_color.lightened(0.4), 2.0, true)
 	if player != null and rival != null:
 		var shadow_scale := clampf(1.0 - player_air_height / 190.0, 0.42, 1.0)
+		var rival_air_height := float(_primary_combatant_field(rival_team, "air_height", 0.0)) if local_duel_mode or _rival_ai_jump_enabled() else 0.0
+		var rival_shadow_scale := clampf(1.0 - rival_air_height / 190.0, 0.42, 1.0)
 		draw_set_transform(player.position + Vector2(0.0, -1.0), 0.0, Vector2(1.45 * shadow_scale, 0.34 * shadow_scale))
 		draw_circle(Vector2.ZERO, 26.0, Color(0.0, 0.02, 0.04, 0.33 * shadow_scale))
-		draw_set_transform(rival.position + Vector2(0.0, -1.0), 0.0, Vector2(1.5, 0.33))
-		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35))
+		draw_set_transform(rival.position + Vector2(0.0, -1.0), 0.0, Vector2(1.5 * rival_shadow_scale, 0.33 * rival_shadow_scale))
+		draw_circle(Vector2.ZERO, 27.0, Color(0.0, 0.02, 0.04, 0.35 * rival_shadow_scale))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if boss_challenge_mode and boss_telegraph_remaining > 0.0:
 			var telegraph_progress := 1.0 - boss_telegraph_remaining / (0.7 if boss_phase >= 3 else 0.92)

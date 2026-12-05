@@ -879,5 +879,16 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 ## Migração do repositório GitHub
 
-- Conta autenticada via SSH como `rfsolucoesfamiliares-tech`; `origin` agora usa `git@github.com:rfsolucoesfamiliares-tech/wild.git`, com o histórico completo de `main` enviado e upstream configurado.
-- O guia do Codex Cloud foi atualizado para o repositório novo. O primeiro Actions run passou e publicou o artefato. A publicação do ambiente na conta ainda depende da UI. O Goal continua pausado. Checkpoint `.agent/checkpoints/0152-github-repository-migration.md`.
+- Conta `rfsolucoesfamiliares-tech`; `main` migrada para `rfsolucoesfamiliares-tech/wild`, com histórico completo.
+- GitHub Actions run `47561856506` passou e publicou o artefato de build Linux. O ambiente Codex Cloud está publicado e conectado. O proprietário autorizou enviar o próximo commit compilável e produzir o artefato Actions.
+
+## 2026-12-05 — Salto local do jogador 2
+
+- P2 salta com `O` nos duelos e equipes locais. A trajetória fixa lê o perfil da espécie, registra o estado no combatente vermelho primário, participa do hash do replay e inclui subida, queda, aterrissagem, hitstop, altura de hurtbox e reset.
+- `team_arena_smoke` e a suíte completa `make test` passaram. O teste local de lobby foi estabilizado para esperar o `input_count` autoritativo antes de enviar outra ação e passou em três execuções consecutivas.
+- A IA continua sem ação de salto. Capturas gráficas específicas de P2 e a validação audiovisual completa seguem pendentes. Evidência `.agent/evidence/local-p2-jump-v1.md`; checkpoint `.agent/checkpoints/0153-local-p2-jump.md`. `arena.multifighter_modes`, a arena vertical slice e GATE-08 continuam em progresso.
+
+## 2026-12-05 — Salto defensivo da IA local
+
+- A IA adversária salta ao detectar um ataque próximo prestes a impactar nos duelos locais de exibição/Casual/Free. A trajetória fixa usa o perfil aéreo da espécie; cooldown, altura, velocidade e aterrissagem entram no estado/hashes. Hurtbox, animação e sombra acompanham o voo.
+- AI-only e Competitive Trial preservam a política atual. `team_arena_smoke` e a suíte `make test` passaram. A unidade não fecha `arena.multifighter_modes` nem GATE-08. Checkpoint `0154-local-ai-jump.md`; evidência `.agent/evidence/local-ai-jump-v1.md`.

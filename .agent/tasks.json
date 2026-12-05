@@ -510,7 +510,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open); server-side arena-authority rule core now exists, but remains disconnected from local mode matrix and online transport"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open); server-side arena-authority rule core now exists, but remains disconnected from local mode matrix and online transport; .agent/evidence/local-p2-jump-v1.md (P2 local jump subunit complete; full mode matrix remains open); .agent/evidence/local-ai-jump-v1.md (local AI species-profile jump; AI-only and Competitive Trial unchanged)"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -4036,7 +4036,33 @@
         ".agent/checkpoints/0151-cloud-and-github-actions-build.md",
         ".agent/evidence/cloud-github-actions-build-v1.txt"
       ],
-      "verification": "PASS: origin migrated to git@github.com:rfsolucoesfamiliares-tech/wild.git; SSH authenticates as rfsolucoesfamiliares-tech; full main history pushed and upstream set. GitHub Actions run 47561856506 passed all steps and uploaded the Linux debug artifact. Codex Cloud recipe points to the new repo; account environment still awaits publication in the Codex UI. Native game Goal remains paused."
+      "verification": "PASS: origin migrated to GitHub; full main history sent and Actions run 47561856506 passed with uploaded Linux debug artifact. Codex Cloud setup now targets the new repository; native Anima Wilds 1.0 Goal resumed and remains active."
+    },
+    {
+      "id": "arena.local_p2_jump_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.run_jump_counter"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Allow the local P2 primary to jump with species-specific fixed-tick physics, deterministic replay state, landing recovery, aerial target height, and reset coverage without changing AI benchmark behavior.",
+      "evidence": ".agent/evidence/local-p2-jump-v1.md"
+    },
+    {
+      "id": "arena.local_ai_jump_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_p2_jump_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/team_arena_smoke.gd"
+      ],
+      "acceptance": "Add deterministic species-profile defensive jumps for the local arena AI rival, including aerial hitbox presentation, hashed cooldown/recovery, reset coverage and AI-only/Competitive Trial policy isolation.",
+      "evidence": ".agent/evidence/local-ai-jump-v1.md"
     }
   ]
 }

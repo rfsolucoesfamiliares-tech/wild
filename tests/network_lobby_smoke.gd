@@ -140,12 +140,12 @@ func _run() -> void:
 		if pause_notice_seen and not reconnect_started:
 			assert(guest.connect_to_loopback(url, "smoke-guest-returned", "guest-returned-nonce-012345") == OK, "returning co-op client should connect")
 			reconnect_started = true
-		if host_started and not pause_notice_seen and not host_snapshot.is_empty() and host_input_id == int(host_snapshot.input_ids[host.game_slot]):
+		if host_started and not pause_notice_seen and not host_snapshot.is_empty() and host_input_id == int(host_snapshot.players[host.game_slot].input_count):
 			var host_action := _next_action(host_snapshot, host.game_slot)
 			if not host_action.is_empty():
 				assert(host.send_game_input(host_action) == OK, "host input should be sent")
 				host_input_id += 1
-		if guest_started and (not disconnect_triggered or resume_verified) and not guest_snapshot.is_empty() and guest_input_id == int(guest_snapshot.input_ids[guest.game_slot]):
+		if guest_started and (not disconnect_triggered or resume_verified) and not guest_snapshot.is_empty() and guest_input_id == int(guest_snapshot.players[guest.game_slot].input_count):
 			var guest_action := _next_action(guest_snapshot, guest.game_slot)
 			if not guest_action.is_empty():
 				assert(guest.send_game_input(guest_action) == OK, "guest input should be sent")
