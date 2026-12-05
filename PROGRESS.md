@@ -598,3 +598,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Corrigido o reset do salto defensivo de aliados locais: rematch limpa arco, altura, aterrissagem e cooldown dos apoios azuis e vermelhos e restaura spawn/pose.
 - Saltos bilaterais e rematch passaram em `team_arena_smoke`; suíte `make test` e `git diff --check` também passaram. Evidência `.agent/evidence/local-support-ai-jump-reset-v1.md`.
 - Próxima etapa é o build do commit via GitHub Actions; `arena.multifighter_modes`, GATE-08 e Goal permanecem em progresso. Checkpoint `.agent/checkpoints/0158-local-support-jump-reset.md`.
+
+
+## 2026-12-05 — Build Actions da unidade 0158
+
+- A correção do reset de salto dos apoios foi compilada no commit `48321be0fec55bd6f6e461d84cdc214de2e23ca5`. Actions run `47570439975` passou em export Linux/X11, smokes headless/OpenGL, manifesto, checksum e upload. Artefato verificado: 101585168 bytes, SHA-256 `edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d`.
+- GATE-08 e o Goal continuam abertos. Checkpoint `.agent/checkpoints/0159-actions-support-reset-build.md`.

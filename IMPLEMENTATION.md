@@ -915,3 +915,9 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Rematch agora limpa altura, velocidade, recuperação e cooldown de salto dos apoios em ambas as equipes locais, restaurando a pose no spawn.
 - Smoke bilateral e `make test` integral passaram. `.agent/evidence/local-support-ai-jump-reset-v1.md`; checkpoint `.agent/checkpoints/0158-local-support-jump-reset.md`. Matriz da arena e GATE-08 seguem abertos.
+
+
+## 2026-12-05 — Build Actions da correção de reset
+
+- Actions run `47570439975` compilou `48321be0fec55bd6f6e461d84cdc214de2e23ca5` e passou nos smokes Linux/X11 empacotados e no upload. Artefato verificado: 101585168 bytes, SHA-256 `edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d`.
+- Build debug de 30 dias; `arena.multifighter_modes`, GATE-08 e Goal permanecem abertos. `.agent/evidence/github-actions-build-0158.md`.

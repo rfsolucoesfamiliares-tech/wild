@@ -17,3 +17,7 @@
 - PROJECT_SPEC: SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`.
 
 A correção é local à retomada de partidas. `arena.multifighter_modes`, GATE-08 e o Goal 1.0 continuam abertos.
+
+## Build contínua
+
+Commit `48321be0fec55bd6f6e461d84cdc214de2e23ca5` passou pela Actions run `47570439975`; o artefato foi baixado e conferido: SHA-256 `edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d`, 101585168 bytes. Evidência `.agent/evidence/github-actions-build-0158.md`.
