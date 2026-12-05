@@ -1,0 +1,6 @@
+GitHub Actions run: 47581282535
+Commit: 938b0eaddec713a15d477f353ea4a0f5750eaab4
+Result: success
+Steps: Godot 4.6.1 export Linux/X11 x86_64, packaged runtime smoke, SHA-256/manifest, artifact upload — all passed.
+Downloaded artifact: 101592000 bytes
+SHA-256: 0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7
