@@ -909,3 +909,9 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - GitHub Actions run `47569425110` compilou o commit `e44a6cf653e946729f649a85b2afcb6a67ccae09` e passou na exportação Linux/X11 e nos smokes empacotados headless/OpenGL. O artefato `101584800` bytes foi baixado e conferido por SHA-256 `30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6`.
 - Artefato de depuração com retenção de 30 dias; não é release nem versão 1.0. Evidência `.agent/evidence/github-actions-build-0156.md`; Goal e matriz da arena continuam abertos.
+
+
+## 2026-12-05 — Reset de salto dos aliados IA
+
+- Rematch agora limpa altura, velocidade, recuperação e cooldown de salto dos apoios em ambas as equipes locais, restaurando a pose no spawn.
+- Smoke bilateral e `make test` integral passaram. `.agent/evidence/local-support-ai-jump-reset-v1.md`; checkpoint `.agent/checkpoints/0158-local-support-jump-reset.md`. Matriz da arena e GATE-08 seguem abertos.

@@ -653,6 +653,11 @@ func _run() -> void:
 	arena.rival_attack_resolved = false
 	arena._update_team_combatants(arena.COMBAT_TICK_DELTA)
 	assert(float(blue_jump_test_support.jump_velocity) > 0.0, "local mixed-team AI support should also evade P2 primary attack startup symmetrically")
+	arena._reset_match()
+	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2, "mixed-team rematch should preserve both support slots while resetting an airborne turn")
+	for support in [arena.player_team[1], arena.rival_team[1]]:
+		assert(is_zero_approx(float(support.air_height)) and is_zero_approx(float(support.jump_velocity)) and is_zero_approx(float(support.landing_timer)) and is_zero_approx(float(support.ai_jump_cooldown)), "rematch should clear support jump arc and cooldown state")
+		assert(support.node.position == support.spawn_position and support.sprite.position == Vector2(0.0, -52.0), "rematch should restore support spawn and grounded visual pose")
 	arena.rival_attack_pending = false
 	arena.rival_attack_flash = 0.0
 	for _step in 2:

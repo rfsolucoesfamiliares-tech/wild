@@ -5506,6 +5506,11 @@ func _reset_match() -> void:
 		combatant.knockdown = 0.0
 		combatant.recovery_invulnerability = 0.0
 		combatant.animation_time = 0.0
+		combatant.air_height = 0.0
+		combatant.jump_velocity = 0.0
+		combatant.jump_gravity = 920.0
+		combatant.landing_timer = 0.0
+		combatant.ai_jump_cooldown = 0.0
 		combatant.status_timers.clear()
 		combatant.burn_tick = 0.0
 		var sprite: Sprite2D = combatant.sprite
