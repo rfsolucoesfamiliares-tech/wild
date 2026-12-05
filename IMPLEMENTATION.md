@@ -892,3 +892,7 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - A IA adversária salta ao detectar um ataque próximo prestes a impactar nos duelos locais de exibição/Casual/Free. A trajetória fixa usa o perfil aéreo da espécie; cooldown, altura, velocidade e aterrissagem entram no estado/hashes. Hurtbox, animação e sombra acompanham o voo.
 - AI-only e Competitive Trial preservam a política atual. `team_arena_smoke` e a suíte `make test` passaram. A unidade não fecha `arena.multifighter_modes` nem GATE-08. Checkpoint `0154-local-ai-jump.md`; evidência `.agent/evidence/local-ai-jump-v1.md`.
+
+## 2026-12-05 — Build Actions da unidade 0154
+
+- GitHub Actions run `47566889699` exportou a build Linux/X11, executou smokes headless e Xvfb/OpenGL e publicou o artefato. O download passou em SHA-256: `2b4aa136374432784b762bd2036146d7ae2279eef295e5743af3004197e1d90a` (101.580.544 bytes). É uma build de depuração, não release nem versão 1.0. Ver `.agent/evidence/github-actions-build-0155.md`.

@@ -525,6 +525,6 @@
       "section36_matchmaking_bots_spectators_replays",
       "GATE-09"
     ],
-    "note": "Owner resumed the active full Anima Wilds 1.0 Goal. The next compile-ready repository commit is authorized for GitHub Actions artifact build; local debug artifacts are not a release."
+    "note": "The full Anima Wilds 1.0 Goal is active. GitHub Actions run 47566889699 successfully built, smoke-tested and published a verified Linux/X11 debug artifact for commit b3dff5e; local debug builds are not releases."
   }
 }

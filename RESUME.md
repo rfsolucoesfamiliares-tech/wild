@@ -517,3 +517,5 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A IA adversária salta ao detectar um ataque próximo prestes a impactar nos modos locais de arena Casual/Free e exibição. A decisão usa estado determinístico por combatente, perfil de salto por espécie e cooldown; hitbox aérea, sombra, animação e hash acompanham a altura.
 - A política permanece desativada para AI-only e Competitive Trial, preservando os benchmarks anteriores. `team_arena_smoke` cobriu a decisão, trajetória, aterrissagem e hash. A unidade e o Goal continuam ativos; a matriz de modos e GATE-08 permanecem abertos.
+
+- Build Actions para `b3dff5e` publicada e checksum verificado: run `47566889699`, `.agent/evidence/github-actions-build-0155.md`.

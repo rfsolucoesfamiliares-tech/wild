@@ -577,3 +577,4 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Actions run `47561856506` passou e anexou o build artifact; o ambiente Cloud está publicado e conectado.
 
 - Subunidade local concluída: IA adversária esquiva de ataques próximos em startup com salto determinístico, perfil por espécie e recuperação com cooldown. O hash cobre a trajetória e o cooldown; a hitbox do P1 considera a altura. AI-only e Competitive Trial não mudam. `team_arena_smoke` e `make test` passaram. A tarefa `arena.multifighter_modes` e GATE-08 permanecem em progresso; evidência `.agent/evidence/local-ai-jump-v1.md`, checkpoint 0154.
+- Build de depuração Linux/X11 publicada pela Actions no commit `b3dff5e`; smokes headless e gráficos passaram e o executável baixado conferiu SHA-256 (`2b4aa136…7e1d90a`, 101.580.544 bytes). O Goal 1.0 permanece ativo; evidência `.agent/evidence/github-actions-build-0155.md`.
