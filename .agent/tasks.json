@@ -4168,6 +4168,21 @@
         ".agent/evidence/casual-matchmaking-order-matrix-v1.json"
       ],
       "verification": "PASS: five controlled fixtures selected and repeated the expected candidate; focused arena_ruleset_smoke and complete make test passed."
+    },
+    {
+      "id": "distribution.github_actions_build_0162",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_matchmaking_order_matrix_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0162.md"
+      ],
+      "acceptance": "Compile the Casual matcher ordering matrix update with GitHub Actions, smoke the packaged Linux/X11 build headless and graphically, upload the executable/checksum/manifest, and verify the downloaded artifact.",
+      "evidence": ".agent/evidence/github-actions-build-0162.md",
+      "verification": "PASS: Actions run 47573504076 for 53b411100854b1a2ea97019d6c20a55b70e3b60e; all build/smoke/checksum/upload steps passed; downloaded artifact SHA-256 bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1 (101588512 bytes)."
     }
   ]
 }

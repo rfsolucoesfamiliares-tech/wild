@@ -622,3 +622,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Cinco fixtures repetíveis cobrem prioridade das bandas de experiência/equipamento, proximidade de poder, desempate por ID e fallback. O smoke de regras e `make test` integral passaram; validadores e regressões da rede/minigames também passaram.
 - Evidência `.agent/evidence/casual-matchmaking-order-matrix-v1.md` e `.agent/evidence/casual-matchmaking-order-matrix-v1.json`; checkpoint `.agent/checkpoints/0162-casual-matchmaking-order-matrix.md`.
 - Esta matriz é um diagnóstico de seleção local, não de equilíbrio global. `arena.competitive_casual_free_modes`, `arena.multifighter_modes`, GATE-08 e Goal 1.0 permanecem abertos.
+
+## 2026-12-05 — Build compilável 0163
+
+- A unidade de ordenação Casual foi publicada na `main` e compilada no Actions run `47573504076`; export Linux/X11, smokes headless/OpenGL empacotados, manifesto, checksum e upload passaram.
+- Artefato baixado e verificado: 101588512 bytes; SHA-256 `bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1`. Evidência `.agent/evidence/github-actions-build-0162.md`.
+- A matriz é somente diagnóstica. `arena.competitive_casual_free_modes`, `arena.multifighter_modes`, GATE-08 e Goal 1.0 permanecem incompletos.
