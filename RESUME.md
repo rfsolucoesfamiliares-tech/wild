@@ -626,3 +626,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A entrada Free agora exige confirmação explícita. Run `47579533450` aprovou export e smokes; SHA-256 `16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4` (101591408 bytes). Evidência `.agent/evidence/github-actions-build-0174.md`.
 - Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; GATE-08 e Goal 1.0 seguem abertos.
+
+## Retomada — unidade 0176
+
+- Seletor Exhibition/Casual/Free segue acessível em Casual/Free; smoke confirmou saída normal e roster canônico restaurado, sem reativar o controle manualmente. `make test` integral passou.
+- Próxima ação: Actions e continuação de Casual/Free/section 14. Evidência `.agent/evidence/casual-free-exhibition-ui-exit-v1.md`; Goal e GATE-08 ativos.

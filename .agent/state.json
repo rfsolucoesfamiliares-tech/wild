@@ -210,7 +210,8 @@
     "arena.casual_free_alternative_mode_starter_guards_v1",
     "distribution.github_actions_build_0172",
     "arena.free_entry_requires_confirmation_v1",
-    "distribution.github_actions_build_0174"
+    "distribution.github_actions_build_0174",
+    "arena.casual_free_exhibition_ui_exit_v1"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -228,8 +229,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0175-actions-build-free-confirmation-guard.md",
-  "next_action": "Continue remaining Casual/Free acceptance and PROJECT_SPEC.md section 14 arena requirements. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open.",
+  "last_checkpoint": ".agent/checkpoints/0176-casual-free-exhibition-ui-exit.md",
+  "next_action": "Publish the Casual/Free Exhibition UI exit fix via GitHub Actions, verify its artifact, then continue remaining Casual/Free and section 14 acceptance. Keep both parent tasks, GATE-08 and Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2889,14 +2890,14 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796511392,
-  "latest_operational_checkpoint": ".agent/checkpoints/0175-actions-build-free-confirmation-guard.md",
+  "updated_at": 1796511752,
+  "latest_operational_checkpoint": ".agent/checkpoints/0176-casual-free-exhibition-ui-exit.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0174",
-    "status": "complete",
-    "checkpoint": ".agent/checkpoints/0175-actions-build-free-confirmation-guard.md",
-    "evidence": ".agent/evidence/github-actions-build-0174.md",
-    "verification": "PASS: Actions run 47579533450 compiled and smoke-tested Linux/X11; downloaded artifact SHA-256 16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4."
+    "id": "distribution.github_actions_build_0176",
+    "status": "in_progress",
+    "checkpoint": ".agent/checkpoints/0176-casual-free-exhibition-ui-exit.md",
+    "evidence": ".agent/evidence/github-actions-build-0176.md",
+    "verification": "Pending Actions build and artifact verification."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4"

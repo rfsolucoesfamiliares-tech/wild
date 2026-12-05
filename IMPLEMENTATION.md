@@ -981,3 +981,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - A concessão de entrada Free de uso único está compilada no run Actions `47579533450`; export Linux/X11, smokes empacotados, checksum, manifesto e upload passaram.
 - Binário local: 101591408 bytes, SHA-256 `16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4`. Evidência `.agent/evidence/github-actions-build-0174.md`; checkpoint 0175. A matriz global e GATE-08 continuam abertos.
+
+## 2026-12-05 — Saída Exhibition acessível em Casual/Free
+
+- O seletor de regraset permanece habilitado ao entrar em Casual ou Free; o jogador pode sair para Exhibition pela interface e restaurar o roster canônico. O smoke verifica o estado real do controle sem reativação manual.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-exhibition-ui-exit-v1.md`, checkpoint 0176. A aceitação global e GATE-08 permanecem abertos.

@@ -3063,7 +3063,7 @@ func _start_arena_ruleset(ruleset_id: String) -> bool:
 	tournament_status_label.text = "CASUAL LOCAL AI · LEVEL BAND %02d · GEAR BAND %d · %s LEVEL %d" % [player_band + 1, player_equipment_band, str(arena_roster[rival_index].id).replace("_", " ").to_upper(), rival_level] if casual_arena_mode else "FREE ARENA · UNNORMALIZED LEVEL %d VS %d · GEAR %s VS %s" % [player_level, rival_level, player_equipment_label, rival_equipment_label]
 	tournament_status_label.visible = true
 	if is_instance_valid(arena_ruleset_option):
-		arena_ruleset_option.disabled = true
+		arena_ruleset_option.disabled = false
 	if is_instance_valid(arena_mode_button_ref):
 		arena_mode_button_ref.disabled = true
 	if is_instance_valid(competitive_trial_button):

@@ -4360,6 +4360,20 @@
       "acceptance": "Compile and smoke-test the required Free confirmation guard via GitHub Actions; upload and verify the Linux/X11 build, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0174.md",
       "verification": "PASS: Actions run 47579533450 for 57aca2a245fea847ce5753fa85de1f6ca69978b8; packaged smokes/upload passed; downloaded artifact SHA-256 16d79863206f5b414075640df03ee33ac68effaafaf569669d8f3f0dc7273dd4 (101591408 bytes)."
+    },
+    {
+      "id": "arena.casual_free_exhibition_ui_exit_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.free_entry_requires_confirmation_v1"
+      ],
+      "files": [
+        "scripts/arena.gd",
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "Keep the visible ruleset selector enabled in Casual and Free; verify the player can choose Exhibition without test-side re-enabling and that the canonical roster is restored.",
+      "evidence": ".agent/evidence/casual-free-exhibition-ui-exit-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and complete make test; actual selector was enabled in Casual/Free and Exhibition exit restored the base roster."
     }
   ]
 }
