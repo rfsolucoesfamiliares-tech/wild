@@ -719,3 +719,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Casos de movimento mapeado e ataque leve foram verificados em Casual e Free pelo pipeline normal de entrada/simulação. Smoke focal e suíte integral passaram.
 - Evidência `.agent/evidence/casual-free-player-input-routing-v1.md`; build Actions desta revisão pendente. Tarefas-pai e GATE-08 seguem ativos.
+
+## 2026-12-05 — Build da entrada Casual/Free
+
+- O caso de controles Casual/Free está compilado em Actions run `47582456560`; artefato baixado e SHA-256 verificado. Executável local canônico: 101593056 bytes, hash `43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355`.
+- Evidência `.agent/evidence/github-actions-build-0180.md`; GATE-08 e tarefas-pai seguem ativos.

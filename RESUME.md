@@ -653,3 +653,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Entrada do jogador confirmada nos dois regrasets: `move_right` altera a posição e `light` inicia ataque. Reset Casual limpa estado transitório; smoke focal e `make test` integral passaram.
 - Evidência `.agent/evidence/casual-free-player-input-routing-v1.md`; próxima ação é Actions e continuação de Casual/Free/seção 14. Goal e GATE-08 seguem abertos.
+
+## Retomada — build Actions 0181
+
+- Run `47582456560` compilou e smoke-testou o commit `2cf7bd0`. Artefato baixado: 101593056 bytes, SHA-256 `43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355`.
+- Uma build canônica local em `build/anima-wilds-linux-debug.x86_64`; evidência `.agent/evidence/github-actions-build-0180.md`.
+- Continuar os critérios restantes Casual/Free e seção 14; Goal e GATE-08 seguem abertos.
