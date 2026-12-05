@@ -4433,7 +4433,7 @@
     },
     {
       "id": "distribution.github_actions_build_0180",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "arena.casual_free_player_input_routing_v1",
         "distribution.github_actions_linux_debug_v1"
@@ -4444,7 +4444,7 @@
       ],
       "acceptance": "Compile and smoke-test the Casual/Free player input routing regression with Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0180.md",
-      "verification": "Pending Actions run for pushed checkpoint 0180."
+      "verification": "PASS: Actions run 47582456560 for 2cf7bd065bb0c754837b8c8b92efaf6f9a3dba98; export, packaged smoke, checksum/manifest, artifact upload/download passed; SHA-256 43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355 (101593056 bytes)."
     }
   ]
 }
