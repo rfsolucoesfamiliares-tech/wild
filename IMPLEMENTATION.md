@@ -966,3 +966,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Setters de equipe, FFA, sobrevivência, chefe solo/co-op, treinamento livre e AI-only agora rejeitam entradas diretas enquanto Casual/Free estão ativos. O smoke cobre todas as transições em ambos os regrasets e confirma flags, tamanho de equipe e hash inalterados.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-alternative-mode-starter-guards-v1.md`, checkpoint 0172. A matriz global de modos e GATE-08 seguem abertos.
+
+## 2026-12-05 — Build Actions dos guards de modo Casual/Free
+
+- Os setters alternativos protegidos passaram no smoke local e na suíte integral. Actions run `47578799196` compilou o commit `45d127f502b8c936179c62f693cc48a36df8f326`; export Linux/X11, runtime empacotado, checksum e upload passaram.
+- Binário: 101590624 bytes, SHA-256 `2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3`. Evidência `.agent/evidence/github-actions-build-0172.md`; checkpoint 0173. Não fecha a matriz global nem GATE-08.

@@ -611,3 +611,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Setters de modos alternativos recusam chamadas durante Casual/Free; as entradas testadas não alteram flags nem hash. `arena_ruleset_smoke` e `make test` integral passaram.
 - Próxima ação: build Actions e continuação de `arena.competitive_casual_free_modes`/`arena.multifighter_modes`. Evidência `.agent/evidence/casual-free-alternative-mode-starter-guards-v1.md`; Goal e GATE-08 abertos.
+
+## Retomada — build Actions 0173
+
+- A proteção dos setters de modo Casual/Free está compilada no commit `45d127f`; run Actions `47578799196` aprovou export e smokes. SHA-256 da build `2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3` (101590624 bytes).
+- Continuar `arena.competitive_casual_free_modes` e `arena.multifighter_modes`; GATE-08 e Goal 1.0 permanecem abertos.

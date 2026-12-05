@@ -679,3 +679,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Setters internos para equipe, FFA, sobrevivência, chefe, treinamento e AI-only bloqueiam chamadas diretas durante Casual/Free. A matriz testada preserva modo, flags, tamanho e hash.
 - Smoke focal e `make test` integral passaram. Evidência `.agent/evidence/casual-free-alternative-mode-starter-guards-v1.md`; checkpoint 0172.
 - Próxima ação: Actions e depois continuar os critérios de Casual/Free e seção 14; GATE-08 e Goal seguem ativos.
+
+## Retomada — build Actions 0173
+
+- Guards dos setters alternativos Casual/Free compilados no run `47578799196`; exportação e smokes empacotados passaram. Build verificada: 101590624 bytes, SHA-256 `2ac3fa0d7ee3ab579a3f11ecc3e9b7086f490fe67300279f784fc3c615daa3c3`.
+- Próxima ação: avançar a aceitação Casual/Free e seção 14; GATE-08 e Goal continuam ativos.
