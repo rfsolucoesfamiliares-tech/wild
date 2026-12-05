@@ -951,3 +951,8 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Actions run `47574883238` compilou `e01584adaa2d1cebbe41f90c73fff9617cd6148e`; export Linux/X11, smokes empacotados headless/OpenGL, checksum, manifesto e upload passaram.
 - Artefato baixado e verificado: 101589424 bytes; SHA-256 `08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39`. Cópia local em `build/anima-wilds-linux-debug.x86_64`; evidência `.agent/evidence/github-actions-build-0164.md`. É build debug; não fecha a matriz nem GATE-08.
+
+## 2026-12-05 — Matriz de entradas Casual/Free
+
+- O smoke testa handlers e starters de torneio/Competitive Trial quando Casual e Free estão ativos. As quatro chamadas diretas deixam o hash de simulação e o modo intactos, não iniciam torneio/Trial, não selecionam caminho de registro e não abrem popup.
+- `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-entrypoint-transition-matrix-v1.md`; checkpoint 0170. É uma verificação de isolamento de transições locais; aceitação Casual/Free, matriz de modos, equilíbrio global e GATE-08 permanecem abertos.

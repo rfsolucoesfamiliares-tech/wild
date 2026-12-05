@@ -4273,6 +4273,20 @@
       "acceptance": "Compile and smoke-test the Casual/Free Competitive Trial entry guard with GitHub Actions; upload the Linux/X11 debug artifact, checksum and manifest, then download and verify it.",
       "evidence": ".agent/evidence/github-actions-build-0168.md",
       "verification": "PASS: Actions run 47577188672 for 2ce9ba0d416dd9780fbd91bc505696d6e1ef300b; packaged headless/graphical smokes and upload passed; downloaded artifact SHA-256 40d8a4ac18ce8180788bbe860681757dd5e2989f9f470da24f7c9fdd67cb2da5 (101589536 bytes)."
+    },
+    {
+      "id": "arena.casual_free_tournament_competitive_entry_matrix_v1",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_competitive_trial_entry_guard_v1",
+        "arena.local_duel_competitive_mode_isolation_v1"
+      ],
+      "files": [
+        "tests/arena_ruleset_smoke.gd"
+      ],
+      "acceptance": "For Casual and Free, verify direct tournament and Competitive Trial handlers/starters preserve the active mode and state hash, start no match/trial, create no tournament record path and open no popup.",
+      "evidence": ".agent/evidence/casual-free-entrypoint-transition-matrix-v1.md",
+      "verification": "PASS: focused arena_ruleset_smoke and full make test; all four direct entrypoints were inert in Casual and Free."
     }
   ]
 }

@@ -596,3 +596,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - A entrada direta de Competitive Trial em Casual/Free foi compilada em `2ce9ba0`; Actions run `47577188672` exportou e smoke-testou o pacote. SHA-256: `40d8a4ac18ce8180788bbe860681757dd5e2989f9f470da24f7c9fdd67cb2da5` (101589536 bytes). Evidência `.agent/evidence/github-actions-build-0168.md`.
 - Próxima unidade: continuar `arena.competitive_casual_free_modes` e a matriz `arena.multifighter_modes`. GATE-08 e Goal 1.0 permanecem abertos.
+
+## Retomada — unidade 0170
+
+- A matriz local de entradas verifica em Casual e Free handlers/starters de torneio e Competitive Trial; transições diretas são inertes e conservam o hash. `arena_ruleset_smoke` e `make test` integral passaram.
+- Evidência `.agent/evidence/casual-free-entrypoint-transition-matrix-v1.md`; próxima ação é Actions e continuação de `arena.competitive_casual_free_modes`/`arena.multifighter_modes`. GATE-08 e Goal permanecem abertos.
