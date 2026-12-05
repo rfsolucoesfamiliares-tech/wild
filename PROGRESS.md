@@ -584,4 +584,10 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - Implementado em equipes mistas locais 2v2–4v4, com decisão por ataque primário iminente, física da espécie, altura física no hurtbox/animação/sombra e recuperação/cooldown incluídos no estado determinístico. AI-only e Competitive Trial preservam a política.
 - `team_arena_smoke`, suíte integral `make test` e exportação + smokes headless/OpenGL `make smoke-linux-debug` passaram. Build local: 101584800 bytes, SHA-256 `0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c`. Evidência `.agent/evidence/local-support-ai-jump-v1.md`.
-- `arena.multifighter_modes`, GATE-08 e Goal 1.0 seguem incompletos. Actions para o commit compilável são a próxima etapa. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`.
+- `arena.multifighter_modes`, GATE-08 e Goal 1.0 seguem incompletos. Actions no commit `e44a6cf` passou (run `47569425110`); executável e checksum verificados. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`.
+
+
+## 2026-12-05 — Build Actions do salto de apoio local
+
+- Commit `e44a6cf653e946729f649a85b2afcb6a67ccae09` compilado e publicado pela Actions, run `47569425110`: export Linux/X11, smoke headless/OpenGL, checksum, manifesto e upload passaram. Executável baixado e verificado (`101584800` bytes; SHA-256 `30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6`). Artefato retido por 30 dias.
+- Esta evidência cobre o build testável da unidade; não aprova a matriz completa, GATE-08 nem o Goal. Checkpoint `.agent/checkpoints/0157-actions-build-local-support-ai.md`.

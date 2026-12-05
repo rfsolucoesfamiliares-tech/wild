@@ -510,7 +510,7 @@
         "tools/validate_content.py"
       ],
       "acceptance": "Replace hard-coded player/rival references with deterministic fighter/team collections and deliver a playable local 2v2 prototype with independent targeting, movement, attacks, hitboxes, team knockout and rematch coverage. This is the foundation for the full specified mode matrix, not approval of it.",
-      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open); server-side arena-authority rule core now exists, but remains disconnected from local mode matrix and online transport; .agent/evidence/local-p2-jump-v1.md (P2 local jump subunit complete; full mode matrix remains open); .agent/evidence/local-ai-jump-v1.md (local AI species-profile jump; AI-only and Competitive Trial unchanged); .agent/evidence/github-actions-build-0155.md (CI Linux debug export/artifact success for commit b3dff5e); .agent/evidence/local-support-ai-jump-v1.md (local mixed-team support AI jump verified; mode matrix remains incomplete)"
+      "evidence": ".agent/evidence/team-arena-smoke.md; .agent/evidence/local-team-sizes.md; .agent/evidence/free-for-all-smoke.md; .agent/evidence/survival-waves-smoke.md; .agent/evidence/boss-challenge-smoke.md (verified subunits; full mode matrix remains open); .agent/evidence/free-training-smoke.md (verified subunit; full mode matrix remains open); .agent/evidence/cooperative-rootback-boss.md (verified local human + AI boss subunit; full mode matrix remains open); .agent/evidence/tournament-bracket-v1.md (verified public rules/bracket engine subunit; tournament mode/UI remains open); .agent/evidence/ai-only-duel.md (verified local AI-only 1v1 subunit; teams/tournament integration remain open); .agent/evidence/tournament-flow-v1_1.md (playable local human + AI bracket; no ranked balance or multiplayer); .agent/evidence/ai-side-symmetry-telemetry.md (mirrored baseline for one base-creature pair only); .agent/evidence/ai-mirror-matrix-v1.md (12-match base-creature mirror diagnostic; one side mismatch remains); .agent/evidence/ai-mirror-divergence-trace-v1.md (diagnostic subunit only; full mode matrix remains open); .agent/evidence/ai-special-mirror-parity-v1.md (AI-only parity diagnostic subunit; full mode matrix remains open); .agent/evidence/local-mixed-player-bot-teams-v1.md (local P1/P2 + AI-support 2v2 subunit; online/arbitrary slots and full mode matrix remain open); server-side arena-authority rule core now exists, but remains disconnected from local mode matrix and online transport; .agent/evidence/local-p2-jump-v1.md (P2 local jump subunit complete; full mode matrix remains open); .agent/evidence/local-ai-jump-v1.md (local AI species-profile jump; AI-only and Competitive Trial unchanged); .agent/evidence/github-actions-build-0155.md (CI Linux debug export/artifact success for commit b3dff5e); .agent/evidence/local-support-ai-jump-v1.md (local mixed-team support AI jump verified; mode matrix remains incomplete); .agent/evidence/github-actions-build-0156.md (build for verified subunit; full mode matrix remains open)"
     },
     {
       "id": "arena.free_for_all_eight",
@@ -4077,7 +4077,22 @@
       ],
       "acceptance": "Allow each support AI in local mixed teams to perform a deterministic species-profile defensive jump when an opposing primary attack is about to impact; include fixed-tick arc, landing recovery, hurtbox/visual height, cooldown/hash/reset coverage, and retain AI-only and Competitive Trial policy isolation.",
       "evidence": ".agent/evidence/local-support-ai-jump-v1.md",
-      "verification": "PASS: team_arena_smoke, full make test, and make smoke-linux-debug; local Linux/X11 debug executable 101584400 bytes SHA-256 4677ef0642428a6965513709e23df87a81a01187e0a0b4f9e7645e87bb9927dc. GitHub Actions publication is the authorized next step."
+      "verification": "PASS: Actions run 47569425110 for e44a6cf653e946729f649a85b2afcb6a67ccae09; all build/smoke/checksum/upload steps passed; downloaded artifact SHA-256 30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6. Local `make test` and `make smoke-linux-debug` also passed."
+    },
+    {
+      "id": "distribution.github_actions_build_0156",
+      "status": "complete",
+      "depends_on": [
+        "arena.local_support_ai_jump_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0156.md"
+      ],
+      "acceptance": "Compile the next approved Linux/X11 x86_64 debug build on GitHub Actions, smoke-test the packaged binary headless and with Xvfb/OpenGL, upload the executable, checksum and manifest, download the artifact and verify its checksum.",
+      "evidence": ".agent/evidence/github-actions-build-0156.md",
+      "verification": "PASS: Actions run 47569425110 for e44a6cf653e946729f649a85b2afcb6a67ccae09; all build/smoke/checksum/upload steps passed; downloaded artifact SHA-256 30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6."
     }
   ]
 }

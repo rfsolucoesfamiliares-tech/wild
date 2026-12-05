@@ -902,4 +902,10 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Aliados controlados por IA em equipes locais mistas 2v2–4v4 saltam diante de ataques primários próximos prestes a atingir. O salto usa física por espécie, cooldown, estado determinístico, hurtbox elevada, animação e sombra.
 - `team_arena_smoke`, `make test` e `make smoke-linux-debug` passaram. A build local tem 101584800 bytes e SHA-256 `0b78790d0125957b5adeee6dff20604624bbc8a9d9e0fad2e424fd7b6c912c2c`; evidência `.agent/evidence/local-support-ai-jump-v1.md`.
-- A matriz completa de modos, GATE-08 e o Goal permanecem abertos. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`; build Actions autorizada em seguida.
+- A matriz completa de modos, GATE-08 e o Goal permanecem abertos. Checkpoint `.agent/checkpoints/0156-local-support-ai-jump.md`; build Actions publicado e SHA-256 verificado no run 47569425110.
+
+
+## 2026-12-05 — Build Actions da unidade 0156
+
+- GitHub Actions run `47569425110` compilou o commit `e44a6cf653e946729f649a85b2afcb6a67ccae09` e passou na exportação Linux/X11 e nos smokes empacotados headless/OpenGL. O artefato `101584800` bytes foi baixado e conferido por SHA-256 `30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6`.
+- Artefato de depuração com retenção de 30 dias; não é release nem versão 1.0. Evidência `.agent/evidence/github-actions-build-0156.md`; Goal e matriz da arena continuam abertos.

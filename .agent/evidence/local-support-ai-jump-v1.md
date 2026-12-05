@@ -23,3 +23,7 @@ Os combatentes de apoio da IA podem responder a um golpe primário iminente nas 
 - PROJECT_SPEC mantém SHA-256 `a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420`.
 
 A tarefa incremental está concluída; `arena.multifighter_modes`, GATE-08, o vertical slice e o Goal 1.0 permanecem abertos.
+
+## Build contínua
+
+O commit compilável `e44a6cf653e946729f649a85b2afcb6a67ccae09` passou no GitHub Actions run `47569425110`; o artefato enviado foi baixado e SHA-256 verificado: `30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6` (101584800 bytes). Detalhes: `.agent/evidence/github-actions-build-0156.md`.
