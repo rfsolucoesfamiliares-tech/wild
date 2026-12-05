@@ -28,6 +28,6 @@ Para gerar uma build local de depuração Linux/X11, execute `make export-linux-
 
 O workflow **Build Linux debug game** repete `make smoke-linux-debug` no GitHub Actions em pushes para `main`, pull requests e execução manual. Ao terminar, baixe `anima-wilds-linux-debug-<commit>` na seção **Artifacts** daquela execução; inclui o executável, checksum SHA-256 e manifesto. O artefato expira após 30 dias e é destinado a testes, não é um release público.
 
-Para preparar o [ambiente reutilizável do Codex Cloud](.codex/CLOUD_ENVIRONMENT.md), use `bash tools/setup_godot_4_6_1.sh` como Install script e copie a instrução de Start skill indicada no arquivo.
+Para preparar o [ambiente reutilizável do Codex Cloud](.codex/CLOUD_ENVIRONMENT.md) para `rfsolucoesfamiliares-tech/wild`, use `bash tools/setup_godot_4_6_1.sh` como Install script e copie a instrução de Start skill indicada no arquivo.
 
 A especificação integral da seção 34 ainda exige destinos e sistemas que não aparecem no menu atual; consulte `RESUME.md` para a próxima unidade.

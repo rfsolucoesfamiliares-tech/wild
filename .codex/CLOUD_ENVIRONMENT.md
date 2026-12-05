@@ -1,10 +1,10 @@
 # Ambiente Codex Cloud — Anima Wilds
 
-Use este roteiro ao criar um ambiente reutilizável para `igorhaf/wild`.
+Use este roteiro ao criar um ambiente reutilizável para `rfsolucoesfamiliares-tech/wild`.
 
 ## Criar e publicar
 
-1. No Codex, escolha **Work in → Cloud → Create environment** e selecione o repositório `igorhaf/wild`.
+1. No Codex, conecte a conta GitHub `rfsolucoesfamiliares-tech`, escolha **Work in → Cloud → Create environment** e selecione o repositório `rfsolucoesfamiliares-tech/wild`.
 2. Use `bash tools/setup_godot_4_6_1.sh` como **Install script**.
 3. No **Start skill**, cole as instruções abaixo.
 4. Ative o acesso aos domínios de package managers e aos downloads do GitHub (`github.com`, `release-assets.githubusercontent.com` e `github-cloud.s3.amazonaws.com`).
