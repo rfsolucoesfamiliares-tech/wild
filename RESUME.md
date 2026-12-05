@@ -591,3 +591,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - `_start_competitive_trial()` rejeita modo diferente de Exhibition. O smoke verificou chamadas diretas em Casual e Free sem alterar regraset, hash ou ativar Trial; `make test` integral passou.
 - Próxima ação: publicar build via Actions e avançar `arena.competitive_casual_free_modes` e a seção 14. Evidência `.agent/evidence/casual-free-competitive-entry-guard-v1.md`; GATE-08 e Goal permanecem abertos.
+
+## Retomada — build Actions 0169
+
+- A entrada direta de Competitive Trial em Casual/Free foi compilada em `2ce9ba0`; Actions run `47577188672` exportou e smoke-testou o pacote. SHA-256: `40d8a4ac18ce8180788bbe860681757dd5e2989f9f470da24f7c9fdd67cb2da5` (101589536 bytes). Evidência `.agent/evidence/github-actions-build-0168.md`.
+- Próxima unidade: continuar `arena.competitive_casual_free_modes` e a matriz `arena.multifighter_modes`. GATE-08 e Goal 1.0 permanecem abertos.

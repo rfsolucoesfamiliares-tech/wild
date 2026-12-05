@@ -657,3 +657,8 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - A entrada interna do Competitive Trial agora só inicia em Exhibition. Chamadas diretas em Casual/Free mantêm modo, hash e estado Trial; a interface continua bloqueada nesses modos.
 - `arena_ruleset_smoke` e `make test` integral passaram. Evidência `.agent/evidence/casual-free-competitive-entry-guard-v1.md` e logs focado/integral em `.agent/logs`.
 - Próxima ação: compilação na Actions e, em seguida, continuar aceitação Casual/Free. Equilíbrio global, GATE-08 e Goal 1.0 seguem abertos.
+
+## Retomada — build Actions 0169
+
+- O guard de Competitive Trial direto em Casual/Free foi compilado no run `47577188672`; exportação e smokes empacotados passaram. Artefato verificado: 101589536 bytes, SHA-256 `40d8a4ac18ce8180788bbe860681757dd5e2989f9f470da24f7c9fdd67cb2da5`; build local canônica em `build/anima-wilds-linux-debug.x86_64`.
+- Evidência `.agent/evidence/github-actions-build-0168.md`. Restam critérios de Casual/Free, a matriz completa e GATE-08; Goal continua ativo.
