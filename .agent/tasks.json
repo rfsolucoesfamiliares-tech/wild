@@ -4200,6 +4200,21 @@
       "acceptance": "Reject direct Casual/Free starts and ruleset selection while local P1/P2 Exhibition is active; verify selection restoration, no Free warning, and valid return to Exhibition after leaving the local mode cycle.",
       "evidence": ".agent/evidence/casual-local-duel-transition-v1.md",
       "verification": "PASS: focused arena_ruleset_smoke and full make test confirm direct and selected Casual/Free transitions are rejected during local duel; the UI remains in Exhibition."
+    },
+    {
+      "id": "distribution.github_actions_build_0164",
+      "status": "complete",
+      "depends_on": [
+        "arena.casual_free_local_duel_transition_v1",
+        "distribution.github_actions_linux_debug_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/github-actions-build-0164.md"
+      ],
+      "acceptance": "Compile and smoke-test the local Casual/Free transition guard using GitHub Actions; upload the Linux/X11 debug binary, checksum and manifest, then verify the downloaded artifact.",
+      "evidence": ".agent/evidence/github-actions-build-0164.md",
+      "verification": "PASS: Actions run 47574883238 for e01584adaa2d1cebbe41f90c73fff9617cd6148e; all build, packaged smoke, checksum and upload steps passed; downloaded SHA-256 08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39, 101589424 bytes."
     }
   ]
 }

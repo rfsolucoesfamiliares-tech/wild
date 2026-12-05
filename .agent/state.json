@@ -199,7 +199,8 @@
     "distribution.github_actions_build_0160",
     "arena.casual_matchmaking_order_matrix_v1",
     "distribution.github_actions_build_0162",
-    "arena.casual_free_local_duel_transition_v1"
+    "arena.casual_free_local_duel_transition_v1",
+    "distribution.github_actions_build_0164"
   ],
   "pending_tasks": [
     "arena.vertical_slice",
@@ -217,8 +218,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0164-casual-local-duel-transition.md",
-  "next_action": "Publish the local Casual/Free transition guard through GitHub Actions, download and verify the Linux/X11 executable, then continue remaining PROJECT_SPEC.md section 14 requirements; keep the full Casual/Free task, arena.multifighter_modes, GATE-08 and the Goal open.",
+  "last_checkpoint": ".agent/checkpoints/0165-actions-build-local-duel-guard.md",
+  "next_action": "Continue the remaining PROJECT_SPEC.md section 14 arena requirements and complete Casual/Free acceptance; keep arena.multifighter_modes, GATE-08 and the Goal open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -643,7 +644,8 @@
     "GitHub Actions run 47572085557: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest, artifact download and SHA-256 verification.",
     "2026-12-05: five-case Casual matchmaking ordering/fallback matrix; arena_ruleset_smoke PASS; complete make test PASS (logs .agent/logs/casual-matchmaking-order-matrix-v1.log and .agent/logs/make-test-casual-matchmaking-matrix-v1.log).",
     "GitHub Actions run 47573504076: pinned Godot export, packaged headless/OpenGL smoke, checksum/manifest, artifact download and SHA-256 verification.",
-    "2026-12-05: arena_ruleset_smoke verified direct and selected Casual/Free transitions are rejected during local P1/P2 duel; full make test and git diff --check passed."
+    "2026-12-05: arena_ruleset_smoke verified direct and selected Casual/Free transitions are rejected during local P1/P2 duel; full make test and git diff --check passed.",
+    "GitHub Actions run 47574883238: pinned Godot export, packaged headless/OpenGL smoke, checksum and manifest generation, artifact download and SHA-256 verification."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -2850,7 +2852,7 @@
     ".agent/evidence/local-linux-debug-build-v1.txt": "e3b1fcc142b3262bbded769c413c91f203aba8219c1db0f2add3bf61a5a6f16c",
     "export_presets.cfg": "70690299ec110aace67c52d15c17ed83cf34f6dc0918bd201c5b0c6d6e249d55",
     "README.md": "519d2539b573b568d55108e0ff8f8b0f5601f675863755655741a911a41191bb",
-    "build/anima-wilds-linux-debug.x86_64": "bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1",
+    "build/anima-wilds-linux-debug.x86_64": "08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39",
     ".agent/logs/export-linux-debug.log": "ae8139c8bc6d0dbb76353ffd241f0f30ea7590c1611257d66eda752fd72605b4",
     ".agent/logs/local-linux-debug-headless-smoke.log": "f4c12d2bacb9c3dc42732906e2c8ca54d21c793344083599a8429b044159ebc4",
     ".agent/logs/local-linux-debug-graphical-smoke.log": "85a7bb0f080980eb1bb3ca0147c0012a8803c10de13cad9e6642b378bf903ee0",
@@ -2877,16 +2879,16 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796508305,
-  "latest_operational_checkpoint": ".agent/checkpoints/0164-casual-local-duel-transition.md",
+  "updated_at": 1796508444,
+  "latest_operational_checkpoint": ".agent/checkpoints/0165-actions-build-local-duel-guard.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0162",
+    "id": "distribution.github_actions_build_0164",
     "status": "complete",
-    "checkpoint": ".agent/checkpoints/0163-actions-build-casual-matrix.md",
-    "evidence": ".agent/evidence/github-actions-build-0162.md",
-    "verification": "PASS: GitHub Actions run 47573504076 built commit 53b411100854b1a2ea97019d6c20a55b70e3b60e; downloaded binary verified at SHA-256 bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1."
+    "checkpoint": ".agent/checkpoints/0165-actions-build-local-duel-guard.md",
+    "evidence": ".agent/evidence/github-actions-build-0164.md",
+    "verification": "PASS: Actions run 47574883238 compiled e01584adaa2d1cebbe41f90c73fff9617cd6148e; downloaded executable SHA-256 08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39."
   },
   "operational_hashes": {
-    "build/anima-wilds-linux-debug.x86_64": "bed9b63db91f42d9ce12dec695aa624baab9d6b95bff1c2d271f958634fb80d1"
+    "build/anima-wilds-linux-debug.x86_64": "08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39"
   }
 }

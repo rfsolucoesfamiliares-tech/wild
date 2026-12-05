@@ -634,3 +634,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Corrigidos os guardas dos handlers internos: Casual e Free não podem ser iniciados/selecionados durante o duelo local P1/P2. A regressão confirma retorno a Exhibition sem abrir a confirmação Free e saída válida do ciclo de modos locais.
 - `arena_ruleset_smoke`, suíte completa `make test` e `git diff --check` passaram. Evidência `.agent/evidence/casual-local-duel-transition-v1.md`; checkpoint `.agent/checkpoints/0164-casual-local-duel-transition.md`.
 - A matriz completa Casual/Free, `arena.multifighter_modes`, GATE-08 e o Goal permanecem abertos.
+
+## 2026-12-05 — Build compilável 0165
+
+- Commit `e01584adaa2d1cebbe41f90c73fff9617cd6148e` compilado pelo Actions run `47574883238`; export, smokes empacotados headless/OpenGL, manifesto, checksum e upload passaram.
+- Artefato verificado: 101589424 bytes; SHA-256 `08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39`. Evidência `.agent/evidence/github-actions-build-0164.md`.
+- A correção cobre somente a transição de modo. A tarefa completa Casual/Free, matriz da arena, GATE-08 e Goal 1.0 permanecem abertos.
