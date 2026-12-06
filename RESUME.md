@@ -691,3 +691,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Run `47589258485`: keystore passou, export ainda bloqueado pelo import de ETC2/ASTC desabilitado. Essa condição está documentada pelo código Godot 4.6.1.
 - Habilitado `rendering/textures/vram_compression/import_etc2_astc=true` para produzir variantes móveis de textura. Nova execução Actions pendente; APK ainda não publicado.
+
+## Retomada — checkpoint 0188 Android
+
+- Run `47589595788` exportou e assinou o APK, mas o checker parou corretamente ao detectar ícone de projeto ausente. `project.godot` agora aponta para a arte Ember Fox já existente.
+- Reexecutar Actions, baixar o APK após sucesso, verificar checksum e publicar `v0.1.0-alpha.1` como pre-release.

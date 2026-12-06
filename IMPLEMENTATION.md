@@ -1037,3 +1037,7 @@ Linux export passou; Android parou com keystore debug incompleto. O log mostrou 
 ### Diagnóstico Android — variante ETC2/ASTC
 
 Na segunda tentativa (`47589258485`), o keystore deixou de falhar; o export do Godot 4.6.1 ainda marcava o projeto como não exportável sem explicar o motivo. A leitura de `platform/android/export/export_plugin.cpp` e `ResourceImporterTextureSettings` mostrou a condição: Android requer assets importados em ETC2/ASTC. Ativado `rendering/textures/vram_compression/import_etc2_astc=true`; nova execução do Actions em andamento.
+
+### Ícone do aplicativo Android
+
+Run `47589595788` gerou e assinou o APK, mas o check de erro bloqueou o upload pois o projeto não definia ícone. Reaproveitado o portrait original de Ember Fox em `assets/creatures/ember_fox.png` como ícone do app. Nova validação Actions pendente; checkpoint 0188.

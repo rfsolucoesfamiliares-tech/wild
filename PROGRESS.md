@@ -755,3 +755,7 @@ O run Actions `47589062558` passou na build Linux, mas reprovou a exportação A
 ### Android — habilitada textura mobile
 
 A segunda tentativa (`47589258485`) avançou além do keystore, mas o Godot recusou o preset porque o projeto não importava ETC2/ASTC. Confirmado no código de exportação do Godot 4.6.1; ativada a opção de importação de textura Android. Nova execução pendente.
+
+### Android — ícone definido
+
+A terceira tentativa completou exportação e assinatura, mas a validação estrita detectou ícone ausente. Associada a arte original Ember Fox ao ícone de aplicativo; repetir o workflow para completar package/assinatura/checksum.

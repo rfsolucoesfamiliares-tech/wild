@@ -4496,9 +4496,10 @@
       "evidence": [
         ".agent/checkpoints/0185-android-actions-release.md",
         ".agent/checkpoints/0186-android-debug-keystore-variable.md",
-        ".agent/checkpoints/0187-android-etc2-import.md"
+        ".agent/checkpoints/0187-android-etc2-import.md",
+        ".agent/checkpoints/0188-android-app-icon.md"
       ],
-      "verification": "IN PROGRESS: first run found and corrected keystore variable; second run accepted signing settings but Godot rejected the project because Android ETC2/ASTC imports were disabled. Enabled the required mobile texture import; retry pending."
+      "verification": "IN PROGRESS: Android export reached APK creation and signing after enabling ETC2/ASTC. The strict checker caught the missing project icon; project now uses the original Ember Fox artwork. Retry pending."
     }
   ]
 }
