@@ -1037,4 +1037,4 @@ As formas evoluídas Tidecrest e Auricrystal receberam tiras de quatro quadros p
 
 - Corrigida lacuna direta da matriz artística: as quatro formas evoluídas tinham somente esquiva genérica das formas base. Ciclos próprios de quatro quadros foram integrados e revisados no runtime em 640×360.
 - `arena_attack_visual_smoke`, `validate_assets.py` (109/108), `validate_content.py` e `git diff --check` passaram; hashes de combate mantidos. Relatório `.agent/evidence/android-evolved-dodge-frames-alpha40.md`, checkpoint 0247.
-- Próxima etapa: compilar e publicar o APK alpha40 pelo Actions. Auditoria global §12, revisão em aparelho e menus de tela pequena continuam pendentes.
+- Actions run `47680741874` compilou e publicou `v0.1.0-alpha.40`; APK 142.653.214 bytes, SHA-256 `650eda39cfcb92ee3f890cb7293aac03b2c8a88bdfbccff050c065e1521bb3d0`, checksum e ZIP conferidos. A auditoria global §12, revisão em aparelho e menus de tela pequena continuam pendentes.
