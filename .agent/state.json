@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.animation_texture_audit_v2",
+  "current_task": "android.moss_badger_swim_pose_v2",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -3153,9 +3153,9 @@
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0224-android-alpha19-release.md",
   "operational_task": {
-    "id": "android.animation_texture_audit_v2",
+    "id": "android.moss_badger_swim_pose_v2",
     "status": "in_progress",
-    "verification": "Aquatic four-frame cycles for all four base species released as v0.1.0-alpha.19 and verified. Continue the PROJECT_SPEC.md §12 audit across remaining states, species, modes and procedural textures; Moss Badger swim poses need additional contrast."
+    "verification": "Replaced subtle Moss Badger aquatic cycle with reviewed v2 frame sheet; swim/gameplay/background smokes and provenance validator pass. Need push, GitHub Actions export and new Android Release v0.1.0-alpha.20."
   },
   "operational_hashes": {
     "build/anima-wilds-android-debug.apk": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",

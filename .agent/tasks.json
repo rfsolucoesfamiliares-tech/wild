@@ -4856,7 +4856,8 @@
       "evidence": [
         ".agent/evidence/android-ground-race-visual-alpha17.md",
         ".agent/evidence/android-aquatic-race-texture-alpha18.md",
-        ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png"
+        ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
+        ".agent/evidence/android-moss-badger-swim-frames-alpha20.md"
       ]
     },
     {
@@ -4927,6 +4928,30 @@
         ".agent/checkpoints/0223-android-aquatic-swim-frames.md"
       ],
       "verification": "PASS: local Godot 4.6.1 aquatic swim/gameplay/background smokes, asset provenance validation and four reviewed 800x360 OpenGL runtime captures. GitHub Actions push run 47631534227 and export/release run 47631712614 passed (export job 146025543837; publish job 146025973789). Release v0.1.0-alpha.19 APK downloaded; SHA-256 b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0, size 93,232,292 bytes, checksum/ZIP passed, swim textures included and raw sources excluded. Remaining global §12 scope is tracked by android.animation_texture_audit_v2."
+    },
+    {
+      "id": "android.moss_badger_swim_pose_v2",
+      "status": "in_progress",
+      "depends_on": [
+        "android.swim_animation_frames_v1"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "tools/process_aquatic_swim_frames.py",
+        "tools/capture_android_aquatic_swim_frames.gd",
+        "assets/art/animation-provenance.json",
+        "assets/art/source_sheets/moss-badger-swim-source-v2.png",
+        "assets/art/animation_sources/moss-badger-swim-strip-v2.png",
+        ".agent/evidence/android-moss-badger-swim-frames-alpha20.md"
+      ],
+      "acceptance": "Replace the subtle Moss Badger aquatic swim strip with four visually distinguishable anatomy-specific poses. Preserve v1 provenance/history, integrate v2 only for this species, keep other swim art and gameplay unchanged. Capture real Android landscape 800x360 views, verify unique frames/simulation isolation/assets and publish a new Actions APK release. Continue the global PROJECT_SPEC.md §12 audit.",
+      "evidence": [
+        ".agent/evidence/android-moss-badger-swim-frames-alpha20.md",
+        ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha20-800x360.png"
+      ],
+      "verification": "Local Godot 4.6.1 swim/gameplay/background smokes and asset validation pass; four OpenGL 800x360 captures reviewed. Alpha20 Actions/release pending."
     }
   ]
 }

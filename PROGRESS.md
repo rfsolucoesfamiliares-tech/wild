@@ -882,3 +882,7 @@ A arena trocou o fundo de polígonos/linhas planas por arte original em pixel ar
 ## 2026-12-06 — Ciclos de nado por espécie (alpha19 em Actions)
 
 Quatro strips de quatro poses específicas foram integrados ao jogador e ao rival da Corrida Aquática, com alternância em fase oposta e escala ajustada para leitura em landscape 800×360. Raposa, lontra e besouro têm mudanças bem visíveis de membros/cauda; os quadros do texugo continuam mais sutis e estão registrados como lacuna. Capturas completas e limites: `.agent/evidence/android-aquatic-swim-animation-alpha19.md`. Os smokes locais e Actions passaram; `v0.1.0-alpha.19` foi publicado e o APK baixado passou checksum/ZIP. Detalhes em `.agent/evidence/android-release-v0.1.0-alpha.19.md`. A auditoria visual global e Goal permanecem ativos.
+
+## 2026-12-06 — Contraste do nado do texugo (alpha20 em preparação)
+
+O ciclo anterior era genuinamente quadro a quadro, mas a mudança das patas do texugo era pouco legível no viewport completo. Criei uma folha v2 com remadas e extensão de patas mais diferentes, preservei v1 como histórico e troquei apenas o runtime do texugo. As quatro capturas foram revisadas; gameplay smoke, isolamento de simulação e validação de assets passam. Evidência `.agent/evidence/android-moss-badger-swim-frames-alpha20.md`. Próximo: Actions/export e release alpha20.

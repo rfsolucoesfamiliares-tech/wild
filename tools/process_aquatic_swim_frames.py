@@ -28,9 +28,9 @@ def split_sheet(sheet: Image.Image) -> list[Image.Image]:
     return frames
 
 
-def make_strip(species: str) -> tuple[Path, int]:
-    source = ROOT / "assets/art/source_sheets" / f"{species}-swim-source-v1.png"
-    destination = ROOT / "assets/art/animation_sources" / f"{species}-swim-strip-v1.png"
+def make_strip(species: str, version: str = "v1") -> tuple[Path, int]:
+    source = ROOT / "assets/art/source_sheets" / f"{species}-swim-source-{version}.png"
+    destination = ROOT / "assets/art/animation_sources" / f"{species}-swim-strip-{version}.png"
     sheet = Image.open(source).convert("RGBA")
     frames = split_sheet(sheet)
     max_width = max(frame.width for frame in frames)
@@ -49,11 +49,17 @@ def make_strip(species: str) -> tuple[Path, int]:
 
 def main() -> None:
     for species in SPECIES:
-        output, frames = make_strip(species)
+        output, frames = make_strip(species, "v1")
         image = Image.open(output)
         if image.mode != "RGBA" or image.size != (CELL[0] * 4, CELL[1]):
             raise SystemExit(f"invalid strip dimensions/mode: {output}")
         print(f"{output.relative_to(ROOT)}: PASS ({frames} cells, {image.size[0]}x{image.size[1]})")
+    # The original badger cycle remains in provenance; v2 improves pose contrast.
+    output, frames = make_strip("moss-badger", "v2")
+    image = Image.open(output)
+    if image.mode != "RGBA" or image.size != (CELL[0] * 4, CELL[1]):
+        raise SystemExit(f"invalid strip dimensions/mode: {output}")
+    print(f"{output.relative_to(ROOT)}: PASS ({frames} cells, {image.size[0]}x{image.size[1]})")
 
 
 if __name__ == "__main__":
