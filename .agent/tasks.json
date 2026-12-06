@@ -4871,9 +4871,10 @@
         ".agent/checkpoints/0232-android-evolved-heavy-attacks.md",
         ".agent/evidence/android-evolved-heavy-attacks-alpha25.md",
         ".agent/evidence/android-cindercrest-heavy-attack-640x360.png",
-        ".agent/evidence/android-bramblefort-heavy-attack-640x360.png"
+        ".agent/evidence/android-bramblefort-heavy-attack-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.25.md"
       ],
-      "verification": "PASS: evolved Cindercrest/Bramblefort heavy attack frames and timing selected by runtime adapter; arena_attack_visual_smoke and tools/validate_assets.py pass; simulation hashes preserved. Mesa OpenGL 640x360 captures reviewed. Alpha25 Actions build/release pending; comprehensive PROJECT_SPEC.md §12 audit remains open."
+      "verification": "PASS: evolved Cindercrest/Bramblefort heavy attacks have four distinct frames selected at all action timings; 640x360 Mesa OpenGL captures reviewed. arena_attack_visual_smoke and tools/validate_assets.py pass; simulation hashes preserved. Push CI 47645060560 and build/release 47645229945 succeeded. Alpha25 Android arm64 APK 104,039,272 bytes; SHA-256 9208f08e7aa084ec412e6c50f92a0335783324d7e94d3552f3d69777b185fe28 and ZIP passed; CI package/signature checks passed, strips included, raw sheets excluded. Comprehensive PROJECT_SPEC.md §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

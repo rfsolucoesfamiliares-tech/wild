@@ -18,3 +18,7 @@
 ## Remaining audit gaps
 
 This is a vertical slice only. Evolved special attacks, defense, hit reaction, knockdown/recovery/results, Tidecrest/Auricrystal, the remaining species-state combinations, procedural texture quality across modes and physical-device Android review remain open. Keep `android.animation_texture_audit_v2` in progress.
+
+## Release
+
+`v0.1.0-alpha.25` was compiled and published by GitHub Actions; the downloaded APK passed SHA-256 and ZIP validation. Release details: `.agent/evidence/android-release-v0.1.0-alpha.25.md`.

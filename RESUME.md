@@ -824,3 +824,5 @@ Alpha24 publicada e validada: `.agent/evidence/android-release-v0.1.0-alpha.24.m
 - Cindercrest e Bramblefort têm quadros anatômicos próprios de ataque pesado. `arena_attack_visual_smoke.gd` e `tools/validate_assets.py` passam; capturas runtime Mesa OpenGL em 640×360 foram inspecionadas em `.agent/evidence/android-evolved-heavy-attacks-alpha25.md`.
 - Próximo: commit/push e Actions para compilar e publicar `v0.1.0-alpha.25`; conferir jobs, baixar/verificar APK, atualizar build/ e manter somente APK/checksum/manifesto. Remover caches.
 - §12 continua aberta: especiais, defesa, dano, queda/recuperação/resultados evoluídos, outras famílias, texturas em outros modos e validação em dispositivo físico.
+
+Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25.md`. Cindercrest/Bramblefort têm animações de quatro quadros para ataque pesado, além de corrida e ataque básico; capturas Android runtime a 640×360 foram inspecionadas. Próxima prioridade: estados evoluídos especiais/defesa/dano/recuperação/resultados, depois espécies e texturas faltantes da auditoria §12. Goal segue ativo.

@@ -922,3 +922,7 @@ Capturas runtime 640×360 revisadas para quatro quadros de mordida Cindercrest e
 ## Android alpha25 — ataques pesados evoluídos
 
 Novas tiras de quatro poses para os ataques pesados de Cindercrest e Bramblefort estão integradas. Smoke, validador e capturas runtime Android 640×360 passam/revisadas. A publicação alpha25 pelo Actions e a validação do APK após download estão pendentes. Evidência `.agent/evidence/android-evolved-heavy-attacks-alpha25.md`; §12 permanece em andamento.
+
+## Android alpha25 publicada
+
+Release `v0.1.0-alpha.25` publicada e validada: APK arm64 104.039.272 bytes, SHA `9208f08e7aa084ec412e6c50f92a0335783324d7e94d3552f3d69777b185fe28`; SHA/ZIP baixados e package/signature Actions passaram. Evidência `.agent/evidence/android-release-v0.1.0-alpha.25.md`. Prioridade visual global §12 continua aberta.
