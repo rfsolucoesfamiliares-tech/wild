@@ -15,7 +15,7 @@ on:
         description: Android pre-release tag
         required: true
         type: string
-        default: v0.1.0-alpha.17
+        default: v0.1.0-alpha.18
 
 permissions:
   contents: read
@@ -64,6 +64,9 @@ jobs:
 
       - name: Run arena background visual smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/arena-background-visual-smoke.log --headless --path . --script res://tests/arena_background_visual_smoke.gd
+
+      - name: Run aquatic race background visual smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/aquatic-race-background-visual-smoke.log --headless --path . --script res://tests/aquatic_race_background_visual_smoke.gd
 
       - name: Install Java 17
         uses: actions/setup-java@v5

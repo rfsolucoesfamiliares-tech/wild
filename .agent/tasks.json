@@ -4854,8 +4854,40 @@
       ],
       "acceptance": "Audit PROJECT_SPEC.md for all creature species, animation states, modes and procedural textures; collect Android phone-scale evidence and implement the next uncovered high-impact art gap with distinct anatomy-specific frames and documented texture quality. Preserve deterministic gameplay, hitboxes and Android performance.",
       "evidence": [
-        ".agent/evidence/android-ground-race-visual-alpha17.md"
+        ".agent/evidence/android-ground-race-visual-alpha17.md",
+        ".agent/evidence/android-aquatic-race-texture-alpha18.md",
+        ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png"
       ]
+    },
+    {
+      "id": "android.aquatic_race_texture_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "minigames.aquatic_race_v1"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_smoke.gd",
+        "tests/aquatic_race_background_visual_smoke.gd",
+        "assets/backgrounds/aquatic-race-source-v1.png",
+        "assets/backgrounds/aquatic-race-background-v1.png",
+        "assets/backgrounds/aquatic-race.provenance.json",
+        "tools/process_aquatic_race_background.sh",
+        "tools/validate_assets.py",
+        "tools/capture_android_aquatic_race_background.gd",
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
+        ".agent/evidence/android-aquatic-race-texture-alpha18.md",
+        ".agent/checkpoints/0221-android-aquatic-race-texture.md"
+      ],
+      "acceptance": "Replace the Android aquatic-race flat banded gradient/polygon background with provenance-tracked original detailed 640x360 RGB artwork. Preserve clear race lanes, racers, pickups, HUD, deterministic gameplay and Android phone-scale legibility. Run focused gameplay/texture smokes, asset validation and reviewed 800x360 runtime capture. Deliver every compilable version as Android APK through GitHub Actions and a new GitHub Release. Keep broader §12 animation/art gate open; aquatic swim cycles remain an explicit gap.",
+      "evidence": [
+        ".agent/evidence/android-aquatic-race-texture-alpha18.md",
+        ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
+        ".agent/checkpoints/0221-android-aquatic-race-texture.md"
+      ],
+      "verification": "Local PASS: Godot 4.6.1 import, aquatic_race_background_visual_smoke, aquatic_race_smoke, deterministic source processor, provenance validator, reviewed OpenGL/Mesa 800x360 capture. GitHub Actions alpha18 build/release pending."
     }
   ]
 }

@@ -2,6 +2,7 @@ extends Node2D
 
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
+const AQUATIC_RACE_BACKGROUND: Texture2D = preload("res://assets/backgrounds/aquatic-race-background-v1.png")
 const FINISH_DISTANCE := 3200.0
 const DEPTH_NAMES := ["superfície", "recife", "fundo"]
 const DIFFICULTIES := ["Lago", "Corrente", "Maré"]
@@ -43,6 +44,7 @@ var pearl_signal: AudioStreamPlayer
 
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	get_node("/root/AudioSettings").stop_ambience_track()
 	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_reedwater_delta.wav", -12.0)
 	get_node("/root/AudioSettings").play_ambience_track("res://assets/audio/ambience_water.wav", -17.0)
@@ -322,24 +324,14 @@ func _pearl_count() -> int:
 
 func _draw() -> void:
 	var wave_offset := fposmod(player_distance, 22.0)
-	draw_rect(Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), Color("#145065"))
-	for y in range(0, 360, 2):
-		var depth := float(y) / 360.0
-		var water_color := Color("#287d84").lerp(Color("#102e4b"), depth)
-		draw_rect(Rect2(Vector2(0.0, float(y)), Vector2(640.0, 2.0)), water_color)
-	draw_colored_polygon(PackedVector2Array([Vector2(74.0, 0.0), Vector2(112.0, 0.0), Vector2(206.0, 330.0), Vector2(156.0, 330.0)]), Color("#b8efdc", 0.055))
-	draw_colored_polygon(PackedVector2Array([Vector2(484.0, 0.0), Vector2(518.0, 0.0), Vector2(462.0, 330.0), Vector2(422.0, 330.0)]), Color("#b8efdc", 0.05))
-	draw_rect(Rect2(Vector2(0.0, 111.0), Vector2(640.0, 4.0)), Color("#a4dfd1", 0.68))
-	draw_rect(Rect2(Vector2(0.0, 232.0), Vector2(640.0, 3.0)), Color("#76bdad", 0.45))
-	draw_colored_polygon(PackedVector2Array([Vector2(0.0, 333.0), Vector2(103.0, 326.0), Vector2(170.0, 360.0), Vector2(0.0, 360.0)]), Color("#234b4d"))
-	draw_colored_polygon(PackedVector2Array([Vector2(493.0, 328.0), Vector2(640.0, 320.0), Vector2(640.0, 360.0), Vector2(455.0, 360.0)]), Color("#234b4d"))
-	for branch in 4:
-		var left_base := Vector2(40.0 + branch * 15.0, 356.0)
-		var right_base := Vector2(600.0 + branch * 12.0, 356.0)
-		draw_line(left_base, left_base + Vector2(-8.0 - branch, -30.0 - branch * 4.0), Color("#75aa78"), 4.0)
-		draw_line(left_base, left_base + Vector2(9.0, -24.0 - branch * 3.0), Color("#5b9e7b"), 4.0)
-		draw_line(right_base, right_base + Vector2(8.0, -27.0 - branch * 3.0), Color("#6fb27e"), 4.0)
-		draw_line(right_base, right_base + Vector2(-10.0, -22.0 - branch * 4.0), Color("#5b9e7b"), 4.0)
+	var viewport_size := get_viewport_rect().size
+	var background_scale := maxf(viewport_size.x / 640.0, viewport_size.y / 360.0)
+	var background_size := Vector2(640.0, 360.0) * background_scale
+	var background_rect := Rect2((viewport_size - background_size) * 0.5, background_size)
+	draw_texture_rect(AQUATIC_RACE_BACKGROUND, background_rect, false)
+	# Faint light columns tie each depth choice to its swim lane without obscuring the art.
+	for lane_boundary in [262.5, 407.5]:
+		draw_dashed_line(Vector2(lane_boundary, 128.0), Vector2(lane_boundary, 334.0), Color("#c2f4db", 0.22), 1.0, 8.0, true)
 	for index in range(18):
 		var x := fposmod(float(index * 79) + float(player_distance) * 0.15, 680.0) - 20.0
 		var y := fposmod(float(index * 53) + wave_offset * 2.0, 344.0) + 8.0
@@ -369,8 +361,6 @@ func _draw() -> void:
 		player_sprite.modulate = Color("#c2fff0") if dash_timer > 0.0 else Color.WHITE
 	if is_instance_valid(rival_sprite):
 		rival_sprite.position.y = clampf(250.0 - (rival_distance - player_distance) * 0.08, 150.0, 320.0)
-	for x in range(38, 630, 34):
-		draw_line(Vector2(float(x), 359.0), Vector2(float(x) - 9.0, 345.0), Color("#9d9b65"), 2.0)
 	if not race_started:
 		draw_string(ThemeDB.fallback_font, Vector2(190.0, 190.0), "BLUECURRENT DERBY", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color("#e0f5dc"))
 

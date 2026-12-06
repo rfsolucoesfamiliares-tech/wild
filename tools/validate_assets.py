@@ -109,7 +109,15 @@ def main() -> None:
     assert race_background_image.mode == "RGB" and list(race_background_image.size) == race_background["dimensions"]
     assert len(race_background_image.getcolors(maxcolors=257) or []) <= race_background["palette_colors"]
     assert sha256(race_background_path) == race_background["output_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race and Rootstone backgrounds, provenance hashes)")
+    aquatic_background = json.loads((ROOT / "assets/backgrounds/aquatic-race.provenance.json").read_text())
+    assert sha256(ROOT / aquatic_background["source_file"]) == aquatic_background["source_sha256"]
+    assert sha256(ROOT / aquatic_background["generator_file"]) == aquatic_background["generator_sha256"]
+    aquatic_background_path = ROOT / aquatic_background["output_file"]
+    aquatic_background_image = Image.open(aquatic_background_path)
+    assert aquatic_background_image.mode == "RGB" and list(aquatic_background_image.size) == aquatic_background["dimensions"]
+    assert len(aquatic_background_image.getcolors(maxcolors=385) or []) <= aquatic_background["palette_colors"]
+    assert sha256(aquatic_background_path) == aquatic_background["output_sha256"]
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race, aquatic-race and Rootstone backgrounds, provenance hashes)")
 
 
 if __name__ == "__main__":

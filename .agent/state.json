@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.animation_texture_audit_v2",
+  "current_task": "android.aquatic_race_texture_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -238,7 +238,8 @@
     "audio.full_catalog_v1",
     "android.creature_sprite_frame_art_v1",
     "android.creature_sprite_frame_roster_v1",
-    "android.animation_texture_audit_v2"
+    "android.animation_texture_audit_v2",
+    "android.aquatic_race_texture_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -246,8 +247,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0220-android-alpha17-release.md",
-  "next_action": "Audit PROJECT_SPEC.md §12 by species, state and Android gameplay screen; prioritize the next uncovered state with the greatest visual impact, build a verifiable increment, then use Actions for each APK release.",
+  "last_checkpoint": ".agent/checkpoints/0221-android-aquatic-race-texture.md",
+  "next_action": "Commit and push aquatic-race texture increment; let GitHub Actions compile and publish v0.1.0-alpha.18; verify release APK checksum/ZIP, then continue the PROJECT_SPEC.md animation and texture coverage audit.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -702,7 +703,11 @@
     "Godot 4.6.1 ground_race_smoke after idle/run integration and authored track background: PASS",
     "tools/validate_assets.py validates Mosslight ground-race background source/generator/output hashes, 640x360 RGB and 128-color palette: PASS",
     "OpenGL runtime capture for all four ground-race species, four 800x360 frames each; visual review: PASS",
-    "GitHub Actions run 47627440420: Android small-screen UI, viewport coverage, touch controls, pause navigation, exploration, ground race, creature animation and arena visual smokes; export and release publication"
+    "GitHub Actions run 47627440420: Android small-screen UI, viewport coverage, touch controls, pause navigation, exploration, ground race, creature animation and arena visual smokes; export and release publication",
+    "Godot 4.6.1 aquatic_race_background_visual_smoke: RGB 640x360 authored texture, sampled color variation, pixel filter and racer rendering",
+    "Godot 4.6.1 aquatic_race_smoke: deterministic daily track, difficulty, depth lanes, sprint, oxygen, pickups, rival, win/loss, record, idempotent rewards and replay",
+    "Deterministic ImageMagick aquatic-race background regeneration; output SHA-256 reproduced",
+    "OpenGL/Mesa runtime screenshot of aquatic race at 800x360 Android landscape, visually inspected"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1221,7 +1226,8 @@
     "GitHub Actions published Android alpha16; downloaded release SHA-256 addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03 and ZIP integrity passed",
     "ground_race_smoke: four species select drawn idle/run frames, player/rival separation, win/loss, daily rewards and replay",
     "Mosslight ground-race background provenance validation and four 800x360 runtime contact sheets: PASS",
-    "Android alpha17 release: Actions arm64 APK export and package/signature validation; downloaded release SHA-256 and ZIP integrity"
+    "Android alpha17 release: Actions arm64 APK export and package/signature validation; downloaded release SHA-256 and ZIP integrity",
+    "Aquatic race visual and gameplay smokes PASS on Godot 4.6.1; asset provenance validator PASS; output regeneration is deterministic; 800x360 runtime screenshot reviewed"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1831,7 +1837,10 @@
     ".agent/evidence/android-ground-race-river_otter-run-frames-800x360.png",
     ".agent/evidence/android-ground-race-amber_beetle-run-frames-800x360.png",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md",
-    ".agent/checkpoints/0220-android-alpha17-release.md"
+    ".agent/checkpoints/0220-android-alpha17-release.md",
+    ".agent/evidence/android-aquatic-race-texture-alpha18.md",
+    ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
+    ".agent/checkpoints/0221-android-aquatic-race-texture.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2380,9 +2389,23 @@
     "assets/backgrounds/mosslight-ground-race-background-v1.png": "b1a92efc22446085d7f8643cf9a5ef0987e75f586ba64c140b5e7870421bcf30",
     "assets/backgrounds/mosslight-ground-race-source-v1.png": "1fd8139c92cefa7373f270ef26c9a138256c77e411102173374de1374e3f080f",
     "tools/process_mosslight_ground_race_background.sh": "2ac0a7ea8722ccd8efe2f8b1ab3be4ecd5e93e34292289ea2117eb18a32d57e7",
-    "tools/validate_assets.py": "02890704ea6fb722ac18d7d8b33a4d09baa6fa305cfd9cb871c060825ee87108",
+    "tools/validate_assets.py": "6f3d9d46a0351fceacb53d9c0267fd93b0312a18df97992279467b5b5040fdca",
     ".agent/evidence/android-ground-race-visual-alpha17.md": "4f70684b6eff9b2e23775d0c012b304eaac8f4c08415cbe19e4ce5fff0cd165f",
-    ".agent/checkpoints/0219-android-ground-race-visuals.md": "5afdfa5a79ae6a08f223015bc8a587094f96819375bfa44b56a5ceafd654b4c1"
+    ".agent/checkpoints/0219-android-ground-race-visuals.md": "5afdfa5a79ae6a08f223015bc8a587094f96819375bfa44b56a5ceafd654b4c1",
+    "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
+    "assets/backgrounds/aquatic-race-source-v1.png.import": "dc214bce0ec4009ecebc7b6a21c482881a5ba91c203e723903911a7f38a4a0fa",
+    "assets/backgrounds/aquatic-race-background-v1.png": "246460a56d2256ed209ae6f2499b8bb08cf44b8202ae2fc50d9f87115f2610c5",
+    "assets/backgrounds/aquatic-race-background-v1.png.import": "9a466f59c518fac9fc929c3e8d8758622ef1679e693b2db3c86a126da8fb6720",
+    "assets/backgrounds/aquatic-race.provenance.json": "0c9d872c450bdf4cf52795b3eec381943da7290c405b6cb8c5a7931faa804313",
+    "scripts/minigames/aquatic_race.gd": "42bf0651db439653a84a1ee9e27d53bd5fe779aadc8d3d231dd2d8e85914175b",
+    "tools/process_aquatic_race_background.sh": "2800404c81fc37843c154620e7378adf4a22c9aec0798c9bcb1f93933efd82e2",
+    "tests/aquatic_race_background_visual_smoke.gd": "d88afc43333ad82a5a4b00144d35a0d86c9d5860559286941a73b5a876afa2a7",
+    "tests/aquatic_race_background_visual_smoke.gd.uid": "be624dac75339e999dfff9b7ce86ec61a29a32d9c2693e5539d4c7e84f8e5d4a",
+    "tools/capture_android_aquatic_race_background.gd": "78af4a93099cb222b7a7cc7f961cda3153a9f0515f4b2419f2a2c0d6a97033b8",
+    "tools/capture_android_aquatic_race_background.gd.uid": "b4137564fb05a8e37ed1f6a5ad0ad3e0dd9142d178e868574b0484614d0cad88",
+    ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png": "65fb8ce5e3b5b1ceaa6bf5b8e774914b73142af28f80fe3d3ee7b47d59f438c9",
+    ".agent/evidence/android-aquatic-race-texture-alpha18.md": "92f52dfeaf08e5a1a9d25eb336a2fb67c7560ff92b2c0fccb2f8a27c2868c822",
+    ".agent/checkpoints/0221-android-aquatic-race-texture.md": "1bef8fbc4877ea7afb05fdde597a63b422ceed4acfd664740fd93d561184c501"
   },
   "last_implementation_commit": "21bef570f56bb35286e84a390525104762fba432",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2447,7 +2470,7 @@
     "assets/audio/aquatic_race_start.wav": "28e519e9fdf9858422b8fefbeda67ccacd31407c091111526320b2dff9782721",
     "assets/audio/aquatic_pearl.wav": "0a34b13356dc854d817a3a7c54a8b0fbec74105140bdccfe10459182233d8294",
     "scenes/minigames/aquatic_race.tscn": "701131f8a87ed73b21399f2ad93be7bedd6a208da54575e0bb548f68a0336a57",
-    "scripts/minigames/aquatic_race.gd": "2e0e4fea716fcf70711b08ae4a84944ecb807e0abb2afff994d298f561c9307b",
+    "scripts/minigames/aquatic_race.gd": "42bf0651db439653a84a1ee9e27d53bd5fe779aadc8d3d231dd2d8e85914175b",
     "scripts/minigames/aquatic_race.gd.uid": "d133094a5813a456b2bd1e408793ae222a6bfc09eb8a895c81040059dfc6e2aa",
     "tests/aquatic_race_smoke.gd": "72f9b7074a19ab34392b58652bb72dbb409f662b819bba2ed1e17e0f64b26578",
     "tests/aquatic_race_smoke.gd.uid": "43c9f7490839ef6f06b9c95c2c6688398face9cda89f9c73351c7600f5ba1d39",
@@ -2871,7 +2894,7 @@
     "scenes/arena.tscn": "3c6f30da51900e4da8902d2083a9afc7e60f32de545e6c90938aa3b3d2725b98",
     "tests/arena_attack_visual_smoke.gd": "3a7cf2cce5699c13cdd135db193b72c5af0e82d6266979c504e49c84c023c8aa",
     "tools/capture_ember_fox_bite_attack.gd": "68cf015e76483e863f011be79f2687c1aaeaeb64ecee93043b22cf944a7b89d1",
-    "tools/validate_assets.py": "d2f9056d6e2761a8cd03e06fa5cc2ad3525632ceb0c688783be2b7753dfbe686",
+    "tools/validate_assets.py": "6f3d9d46a0351fceacb53d9c0267fd93b0312a18df97992279467b5b5040fdca",
     ".agent/evidence/ember-fox-bite-strip-validation-v1.txt": "68c4d3ae1463cf93d9717370325c70bee9da7a25b541783cdaa914f1a3ebf992",
     ".agent/evidence/ember-fox-bite-visual-smoke-v1.txt": "00c7ba8ecd9226d1df085dacb59958dd0a2d5f0ec81165323abf07d5c438d45d",
     ".agent/evidence/ember-fox-bite-capture-v1.txt": "bff9ebc998a34d61c1a8022653aff0d582a7c04dbaf8789b9750aeaa44a18631",
@@ -3087,7 +3110,20 @@
     ".agent/checkpoints/0200-android-alpha7-release.md": "0cb29faf8b5b17dff184b680618606aee7fb7ceb0f01d4968850ade65c061e93",
     ".agent/evidence/android-release-v0.1.0-alpha.7.md": "e767d47114b95a3a971b05160e11891ee680f7d465b98b5b1557df2e6242b9a3",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
-    ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f"
+    ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
+    "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
+    "assets/backgrounds/aquatic-race-source-v1.png.import": "dc214bce0ec4009ecebc7b6a21c482881a5ba91c203e723903911a7f38a4a0fa",
+    "assets/backgrounds/aquatic-race-background-v1.png": "246460a56d2256ed209ae6f2499b8bb08cf44b8202ae2fc50d9f87115f2610c5",
+    "assets/backgrounds/aquatic-race-background-v1.png.import": "9a466f59c518fac9fc929c3e8d8758622ef1679e693b2db3c86a126da8fb6720",
+    "assets/backgrounds/aquatic-race.provenance.json": "0c9d872c450bdf4cf52795b3eec381943da7290c405b6cb8c5a7931faa804313",
+    "tools/process_aquatic_race_background.sh": "2800404c81fc37843c154620e7378adf4a22c9aec0798c9bcb1f93933efd82e2",
+    "tests/aquatic_race_background_visual_smoke.gd": "d88afc43333ad82a5a4b00144d35a0d86c9d5860559286941a73b5a876afa2a7",
+    "tests/aquatic_race_background_visual_smoke.gd.uid": "be624dac75339e999dfff9b7ce86ec61a29a32d9c2693e5539d4c7e84f8e5d4a",
+    "tools/capture_android_aquatic_race_background.gd": "78af4a93099cb222b7a7cc7f961cda3153a9f0515f4b2419f2a2c0d6a97033b8",
+    "tools/capture_android_aquatic_race_background.gd.uid": "b4137564fb05a8e37ed1f6a5ad0ad3e0dd9142d178e868574b0484614d0cad88",
+    ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png": "65fb8ce5e3b5b1ceaa6bf5b8e774914b73142af28f80fe3d3ee7b47d59f438c9",
+    ".agent/evidence/android-aquatic-race-texture-alpha18.md": "92f52dfeaf08e5a1a9d25eb336a2fb67c7560ff92b2c0fccb2f8a27c2868c822",
+    ".agent/checkpoints/0221-android-aquatic-race-texture.md": "1bef8fbc4877ea7afb05fdde597a63b422ceed4acfd664740fd93d561184c501"
   },
   "active_execution": {
     "task_id": "distribution.android_debug_prerelease_v1",
@@ -3105,16 +3141,31 @@
     "artifact_validation": "PASS: arm64 export and package/signature checks in CI; downloaded release SHA-256 and ZIP integrity."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0220-android-alpha17-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0221-android-aquatic-race-texture.md",
   "operational_task": {
-    "id": "android.animation_texture_audit_v2",
+    "id": "android.aquatic_race_texture_v1",
     "status": "in_progress",
-    "verification": "Alpha17 ground-race animation and background increment released and verified; continue project-wide species/state/texture audit per PROJECT_SPEC.md."
+    "verification": "Local PASS: Godot 4.6.1 asset import and aquatic_race_background_visual_smoke/aquatic_race_smoke; asset provenance and deterministic output validator PASS; 800x360 OpenGL/Mesa screenshot reviewed. Actions alpha18 pending."
   },
   "operational_hashes": {
     "build/anima-wilds-android-debug.apk": "10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
-    ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f"
+    ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
+    "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
+    "assets/backgrounds/aquatic-race-source-v1.png.import": "dc214bce0ec4009ecebc7b6a21c482881a5ba91c203e723903911a7f38a4a0fa",
+    "assets/backgrounds/aquatic-race-background-v1.png": "246460a56d2256ed209ae6f2499b8bb08cf44b8202ae2fc50d9f87115f2610c5",
+    "assets/backgrounds/aquatic-race-background-v1.png.import": "9a466f59c518fac9fc929c3e8d8758622ef1679e693b2db3c86a126da8fb6720",
+    "assets/backgrounds/aquatic-race.provenance.json": "0c9d872c450bdf4cf52795b3eec381943da7290c405b6cb8c5a7931faa804313",
+    "scripts/minigames/aquatic_race.gd": "42bf0651db439653a84a1ee9e27d53bd5fe779aadc8d3d231dd2d8e85914175b",
+    "tools/process_aquatic_race_background.sh": "2800404c81fc37843c154620e7378adf4a22c9aec0798c9bcb1f93933efd82e2",
+    "tools/validate_assets.py": "6f3d9d46a0351fceacb53d9c0267fd93b0312a18df97992279467b5b5040fdca",
+    "tests/aquatic_race_background_visual_smoke.gd": "d88afc43333ad82a5a4b00144d35a0d86c9d5860559286941a73b5a876afa2a7",
+    "tests/aquatic_race_background_visual_smoke.gd.uid": "be624dac75339e999dfff9b7ce86ec61a29a32d9c2693e5539d4c7e84f8e5d4a",
+    "tools/capture_android_aquatic_race_background.gd": "78af4a93099cb222b7a7cc7f961cda3153a9f0515f4b2419f2a2c0d6a97033b8",
+    "tools/capture_android_aquatic_race_background.gd.uid": "b4137564fb05a8e37ed1f6a5ad0ad3e0dd9142d178e868574b0484614d0cad88",
+    ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png": "65fb8ce5e3b5b1ceaa6bf5b8e774914b73142af28f80fe3d3ee7b47d59f438c9",
+    ".agent/evidence/android-aquatic-race-texture-alpha18.md": "92f52dfeaf08e5a1a9d25eb336a2fb67c7560ff92b2c0fccb2f8a27c2868c822",
+    ".agent/checkpoints/0221-android-aquatic-race-texture.md": "1bef8fbc4877ea7afb05fdde597a63b422ceed4acfd664740fd93d561184c501"
   },
   "latest_android_release": {
     "tag": "v0.1.0-alpha.17",

@@ -871,3 +871,10 @@ A arena trocou o fundo de polígonos/linhas planas por arte original em pixel ar
 ## 2026-12-06 — Android alpha17 publicado
 
 `v0.1.0-alpha.17` publicado por GitHub Actions (`47627440420`); export arm64 e publicação passaram. APK baixado, SHA-256 `10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7` e integridade ZIP verificados. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.17.md`. O goal continua ativo para cumprir a matriz visual completa de `PROJECT_SPEC.md`.
+
+
+## 2026-12-06 — Corrida Aquática texturizada (alpha18 em validação)
+
+- Fundo aquático de gradientes/linhas foi substituído por arte original de caverna submersa com cáusticas, rochas, areia e flora texturizadas. Saída RGB 640×360/192 cores: 285 KB comprimidos, aproximadamente 0,66 MiB brutos; origem/processador/hashes validados.
+- Smokes de textura e fluxo de corrida, import Godot 4.6.1 e asset validator passam. Captura runtime OpenGL 800×360 revisada; jogadores e HUD continuam legíveis.
+- As animações de nado ainda usam oscilação de posição; estados/espécies restantes, outros minigames e Android físico continuam pendentes. Actions e APK alpha18 aguardam. Evidência: `.agent/evidence/android-aquatic-race-texture-alpha18.md`.

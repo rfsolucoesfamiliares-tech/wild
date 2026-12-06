@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "asset": "aquatic-race-background-v1",
+  "generation": {
+    "tool": "OpenAI image_gen image generation available in Codex",
+    "generated_utc": "2026-12-06",
+    "prompt_summary": "Original Mosslight underwater race grotto with dappled water surface, layered teal rock arches, detailed sandy course, luminous aquatic plants and a calm open racing lane; no animals or UI.",
+    "exact_prompt_preserved": true,
+    "exact_prompt": "Create an original 16:9 landscape game background for Anima Wilds' aquatic race minigame, intended to be downsampled to 640x360 pixel art. Rich hand-authored pixel art with crisp clustered pixels, controlled palette, layered underwater depth and detailed textures: a turquoise shallow-water race channel through a mosslight forest grotto, upper band with dappled surface caustics and hanging roots, dark teal distant rock arches, midground aquatic plants and luminous moss, textured sandy channel floor with subtle pebbles, elegant bioluminescent coral and bubbles. Leave the center and broad horizontal race lanes visually calm and high-contrast so small animal racers and HUD remain legible. Edge framing foliage and rocks, no objects crossing the center lanes. Palette emerald, deep teal, jade, warm ochre highlights. Polished commercial indie pixel art, detailed but not noisy, consistent coherent lighting. NO text, NO letters, NO characters, NO animals, NO UI, NO logos. Full bleed image.",
+    "rights_note": "No third-party source image was supplied. OpenAI Terms of Use accessed 2026-12-06 state that, between the user and OpenAI and to the extent permitted by applicable law, the user owns Output. No project redistribution license has yet been selected.",
+    "terms_url": "https://openai.com/policies/terms-of-use/",
+    "terms_reviewed_utc": "2026-12-06"
+  },
+  "source_file": "assets/backgrounds/aquatic-race-source-v1.png",
+  "source_sha256": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
+  "source_dimensions": [1672, 941],
+  "generator_file": "tools/process_aquatic_race_background.sh",
+  "generator_sha256": "2800404c81fc37843c154620e7378adf4a22c9aec0798c9bcb1f93933efd82e2",
+  "processing": "ImageMagick deterministic Lanczos sRGB resize-and-center-crop to 640x360, MEDIANCUT reduction to 192 colors with no dithering, RGB PNG, compression level 9.",
+  "output_file": "assets/backgrounds/aquatic-race-background-v1.png",
+  "output_sha256": "246460a56d2256ed209ae6f2499b8bb08cf44b8202ae2fc50d9f87115f2610c5",
+  "dimensions": [640, 360],
+  "palette_colors": 192,
+  "actual_unique_colors": 192,
+  "license": "Project redistribution license not yet assigned; assess under the project-wide open-source license when selected."
+}

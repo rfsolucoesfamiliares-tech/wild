@@ -1129,3 +1129,7 @@ A corrida deixou os sprites estáticos e passou a usar quatro quadros de corrida
 ## 2026-12-06 — Android alpha17 publicado
 
 `v0.1.0-alpha.17` foi compilado e publicado pelo GitHub Actions (run `47627440420`; jobs de export `146012011868` e release `146012446561`). O APK arm64 tem 97.519.372 bytes, SHA-256 `10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7`; checksum e integridade ZIP foram verificados. UI Android, viewport, toque, pausa/navegação, animações de exploração/corrida/criatura e arena passaram em CI. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.17.md`. A auditoria visual geral continua aberta para estados, espécies evoluídas, outros modos, texturas e leitura em tela física.
+
+## 2026-12-06 — Fundo texturizado da Corrida Aquática (alpha18 em validação)
+
+A auditoria encontrou água em faixas/gradientes planos e vegetação desenhada por linhas na corrida aquática. Integrei uma cena original de caverna submersa texturizada, reduzida a RGB 640×360, paleta de 192 cores (285 KB comprimidos; 0,66 MiB brutos), com proveniência e gerador verificáveis. O fundo se adapta à proporção landscape sem esticar a arte; indicadores de faixa seguem discretos. HUD, corredores, itens e lógica permanecem. Smokes e validator passam; captura OpenGL runtime a 800×360 revisada em `.agent/evidence/android-aquatic-race-texture-alpha18.md`. As poses de nado ainda precisam de quadros reais por espécie. Próximo: publicar APK Android alpha18 por GitHub Actions.
