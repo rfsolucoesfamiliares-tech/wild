@@ -747,3 +747,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 ## 2026-12-06 — Estado atual Android
 
 Alpha11 é o último release público (v0.1.0-alpha.11). O trabalho alpha12 adiciona ciclos idle reais para quatro espécies, com capturas revisadas em `.agent/evidence/android-idle-animation-quality-alpha12.md`; assets passam validação e o smoke de captura assegura isolamento do hash de simulação. Próximo passo: enviar a alteração e publicar alpha12 via GitHub Actions. A prioridade visual total continua em aberto para demais estados/famílias e melhoria de texturas; manter a task e o Goal ativos.
+
+
+## 2026-12-06 — Android alpha12 publicado
+
+Release `v0.1.0-alpha.12`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.12. Actions 47617337991 (push) e 47617476350 (export/release) passaram; APK arm64 baixado, checksum e ZIP conferidos. Evidência e lacunas em `.agent/evidence/android-release-v0.1.0-alpha.12.md`; checkpoint 0210. O Goal/task seguem ativos: os novos ciclos idle cobrem quatro espécies, mas ações prioritárias restantes, texturas e teste físico ainda não estão concluídos.

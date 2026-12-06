@@ -4753,9 +4753,11 @@
         ".agent/evidence/android-river_otter-idle-frames-800x360.png",
         ".agent/evidence/android-amber_beetle-idle-frames-800x360.png",
         ".agent/checkpoints/0209-android-idle-frames.md",
-        "tools/capture_android_idle_frame_visuals.gd"
+        "tools/capture_android_idle_frame_visuals.gd",
+        ".agent/evidence/android-release-v0.1.0-alpha.12.md",
+        ".agent/checkpoints/0210-android-alpha12-release.md"
       ],
-      "verification": "PASS: Idle runtime capture reviewed at 800x360 for all four base species; all four frame indices change the rendered anatomy-specific pose and leave simulation hash unchanged. Asset/provenance validator passes for 44 runtime-integrated strips. Actions alpha12 build/release pending. Goal remains open for other priority states/families, texture quality and physical Android device verification."
+      "verification": "PASS: alpha12 Actions push run 47617337991 and release run 47617476350; all Android UI, viewport, touch, pause/navigation, creature-animation, arm64 export/package/signature checks passed. Downloaded APK SHA-256 and ZIP integrity validated. Four distinct idle frames per base species reviewed at 800x360 with unchanged simulation hash. Remaining: other priority states and species, texture quality audit, and physical Android device verification."
     }
   ]
 }
