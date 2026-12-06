@@ -5397,7 +5397,7 @@
         ".agent/evidence/android-evolved-exploration-locomotion-alpha51.md",
         ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md"
       ],
-      "verification": "Local Godot 4.6.1 exploration and Android landscape/menu/touch/pause smokes PASS; provenance validator PASS. Rendered runtime capture and GitHub Actions APK/release verification pending."
+      "verification": "PASS: Godot 4.6.1 evolved exploration smoke; Android landscape coverage 800x360/720x320; small-screen menu, touch, pause/navigation smokes; 126-strip provenance validation. GitHub Actions push run 47713459724 passed. Release run 47713786616 (export 146285287041, publish 146286327972) published alpha51. Downloaded APK SHA-256 95350af159be70a33db2bf4795582328ebbf07668e3debb5cb9c4ec7d8fe4d71 and ZIP integrity passed; compiled manifest explicitly declares landscape. This subtask stays open until runtime evolved exploration captures are reviewed at phone scale; global §12 audit also remains in progress."
     }
   ]
 }

@@ -252,7 +252,8 @@
     "android.creature_sprite_frame_art_v1",
     "android.creature_sprite_frame_roster_v1",
     "android.animation_texture_audit_v2",
-    "android.swim_animation_frames_v1"
+    "android.swim_animation_frames_v1",
+    "android.evolved_exploration_locomotion_alpha51"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -261,7 +262,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
-  "next_action": "Run the GitHub Actions Android validation and publish alpha51 after this code slice. Next, capture and review evolved idle/run exploration at phone scale in a shared runtime desktop, then continue the open PROJECT_SPEC.md §12 species/state/mode audit; physical handset validation remains open.",
+  "next_action": "Capture all evolved idle/run exploration frames at 800x360 from the active clone in a shared OpenGL desktop, inspect them and retain the PNG evidence. Continue the broader PROJECT_SPEC.md §12 species/state/mode audit and physical handset validation.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -789,7 +790,8 @@
     "Godot 4.6.1 tests/android_small_screen_ui_smoke.gd: 800x360 PASS",
     "Godot 4.6.1 tests/android_touch_controls_smoke.gd: right-side direction, left-side commands, multi-touch and haptics PASS",
     "Godot 4.6.1 tests/android_pause_navigation_smoke.gd: pause, resume, system Back and route preservation PASS",
-    "tools/validate_assets.py: 126 strips and provenance hashes PASS (117 runtime-integrated)"
+    "tools/validate_assets.py: 126 strips and provenance hashes PASS (117 runtime-integrated)",
+    "GitHub Actions alpha51 release run 47713786616: export APK manifest explicitly declared landscape; release published and APK downloaded, checksum/ZIP verified."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -3660,14 +3662,14 @@
     ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
-  "active_execution": "Alpha51 candidate integrates evolved four-frame idle/run strips in exploration for all four forms. Godot 4.6.1 exploration, Android 800x360/720x320 landscape coverage, small-screen UI, touch controls, pause/navigation, asset provenance and git diff checks passed. The desktop used for OpenGL capture is isolated from the active clone, so runtime PNG evidence and handset review remain open. Release Actions pending.",
-  "updated_at": "2026-12-06T22:59:19Z",
+  "active_execution": "Alpha51 published and verified: evolved idle/run strips for all four forms now play in exploration; Godot 4.6.1 and Android mobile smokes pass; Actions compiled APK and explicit landscape manifest gate pass; release APK checksum/ZIP pass. The runtime capture tool is ready but this executor desktop is isolated from the active checkout, so the rendered evolved exploration screenshots and phone-scale visual review remain pending. Continue the global §12 audit.",
+  "updated_at": "2026-12-06T23:09:00Z",
   "latest_operational_checkpoint": ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
   "operational_task": {
     "id": "android.evolved_exploration_locomotion_alpha51",
     "status": "in_progress",
     "release_target": "v0.1.0-alpha.51",
-    "summary": "Integrated evolved idle and run strips into exploration for all four forms; focused Android tests pass; runtime screenshot and Actions release pending."
+    "summary": "Integrated evolved idle/run strips and published alpha51 landscape APK. Runtime phone-scale capture is still pending before the evolved exploration evidence subtask can close."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3960,16 +3962,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.50",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.50",
-    "source_commit": "46436b38278c15c6b9fde3f87d18c000bb0d8fec",
-    "actions_build_run": "47710014544",
-    "actions_validation_run": "47709719948",
-    "export_job": "146273264020",
-    "publish_job": "146274174693",
-    "apk_size_bytes": 155790408,
-    "apk_sha256": "66cbf91f1527e09e7bb296e21f43f6ac545ae447c1f1862a7580ba2a5296d316"
+    "tag": "v0.1.0-alpha.51",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.51",
+    "source_commit": "0bcf55c2ec4a30289eff60771cb0e8b6e032c38e",
+    "actions_build_run": "47713786616",
+    "actions_validation_run": "47713459724",
+    "export_job": "146285287041",
+    "publish_job": "146286327972",
+    "apk_size_bytes": 155794504,
+    "apk_sha256": "95350af159be70a33db2bf4795582328ebbf07668e3debb5cb9c4ec7d8fe4d71"
   },
   "current_release_target": "v0.1.0-alpha.51",
-  "artifact_validation": "PASS alpha50 Android arm64-v8a: Actions push validation 47709719948 and release run 47710014544 passed; compiled APK manifest explicitly declares landscape. Release APK downloaded; SHA-256 66cbf91f1527e09e7bb296e21f43f6ac545ae447c1f1862a7580ba2a5296d316 matched published checksum; ZIP integrity passed. build/ keeps only alpha50 APK/checksum/manifest."
+  "artifact_validation": "PASS alpha51 Android arm64-v8a: GitHub Actions push validation 47713459724 and release run 47713786616 passed; compiled APK manifest explicitly forces landscape. Release APK downloaded; SHA-256 95350af159be70a33db2bf4795582328ebbf07668e3debb5cb9c4ec7d8fe4d71 matched published checksum; ZIP integrity passed. Local build/ retains only latest APK/checksum/manifest."
 }
