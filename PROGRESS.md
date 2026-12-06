@@ -897,3 +897,8 @@ A auditoria do circuito aéreo encontrou sprites estáticos com oscilação de p
 ## 2026-12-06 — Android alpha22 em andamento
 
 A trilha de obstáculos agora reproduz sete estados com quadros próprios para cada uma das quatro espécies-base. Fundo e quatro obstáculos ilustrados substituem o cenário plano, rival/faixas ficam mais legíveis e HUD cresceu para 12–14 px na viewport Android 640×360. Capturas OpenGL reais e lacunas da §12 estão em `.agent/evidence/android-obstacle-course-animation-alpha22.md`; smoke, validador de arte/proveniência e captura passam. Próximo: commit/push, Actions, Release APK `v0.1.0-alpha.22`, validar pacote e checksum. O goal amplo continua aberto.
+
+
+## 2026-12-06 — Android alpha22 publicada
+
+`v0.1.0-alpha.22` está publicada via Actions: `.agent/evidence/android-release-v0.1.0-alpha.22.md`. Os jobs de push (`47638562334`) e export/publicação (`47638714330`) passaram; APK arm64 98.085.380 bytes, checksum SHA-256 conferido, ZIP íntegro, package ID e assinatura validados no Actions. Quatro sprites e o fundo estão no APK; folhas brutas foram excluídas. `build/` guarda apenas APK/checksum/manifesto mais recentes. Continue a auditoria visual Android §12; Goal permanece aberto.

@@ -795,3 +795,8 @@ Alpha21 em preparação: quatro ciclos de voo específicos para cada espécie-ba
 
 - Trilha de obstáculos usa quadros variados para sete estados e quatro espécies-base; fundo com textura e quatro objetos foram integrados. Capturas Mesa OpenGL exatas em 640×360 e revisão HUD estão em `.agent/evidence/android-obstacle-course-animation-alpha22.md`. Smoke do percurso e `tools/validate_assets.py` passam.
 - Próximo: criar checkpoint commit, push e publicar `v0.1.0-alpha.22` pelo GitHub Actions; corrigir/repetir falhas, baixar e verificar APK/ZIP/SHA/recursos, atualizar release e limpar caches. Continuar a auditoria aberta de `PROJECT_SPEC.md` §12; formas evoluídas, muitos estados de combate, texturas e validação em handset faltam.
+
+## Retomada — Android alpha22 publicada
+
+- Release `v0.1.0-alpha.22` está publicada; Actions `47638562334` e `47638714330` passaram. APK arm64 em `build/` com SHA/manifesto; assinatura, package ID, ZIP, recursos dos obstáculos e exclusão das folhas brutas foram conferidos. Evidência `.agent/evidence/android-release-v0.1.0-alpha.22.md`.
+- Próxima prioridade continua a auditoria global `PROJECT_SPEC.md` §12: ampliar quadros por espécie/forma/estado nos modos apropriados, elevar texturas simples e manter revisão em resolução Android. Goal ativo e incompleto.

@@ -228,7 +228,9 @@
     "android.ground_race_visual_v1",
     "android.aquatic_race_texture_v1",
     "android.swim_animation_frames_v1",
-    "android.moss_badger_swim_pose_v2"
+    "android.moss_badger_swim_pose_v2",
+    "android.obstacle_course_anatomy_animation_v1",
+    "distribution.github_actions_build_0182"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -3156,10 +3158,10 @@
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "Android alpha22 obstacle course now uses seven distinct four-frame animation strips per base species, four authored props and a textured track background. Local smoke, provenance validation and 640x360 OpenGL captures pass. Release via Actions is next; PROJECT_SPEC.md §12 remains open."
+    "verification": "Android alpha22 obstacle course animation/art slice and GitHub release verified. Push Actions 47638562334, release Actions 47638714330; arm64 APK SHA/ZIP/package/signature checked, new textures present and source sheets excluded. Continue the global PROJECT_SPEC.md §12 species/form/state and texture audit."
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49",
+    "build/anima-wilds-android-debug.apk": "3cfcad91e6eb1d0ed8c4c7c49fae31fbf6c03eafcfb5fe00144476aec5c8d8a3",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
     ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
     "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
@@ -3191,8 +3193,8 @@
     "assets/art/animation_sources/amber-beetle-swim-strip-v1.png": "5a51cae97f6a9443a32fd0b74493201479608dd1fd88f8121f15b8ffc7798e1f",
     ".agent/evidence/android-release-v0.1.0-alpha.19.md": "68a9ca8d8a49da542fdc177c8a91a19b179863197fb4bd718b32a712d515e585",
     ".agent/checkpoints/0224-android-alpha19-release.md": "55ca888cf9e6bddffde0ac07243d3934efebc95c7dd7dc48b7fc0f9641d6259a",
-    "build/ANDROID-SHA256SUMS": "c7e52ecdd9818fdead6855f391c503549ad9f1117e97765ec2f1ab5c223981f8",
-    "build/ANDROID-BUILD-MANIFEST.txt": "7e604cd0864d6bf72577a855de3640b347132fe4229172bca81ef3d7a74b92e6",
+    "build/ANDROID-SHA256SUMS": "c233d6aa379d4797eff50942580304fdbf517d84caf3747f55d749fb40b0ca51",
+    "build/ANDROID-BUILD-MANIFEST.txt": "40dd7d67787e3f6adc185d68e79a3c05a211bc579a62270da259d7ee2ce72f3e",
     ".agent/evidence/android-release-v0.1.0-alpha.20.md": "4105ea894cfb7be28b32559aa9091493369fae9c084be793067247ae452598ed",
     ".agent/checkpoints/0226-android-alpha20-release.md": "e22155cf26ef1c03d7e1fa2b26feeda6612a38a864b4ba40d1ce91450f60e544",
     ".github/workflows/build-linux-debug.yml": "562c32c7271e08f16a2f8f10e6ac6b450394a273b821d296b7fa50bf52caa821",
@@ -3230,9 +3232,9 @@
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png": "8e1d49e13055edd9c8bfb438dc0225ad00963439c39b72302f16794b06e7185d",
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445",
     ".agent/evidence/android-release-v0.1.0-alpha.21.md": "8070002532edf5fbf8d3ca9de5be553c13d272de2c5fd72fb03ea6e857aab7f7",
-    "PROGRESS.md": "f4c6b3edd08b21f16fc6214c21c038b2307ae2247a55e5b799e65ab724fafe69",
-    "IMPLEMENTATION.md": "8ee2d879f6f736519d9ec584a890097578a2557134a3abfff35ca12b44f77a4d",
-    "RESUME.md": "d3b66c36bd6e84a98790304c067b5183644a570931036881cb4cd36c4d997614",
+    "PROGRESS.md": "04ee5248d1e9c448de27e873f5b4924920afdff878defe6038eece2c77ef8585",
+    "IMPLEMENTATION.md": "40e8402bccb0c6ecb933ec4d299646930d3327763912b488e727561963a0db9d",
+    "RESUME.md": "0bd5037df0398ed39522fb982b936976d095afe18b8587db14394c2d9659ba7e",
     "scripts/minigames/obstacle_course.gd": "94deb948dfc7ec86babe3efcc705d26fd857247637cd89064c52ef983d191cf3",
     "tests/obstacle_course_smoke.gd": "9d654c643cd8b0ed4290ec59093f0c255add710a69e389b834eaebb48e0ff8dd",
     "tools/capture_android_obstacle_course_states.gd": "d8d802900304e6df4525293cf50b5b91aec6e97d79251f5db59550b9b4408fd7",
@@ -3241,11 +3243,12 @@
     "assets/backgrounds/obstacle-course.provenance.json": "779773a2a3d63ee8013ba4e315e661c16a6be4abceaf41ffbe54c426178b3de2",
     "assets/art/obstacle-course-obstacles.provenance.json": "5ce50f62a248f04880590f0aa75efc202e16b9d1a75440da0e729b4126d4985f",
     ".agent/evidence/android-obstacle-course-animation-alpha22.md": "2d59bfc95e32888bc6b010eef8960acc8377c157071a11444c1654a7834a2d24",
-    ".agent/checkpoints/0228-android-obstacle-course-animation.md": "e423cc29521cebceb048333bcf2b5ae062e6ed66f65cb1ca8c3495ad723d46c4",
+    ".agent/checkpoints/0228-android-obstacle-course-animation.md": "977cb2d524508aec2196512ff660edcf8518efbcf8b2e3eb828cd31296bf0673",
     ".agent/evidence/android-obstacle-ember_fox-states-alpha22-640x360.png": "17f3051bfb95b4cdb6af99de68daee3d8d45ed574d226af1b1bad9684861f5bd",
     ".agent/evidence/android-obstacle-moss_badger-states-alpha22-640x360.png": "fd4b0f19df2b147f4c970d0bcef6b2f425a72cccec377a6164b78ecdd6dd9c2f",
     ".agent/evidence/android-obstacle-river_otter-states-alpha22-640x360.png": "2e539d2a0ecc08d6c350de0979d3dd47f7e0207268545d3626bf9b6b58d7ef6e",
-    ".agent/evidence/android-obstacle-amber_beetle-states-alpha22-640x360.png": "9aac9ec7159237a814aa0cc233d0c90c13481651ee72850b1f43655b3102fde5"
+    ".agent/evidence/android-obstacle-amber_beetle-states-alpha22-640x360.png": "9aac9ec7159237a814aa0cc233d0c90c13481651ee72850b1f43655b3102fde5",
+    ".agent/evidence/android-release-v0.1.0-alpha.22.md": "cdae6f73817919e620ff145234491a3867aaf1c2696fefd2815923de456938b3"
   },
   "latest_android_release": {
     "tag": "v0.1.0-alpha.21",
@@ -3259,5 +3262,6 @@
     "apk_sha256": "66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49",
     "apk_size_bytes": 97694675
   },
-  "current_release_target": "v0.1.0-alpha.22"
+  "current_release_target": "v0.1.0-alpha.22",
+  "artifact_validation": "PASS: alpha22 arm64 APK; Actions export/signature/package validation; downloaded SHA-256 and ZIP; four course obstacle textures/background included; raw source sheets excluded."
 }
