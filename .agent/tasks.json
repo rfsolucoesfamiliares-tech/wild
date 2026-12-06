@@ -4644,7 +4644,7 @@
     },
     {
       "id": "android.creature_sprite_frame_roster_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.creature_sprite_frame_art_v1"
       ],
@@ -4669,13 +4669,15 @@
         ".agent/checkpoints/0197-android-run-cycle-roster.md",
         ".agent/logs/android-run-sprite-roster-smoke.log",
         ".agent/logs/android-run-sprite-arena-smoke.log",
-        "tools/capture_android_species_run_cycles.gd"
+        "tools/capture_android_species_run_cycles.gd",
+        ".agent/evidence/android-release-v0.1.0-alpha.6.md",
+        ".agent/checkpoints/0198-android-alpha6-release.md"
       ],
-      "verification": "PASS local: each of four playable species has a transparent 4x543x724 MOVE/RUN strip with four distinct cell images; smoke verifies MOVE/RUN frame selection, idle restore and unchanged combat hash. Arena smoke passed; all four 800x360 runtime captures and roster contact were visually inspected. Build/release alpha6 pending."
+      "verification": "PASS: authored transparent four-frame MOVE/RUN strip integrated for each of four playable species in arena; all frames and runtime captures reviewed at 800x360. Asset/provenance validator and animation contact builder passed; local arena/animation smokes passed without deterministic simulation changes. Actions push run 47604907678 and build/release run 47605041678 passed; published APK downloaded, SHA-256 and ZIP verified; Actions package/signature checks passed. No physical device run."
     },
     {
       "id": "android.creature_animation_action_states_v1",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "android.creature_sprite_frame_roster_v1"
       ],
@@ -4694,7 +4696,9 @@
       "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent distinct frame animation for additional priority arena action states identified by the current gap matrix (starting with airborne and recovery/defense), then audit integration in exploration/minigames. Preserve deterministic combat and hitbox independence; inspect every delivered frame cycle and runtime at Android phone scale. Keep unimplemented states, screens, 12 families and 120 archetypes explicitly open; publish each new compilable APK through Actions.",
       "evidence": [
         ".agent/evidence/android-creature-run-cycle-roster-v1.md",
-        ".agent/checkpoints/0197-android-run-cycle-roster.md"
+        ".agent/checkpoints/0197-android-run-cycle-roster.md",
+        ".agent/evidence/android-creature-run-cycle-roster-v1.md",
+        ".agent/checkpoints/0198-android-alpha6-release.md"
       ]
     }
   ]

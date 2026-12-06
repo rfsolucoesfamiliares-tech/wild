@@ -807,5 +807,12 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 
 - A arena seleciona agora ciclos transparentes de quatro poses distintas para Ember Fox, Moss Badger, River Otter e Amber Beetle. `MOVE` percorre um ciclo a 0,12 s por quadro e `RUN` a 0,085 s; a seleção restaura a folha de idle ao parar. Referências e hashes estão em `assets/art/animation-provenance.json`.
 - `arena_attack_visual_smoke` e `arena_smoke` passaram em Godot 4.6.1. A suíte verifica as quatro poses de cada animal em ambos os estados, transparência, idle restore e hash determinístico imutável. Capturas de runtime a 800×360 e contato de sprites foram revisados.
-- A fonte dos quatro strips pesa 5.331.883 bytes e corresponde a 25.160.448 bytes RGBA sem compressão. Alpha6 ainda aguarda Actions para medir APK publicado.
+- A fonte dos quatro strips pesa 5.331.883 bytes e corresponde a 25.160.448 bytes RGBA sem compressão. APK alpha6 publicado; tamanho e delta registrados em `.agent/checkpoints/0198-android-alpha6-release.md`.
 - A seção 12 ainda tem lacunas em ações aéreas, defesa, esquiva, estados de recuperação, vitória/derrota, canalização, transformação, evolução, interação, outras telas e famílias. O objetivo visual não está concluído.
+
+
+## 2026-12-06 — Android alpha6 publicado
+
+- Actions push `47604907678` passou smokes Android em 1m07; build/release `47605041678` publicou `v0.1.0-alpha.6`. A tentativa `47603714783` ficou parada na etapa combinada; checks foram separados e limitados a 120s e a execução seguinte passou.
+- APK arm64 baixado e verificado; SHA-256 `e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea`, tamanho 61.737.515 bytes (+2.868.157 em relação à alpha5). A Action confirmou pacote/assinatura e o ZIP/manifesto foram verificados após download.
+- Cobertura de corrida MOVE/RUN das quatro espécies fechada como unidade; próxima tarefa de quadros é `android.creature_animation_action_states_v1`. Goal permanece ativo e Android-only; sem teste em aparelho físico.

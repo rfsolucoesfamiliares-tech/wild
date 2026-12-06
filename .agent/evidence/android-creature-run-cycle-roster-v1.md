@@ -14,7 +14,7 @@ Cada asset mede 2172×724 RGBA, dividido em quatro células 543×724 transparent
 - Smoke de animação: `.agent/logs/android-run-sprite-roster-smoke.log` PASS. Confirma 4 frames distintos em cada espécie e em MOVE/RUN, transparência, restauração de idle e hash de combate imutável.
 - Smoke da arena: `.agent/logs/android-run-sprite-arena-smoke.log` PASS, incluindo combate, saltos, hitboxes e rematch.
 
-A fonte dos quatro strips soma 5.331.883 bytes compactados; a representação RGBA sem compressão totaliza 25.160.448 bytes (limite de memória de pixels antes de considerar a compressão Android). O delta de APK e o estado do import Android serão registrados depois do Actions/release alpha6.
+A fonte dos quatro strips soma 5.331.883 bytes compactados; a representação RGBA sem compressão totaliza 25.160.448 bytes (estimativa sem a compressão Android). APK alpha6: 61.737.515 bytes, delta de +2.868.157 bytes sobre alpha5. O APK foi validado e baixado; não foi feita medição em dispositivo físico.
 
 ## Cobertura visual ainda em aberto
 
@@ -31,4 +31,4 @@ As spritesheets detalhadas substituem o movimento posicional sem novos quadros n
 
 ## Distribuição
 
-GitHub Actions build/push e novo pre-release `v0.1.0-alpha.6` pendentes. Após a publicação, registrar checksum, tamanho APK, delta de tamanho e validação do pacote nesta evidência.
+GitHub Actions push run 47604907678 e build/publicação run 47605041678 passaram. O pre-release `v0.1.0-alpha.6` está publicado; o APK baixado passou SHA-256/ZIP e a assinatura/pacote passou no Actions. Tamanho 61.737.515 bytes, delta +2.868.157 bytes sobre alpha5; SHA-256 `e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea`. Detalhes em `.agent/evidence/android-release-v0.1.0-alpha.6.md`. A primeira execução 47603714783 ficou travada na etapa de smokes combinados e foi cancelada; o workflow foi separado em checks com limites e a execução seguinte passou. Sem teste em aparelho físico.

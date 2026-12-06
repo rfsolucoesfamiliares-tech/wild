@@ -4,4 +4,4 @@
 - Os assets passam por validação de anatomia, alpha, dimensões, frames distintos e provenance com referências e SHA-256.
 - Smokes locais Godot 4.6.1 de animação e arena passaram. Quatro contatos runtime a 800×360 foram capturados e revisados.
 - Hash de simulação permanece igual na seleção dos frames; hitboxes não foram alteradas. Estimativa dos quatro strips: 5.331.883 bytes PNG e 25.160.448 bytes RGBA sem compressão.
-- Próximo passo desta unidade: enviar commit ao Actions, construir/publicar APK `v0.1.0-alpha.6`, validar artefato e registrar custos. Esta unidade não conclui estados visuais da seção 12, outras telas, texturas gerais ou os 12 grupos/120 arquétipos.
+- A unidade foi compilada/publicada em `v0.1.0-alpha.6`, após separar os smokes no workflow e cancelar a tentativa que ficou travada. APK verificado; detalhes e custo em checkpoint 0198/evidência de release. Esta unidade não conclui estados visuais da seção 12, outras telas, texturas gerais ou os 12 grupos/120 arquétipos.

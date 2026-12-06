@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.creature_sprite_frame_roster_v1",
+  "current_task": "android.creature_animation_action_states_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -223,7 +223,8 @@
     "android.virtual_controls_haptics_v1",
     "android.mobile_screen_coverage_v1",
     "android.in_game_pause_navigation_v1",
-    "android.creature_sprite_frame_art_v1"
+    "android.creature_sprite_frame_art_v1",
+    "android.creature_sprite_frame_roster_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -244,7 +245,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0194-android-alpha4-release.md",
-  "next_action": "Enviar os ciclos MOVE/RUN das quatro espécies ao Actions, corrigir falhas, publicar alpha6, baixar e validar APK/checksum; depois ampliar animações de outros estados e telas.",
+  "next_action": "Add anatomy-specific frame animation to additional priority arena states (airborne, defense/dodge and recovery), preserve hitbox/hash isolation, then audit exploration/minigames and continue the procedural-texture review. Publish each new compiling Android APK through GitHub Actions.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2297,7 +2298,7 @@
     ".agent/checkpoints/0187-android-etc2-import.md": "10259353ed80aa8c6c579881cdc713bc0fa36dea5d4f8a75fd89a193db27b121",
     ".agent/checkpoints/0188-android-app-icon.md": "5e1f8e8e3ee7963ad9d3832f5ad73d256afb3d355c1621a91e16b7e839001c7f"
   },
-  "last_implementation_commit": "2872b1c",
+  "last_implementation_commit": "62742fb",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -2952,37 +2953,43 @@
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
     ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a",
-    "build/anima-wilds-android-debug.apk": "5e55cf12754505a9fa52c223fd26d97853c3490ca5c346dc02e1a2dab056c70d",
+    "build/anima-wilds-android-debug.apk": "e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea",
     "assets/art/animation_sources/amber-beetle-run-strip-v1.png": "e079db6a9981f5febadb53b86ae4e8dade5f8f103c1f778d9bd4598286555758",
     "assets/art/animation_sources/ember-fox-run-strip-v1.png": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9",
     "assets/art/animation_sources/moss-badger-run-strip-v1.png": "466282b36a332e669e7e54a40f1a28b43037272330cddf94bf0b33bdc806d717",
     "assets/art/animation_sources/river-otter-run-strip-v1.png": "be3bb42915fb5c1ad63a8c097cf5c591e541ad9645201e7d08457f72fab7b047",
-    ".agent/evidence/android-creature-run-cycle-roster-v1.md": "7aaed11de390154c61554aa0b1cf3c76bad164f89c444c1c70b51f898ad8c88e",
+    ".agent/evidence/android-creature-run-cycle-roster-v1.md": "49d8a511c74ee21053bb8f3461a81b7a0771bcf3579a5181dec3d4b9fb3a247c",
     ".agent/evidence/android-run-strip-roster-contact.png": "b7d54dd9fdf5f22385648f09105ff7171eb82f0f7fdf4e5a7a23be2a2951e148",
     ".agent/checkpoints/0197-android-run-cycle-roster.md": "dbee548dc8db3e2cb567aa964a5343a453cea9908641ced24c0a43a5c4056e23",
     ".agent/logs/android-run-sprite-roster-smoke.log": "d34926e4d3b55f044c7606d4971ee7ec11e58a02fd48c4d47057e33a71c3bf3f",
-    ".agent/logs/android-run-sprite-arena-smoke.log": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9"
+    ".agent/logs/android-run-sprite-arena-smoke.log": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
+    "build/ANDROID-SHA256SUMS": "ac23d7241473c4d621927bc1d52469b2ee142381b689b034e371c8b885a51904",
+    "build/ANDROID-BUILD-MANIFEST.txt": "bad0cb4491371ad019dcc686b6b108f37b31f1511fd8e1e2792e4699f7919dbe",
+    ".agent/evidence/android-release-v0.1.0-alpha.6.md": "60a33844cdae93f721292d3d80a8d8455544234608d6d8e6062d2d68ed098aa8",
+    ".agent/checkpoints/0198-android-alpha6-release.md": "1664c2493e038e1e830bbd64d877dd9f2fa1031a6af383d6c997a1776e007018"
   },
   "active_execution": {
     "task_id": "distribution.android_debug_prerelease_v1",
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "5e55cf12754505a9fa52c223fd26d97853c3490ca5c346dc02e1a2dab056c70d",
-    "artifact_bytes": 58869358,
-    "actions_build_run": 47601325165,
-    "actions_push_run": 47601199952,
-    "release_tag": "v0.1.0-alpha.5",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.5",
-    "smoke": "PASS: Android small-screen UI, arena, touch controls, pause/navigation and audio smokes; exported APK package/signature/archive checks passed in Actions",
-    "artifact_validation": "PASS: downloaded-release SHA-256 and ZIP archive integrity"
+    "artifact_sha256": "e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea",
+    "artifact_bytes": 61737515,
+    "actions_push_run": 47604907678,
+    "actions_build_run": 47605041678,
+    "actions_release_run": 47605041678,
+    "initial_stalled_run_cancelled": 47603714783,
+    "release_tag": "v0.1.0-alpha.6",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.6",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species frame animation; local arena regression and provenance/contact-sheet validation passed",
+    "artifact_validation": "PASS: Actions package ID/signature checks, downloaded-release SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0197-android-run-cycle-roster.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0198-android-alpha6-release.md",
   "operational_task": {
-    "id": "android.creature_sprite_frame_roster_v1",
+    "id": "android.creature_animation_action_states_v1",
     "status": "in_progress",
-    "verification": "Local PASS: four transparent species-specific locomotion sheets with four distinct frames selected in MOVE/RUN, idle restore and deterministic hash isolation; arena smoke passes; 800x360 runtime captures reviewed. GitHub Actions alpha6 build/release pending."
+    "verification": "Alpha6 covers four distinct MOVE/RUN frames for each of four playable species in the arena. Prioritized gaps: airborne, defense/dodge, heavy/recovery and additional outcomes; exploration/minigames still need integration review. Continue explicit visual audit at Android phone scale."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

@@ -43,9 +43,9 @@
 
 ## Retomada prioritária — Android visual (2026-12-06)
 
-- Goal único nativo está ativo e focado exclusivamente em Android. Tarefa atual: `android.creature_sprite_frame_roster_v1`; checkpoint 0197. Alpha5 permanece o último release publicado até sair Alpha6.
-- Ciclos quadro a quadro de MOVE/RUN para as quatro espécies foram integrados na arena; smokes de sprites e arena passaram; capturas 800×360 foram revisadas. Conferir `.agent/evidence/android-creature-run-cycle-roster-v1.md`.
-- Próxima ação: sincronizar as alterações no checkout canônico, enviar o código ao Actions, publicar `v0.1.0-alpha.6`, baixar/verificar APK e registrar tamanho/checksum. O teste local deve usar `XDG_DATA_HOME`, `XDG_CONFIG_HOME` e `XDG_CACHE_HOME` graváveis sob `/tmp` neste ambiente.
+- Goal único nativo está ativo e focado exclusivamente em Android. Tarefa atual: `android.creature_animation_action_states_v1`; checkpoint 0198. Alpha6 é o último release publicado: `v0.1.0-alpha.6`, checkpoint 0198.
+- Ciclos quadro a quadro de MOVE/RUN para as quatro espécies foram integrados na arena; smokes de sprites, arena, layout, controles e pausa passaram; capturas 800×360 foram revisadas e Alpha6 foi publicada. Conferir `.agent/evidence/android-creature-run-cycle-roster-v1.md`.
+- Próxima ação: adicionar quadros anatômicos a estados aéreos/defesa/recuperação na arena e publicar cada APK compilável pelo Actions. O teste local deve usar `XDG_DATA_HOME`, `XDG_CONFIG_HOME` e `XDG_CACHE_HOME` graváveis sob `/tmp` neste ambiente.
 - Restam estados visuais da seção 12, cobertura de exploração/minigames, auditoria de texturas além das novas folhas de locomoção e os 12 grupos/120 arquétipos. Não marcar o Goal completo.
 
 ## Continuidade do menu
