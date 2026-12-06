@@ -68,6 +68,12 @@ const SPECIES_HIT_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-hit-reaction-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-hit-reaction-strip-v1.png"),
 }
+const SPECIES_HEAVY_ATTACK_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-heavy-attack-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-heavy-attack-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-heavy-attack-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-heavy-attack-strip-v1.png"),
+}
 const SPECIES_GUARD_POSES: Dictionary = {
 	"ember_fox": {"lead":-2.5, "lift":1.0, "squash_x":1.035, "squash_y":0.94, "tilt":-0.045},
 	"moss_badger": {"lead":-1.0, "lift":3.0, "squash_x":1.055, "squash_y":0.91, "tilt":-0.018},
@@ -153,6 +159,11 @@ func _process(_delta: float) -> void:
 		float(arena.player_facing),
 		float(arena.player_hit_flash) > 0.0 or bool(arena.player_special_pending)
 	)
+	_apply_heavy_attack_strip(
+		arena.player_sprite, player_fighter, bool(arena.player_attack_heavy), float(arena.player_attack_flash),
+		float(arena.player_attack_elapsed), float(arena.player_attack_windup), float(arena.player_attack_impact),
+		float(arena.player_hit_flash) > 0.0 or bool(arena.player_special_pending)
+	)
 	_apply_airborne_pose(
 		arena.player_sprite,
 		player_fighter,
@@ -209,6 +220,11 @@ func _process(_delta: float) -> void:
 		rival_attack_windup,
 		rival_attack_impact,
 		float(arena.rival_facing),
+		float(arena.rival_hit_flash) > 0.0 or bool(arena.rival_special_pending)
+	)
+	_apply_heavy_attack_strip(
+		arena.rival_sprite, rival_fighter, rival_heavy, float(arena.rival_attack_flash),
+		float(arena.rival_attack_elapsed), rival_attack_windup, rival_attack_impact,
 		float(arena.rival_hit_flash) > 0.0 or bool(arena.rival_special_pending)
 	)
 	_apply_airborne_strip(
@@ -446,6 +462,27 @@ func _attack_frame(elapsed: float, windup: float, impact: float) -> int:
 	if elapsed < windup + impact:
 		return 2
 	return 3
+
+
+func _apply_heavy_attack_strip(
+	sprite: Sprite2D,
+	fighter: Dictionary,
+	heavy: bool,
+	attack_remaining: float,
+	elapsed: float,
+	windup: float,
+	impact: float,
+	higher_priority_action: bool
+) -> void:
+	if sprite == null or not heavy or attack_remaining <= 0.0 or higher_priority_action:
+		return
+	var strip: Texture2D = SPECIES_HEAVY_ATTACK_STRIPS.get(str(fighter.get("id", "")))
+	if strip == null:
+		return
+	sprite.texture = strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.frame = _attack_frame(elapsed, windup, impact)
 
 
 func _reaction_frame(elapsed: float, duration: float) -> int:

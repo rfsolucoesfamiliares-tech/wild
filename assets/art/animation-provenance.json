@@ -1072,6 +1072,110 @@
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_heavy_attack_v1",
+      "asset": "assets/art/animation_sources/ember-fox-heavy-attack-strip-v1.png",
+      "asset_sha256": "99d9fb6c999de834371d80e0402b34dc56b3c814004a612ac3b4558cbfa97d25",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Create polished, anatomy-specific four-frame heavy attack art for the exact ember fox creature in its source reference, facing right, refined readable mobile pixel-art with defined material and anatomy. poses: low wind-up, bite lunge, full bite impact with tail streaming, recoil and settle. Preserve quadruped fox anatomy, facial markings and flame tail. 4 distinct action poses; transparent horizontal sheet. Four full-body equal horizontal transparent 543x724 cells, constant scale and baseline, substantial pose/silhouette changes in every cell, no text, borders or scene. Generated as four-frame strip and component-cleaned, centered and baseline aligned.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "heavy_attack: wind-up, launch, impact, recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "phone_scale_capture": "tools/capture_android_heavy_attack_visuals.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "moss_badger_heavy_attack_v1",
+      "asset": "assets/art/animation_sources/moss-badger-heavy-attack-strip-v1.png",
+      "asset_sha256": "36e50c39ff4a5e13d967d7f5177888d44d5d5402a1345cd6bd12438586c4ae22",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "prompt": "Create polished, anatomy-specific four-frame heavy attack art for the exact moss badger creature in its source reference, facing right, refined readable mobile pixel-art with defined material and anatomy. poses: very low load crouch, airborne shoulder ram, braced shoulder impact with mantle swept back, recoil and settle. Preserve stocky badger anatomy, face mask and leaf mantle. 4 distinct action poses; transparent horizontal sheet. Four full-body equal horizontal transparent 543x724 cells, constant scale and baseline, substantial pose/silhouette changes in every cell, no text, borders or scene. Generated as four-frame strip and component-cleaned, centered and baseline aligned.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "heavy_attack: wind-up, launch, impact, recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "phone_scale_capture": "tools/capture_android_heavy_attack_visuals.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "river_otter_heavy_attack_v1",
+      "asset": "assets/art/animation_sources/river-otter-heavy-attack-strip-v1.png",
+      "asset_sha256": "2229cd0f5f654a679f33e76ea8f82defc722a15ea7617e3f196e7568a53a8773",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "prompt": "Create polished, anatomy-specific four-frame heavy attack art for the exact river otter creature in its source reference, facing right, refined readable mobile pixel-art with defined material and anatomy. poses: lower body and coil tail, lift tail for sweep, broad tail-sweep impact arc, rotation recovery. Preserve sleek otter anatomy, pale chest, long tail and aquatic crest. 4 distinct action poses; transparent horizontal sheet. Four full-body equal horizontal transparent 543x724 cells, constant scale and baseline, substantial pose/silhouette changes in every cell, no text, borders or scene. Generated as four-frame strip and component-cleaned, centered and baseline aligned.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "heavy_attack: wind-up, launch, impact, recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "phone_scale_capture": "tools/capture_android_heavy_attack_visuals.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "amber_beetle_heavy_attack_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-heavy-attack-strip-v1.png",
+      "asset_sha256": "301739b793a11c8946f8d526287fb8a62de407efe810e1ef7653dde24e10d999",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "prompt": "Create polished, anatomy-specific four-frame heavy attack art for the exact amber beetle creature in its source reference, facing right, refined readable mobile pixel-art with defined material and anatomy. poses: folded crouch, extended forward launch, lifted-shell horn impact on braced legs, recoiling recovery. Preserve six-legged beetle anatomy, segmented amber shell and horn. 4 distinct action poses; transparent horizontal sheet. Four full-body equal horizontal transparent 543x724 cells, constant scale and baseline, substantial pose/silhouette changes in every cell, no text, borders or scene. Generated as four-frame strip and component-cleaned, centered and baseline aligned.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "heavy_attack: wind-up, launch, impact, recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "phone_scale_capture": "tools/capture_android_heavy_attack_visuals.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
     }
   ]
 }

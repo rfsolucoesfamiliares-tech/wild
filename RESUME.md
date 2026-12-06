@@ -752,3 +752,8 @@ Alpha11 é o último release público (v0.1.0-alpha.11). O trabalho alpha12 adic
 ## 2026-12-06 — Android alpha12 publicado
 
 Release `v0.1.0-alpha.12`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.12. Actions 47617337991 (push) e 47617476350 (export/release) passaram; APK arm64 baixado, checksum e ZIP conferidos. Evidência e lacunas em `.agent/evidence/android-release-v0.1.0-alpha.12.md`; checkpoint 0210. O Goal/task seguem ativos: os novos ciclos idle cobrem quatro espécies, mas ações prioritárias restantes, texturas e teste físico ainda não estão concluídos.
+
+
+## 2026-12-06 — Ataques pesados alpha13 em validação
+
+Trabalho após alpha12 adiciona strips exclusivos de heavy attack para as quatro espécies-base. Smoke de frame/determinismo e capturas 800×360 passaram; assets/proveniência validam 48 estados integrados. Aguardando push e publicação APK pelo GitHub Actions como `v0.1.0-alpha.13`. Ver `.agent/evidence/android-heavy-attack-animation-alpha13.md`; demais estados, texturas e teste físico permanecem pendentes.

@@ -1087,3 +1087,6 @@ Os quatro animais jogáveis agora têm spritesheets de corrida com poses anatôm
 
 
 As quatro espécies agora também percorrem seus quatro quadros de repouso durante gameplay; antes, o runtime permanecia no frame 0, embora os strips tivessem outros desenhos. Os ciclos de raposa, texugo, lontra e besouro mostram variação específica de anatomia. Capturas de jogo 800×360 por quadro, smoke de isolamento determinístico e hashes/proveniência estão em `.agent/evidence/android-idle-animation-quality-alpha12.md`; validação de assets passou. Esta unidade não cobre todas as ações/espécies da §12, nem o audit completo de texturas. Alpha12 ainda aguardando Actions e publicação.
+
+
+Cada espécie-base agora tem um strip próprio de ataque pesado com quatro quadros desenhados de carga, avanço, impacto e recuperação. A apresentação seleciona essas poses para jogador e rival sem alterar simulação ou hitboxes; o smoke verifica cada fase das quatro espécies. Contato de 48 estados e capturas 800×360 estão em `.agent/evidence/android-heavy-attack-animation-alpha13.md`. Validação local de assets e smoke passaram; Actions/release alpha13 aguardando. Outros estados, famílias e texturas ainda não atendem a §12.

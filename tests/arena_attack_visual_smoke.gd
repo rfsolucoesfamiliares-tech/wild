@@ -19,6 +19,12 @@ func _run() -> void:
 		"river_otter": "river-otter-water-tail-sweep-strip-v1.png",
 		"amber_beetle": "amber-beetle-horn-thrust-strip-v1.png",
 	}
+	var expected_heavy_attacks := {
+		"ember_fox": "ember-fox-heavy-attack-strip-v1.png",
+		"moss_badger": "moss-badger-heavy-attack-strip-v1.png",
+		"river_otter": "river-otter-heavy-attack-strip-v1.png",
+		"amber_beetle": "amber-beetle-heavy-attack-strip-v1.png",
+	}
 	for species_index in range(arena.arena_roster.size()):
 		arena.player_species_index = species_index
 		var fighter: Dictionary = arena._current_fighter()
@@ -69,6 +75,34 @@ func _run() -> void:
 		adapter._process(0.0)
 		assert(str(sprite.texture.resource_path) == idle_path and sprite.hframes == 4, "%s attack end should restore its own idle strip" % species_id)
 
+		var heavy_asset := str(expected_heavy_attacks[species_id])
+		var heavy_strip: Texture2D = load("res://assets/art/animation_sources/%s" % heavy_asset)
+		var heavy_image := heavy_strip.get_image()
+		assert(heavy_image.get_width() == 2172 and heavy_image.get_height() == 724, "%s heavy attack strip should contain four 543x724 frames" % species_id)
+		assert(heavy_image.get_pixel(0, 0).a == 0.0, "%s heavy attack strip must preserve transparent background" % species_id)
+		var heavy_frame_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := heavy_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			heavy_frame_hashes.append(digest.finish().hex_encode())
+		for left in range(heavy_frame_hashes.size()):
+			for right in range(left + 1, heavy_frame_hashes.size()):
+				assert(heavy_frame_hashes[left] != heavy_frame_hashes[right], "%s heavy attack frames %d and %d must be distinct drawings" % [species_id, left, right])
+		arena.player_attack_heavy = true
+		arena.player_attack_flash = 0.4
+		for phase in [{"time":0.0,"frame":0},{"time":0.09,"frame":1},{"time":0.16,"frame":2},{"time":0.3,"frame":3}]:
+			arena.player_attack_elapsed = float(phase.time)
+			var heavy_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(str(sprite.texture.resource_path).ends_with(heavy_asset) and sprite.hframes == 4 and sprite.frame == int(phase.frame), "%s heavy attack at %s should display authored frame %d" % [species_id, phase.time, phase.frame])
+			assert(str(arena._simulation_state_hash()) == heavy_state_hash, "%s heavy attack frame selection must not mutate deterministic combat state" % species_id)
+		arena.player_attack_heavy = false
+		arena.player_attack_flash = 0.0
+		adapter._process(0.0)
+		assert(str(sprite.texture.resource_path) == idle_path, "%s heavy attack end should restore idle art" % species_id)
+
 	arena.rival_team[0].fighter_index = 1
 	arena.rival_team[0].id = str(arena.arena_roster[1].id)
 	arena.rival_hit_flash = 0.0
@@ -78,6 +112,24 @@ func _run() -> void:
 	arena.rival_attack_elapsed = 0.09
 	adapter._process(0.0)
 	assert(str(arena.rival_sprite.texture.resource_path).ends_with("moss-badger-shoulder-ram-strip-v1.png"), "rival attack should resolve the rival species' authored strip")
+	arena.rival_team[0].attack_heavy = true
+	var rival_fighter_for_visual: Dictionary = arena.arena_roster[int(arena.rival_team[0].fighter_index)]
+	var rival_heavy_profile: Dictionary = rival_fighter_for_visual.get("attack_profile", {})
+	var rival_heavy_windup := float(rival_heavy_profile.get("windup", 0.12)) + 0.12
+	var rival_heavy_impact := float(rival_heavy_profile.get("impact", 0.08))
+	var rival_heavy_phases := [
+		{"time":0.0,"frame":0},
+		{"time":(rival_heavy_windup * 0.72 + rival_heavy_windup + rival_heavy_impact * 0.35) * 0.5,"frame":1},
+		{"time":rival_heavy_windup + rival_heavy_impact * 0.6,"frame":2},
+		{"time":rival_heavy_windup + rival_heavy_impact + 0.02,"frame":3},
+	]
+	for phase in rival_heavy_phases:
+		arena.rival_attack_elapsed = float(phase.time)
+		var rival_heavy_hash := str(arena._simulation_state_hash())
+		adapter._process(0.0)
+		assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-heavy-attack-strip-v1.png") and arena.rival_sprite.frame == int(phase.frame), "rival heavy attack expected frame %d, got %s frame %d at t=%.3f with heavy=%s" % [int(phase.frame), arena.rival_sprite.texture.resource_path, arena.rival_sprite.frame, float(phase.time), str(arena.rival_team[0].get("attack_heavy", false))])
+		assert(str(arena._simulation_state_hash()) == rival_heavy_hash, "rival heavy frame selection must not mutate deterministic combat state")
+	arena.rival_team[0].attack_heavy = false
 	arena.rival_attack_flash = 0.0
 	adapter._process(0.0)
 	arena.rival_animation_state = 9 # FighterAnim.JUMP.
@@ -351,7 +403,7 @@ func _run() -> void:
 		assert(sprite.texture.resource_path == str(fighter.idle_animation) and sprite.hframes == 4, "%s outcome animation should restore idle when the match resets" % species_id)
 	arena.player_species_index = 0
 	arena.ended = false
-	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

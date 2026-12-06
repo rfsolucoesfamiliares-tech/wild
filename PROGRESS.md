@@ -821,3 +821,8 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 ## 2026-12-06 — Ciclos idle desenhados no runtime Android
 
 Auditoria do runtime encontrou os quatro quadros nos strips, mas a animação mantinha sempre o frame 0 ao repousar. A apresentação agora percorre os quatro desenhos anatômicos de Ember Fox, Moss Badger, River Otter e Amber Beetle. As quatro folhas de captura 800×360 mostram as poses reais e a verificação de hash confirma que o relógio visual não altera a simulação. `tools/validate_assets.py` validou os 44 strips e proveniência. Lacunas de estados, texturas procedurais e validação física Android seguem abertas; alpha12 está pendente no Actions.
+
+
+## 2026-12-06 — Quadros de ataques pesados no Android
+
+Quatro strips dedicados adicionam desenhos anatômicos de wind-up, lançamento, impacto e recuperação para raposa, texugo, lontra e besouro. A sequência agora usa os mesmos estágios temporais do combate para jogador e rival. `arena_attack_visual_smoke` passou incluindo hashes de simulação; contato de 48 estados e capturas 800×360 foram revisados. O material adiciona ~24 MiB de texturas RGBA na memória importada estimada; validar aparelho físico continua pendente. Próximo build/release Actions: alpha13.

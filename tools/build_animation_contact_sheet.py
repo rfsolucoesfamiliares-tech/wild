@@ -14,15 +14,15 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 PROVENANCE = ROOT / "assets/art/animation-provenance.json"
 SPECIES = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
-STATES = ["idle", "run", "airborne", "guard", "dodge", "attack", "special", "hit", "recovery", "knockout", "outcome"]
-STATE_LABELS = {"idle": "IDLE", "run": "MOVE / RUN", "airborne": "JUMP / FALL / LAND", "guard": "DEFENSE", "dodge": "DODGE", "attack": "BASIC ATTACK", "special": "SPECIAL", "hit": "HIT REACTION", "recovery": "KNOCKDOWN / RECOVERY", "knockout": "KNOCKOUT", "outcome": "VICTORY / DEFEAT"}
+STATES = ["idle", "run", "airborne", "guard", "dodge", "attack", "heavy_attack", "special", "hit", "recovery", "knockout", "outcome"]
+STATE_LABELS = {"idle": "IDLE", "run": "MOVE / RUN", "airborne": "JUMP / FALL / LAND", "guard": "DEFENSE", "dodge": "DODGE", "attack": "BASIC ATTACK", "heavy_attack": "HEAVY ATTACK", "special": "SPECIAL", "hit": "HIT REACTION", "recovery": "KNOCKDOWN / RECOVERY", "knockout": "KNOCKOUT", "outcome": "VICTORY / DEFEAT"}
 SPECIES_LABELS = {
     "ember_fox": "EMBER FOX",
     "moss_badger": "MOSS BADGER",
     "river_otter": "RIVER OTTER",
     "amber_beetle": "AMBER BEETLE",
 }
-CANVAS = (3840, 868)
+CANVAS = (32 * 2 + len(STATES) * 336 + (len(STATES) - 1) * 8, 868)
 CELL_SIZE = (336, 174)
 GRID_ORIGIN = (32, 124)
 GAP = 8
@@ -56,6 +56,8 @@ def state_for(asset_id: str) -> str:
         return "special"
     if "hit_reaction" in asset_id:
         return "hit"
+    if "heavy_attack" in asset_id:
+        return "heavy_attack"
     if "attack" in asset_id or "shoulder_ram" in asset_id or "tail_sweep" in asset_id or "horn_thrust" in asset_id:
         return "attack"
     raise ValueError(f"unclassified animation asset: {asset_id}")
@@ -92,7 +94,7 @@ def main() -> None:
     title_font = ImageFont.load_default(size=24)
     label_font = ImageFont.load_default(size=16)
     draw.text((32, 22), "ANIMA WILDS  ·  BASE ROSTER ANIMATION REVIEW", fill=(241, 216, 156), font=title_font)
-    draw.text((32, 58), "4 species | 11 action states including authored knockout and victory/defeat frames | authored RGBA strips", fill=(216, 233, 207), font=label_font)
+    draw.text((32, 58), "4 species | 12 authored animation states including heavy attacks, knockout and victory/defeat | RGBA strips", fill=(216, 233, 207), font=label_font)
 
     for column, state in enumerate(STATES):
         x = GRID_ORIGIN[0] + column * (CELL_SIZE[0] + GAP)

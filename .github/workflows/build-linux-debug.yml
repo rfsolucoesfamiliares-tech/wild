@@ -15,7 +15,7 @@ on:
         description: Android pre-release tag
         required: true
         type: string
-        default: v0.1.0-alpha.12
+        default: v0.1.0-alpha.13
 
 permissions:
   contents: read
