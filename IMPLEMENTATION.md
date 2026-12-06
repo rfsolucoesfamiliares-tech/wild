@@ -1240,3 +1240,10 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 - Incluídos quatro quadros próprios de reação/recuperação por forma evoluída, com poses que variam apoio, inclinação, cabeça/chifre e cauda de acordo com a anatomia. A apresentação seleciona as tiras em runtime; física, hitboxes e determinismo continuam intactos.
 - Arte validada e renderizada em viewport Android landscape 640×360 por quadro. A captura de contato tem 1280×720 e foi revisada em escala de telefone. Sem recorte visível; rótulos HUD ainda pequenos e precisam de nova auditoria em tela real. Evidências: `.agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md` e capturas PNG associadas.
 - Smokes focados, validadores e exportação Android Actions passaram; release `v0.1.0-alpha.35` publicada. A auditoria global de `PROJECT_SPEC.md` §12 segue em progresso, incluindo outras espécies/estados/modos, texturas procedurais ricas e teste em aparelho físico.
+
+## Android alpha36 — derrubada/recuperação evoluída
+
+- Tidecrest/Auricrystal receberam quatro poses próprias de knockdown/recovery; o mapeamento está ligado aos estados existentes e não altera hitboxes ou determinismo. Captura e smoke conferiram quatro seleções e retorno à ilustração evoluída.
+- Godot import, `arena_attack_visual_smoke`, validação de assets (95 strips/94 no runtime), conteúdo e Actions Android passaram. Release de teste `v0.1.0-alpha.36` publicada, APK conferida por SHA-256/ZIP.
+- Capturas de jogo landscape em escala 640×360 revisadas. Poses legíveis e sem corte; o texto de energia cruza as poses no chão e os rótulos ainda são pequenos, deixando uma lacuna visual/UI. Evidência `.agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md`.
+- A auditoria da §12 permanece aberta para resultados próprios destas duas formas, demais espécies/estados/modos e texturas procedurais. Teste em aparelho físico ainda pendente.

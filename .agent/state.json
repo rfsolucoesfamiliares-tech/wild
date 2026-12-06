@@ -252,8 +252,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md",
-  "next_action": "Continuar a auditoria prioritária de PROJECT_SPEC.md §12: localizar a próxima lacuna de quadros próprios/texturas procedurais nas demais espécies, formas, estados e modos; corrigir com sprites substancialmente variados e anatomia-específicos, validar determinismo/hitboxes/desempenho e revisar captura em tela de celular, priorizando a legibilidade do HUD observada em 640x360.",
+  "last_checkpoint": ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md",
+  "next_action": "Adicionar quadros específicos de nocaute/vitória/derrota das formas evoluídas Tidecrest/Auricrystal; revisar UI para impedir que rótulos cruzem personagens em knockdown na escala 640x360; continuar espécies/estados/modos e texturas procedurais da §12 e testar em aparelho Android físico.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -749,7 +749,10 @@
     "alpha31 git diff --check",
     "alpha35 Android release v0.1.0-alpha.35 Actions export, APK validation and release publication",
     "alpha35 Tidecrest/Auricrystal 640x360 OpenGL hit-reaction cycle capture and visual review",
-    "alpha35 APK checksum verification after GitHub Release download"
+    "alpha35 APK checksum verification after GitHub Release download",
+    "alpha36 Godot/OpenGL evolved recovery-cycle captures for Cindercrest/Bramblefort/Tidecrest/Auricrystal at landscape 640x360",
+    "alpha36 Android Actions export, validation, and pre-release publication",
+    "alpha36 downloaded APK SHA-256 and ZIP check"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1315,7 +1318,12 @@
     "alpha35 arena_attack_visual_smoke: distinct hit-reaction frames, runtime selection, unchanged simulation hash",
     "alpha35 Godot resource import; validate_assets: 93 strips/92 runtime-integrated; validate_content",
     "alpha35 Actions run 47664828820 export and publication jobs; APK SHA-256 and ZIP validation",
-    "alpha35 Android 640x360 captures visually reviewed for Tidecrest/Auricrystal hit reactions"
+    "alpha35 Android 640x360 captures visually reviewed for Tidecrest/Auricrystal hit reactions",
+    "alpha36 arena_attack_visual_smoke: distinct Tidecrest/Auricrystal recovery frames, runtime selection, idle restore, unchanged simulation hash",
+    "alpha36 asset provenance validation: 95 animation strips, 94 runtime-integrated",
+    "alpha36 content catalog validation",
+    "alpha36 Actions run 47666654212 export and publication jobs; downloaded APK SHA-256 and ZIP validation",
+    "alpha36 Tidecrest/Auricrystal 640x360 recovery captures visually reviewed"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1349,7 +1357,8 @@
     "Initial special-animation smoke compared hashes across intentional special-elapsed advances; corrected it to compare immediately before/after each presentation call. Rerun passed without teardown warning.",
     "GitHub Actions run 47589062558 Android export: missing debug keystore password due workflow env name mismatch; corrected for retry",
     "GitHub Actions run 47589258485 Android: export disabled when the project lacks ETC2/ASTC imported textures; project setting enabled for retry.",
-    "GitHub Actions run 47589595788 Android: Godot reported missing app icon after APK export; project icon now references original Ember Fox asset."
+    "GitHub Actions run 47589595788 Android: Godot reported missing app icon after APK export; project icon now references original Ember Fox asset.",
+    "Alpha36 first focused smoke attempt found the new recovery test assertions referenced an out-of-scope variable; fixed to use recovery_evolution_id, reran smoke successfully."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -1982,7 +1991,12 @@
     ".agent/evidence/android-auricrystal-hit-reaction-640x360.png",
     ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md",
     ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md",
-    ".agent/evidence/android-release-v0.1.0-alpha.35.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.35.md",
+    ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png",
+    ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png",
+    ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md",
+    ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.36.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2060,7 +2074,8 @@
     "Unit 0128: full `make test` was deferred because preexisting Godot PID 273373 (`rpg_battle_balance_smoke.gd`) remains active; process was not terminated.",
     "Unit 0128 efficiency: bounded parallel agents completed separate visual, smoke/route and audio scopes; no prior time/token baseline exists, so no global percentage gain is claimed.",
     "Unit 0131 diagnostic matrix found 62.7% red-side wins (948/1512), consistent with AI lab 100k; investigate orientation/runtime bias before balance tuning. Full regression remains deferred while preexisting PID 273373 is active.",
-    "Alpha35 capture review: HUD/navigation labels remain small at the 640x360 phone viewport; revise/audit small-screen readability and confirm on physical Android device. Global PROJECT_SPEC.md §12 species/state/mode/procedural-texture audit remains incomplete."
+    "Alpha35 capture review: HUD/navigation labels remain small at the 640x360 phone viewport; revise/audit small-screen readability and confirm on physical Android device. Global PROJECT_SPEC.md §12 species/state/mode/procedural-texture audit remains incomplete.",
+    "Alpha36 phone-scale capture: knockout/recovery sprites intersect the bottom energy label at 640x360 and navigation/HUD labels remain small; revise HUD positioning/sizing and review on a physical Android handset."
   ],
   "blockers": [
     "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed.",
@@ -2556,11 +2571,20 @@
     ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md": "a182a91a179ae70d1f04887874a9fe2c73c85ab9a2a83d455440345d1afda04a",
     ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md": "4357cbe01adf1e280c559978e814a7c99b78221e33a9a744408c46668fdde3a8",
     ".agent/evidence/android-release-v0.1.0-alpha.35.md": "4e739e096e97f59f2f981ad4263336bff558791a7310fd8ff3d6d6e332a5106c",
-    "build/anima-wilds-android-debug.apk": "9feb3f4278d8b79b3ed98d438aabec3d06cd6740b46cbbff977267b2b632e3ad",
-    "build/ANDROID-SHA256SUMS": "7405552cb973eba2ba4f1f007e7d22612bd615321c00973123b3fd11099854a1",
-    "build/ANDROID-BUILD-MANIFEST.txt": "8180341c4e201896cecfe5abba4fd46f61d2880553a73caf613ceb0b3e381952"
+    "build/anima-wilds-android-debug.apk": "5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b",
+    "build/ANDROID-SHA256SUMS": "3a9224069cde3a840ba4b6b3eae93fcc06ee0c3ba6bcc303a7067ebbfe07d17c",
+    "build/ANDROID-BUILD-MANIFEST.txt": "a6de3767332be75c6275a619e3bb5db73d25d9c8cf0d1b38504250385d7affa6",
+    ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png": "aa89826d08975159429ec7bfa32d73d7f81c96b1b4e526265b84b8696365ff01",
+    ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png": "9fa76e2aaeebe8a824566c0ad0805e1647907ec1ade7fe1dc12e7292b11049aa",
+    ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md": "403455392408eab1e3b919a85b8127ffb487389c5370733fd5e82ce6b83d789a",
+    ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md": "c62590569a0e584a3bf610c7483e9d1095b4f2d0a227252868670a9fb7b0e651",
+    ".agent/evidence/android-release-v0.1.0-alpha.36.md": "8a1ab0df1baf1c31a1bf1568d60f4bb3e3fe62055a5f26631e558ff98524ebbb",
+    "assets/art/source_sheets/tidecrest-knockdown-recovery-source-v1.png": "aa9669810dff5db95b6203092dea593efffecf5d8f7c5e36f0801555ae8f39d0",
+    "assets/art/source_sheets/auricrystal-knockdown-recovery-source-v1.png": "c039cb26e38404796de059702d33bb112fbfc92c954a12855c46c543f2ffc382",
+    "assets/art/animation_sources/tidecrest-knockdown-recovery-strip-v1.png": "db43ccdb9a6b2f94550faf8fdf935083f36c33e45d3753f4c5ed50a4526f76a2",
+    "assets/art/animation_sources/auricrystal-knockdown-recovery-strip-v1.png": "05f0e6bd1fa5bca453d12e7b1af519433ac2028891efc5876d9233267f905f9a"
   },
-  "last_implementation_commit": "2d07b0d73c9158d28d35bc62a6098f8e9d25df80",
+  "last_implementation_commit": "d39f62ac0f0dd05eb102e86ed5de348ee28cb1c3",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -3312,9 +3336,9 @@
     "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png.import": "9092da48f73e8d679d1408dab3bbe9a524f05dc14fcd50fc949d5ba350c949e4",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
-    "build/anima-wilds-android-debug.apk": "9feb3f4278d8b79b3ed98d438aabec3d06cd6740b46cbbff977267b2b632e3ad",
-    "build/ANDROID-SHA256SUMS": "7405552cb973eba2ba4f1f007e7d22612bd615321c00973123b3fd11099854a1",
-    "build/ANDROID-BUILD-MANIFEST.txt": "8180341c4e201896cecfe5abba4fd46f61d2880553a73caf613ceb0b3e381952",
+    "build/anima-wilds-android-debug.apk": "5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b",
+    "build/ANDROID-SHA256SUMS": "3a9224069cde3a840ba4b6b3eae93fcc06ee0c3ba6bcc303a7067ebbfe07d17c",
+    "build/ANDROID-BUILD-MANIFEST.txt": "a6de3767332be75c6275a619e3bb5db73d25d9c8cf0d1b38504250385d7affa6",
     ".agent/evidence/android-release-v0.1.0-alpha.31.md": "cbe7678eaf0f962ce558b8d200e3817e341240f07a0f99c66c02ba292fea2f11",
     ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md": "a33641582db97e872fafe1f7b4a7605b820795941aeb31371a44005ffeef1c7c",
     ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md": "e1fd072afba1ca6a12d51b06a55ba49cd5f71eec727126943a1438e42d59a458",
@@ -3344,15 +3368,24 @@
     ".agent/evidence/android-auricrystal-hit-reaction-640x360.png": "4304ffb2114d9660879b5476108e1be0f18ffcb035aee5feb4aea96a1937a663",
     ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md": "a182a91a179ae70d1f04887874a9fe2c73c85ab9a2a83d455440345d1afda04a",
     ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md": "4357cbe01adf1e280c559978e814a7c99b78221e33a9a744408c46668fdde3a8",
-    ".agent/evidence/android-release-v0.1.0-alpha.35.md": "4e739e096e97f59f2f981ad4263336bff558791a7310fd8ff3d6d6e332a5106c"
+    ".agent/evidence/android-release-v0.1.0-alpha.35.md": "4e739e096e97f59f2f981ad4263336bff558791a7310fd8ff3d6d6e332a5106c",
+    ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png": "aa89826d08975159429ec7bfa32d73d7f81c96b1b4e526265b84b8696365ff01",
+    ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png": "9fa76e2aaeebe8a824566c0ad0805e1647907ec1ade7fe1dc12e7292b11049aa",
+    ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md": "403455392408eab1e3b919a85b8127ffb487389c5370733fd5e82ce6b83d789a",
+    ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md": "c62590569a0e584a3bf610c7483e9d1095b4f2d0a227252868670a9fb7b0e651",
+    ".agent/evidence/android-release-v0.1.0-alpha.36.md": "8a1ab0df1baf1c31a1bf1568d60f4bb3e3fe62055a5f26631e558ff98524ebbb",
+    "assets/art/source_sheets/tidecrest-knockdown-recovery-source-v1.png": "aa9669810dff5db95b6203092dea593efffecf5d8f7c5e36f0801555ae8f39d0",
+    "assets/art/source_sheets/auricrystal-knockdown-recovery-source-v1.png": "c039cb26e38404796de059702d33bb112fbfc92c954a12855c46c543f2ffc382",
+    "assets/art/animation_sources/tidecrest-knockdown-recovery-strip-v1.png": "db43ccdb9a6b2f94550faf8fdf935083f36c33e45d3753f4c5ed50a4526f76a2",
+    "assets/art/animation_sources/auricrystal-knockdown-recovery-strip-v1.png": "05f0e6bd1fa5bca453d12e7b1af519433ac2028891efc5876d9233267f905f9a"
   },
-  "active_execution": "alpha35 publicada; reações Tidecrest/Auricrystal revisadas em viewport Android 640x360; auditoria global PROJECT_SPEC.md §12 continua ativa",
+  "active_execution": "alpha36 publicada; quadros de knockdown/recovery de Tidecrest/Auricrystal capturados e revisados em viewport Android 640x360; auditoria global PROJECT_SPEC.md §12 ativa",
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md",
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "PASS alpha35 code/Android workflow: four anatomy-specific hit-reaction poses for Tidecrest/Auricrystal; local smoke confirms distinct frames, animation selection and unchanged simulation hash. Godot import, validate_assets (93 strips/92 runtime), validate_content pass. Actions 47664828820, export 146130311108, publish 146131002053 succeeded; APK SHA-256 9feb3f4278d8b79b3ed98d438aabec3d06cd6740b46cbbff977267b2b632e3ad, 129520990 bytes, ZIP verified. Viewport 640x360 hit-reaction captures reviewed. HUD small; physical handset and remaining §12 scope stay open."
+    "verification": "PASS alpha36: four anatomy-specific knockdown/recovery poses for evolved Tidecrest/Auricrystal; smoke confirms distinct frames, state/time selection, evolved-idle restore and unchanged simulation hash. Godot import, validate_assets (95 strips/94 runtime), validate_content and Actions 47666654212 export/release succeeded; APK 130860942 bytes, SHA-256 5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b, ZIP verified. Viewport 640x360 runtime captures reviewed; HUD overlaps low poses/remains small. Physical device and remaining §12 work stay open."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3498,9 +3531,9 @@
     "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png.import": "9092da48f73e8d679d1408dab3bbe9a524f05dc14fcd50fc949d5ba350c949e4",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
-    "build/anima-wilds-android-debug.apk": "9feb3f4278d8b79b3ed98d438aabec3d06cd6740b46cbbff977267b2b632e3ad",
-    "build/ANDROID-SHA256SUMS": "7405552cb973eba2ba4f1f007e7d22612bd615321c00973123b3fd11099854a1",
-    "build/ANDROID-BUILD-MANIFEST.txt": "8180341c4e201896cecfe5abba4fd46f61d2880553a73caf613ceb0b3e381952",
+    "build/anima-wilds-android-debug.apk": "5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b",
+    "build/ANDROID-SHA256SUMS": "3a9224069cde3a840ba4b6b3eae93fcc06ee0c3ba6bcc303a7067ebbfe07d17c",
+    "build/ANDROID-BUILD-MANIFEST.txt": "a6de3767332be75c6275a619e3bb5db73d25d9c8cf0d1b38504250385d7affa6",
     ".agent/evidence/android-release-v0.1.0-alpha.28.md": "295909454c01aead2cdc79fb0a1dbd18bc77e9f371419da8b322eadbe2a0377b",
     ".agent/evidence/android-evolved-recovery-outcome-alpha28.md": "75e155c4778eedeb643c7bcd809b548e1b661a6dabec0d32833ea51bd7e27bc8",
     ".agent/checkpoints/0235-android-evolved-recovery-outcome.md": "ef5237d1c82cb99df70eecf3c5a23058a574ff19622185a16af333908183f284",
@@ -3517,18 +3550,27 @@
     ".agent/evidence/android-auricrystal-hit-reaction-640x360.png": "4304ffb2114d9660879b5476108e1be0f18ffcb035aee5feb4aea96a1937a663",
     ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md": "a182a91a179ae70d1f04887874a9fe2c73c85ab9a2a83d455440345d1afda04a",
     ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md": "4357cbe01adf1e280c559978e814a7c99b78221e33a9a744408c46668fdde3a8",
-    ".agent/evidence/android-release-v0.1.0-alpha.35.md": "4e739e096e97f59f2f981ad4263336bff558791a7310fd8ff3d6d6e332a5106c"
+    ".agent/evidence/android-release-v0.1.0-alpha.35.md": "4e739e096e97f59f2f981ad4263336bff558791a7310fd8ff3d6d6e332a5106c",
+    ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png": "aa89826d08975159429ec7bfa32d73d7f81c96b1b4e526265b84b8696365ff01",
+    ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png": "9fa76e2aaeebe8a824566c0ad0805e1647907ec1ade7fe1dc12e7292b11049aa",
+    ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md": "403455392408eab1e3b919a85b8127ffb487389c5370733fd5e82ce6b83d789a",
+    ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md": "c62590569a0e584a3bf610c7483e9d1095b4f2d0a227252868670a9fb7b0e651",
+    ".agent/evidence/android-release-v0.1.0-alpha.36.md": "8a1ab0df1baf1c31a1bf1568d60f4bb3e3fe62055a5f26631e558ff98524ebbb",
+    "assets/art/source_sheets/tidecrest-knockdown-recovery-source-v1.png": "aa9669810dff5db95b6203092dea593efffecf5d8f7c5e36f0801555ae8f39d0",
+    "assets/art/source_sheets/auricrystal-knockdown-recovery-source-v1.png": "c039cb26e38404796de059702d33bb112fbfc92c954a12855c46c543f2ffc382",
+    "assets/art/animation_sources/tidecrest-knockdown-recovery-strip-v1.png": "db43ccdb9a6b2f94550faf8fdf935083f36c33e45d3753f4c5ed50a4526f76a2",
+    "assets/art/animation_sources/auricrystal-knockdown-recovery-strip-v1.png": "05f0e6bd1fa5bca453d12e7b1af519433ac2028891efc5876d9233267f905f9a"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.35",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.35",
-    "source_commit": "2d07b0d73c9158d28d35bc62a6098f8e9d25df80",
-    "actions_build_run": "47664828820",
-    "actions_release_run": "47664828820",
-    "export_job": "146130311108",
-    "publish_job": "146131002053",
-    "apk_sha256": "9feb3f4278d8b79b3ed98d438aabec3d06cd6740b46cbbff977267b2b632e3ad"
+    "tag": "v0.1.0-alpha.36",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.36",
+    "source_commit": "d39f62ac0f0dd05eb102e86ed5de348ee28cb1c3",
+    "actions_build_run": "47666654212",
+    "actions_release_run": "47666654212",
+    "export_job": "146136057057",
+    "publish_job": "146136906673",
+    "apk_sha256": "5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b"
   },
-  "current_release_target": "v0.1.0-alpha.35",
-  "artifact_validation": "PASS alpha35 Android arm64 APK, 129520990 bytes, SHA-256 and ZIP verified; Actions export/UI/gameplay/artifact validation and release publication succeeded. Local build/ contains only APK/checksum/manifest; generated caches are excluded. Tidecrest/Auricrystal hit-reaction captures reviewed at landscape 640x360 per frame with four distinct anatomy-specific poses. HUD remains small at phone viewport; no physical Android handset test. Full PROJECT_SPEC.md §12 animation/texture audit remains open."
+  "current_release_target": "v0.1.0-alpha.36",
+  "artifact_validation": "PASS alpha36 Android arm64 APK, 130860942 bytes, SHA-256 and ZIP verified; Actions export/UI/gameplay/provenance validation and pre-release publication succeeded. Local build/ contains only APK/checksum/manifest; generated caches excluded. Tidecrest/Auricrystal knockdown-recovery screenshots reviewed at landscape 640x360 per frame; poses distinct/no clipping. HUD text overlaps lower poses and remains small; physical handset not tested. PROJECT_SPEC.md §12 art/animation audit remains incomplete."
 }

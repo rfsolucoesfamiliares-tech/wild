@@ -4740,7 +4740,15 @@
         ".agent/checkpoints/0218-android-alpha16-release.md",
         ".agent/evidence/android-tidecrest-hit-reaction-640x360.png",
         ".agent/evidence/android-auricrystal-hit-reaction-640x360.png",
-        ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md"
+        ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md",
+        "assets/art/source_sheets/tidecrest-knockdown-recovery-source-v1.png",
+        "assets/art/source_sheets/auricrystal-knockdown-recovery-source-v1.png",
+        "assets/art/animation_sources/tidecrest-knockdown-recovery-strip-v1.png",
+        "assets/art/animation_sources/auricrystal-knockdown-recovery-strip-v1.png",
+        "tests/arena_attack_visual_smoke.gd",
+        "tools/capture_android_evolved_defense_reaction_cycles.gd",
+        ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png",
+        ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4932,9 +4940,14 @@
         ".agent/evidence/android-auricrystal-hit-reaction-640x360.png",
         ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md",
         ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.35.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.35.md",
+        ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png",
+        ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png",
+        ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md",
+        ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.36.md"
       ],
-      "verification": "PASS alpha35: Tidecrest/Auricrystal hit reaction uses four visibly distinct anatomy-specific frames each; smoke confirms time-based selection and unchanged simulation hash. Godot import, asset/content validators (93 strips/92 runtime), Actions Android export/release and APK checksum/ZIP pass. Captures reviewed at landscape 640x360; HUD labels small and physical handset not tested. Remaining §12 coverage is incomplete."
+      "verification": "PASS alpha36: Tidecrest/Auricrystal knockdown/recovery now uses four distinct anatomy-specific frames; smoke confirms frame hashes, time/state selection, evolved idle restore and unchanged simulation hash. Godot import, asset/content validators (95 strips/94 runtime), Actions Android export/pre-release and APK SHA-256/ZIP pass. 640x360 runtime captures reviewed; low poses overlap energy label, text remains small, no physical handset test. Full §12 still open."
     },
     {
       "id": "android.aquatic_race_texture_v1",

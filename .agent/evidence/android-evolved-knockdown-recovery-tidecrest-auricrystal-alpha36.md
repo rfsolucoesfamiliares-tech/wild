@@ -1,0 +1,9 @@
+# Android alpha36 — recuperação de queda Tidecrest/Auricrystal
+
+- Tidecrest e Auricrystal evoluídos receberam strips próprios de quatro quadros para derrubada e recuperação. Tidecrest parte de uma queda com a cauda fechada, levanta o peito usando as patas dianteiras e volta à postura alerta com a cauda desenrolada. Auricrystal alterna as seis pernas, abre/assenta o casco e orienta o chifre até voltar à guarda.
+- A integração permanece visual: os tempos e estados do jogo selecionam os quadros; a simulação/hitboxes não mudam. Smoke checa formato/transparência, quatro hashes distintos, quatro seleções, restauração e hash de combate constante.
+- Verificações: Godot 4.7.2 import; `arena_attack_visual_smoke.gd` PASS; `validate_assets.py` PASS (95 strips/94 runtime); `validate_content.py` PASS; Actions `47666654212` export e publicação PASS; APK arm64 baixado e verificado por SHA-256/ZIP.
+- Capturas runtime landscape OpenGL em viewport 640×360 por quadro, montadas em folhas 1280×720: `.agent/evidence/android-tidecrest-knockdown-recovery-640x360.png` e `.agent/evidence/android-auricrystal-knockdown-recovery-640x360.png`. SHA-256: `aa89826d08975159429ec7bfa32d73d7f81c96b1b4e526265b84b8696365ff01` e `9fa76e2aaeebe8a824566c0ad0805e1647907ec1ade7fe1dc12e7292b11049aa`.
+- Revisão: poses distinguíveis em escala 640×360 sem corte. O HUD de energia cruza parte do personagem quando está caído; os rótulos de navegação/energia também são pequenos. Agendar revisão/correção da legibilidade. Sem teste em aparelho físico.
+- `v0.1.0-alpha.36`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.36. APK arm64 130.860.942 bytes; SHA-256 `5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b`.
+- As demais espécies/formas/estados/modos e texturas procedurais de `PROJECT_SPEC.md` §12 permanecem abertas. A captura não encerra a auditoria.

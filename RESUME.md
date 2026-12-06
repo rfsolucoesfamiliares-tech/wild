@@ -1,3 +1,10 @@
+## Retomada atual — checkpoint 0243 / Android alpha36
+
+- Tidecrest/Auricrystal evoluídos agora mostram quatro poses próprias de queda/recuperação. Smoke de seleção, hashes distintos, restauração e determinismo passou; Godot import, validators e Actions Android também.
+- `v0.1.0-alpha.36` publicada: Actions `47666654212` (export `146136057057`, publish `146136906673`); APK arm64 130.860.942 bytes, SHA-256 `5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b`; checksum e ZIP conferidos. Release: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.36.
+- Capturas de runtime revisadas: `.agent/evidence/android-tidecrest-knockdown-recovery-640x360.png` e `.agent/evidence/android-auricrystal-knockdown-recovery-640x360.png`. O HUD de energia cruza parcialmente o personagem caído e texto de navegação continua pequeno; correção/revisão em tela física pendente.
+- Próximo: adicionar resultado/nocaute/vitória/derrota específico às formas Tidecrest/Auricrystal e prosseguir na auditoria prioritária de `PROJECT_SPEC.md` §12. Goal segue ativo.
+
 ## Retomada atual — checkpoint 0242 / Android alpha35
 
 - Tidecrest/Auricrystal evoluídos receberam hit reaction em quatro quadros cada, com pose/anatomia específica. Smoke de seleção e determinismo, Godot import, validadores de assets/conteúdo e Actions Android passaram.
