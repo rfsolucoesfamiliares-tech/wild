@@ -2446,6 +2446,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_special_attack",
+      "asset": "assets/art/animation_sources/tidecrest-special-attack-strip-v1.png",
+      "asset_sha256": "003a058cf39b181ca292affa3a085516d4ebad67bb2401d2a930b2a7dff3669c",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-special-attack-source-v1.png",
+      "source_sheet_sha256": "fac619ff945c8c0137744ccfd0a56ccc0f6502d97265d0cd610383e0adfd55ed",
+      "prompt": "Four sequential evolved Tidecrest water-ring magic poses: low channeling with one forepaw raised, twisting tail sweep as luminous rings gather, forward surge through a crisp circular wave, and low landing recovery as the ring breaks into droplets. Preserve exact blue-gray otter anatomy, ivory muzzle and chest, cyan swirls, water crest, jeweled brow, and finned tail; redraw body, limbs, head, tail and water glyph distinctly in each frame. Generated as a transparent 2x2 atlas and normalized to four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved water-ring special with distinct channel, gather, release and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved special-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_special_attack",
+      "asset": "assets/art/animation_sources/auricrystal-special-attack-strip-v1.png",
+      "asset_sha256": "64275195cb36dfc573eed1220d70830d125d6386de99ae6cf8a72875e1772f1a",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-special-attack-source-v1.png",
+      "source_sheet_sha256": "3b937742485164a3baa39b926c776626f8b7324caf46a76888cabb397e88691b",
+      "prompt": "Four sequential evolved Auricrystal crystal-pulse magic poses: six-leg low bracing with horns and shell seams glowing, shell lifted as a geometric amber halo and shards gather, forward crystal pulse with raised horns and expanding golden ring, and planted recovery as fragments fade. Preserve exact beetle anatomy, six articulated legs, bronze underside, faceted amber shell and twin horns; redraw legs, head/horns, shell posture and shard effects in each frame. Generated as a transparent 2x2 atlas and normalized to four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved amber crystal pulse special with distinct channel, gather, release and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved special-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

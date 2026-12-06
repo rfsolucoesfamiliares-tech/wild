@@ -990,3 +990,8 @@ Tidecrest/Auricrystal agora têm quatro poses próprias para ataque pesado. Smok
 ## Android alpha32 publicada — ataques pesados evoluídos
 
 `v0.1.0-alpha.32` compilada/publicada pelo Actions `47657366317` (export `146106803626`, publish `146107460553`). APK arm64 123.236.138 bytes; SHA-256 `3a2e4c329aff41cc1b7448bb02af2ad4e9e290f397a345eca77f476c78842bc4`; checksum, ZIP, package e assinatura passam. Capturas runtime 640×360 e evidência `.agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md`. Gate §12 segue aberto.
+
+
+## Android alpha33 em preparação — ataques especiais evoluídos
+
+Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’água e pulso de cristal. Smoke verifica seleção/restauração/determinismo; importação e validators passam com 89 strips (88 integradas). Capturas runtime landscape 640×360 revisadas: `.agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md`. Actions/APK pendentes; cobertura global §12 continua aberta.

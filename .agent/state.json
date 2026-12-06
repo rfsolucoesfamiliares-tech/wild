@@ -3300,7 +3300,13 @@
     ".agent/evidence/android-auricrystal-heavy-attack-640x360.png": "56598071420f82d42bff18914c2ad4f510377f3bb860d9f3b059833a8a2a3f9b",
     "assets/art/animation_sources/tidecrest-heavy-attack-strip-v1.png": "977463c494cd8e03f0849dec49edd372b9c23ed579275bea4fc7cfeec654e70f",
     "assets/art/animation_sources/auricrystal-heavy-attack-strip-v1.png": "342c7c87a8b3ea3ae18e2bfe021c18568814f6c53b6845863c97a7e677fa54b5",
-    ".agent/evidence/android-release-v0.1.0-alpha.32.md": "6876cf84bf65b4a7259a9d077219542a3ef600f6bc4a8b4a9041c84e75b6f7e1"
+    ".agent/evidence/android-release-v0.1.0-alpha.32.md": "6876cf84bf65b4a7259a9d077219542a3ef600f6bc4a8b4a9041c84e75b6f7e1",
+    ".agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md": "444e372ca59cf848a4ec06ae2c4bc026d301796b80387076089b5908ea392ad9",
+    ".agent/checkpoints/0240-android-evolved-tidecrest-auricrystal-special-attacks.md": "2ec541235963c08ba18e98381c4e421716736150229ba19fd6c42b14b11636d9",
+    ".agent/evidence/android-tidecrest-special-attack-640x360.png": "78bb8e944316063e9e2160933c72763ddf95b17dd75bd95a357fb6a9454b36ac",
+    ".agent/evidence/android-auricrystal-special-attack-640x360.png": "be60e0dd5e2b0570c50e12a871ad356171536da05befc6050641555690d7326a",
+    "assets/art/animation_sources/tidecrest-special-attack-strip-v1.png": "003a058cf39b181ca292affa3a085516d4ebad67bb2401d2a930b2a7dff3669c",
+    "assets/art/animation_sources/auricrystal-special-attack-strip-v1.png": "64275195cb36dfc573eed1220d70830d125d6386de99ae6cf8a72875e1772f1a"
   },
   "active_execution": "alpha31: ataques básicos Tidecrest/Auricrystal integrados e revisados; publicação GitHub Actions pendente",
   "updated_at": "2026-12-06",
@@ -3474,5 +3480,5 @@
     "package": "com.rfsolucoesfamiliares.animawilds"
   },
   "current_release_target": "v0.1.0-alpha.32",
-  "artifact_validation": "PASS alpha32 publicada: Actions run 47657366317 (export 146106803626, publish 146107460553). APK arm64 123236138 bytes; SHA-256/ZIP conferidos, package/assinatura CI validados e strips pesados Tidecrest/Auricrystal presentes; source_sheets ausentes. build/ mantém somente APK/SHA/manifesto. Gate visual §12 segue aberto."
+  "artifact_validation": "PASS alpha33 local: especiais evoluídos Tidecrest/Auricrystal, smoke de frames/restauração/determinismo, validate_assets 89/88, validate_content e importação; capturas 640x360 revisadas. Actions/APK alpha33 pendentes; auditoria §12 ativa."
 }

@@ -672,8 +672,8 @@ func _run() -> void:
 		arena._update_player_appearance()
 		adapter._process(0.0)
 	for attack_form in [
-		{"index":2,"id":"river_otter_evolved","name":"tidecrest","asset":"tidecrest-basic-attack-strip-v1.png","heavy_asset":"tidecrest-heavy-attack-strip-v1.png","windup":0.1,"impact":0.1},
-		{"index":3,"id":"amber_beetle_evolved","name":"auricrystal","asset":"auricrystal-basic-attack-strip-v1.png","heavy_asset":"auricrystal-heavy-attack-strip-v1.png","windup":0.1,"impact":0.1},
+		{"index":2,"id":"river_otter_evolved","name":"tidecrest","asset":"tidecrest-basic-attack-strip-v1.png","heavy_asset":"tidecrest-heavy-attack-strip-v1.png","special_asset":"tidecrest-special-attack-strip-v1.png","windup":0.1,"impact":0.1},
+		{"index":3,"id":"amber_beetle_evolved","name":"auricrystal","asset":"auricrystal-basic-attack-strip-v1.png","heavy_asset":"auricrystal-heavy-attack-strip-v1.png","special_asset":"auricrystal-special-attack-strip-v1.png","windup":0.1,"impact":0.1},
 	]:
 		arena.player_species_index = int(attack_form.index)
 		var attack_fighter: Dictionary = arena._current_fighter()
@@ -728,10 +728,24 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		adapter._process(0.0)
 		assert(sprite.texture.resource_path == str(arena.evolution_catalog[attack_evolution_id].texture), "%s should restore evolved art after heavy attack" % str(attack_form.name))
+		var evolved_special_asset := str(attack_form.special_asset)
+		arena.player_special_windup = 0.2
+		arena.player_special_impact = 0.12
+		arena.player_special_pending = true
+		for frame_index in range(4):
+			arena.player_special_elapsed = [0.0,0.18,0.27,0.4][frame_index]
+			var special_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_special_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s should display evolved special frame %d" % [str(attack_form.name), frame_index])
+			assert(str(arena._simulation_state_hash()) == special_hash, "%s special frame selection must preserve deterministic simulation" % str(attack_form.name))
+		arena.player_special_pending = false
+		arena.player_animation_state = 0
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path == str(arena.evolution_catalog[attack_evolution_id].texture), "%s should restore evolved art after special" % str(attack_form.name))
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy attacks and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy/special attacks and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame
