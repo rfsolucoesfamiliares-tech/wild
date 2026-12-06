@@ -1247,3 +1247,10 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 - Godot import, `arena_attack_visual_smoke`, validação de assets (95 strips/94 no runtime), conteúdo e Actions Android passaram. Release de teste `v0.1.0-alpha.36` publicada, APK conferida por SHA-256/ZIP.
 - Capturas de jogo landscape em escala 640×360 revisadas. Poses legíveis e sem corte; o texto de energia cruza as poses no chão e os rótulos ainda são pequenos, deixando uma lacuna visual/UI. Evidência `.agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md`.
 - A auditoria da §12 permanece aberta para resultados próprios destas duas formas, demais espécies/estados/modos e texturas procedurais. Teste em aparelho físico ainda pendente.
+
+
+## Android alpha37 — resultados e revisão mobile
+
+- Frames de resultado específicos para Tidecrest/Auricrystal evoluídos foram integrados. As quatro formas evoluídas foram revistas em capturas runtime landscape 640×360 nos ciclos de queda/recuperação e resultados. A HUD inferior fica oculta nas poses baixas/derrota e reaparece no estado ativo; smoke também verificou o estado de derrota fixo e hashes de simulação inalterados.
+- `validate_assets.py` passou (97 tiras, 96 integradas), assim como `validate_content.py`, os smokes Android e o workflow Actions. `v0.1.0-alpha.37` está publicada; APK arm64, SHA-256 e ZIP foram conferidos localmente.
+- A escala simulada registra melhora no cruzamento do HUD, mas menus e rótulos ainda são pequenos. Sem aparelho físico, a legibilidade tátil não está atestada. A auditoria `PROJECT_SPEC.md` §12 segue aberta para toda a matriz de espécies/estados e a qualidade das texturas procedurais.

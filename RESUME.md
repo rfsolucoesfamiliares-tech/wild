@@ -1,9 +1,9 @@
-## Retomada atual — checkpoint 0243 / Android alpha36
+## Retomada atual — checkpoint 0244 / Android alpha37
 
-- Tidecrest/Auricrystal evoluídos agora mostram quatro poses próprias de queda/recuperação. Smoke de seleção, hashes distintos, restauração e determinismo passou; Godot import, validators e Actions Android também.
-- `v0.1.0-alpha.36` publicada: Actions `47666654212` (export `146136057057`, publish `146136906673`); APK arm64 130.860.942 bytes, SHA-256 `5576f3e76ed3517046619243c466fe599da9a932687db0636c43d8e5aa509a8b`; checksum e ZIP conferidos. Release: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.36.
-- Capturas de runtime revisadas: `.agent/evidence/android-tidecrest-knockdown-recovery-640x360.png` e `.agent/evidence/android-auricrystal-knockdown-recovery-640x360.png`. O HUD de energia cruza parcialmente o personagem caído e texto de navegação continua pequeno; correção/revisão em tela física pendente.
-- Próximo: adicionar resultado/nocaute/vitória/derrota específico às formas Tidecrest/Auricrystal e prosseguir na auditoria prioritária de `PROJECT_SPEC.md` §12. Goal segue ativo.
+- Tidecrest/Auricrystal evoluídos receberam quadros próprios de resultado; smoke cobre quatro formas, pose final de derrota, HUD em queda/recuperação/derrota/restauração e hashes de simulação sem alteração. `validate_assets.py` passou com 97 tiras (96 integradas) e `validate_content.py` passou.
+- `v0.1.0-alpha.37` publicada por Actions `47669410301` (export `146144784003`, publish `146145582965`), source `c2b8abfe8ae57bc392a0e2e86e4bd5d9f6f7176b`; APK de 132.663.722 bytes, SHA-256 `31f750cf85ba5a1598bd8c4eb6290996fe86787b32eab81edc27d0d4051730cc`; SHA e ZIP conferidos. Release: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.37.
+- Capturas reais de knockdown/recovery e match outcome para quatro formas evoluídas em viewport 640×360 foram revisadas: `.agent/evidence/android-evolved-outcomes-tidecrest-auricrystal-alpha37.md`. HUD inferior já não cruza o personagem caído. Texto de navegação continua pequeno e o teste em aparelho Android físico falta.
+- Próximo: continuar a auditoria prioritária da matriz completa de `PROJECT_SPEC.md` §12 — espécies, estados, modos e texturas procedurais — com quadros visivelmente variados; registrar lacunas com capturas mobile-scale. Goal segue ativo.
 
 ## Retomada atual — checkpoint 0242 / Android alpha35
 

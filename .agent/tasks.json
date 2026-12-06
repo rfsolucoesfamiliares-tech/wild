@@ -4945,9 +4945,14 @@
         ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png",
         ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md",
         ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.36.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.36.md",
+        ".agent/checkpoints/0244-android-evolved-outcome-hud.md",
+        ".agent/evidence/android-evolved-outcomes-tidecrest-auricrystal-alpha37.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.37.md",
+        ".agent/evidence/android-tidecrest-match-outcome-640x360.png",
+        ".agent/evidence/android-auricrystal-match-outcome-640x360.png"
       ],
-      "verification": "PASS alpha36: Tidecrest/Auricrystal knockdown/recovery now uses four distinct anatomy-specific frames; smoke confirms frame hashes, time/state selection, evolved idle restore and unchanged simulation hash. Godot import, asset/content validators (95 strips/94 runtime), Actions Android export/pre-release and APK SHA-256/ZIP pass. 640x360 runtime captures reviewed; low poses overlap energy label, text remains small, no physical handset test. Full §12 still open."
+      "verification": "PASS alpha37: outcome sprites for evolved Tidecrest/Auricrystal; smoke covers four evolved forms, distinct result frames, held defeated pose, HUD hide/restore on low poses/loss, and unchanged simulation hashes. Godot/Actions Android import, viewport/touch/navigation/pause/gameplay/provenance checks passed; validate_assets reports 97 strips/96 runtime-integrated, validate_content passed. Actions 47669410301 exported/published v0.1.0-alpha.37 (export 146144784003, publish 146145582965); arm64 APK 132663722 bytes, SHA-256 31f750cf85ba5a1598bd8c4eb6290996fe86787b32eab81edc27d0d4051730cc, local checksum/ZIP passed. Four evolved forms reviewed in 640x360 OpenGL captures; bottom HUD no longer crosses low poses, small navigation text and no physical handset test remain. Full PROJECT_SPEC.md §12 scope remains incomplete."
     },
     {
       "id": "android.aquatic_race_texture_v1",
