@@ -725,3 +725,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Implementado painel de pausa touch-first com Resume/Return to Menu, overlay processável durante pause, liberação de ações e Back/Escape Android. Smoke focal Godot 4.6.1 passa em arena, exploração, minigame, safe areas pequenas e preservação de perfil; regressões de controles e cobertura mobile passaram.
 - Actions build/export e publicação Android alpha4 são o passo de distribuição em andamento. A próxima unidade é a prioridade visual adicionada pelo proprietário: auditoria e vertical slice de animações com quadros de sprites realmente diferentes e texturas de maior qualidade em tela Android landscape. `PROJECT_SPEC.md` já exige direção premium, avaliação visual e animação híbrida nas seções 7, 9 e 12; atender a prioridade exige corrigir o gap, sem declarar o goal visual satisfeito por causa da entrada.
+
+## Retomada — checkpoint 0194 / alpha4
+
+- Pause/navigation v1 concluída e release alpha `v0.1.0-alpha.4` publicada após Actions run `47599463778` e `47599611134`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.4. APK baixado: 57.828.541 bytes, SHA-256 `9c90e82ed848e6feaaeb287b2a75413e009cc96883ceb5fd7075bf706ebcdffe`; checksum e ZIP aprovados. APK é debug de teste; não foi verificada em handset.
+- Tarefa prioritária atual: `android.creature_sprite_frame_art_v1`. A inspeção de sprites/quadros distintos e texturas fracas precisa virar uma vertical slice frame-based, legível em Android landscape e fiel às seções 7/9/12 da especificação. Goal nativo permanece ativo e os gates globais ainda não estão concluídos.

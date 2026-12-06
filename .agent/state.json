@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.in_game_pause_navigation_v1",
+  "current_task": "android.creature_sprite_frame_art_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -221,7 +221,8 @@
     "distribution.android_debug_prerelease_v1",
     "android.landscape_small_screen_ui_v1",
     "android.virtual_controls_haptics_v1",
-    "android.mobile_screen_coverage_v1"
+    "android.mobile_screen_coverage_v1",
+    "android.in_game_pause_navigation_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -232,7 +233,6 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "android.in_game_pause_navigation_v1",
     "android.creature_sprite_frame_art_v1"
   ],
   "dependencies": [
@@ -241,8 +241,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0193-android-pause-navigation.md",
-  "next_action": "Concluir teste de navegação Android pausada, documentar checkpoint, validar a compilação Actions e publicar o APK alpha4. Depois iniciar auditoria e vertical slice de quadros de sprites com identidade visual distinta.",
+  "last_checkpoint": ".agent/checkpoints/0194-android-alpha4-release.md",
+  "next_action": "Auditar a arte de criaturas e animações que aparece no runtime Android landscape; comparar os quadros, texturas e silhuetas com a especificação; produzir e validar uma vertical slice de sprites com quadros realmente distintos e documentar o restante antes de escalar.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1755,7 +1755,11 @@
     ".agent/checkpoints/0191-android-touch-controls.md",
     ".agent/evidence/android-mobile-screen-coverage-v1.md",
     ".agent/checkpoints/0192-android-mobile-screen-coverage.md",
-    ".agent/evidence/android-release-v0.1.0-alpha.3.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.3.md",
+    ".agent/evidence/android-pause-navigation-v1.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.4.md",
+    ".agent/checkpoints/0193-android-pause-navigation.md",
+    ".agent/checkpoints/0194-android-alpha4-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2946,25 +2950,28 @@
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
     ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a",
-    "build/anima-wilds-android-debug.apk": "12f471180e3357ab9ea495d076afe10ab68e4cc0b59423d343c916e1eccc14f1"
+    "build/anima-wilds-android-debug.apk": "9c90e82ed848e6feaaeb287b2a75413e009cc96883ceb5fd7075bf706ebcdffe"
   },
   "active_execution": {
-    "task_id": "distribution.local_linux_debug_build_v1",
+    "task_id": "distribution.android_debug_prerelease_v1",
     "status": "complete",
-    "platform": "Linux/X11 x86_64 debug",
-    "artifact": "build/anima-wilds-linux-debug.x86_64",
-    "artifact_sha256": "5951cb5e6d4af8e0cebb634694e62cdb2eafb2f7fa3054dd62542afdcd670160",
-    "artifact_bytes": 101575856,
-    "headless_runtime_smoke": "PASS: 120 frames, exit 0",
-    "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
-    "updated_at_epoch_seconds": 1796492539
+    "platform": "Android arm64-v8a debug APK",
+    "artifact": "build/anima-wilds-android-debug.apk",
+    "artifact_sha256": "9c90e82ed848e6feaaeb287b2a75413e009cc96883ceb5fd7075bf706ebcdffe",
+    "artifact_bytes": 57828541,
+    "actions_build_run": 47599463778,
+    "actions_release_run": 47599611134,
+    "release_tag": "v0.1.0-alpha.4",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.4",
+    "smoke": "PASS: Android small-screen, mobile coverage, touch-control and pause-navigation smoke checks",
+    "artifact_validation": "PASS: package id, APK signature, ZIP archive and SHA-256"
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0193-android-pause-navigation.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0194-android-alpha4-release.md",
   "operational_task": {
-    "id": "android.in_game_pause_navigation_v1",
-    "status": "in_progress",
-    "verification": "Pause overlay, touch resume/sound/return, Android Back/Escape and safe return are implemented. Focused local smoke passes for arena, exploration and minigame, including 800x360/720x320 pause target bounds and unchanged saved progression. GitHub Actions export/release validation is pending."
+    "id": "android.creature_sprite_frame_art_v1",
+    "status": "pending",
+    "verification": "Alpha4 delivered. Owner visual priority is recorded and maps to existing specification requirements in sections 7, 9 and 12. Next: inspect the actual Android runtime art, define a representative authored frame-based slice, capture/contact-sheet it at phone scale, verify animation/frame alignment and preserve combat hitbox timing."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

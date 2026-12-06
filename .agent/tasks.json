@@ -4585,7 +4585,7 @@
     },
     {
       "id": "android.in_game_pause_navigation_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.mobile_screen_coverage_v1",
         "android.virtual_controls_haptics_v1"
@@ -4605,9 +4605,11 @@
         ".agent/logs/android-pause-navigation-smoke.log",
         ".agent/logs/android-touch-controls-smoke.log",
         ".agent/logs/android-mobile-screen-coverage-smoke.log",
-        ".agent/logs/audio-settings-smoke.log"
+        ".agent/logs/audio-settings-smoke.log",
+        ".agent/evidence/android-release-v0.1.0-alpha.4.md",
+        ".agent/checkpoints/0194-android-alpha4-release.md"
       ],
-      "verification": "PASS: focused Godot 4.6.1 smokes cover touch pause/resume, sound settings open/back close while still paused, Android Back/Escape, safe target bounds at 800x360 and 720x320, unchanged arena progression, exploration/menu return and minigame resume/return. Actions APK and release pending."
+      "verification": "PASS: local Godot 4.6.1 pause/menu/audio/back smokes and regressions; GitHub Actions build 47599463778 and release run 47599611134 passed all Android smokes, arm64 export, package/signature/archive validation and published v0.1.0-alpha.4; downloaded release APK checksum and ZIP verification pass."
     },
     {
       "id": "android.creature_sprite_frame_art_v1",
