@@ -42,12 +42,19 @@ jobs:
         run: tools/run-godot-check.sh .agent/logs/editor-import.log --headless --editor --path . --quit
 
       - name: Run Android small-screen UI smoke
-        run: |
-          tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
-          tools/run-godot-check.sh .agent/logs/android-mobile-screen-coverage-smoke.log --headless --path . --script res://tests/android_mobile_screen_coverage_smoke.gd
-          tools/run-godot-check.sh .agent/logs/android-touch-controls-smoke.log --headless --path . --script res://tests/android_touch_controls_smoke.gd
-          tools/run-godot-check.sh .agent/logs/android-pause-navigation-smoke.log --headless --path . --script res://tests/android_pause_navigation_smoke.gd
-          tools/run-godot-check.sh .agent/logs/arena-attack-visual-smoke.log --headless --path . --script res://tests/arena_attack_visual_smoke.gd
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
+
+      - name: Run Android viewport coverage smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/android-mobile-screen-coverage-smoke.log --headless --path . --script res://tests/android_mobile_screen_coverage_smoke.gd
+
+      - name: Run Android touch controls smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/android-touch-controls-smoke.log --headless --path . --script res://tests/android_touch_controls_smoke.gd
+
+      - name: Run Android pause navigation smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/android-pause-navigation-smoke.log --headless --path . --script res://tests/android_pause_navigation_smoke.gd
+
+      - name: Run creature animation smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/arena-attack-visual-smoke.log --headless --path . --script res://tests/arena_attack_visual_smoke.gd
 
       - name: Install Java 17
         uses: actions/setup-java@v5
