@@ -791,3 +791,8 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 - Prioridade visual adicional registrada: a especificação já exige arte 2D premium e sistema híbrido com spritesheets; a observação de quadros insuficientemente distintos e texturas pobres exige auditoria/implementação, não foi tratada como concluída pela arte de entrada. Próxima tarefa após alpha4: `.agent/tasks.json` / `android.creature_sprite_frame_art_v1`.
 
 - Actions `47599463778`/`47599611134` validaram e publicaram Android alpha4; checksum e conteúdo ZIP do APK baixado passaram. Próxima prioridade Android passa a ser a qualidade de quadros/texturas de criaturas, tarefa `android.creature_sprite_frame_art_v1`. Goal Anima Wilds 1.0 segue ativo.
+
+## 2026-12-06 — Sprite de corrida quadro a quadro (em progresso)
+
+- Um ciclo Ember Fox de quatro poses genuinamente diferentes foi criado e ativado durante MOVE/RUN. A revisão em viewport 800×360 mostra silhuetas distintas em tamanho de celular. Testes confirmam quadro por estado temporal, idle restore, espécies com ataques existentes e hash de simulação imutável. Testes da arena, menus Android, controles virtuais, pausa e áudio passaram.
+- A correção agora cobre somente a vertical slice de movimento Ember Fox; demais espécies, modos de exploração/minigames e estados da especificação ainda precisam de produção/revisão. O pre-release alpha5 será compilado no Actions após commit.

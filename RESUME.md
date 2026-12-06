@@ -730,3 +730,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Pause/navigation v1 concluída e release alpha `v0.1.0-alpha.4` publicada após Actions run `47599463778` e `47599611134`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.4. APK baixado: 57.828.541 bytes, SHA-256 `9c90e82ed848e6feaaeb287b2a75413e009cc96883ceb5fd7075bf706ebcdffe`; checksum e ZIP aprovados. APK é debug de teste; não foi verificada em handset.
 - Tarefa prioritária atual: `android.creature_sprite_frame_art_v1`. A inspeção de sprites/quadros distintos e texturas fracas precisa virar uma vertical slice frame-based, legível em Android landscape e fiel às seções 7/9/12 da especificação. Goal nativo permanece ativo e os gates globais ainda não estão concluídos.
+
+## Retomada — checkpoint 0195 / prioridade visual Android
+
+- O review da arena encontrou MOVE/RUN em um único frame, com movimento expresso por transforms. Foi adicionado um strip Ember Fox com quatro poses/contornos distintos e adapter de frame. `arena_attack_visual_smoke`, `arena_smoke`, smokes Android de controles, tela pequena, pause e áudio passaram; screenshot gameplay 800×360 está em `.agent/evidence/android-ember-fox-run-cycle-800x360.png`.
+- A tarefa `android.creature_sprite_frame_art_v1` está em progresso. Esta fatia não resolve os outros 3 animais e estados exigidos; comparar a captura no celular não foi possível porque não há handset físico. A próxima compilação APK deve sair pelo GitHub Actions como alpha5.

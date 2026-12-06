@@ -1070,3 +1070,9 @@ O Goal único ativo passou a priorizar exclusivamente Android. O jogo já config
 - Evidência local `.agent/evidence/android-pause-navigation-v1.md`; checkpoint 0193. Próxima unidade: auditar e melhorar quadros de sprites/texturas na vertical slice Android, conforme nova prioridade visual do proprietário e requisitos já descritos nas seções 7, 9 e 12 da especificação.
 
 - Actions `47599463778` e release run `47599611134` passaram; `v0.1.0-alpha.4` publicado em https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.4. APK 57.828.541 bytes, SHA-256 `9c90e82ed848e6feaaeb287b2a75413e009cc96883ceb5fd7075bf706ebcdffe`; download conferido por checksum e ZIP. Artefato debug de teste, sem validação em aparelho.
+
+## 2026-12-06 — Quadros distintos de corrida na arena Android (em validação)
+
+- Auditoria do runtime confirmou locomoção MOVE/RUN em frame 0 com apenas transformações de posição/escala; estados de ataque existentes já selecionavam faixas de quatro quadros. Um ciclo Ember Fox novo usa quatro poses ilustradas distintas (RGBA, 543×724 por frame), vinculado ao source image e registrado em `assets/art/animation-provenance.json`.
+- Adapter de apresentação seleciona MOVE/RUN frames sem mutar simulação, preserva prioridade de ataque/hit/especial e restaura idle ao parar. `arena_attack_visual_smoke`, `arena_smoke` e regressões Android pequenas passaram. Captura real do jogo a 800×360 revisada: `.agent/evidence/android-ember-fox-run-cycle-800x360.png`.
+- Primeira fatia, ainda não cobre outros animais/estados. Actions build e release Android alpha5 seguem pendentes; checkpoint 0195.

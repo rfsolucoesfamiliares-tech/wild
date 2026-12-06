@@ -54,7 +54,35 @@ func _run() -> void:
 	assert(str(arena.rival_sprite.texture.resource_path).ends_with("moss-badger-shoulder-ram-strip-v1.png"), "rival attack should resolve the rival species' authored strip")
 	arena.rival_attack_flash = 0.0
 	adapter._process(0.0)
-	print("arena_attack_visual_smoke: PASS (four species-specific attack strips, four attack frames each, idle restore, rival selection, unchanged simulation hashes)")
+
+	arena.player_species_index = 0
+	var fox: Dictionary = arena._current_fighter()
+	arena.player_attack_flash = 0.0
+	arena.player_special_pending = false
+	arena.player_hit_flash = 0.0
+	arena.player_animation_state = 1 # FighterAnim.MOVE
+	arena.player_animation_time = 0.0
+	var run_state_hash := str(arena._simulation_state_hash())
+	var run_strip: Texture2D = load("res://assets/art/animation_sources/ember-fox-run-strip-v1.png")
+	for frame_index in range(4):
+		arena.player_animation_time = float(frame_index) * 0.12
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path.ends_with("ember-fox-run-strip-v1.png") and sprite.hframes == 4 and sprite.frame == frame_index, "Ember Fox movement should display its distinct %d-frame run pose" % frame_index)
+		assert(str(arena._simulation_state_hash()) == run_state_hash, "run sprite frame selection must not mutate deterministic combat state")
+	var run_image := run_strip.get_image()
+	var frame_hashes: Array[String] = []
+	for frame_index in range(4):
+		var frame_image := run_image.get_region(Rect2i(frame_index * (run_image.get_width() / 4), 0, run_image.get_width() / 4, run_image.get_height()))
+		var digest := HashingContext.new()
+		digest.start(HashingContext.HASH_SHA256)
+		digest.update(frame_image.get_data())
+		frame_hashes.append(digest.finish().hex_encode())
+	assert(frame_hashes.size() == 4 and frame_hashes[0] != frame_hashes[1] and frame_hashes[1] != frame_hashes[2] and frame_hashes[2] != frame_hashes[3], "run strip should contain genuinely different authored frame images")
+	arena.player_animation_state = 0 # FighterAnim.IDLE
+	arena.player_animation_time = 0.0
+	adapter._process(0.0)
+	assert(str(sprite.texture.resource_path) == str(fox.idle_animation) and sprite.hframes == 4, "movement should restore the species idle strip on stopping")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack strips, four genuinely distinct Ember Fox run frames, idle restore, rival selection, unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

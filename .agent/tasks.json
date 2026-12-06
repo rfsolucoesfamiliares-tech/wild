@@ -4613,7 +4613,7 @@
     },
     {
       "id": "android.creature_sprite_frame_art_v1",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "android.in_game_pause_navigation_v1",
         "android.virtual_controls_haptics_v1"
@@ -4621,14 +4621,43 @@
       "files": [
         "PROJECT_SPEC.md",
         ".agent/OPERATING_ADDENDUM.md",
+        ".github/workflows/build-linux-debug.yml",
+        "Makefile",
         "scripts/arena_attack_visuals.gd",
         "scripts/creature_visuals.gd",
+        "assets/art/animation-provenance.json",
         "assets/art/animation_sources/",
         "tools/",
         "tests/",
         ".agent/evidence/"
       ],
       "acceptance": "Audit the actual Android landscape runtime animations and procedural textures against PROJECT_SPEC.md sections 7, 9 and 12. Deliver and visually inspect a representative vertical slice with genuinely distinct authored/procedurally rendered sprite frames for creature idle, locomotion and attack; show clear pose/silhouette changes and readable texture at phone scale. Position/scale-only motion does not satisfy frame animation. Preserve species anatomy, combat timing/hitboxes and Android performance; include frame/contact-sheet and runtime evidence, tests for frame switching/alignment, then record what remains before scaling to all species/states. Build the next compilable APK through GitHub Actions.",
+      "evidence": [
+        "assets/art/animation-provenance.json",
+        ".agent/evidence/android-animation-frame-audit-v1.md",
+        ".agent/checkpoints/0195-android-frame-audit.md",
+        ".agent/evidence/android-ember-fox-run-cycle-800x360.png"
+      ],
+      "verification": "PASS local: four distinct Ember Fox run poses select at MOVE frame timestamps, restore idle when stopped and leave deterministic combat hash unchanged; arena, Android mobile screen, touch controls, pause/navigation and audio settings smokes passed. A 800x360 Godot 4.6.1 gameplay capture was inspected. GitHub Actions build/release still pending."
+    },
+    {
+      "id": "android.creature_sprite_frame_roster_v1",
+      "status": "pending",
+      "depends_on": [
+        "android.creature_sprite_frame_art_v1"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        "assets/art/animation_sources/",
+        "assets/art/animation-provenance.json",
+        "scripts/arena_attack_visuals.gd",
+        "scripts/arena.gd",
+        "scripts/exploration.gd",
+        "scripts/minigames/",
+        "tests/",
+        "tools/"
+      ],
+      "acceptance": "Scale the audited frame-based art slice across all four playable species, avoiding position/scale-only substitute cycles. Create anatomy-consistent and visually distinct frame sequences for baseline walk/run and identify the required animation states and screens still lacking frame art. Audit procedural textures at Android phone scale; replace low-quality/player-visible texture elements incrementally using provenance-tracked artwork, keep combat hitboxes independent from sprite dimensions, and validate representative routes, imported APK memory/runtime cost and contact sheets. Build each new compilable Android version through Actions and keep the comprehensive 12-family/120-archetype visual spec open until covered.",
       "evidence": []
     }
   ]

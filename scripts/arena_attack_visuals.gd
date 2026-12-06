@@ -2,6 +2,9 @@ extends Node
 """Presentation-only attack frame adapter; it never writes combat state."""
 
 const EMBER_FOX_BITE_STRIP: Texture2D = preload("res://assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png")
+const SPECIES_RUN_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-run-strip-v1.png"),
+}
 const SPECIES_ATTACK_STRIPS: Dictionary = {
 	"ember_fox": EMBER_FOX_BITE_STRIP,
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png"),
@@ -46,6 +49,7 @@ const SPECIES_AIRBORNE_POSES: Dictionary = {
 }
 
 var _overridden_sprite_ids: Dictionary = {}
+var _run_overridden_sprite_ids: Dictionary = {}
 
 
 func _process(_delta: float) -> void:
@@ -69,6 +73,7 @@ func _process(_delta: float) -> void:
 		float(arena.player_hit_elapsed),
 		0.18
 	)
+	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time))
 	_apply_guard_dodge_pose(
 		arena.player_sprite,
 		player_fighter,
@@ -114,6 +119,7 @@ func _process(_delta: float) -> void:
 		float(arena.rival_hit_elapsed),
 		0.18
 	)
+	_apply_run_strip(arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time))
 	var rival_dash_remaining := float(arena.rival_team[0].get("dash_animation_remaining", 0.0)) if not arena.rival_team.is_empty() else 0.0
 	var rival_dash_elapsed := float(arena.rival_team[0].get("dash_elapsed", 0.0)) if not arena.rival_team.is_empty() else 0.0
 	_apply_guard_dodge_pose(
@@ -277,3 +283,27 @@ func _attack_frame(elapsed: float, windup: float, impact: float) -> int:
 
 func _reaction_frame(elapsed: float, duration: float) -> int:
 	return mini(3, maxi(0, int(floor(elapsed / maxf(duration, 0.001) * 4.0))))
+
+
+func _apply_run_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float) -> void:
+	if sprite == null:
+		return
+	var sprite_id := sprite.get_instance_id()
+	var species_id := str(fighter.get("id", ""))
+	var run_strip: Texture2D = SPECIES_RUN_STRIPS.get(species_id)
+	if run_strip != null and animation_state in [1, 8]: # MOVE and RUN from Arena.FighterAnim.
+		sprite.texture = run_strip
+		sprite.hframes = 4
+		sprite.vframes = 1
+		var frame_duration := 0.12 if animation_state == 1 else 0.085
+		sprite.frame = posmod(floori(animation_time / frame_duration), 4)
+		_run_overridden_sprite_ids[sprite_id] = true
+		return
+	if not _run_overridden_sprite_ids.has(sprite_id):
+		return
+	if sprite.texture == run_strip:
+		sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
+		sprite.hframes = 4 if fighter.has("idle_animation") else 1
+		sprite.vframes = 1
+		sprite.frame = 0
+	_run_overridden_sprite_ids.erase(sprite_id)

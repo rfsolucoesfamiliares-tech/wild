@@ -15,7 +15,7 @@ on:
         description: Android pre-release tag
         required: true
         type: string
-        default: v0.1.0-alpha.4
+        default: v0.1.0-alpha.5
 
 permissions:
   contents: read
@@ -47,6 +47,7 @@ jobs:
           tools/run-godot-check.sh .agent/logs/android-mobile-screen-coverage-smoke.log --headless --path . --script res://tests/android_mobile_screen_coverage_smoke.gd
           tools/run-godot-check.sh .agent/logs/android-touch-controls-smoke.log --headless --path . --script res://tests/android_touch_controls_smoke.gd
           tools/run-godot-check.sh .agent/logs/android-pause-navigation-smoke.log --headless --path . --script res://tests/android_pause_navigation_smoke.gd
+          tools/run-godot-check.sh .agent/logs/arena-attack-visual-smoke.log --headless --path . --script res://tests/arena_attack_visual_smoke.gd
 
       - name: Install Java 17
         uses: actions/setup-java@v5

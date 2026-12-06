@@ -380,6 +380,31 @@
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-05"
+    },
+    {
+      "asset_id": "ember_fox_run_cycle_v1",
+      "asset": "assets/art/animation_sources/ember-fox-run-strip-v1.png",
+      "asset_sha256": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Create one production-ready 2D sprite sheet for the exact same Ember Fox creature in the reference image, for a mobile landscape action game. Premium high-definition pixel art made from crisp clustered pixels and painterly pixel highlights, matching the reference creature orange/rust fur, cream chest and muzzle, huge flame-shaped tail, long pointed ears, amber eyes, four-legged fox anatomy, facial markings and existing proportions. Do not redesign the creature. A complete four-frame RUN cycle arranged in one horizontal row, exactly four equal-size square transparent cells with no gaps, no borders, no labels, no numbers, no extra frames. In all four cells the fox faces right, is shown full body at a consistent scale, and is centered at the same baseline. Each frame has a genuinely different readable pose and silhouette: (1) low anticipation with front legs gathering and tail lifted, (2) airborne forward stride with forelegs reaching and hind legs trailing, (3) opposite airborne stride with legs exchanged and tail counter-swing, (4) landing/compression with paws reaching ground. Keep head, body, legs, tail, ears and markings anatomically coherent and similarly detailed across all four; each frame must be independently illustrated, not copies with position or size changes. Transparent background. Output a clean sprite sheet, not a mockup or contact sheet.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "run cycle"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "pixel_distinct_frames": true,
+        "visual_review": ".agent/evidence/android-ember-fox-run-cycle-800x360.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
     }
   ]
 }

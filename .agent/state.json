@@ -233,7 +233,8 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "android.creature_sprite_frame_art_v1"
+    "android.creature_sprite_frame_art_v1",
+    "android.creature_sprite_frame_roster_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -242,7 +243,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0194-android-alpha4-release.md",
-  "next_action": "Auditar a arte de criaturas e animações que aparece no runtime Android landscape; comparar os quadros, texturas e silhuetas com a especificação; produzir e validar uma vertical slice de sprites com quadros realmente distintos e documentar o restante antes de escalar.",
+  "next_action": "Completar Actions build e release alpha5 para a vertical slice Ember Fox. Depois escalar quadros de locomoção e qualidade da arte a todas as quatro espécies jogáveis e demais estados Android, mantendo abertos os requisitos integrais de 12 famílias/120 arquétipos.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2970,8 +2971,8 @@
   "latest_operational_checkpoint": ".agent/checkpoints/0194-android-alpha4-release.md",
   "operational_task": {
     "id": "android.creature_sprite_frame_art_v1",
-    "status": "pending",
-    "verification": "Alpha4 delivered. Owner visual priority is recorded and maps to existing specification requirements in sections 7, 9 and 12. Next: inspect the actual Android runtime art, define a representative authored frame-based slice, capture/contact-sheet it at phone scale, verify animation/frame alignment and preserve combat hitbox timing."
+    "status": "in_progress",
+    "verification": "Run-cycle asset imported and runtime-integrated for Ember Fox MOVE/RUN. Four frame timestamps select distinct poses; tests preserve simulation hashes and restore idle. Arena and Android UI/control/pause/audio smoke suite passes; 800x360 runtime screenshot reviewed. GitHub Actions build/release pending. This is a representative slice, not full visual-spec coverage."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"
