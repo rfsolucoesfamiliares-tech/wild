@@ -1,3 +1,9 @@
+## Retomada atual — checkpoint 0241 / Android alpha34
+
+- Tidecrest/Auricrystal têm defesa de quatro poses: escudo de água com cauda/patas e barreira cristalina com seis patas/casco; smoke de quadros distintos, seleção temporal e determinismo, validadores e Actions passaram.
+- `v0.1.0-alpha.34` publicada: Actions `47660624433` (export `146117099641`, publish `146117758290`); APK arm64 127.333.190 bytes, SHA-256 `84ae3f0874686c761af799a25f099a3b8af59151dd03fc71fa69d6d3187bd94a`. Evidência `.agent/evidence/android-evolved-guard-frames-tidecrest-auricrystal-alpha34.md`.
+- Capturas revisadas: `.agent/evidence/android-tidecrest-guard-640x360.png` e `.agent/evidence/android-auricrystal-guard-640x360.png`. As quatro poses de cada strip são legíveis e distintas no viewport; falta teste em aparelho Android físico. Goal segue aberto para completar a auditoria §12, texturas e estados das demais espécies.
+
 ## Retomada atual — checkpoint 0240 / Android alpha33
 
 - Tidecrest/Auricrystal ganharam ataques especiais evoluídos com quatro quadros anatômicos; smoke, validators e capturas runtime 640×360 passam. Evidência `.agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md`.

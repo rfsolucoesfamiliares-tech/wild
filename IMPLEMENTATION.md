@@ -1230,3 +1230,7 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 ## Android alpha33 publicada — especiais evoluídos
 
 `v0.1.0-alpha.33` compilada/publicada via Actions `47658853650` (export `146111513838`, publish `146112293792`). APK arm64 125.313.354 bytes, SHA-256 `0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06`; checksum, ZIP, package e assinatura passam. Evidência `.agent/evidence/android-release-v0.1.0-alpha.33.md`. `PROJECT_SPEC.md` §12 permanece aberto.
+
+## Android alpha34 — defesa das formas Tidecrest/Auricrystal
+
+`EVOLVED_GUARD_STRIPS` agora resolve as quatro poses originais por forma. O pipeline `tools/process_evolved_guard_art.py` normaliza as folhas 2×2 em strips transparentes de quatro quadros de 543×724; a proveniência guarda hash da fonte, da referência e da saída. A seleção é de apresentação e o smoke verifica frame selection e hash da simulação para as quatro fases em cada forma. GitHub Actions publicou a APK debug de teste `v0.1.0-alpha.34`. Capturas de quatro estados por forma em 640×360 foram revisadas e registradas; ainda faltam validação em aparelho Android físico e auditoria das demais espécies/estados/texturas da §12.

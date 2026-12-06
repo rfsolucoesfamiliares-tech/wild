@@ -1000,3 +1000,7 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 ## Android alpha33 publicada — especiais evoluídos
 
 `v0.1.0-alpha.33` compilada/publicada via Actions `47658853650` (export `146111513838`, publish `146112293792`). APK arm64 125.313.354 bytes, SHA-256 `0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06`; checksum, ZIP, package e assinatura passam. Evidência `.agent/evidence/android-release-v0.1.0-alpha.33.md`. `PROJECT_SPEC.md` §12 permanece aberto.
+
+## Android alpha34 — defesa evoluída em progresso
+
+Tidecrest e Auricrystal agora usam guardas de quatro quadros com escudo aquático/cauda e barreira cristalina/casco. Smoke temporal e hash determinístico, importação Godot e `validate_assets.py` (91 strips, 90 integradas) passaram. Actions compilou e publicou `v0.1.0-alpha.34` (run `47660624433`, APK SHA-256 `84ae3f0874686c761af799a25f099a3b8af59151dd03fc71fa69d6d3187bd94a`). Capturas de quatro estados em viewport landscape 640×360 foram revisadas: as formas e partículas de defesa são distinguíveis; a auditoria também registra falta de teste em aparelho físico e cobertura restante de §12. Goal permanece ativo. Evidência: `.agent/evidence/android-evolved-guard-frames-tidecrest-auricrystal-alpha34.md`.
