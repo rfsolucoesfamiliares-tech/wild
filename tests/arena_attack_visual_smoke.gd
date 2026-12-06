@@ -600,7 +600,7 @@ func _run() -> void:
 		arena.player_hit_flash = 0.0
 		var evolved_prefix := _evolved_idle_prefix(evolution_id)
 		var evolved_recovery_asset := "%s-knockdown-recovery-strip-v1.png" % evolved_prefix
-		var evolved_knockout_asset := "%s-knockout-strip-v1.png" % evolved_prefix
+		var evolved_knockout_asset := "%s-knockout-strip-v2.png" % evolved_prefix
 		var evolved_outcome_asset := "%s-match-outcome-strip-v1.png" % evolved_prefix
 		for evolved_state_asset in [evolved_recovery_asset, evolved_knockout_asset, evolved_outcome_asset]:
 			var evolved_state_image: Image = load("res://assets/art/animation_sources/%s" % evolved_state_asset).get_image()
@@ -716,7 +716,7 @@ func _run() -> void:
 		for left in range(4):
 			for right in range(left + 1, 4):
 				assert(evolved_outcome_hashes[left] != evolved_outcome_hashes[right], "%s outcome poses must be distinct drawings" % evolved_outcome_asset)
-		var evolved_knockout_asset := "%s-knockout-strip-v1.png" % str(evolved_form.prefix)
+		var evolved_knockout_asset := "%s-knockout-strip-v2.png" % str(evolved_form.prefix)
 		var evolved_knockout_image: Image = load("res://assets/art/animation_sources/%s" % evolved_knockout_asset).get_image()
 		assert(evolved_knockout_image.get_width() == 2172 and evolved_knockout_image.get_height() == 724 and evolved_knockout_image.get_format() == Image.FORMAT_RGBA8, "%s knockout strip should contain four transparent 543x724 frames" % evolved_knockout_asset)
 		var evolved_knockout_hashes: Array[String] = []

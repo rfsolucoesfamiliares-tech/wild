@@ -3478,11 +3478,12 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture.",
+        "superseded_by": "cindercrest_evolved_knockout_v2"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3512,11 +3513,12 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture.",
+        "superseded_by": "bramblefort_evolved_knockout_v2"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3546,11 +3548,12 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture.",
+        "superseded_by": "tidecrest_evolved_knockout_v2"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3580,11 +3583,148 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
+        "runtime_integrated": false,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture.",
+        "superseded_by": "auricrystal_evolved_knockout_v2"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_knockout_v2",
+      "asset": "assets/art/animation_sources/cindercrest-knockout-strip-v2.png",
+      "asset_sha256": "6b9fd9316dcaf079ade09eab4242ce61834b51860e75202d38dcbb0184135e68",
+      "source_reference": "assets/art/animation_sources/cindercrest-idle-strip-v1.png",
+      "source_reference_sha256": "204693604cc903443f093bb0f0b8cb53d093994c909b9b5767ae3d4ba09df42d",
+      "source_sheet": "assets/art/source_sheets/cindercrest-knockout-source-v2.png",
+      "source_sheet_sha256": "92788c74a126e76e05e28310f22e837b100225d3bcb1d12592cfa90cd9434d4b",
+      "prompt": "Original Cindercrest, an evolved ember fox with a swept fire mane and bright crest, performs four visibly distinct anatomy-specific knockout poses: raises a front paw and fans the tail; forequarters buckle; rolls onto its flank with limbs extended; settles on its side with legs curled and tail draped. Right-facing profile, highly detailed painted fur, leaf, stone, crystal, shell and limb textures as appropriate; consistent identity, markings and scale. Generated as a transparent RGBA 2x2 sheet with four separated poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four substantially different collapse and rest poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_knockout_v2",
+      "asset": "assets/art/animation_sources/bramblefort-knockout-strip-v2.png",
+      "asset_sha256": "8314fe8020a8fd5b4e7a71d2245924b113004c0caf31ecaf6cdeb7460706c322",
+      "source_reference": "assets/art/animation_sources/bramblefort-idle-strip-v1.png",
+      "source_reference_sha256": "f2183432eda2a6030ab020c19b63bac0f223e6d184fb8569abc93072a919fb20",
+      "source_sheet": "assets/art/source_sheets/bramblefort-knockout-source-v2.png",
+      "source_sheet_sha256": "7d6c95cd70a12787baea909985030a64b1b1288bd05edd7130c14fddb9f25454",
+      "prompt": "Original Bramblefort, an evolved moss badger with a layered leaf-and-stone mantle, performs four visibly distinct anatomy-specific knockout poses: staggers with one forepaw raised; forelegs buckle under the heavy mantle; rolls onto its side with one leg extended; settles compactly with head flat, eyes closed and legs curled. Right-facing profile, highly detailed painted fur, leaf, stone, crystal, shell and limb textures as appropriate; consistent identity, markings and scale. Generated as a transparent RGBA 2x2 sheet with four separated poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four substantially different collapse and rest poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_knockout_v2",
+      "asset": "assets/art/animation_sources/tidecrest-knockout-strip-v2.png",
+      "asset_sha256": "b19af75c984e1eb595c03232c395faec600e5629795a439365be13ef5f823878",
+      "source_reference": "assets/art/animation_sources/tidecrest-idle-strip-v1.png",
+      "source_reference_sha256": "daae35a32d25dce035b23e442065b5f9cfdb9e08177f7bea6d4551aebd512414",
+      "source_sheet": "assets/art/source_sheets/tidecrest-knockout-source-v2.png",
+      "source_sheet_sha256": "a513650622099dcde9b8652cae1ab10cbd39326026671c0e6099d7984edfd0d1",
+      "prompt": "Original Tidecrest, an evolved river otter with webbed paws, crystal crest and broad segmented tail, performs four visibly distinct anatomy-specific knockout poses: braces with asymmetrical paws and tail counterbalance; shoulders collapse; rolls onto its side with webbed limbs splayed and tail arced; settles with paws tucked and tail beside the body. Right-facing profile, highly detailed painted fur, leaf, stone, crystal, shell and limb textures as appropriate; consistent identity, markings and scale. Generated as a transparent RGBA 2x2 sheet with four separated poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four substantially different collapse and rest poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_knockout_v2",
+      "asset": "assets/art/animation_sources/auricrystal-knockout-strip-v2.png",
+      "asset_sha256": "d407826e4d7648d7528a71c38c65fc4575fc537285868d7747f3c75f6054dc9c",
+      "source_reference": "assets/art/animation_sources/auricrystal-idle-strip-v1.png",
+      "source_reference_sha256": "f62b137a7a4ed9e9fcf3d761bc8bb2482995ff0f9bd13119d5a0273196e37c7c",
+      "source_sheet": "assets/art/source_sheets/auricrystal-knockout-source-v2.png",
+      "source_sheet_sha256": "2176922e2324ae215bbe267dedd635b917c20fffa4a16dfbb67b74fa2e3b226c",
+      "prompt": "Original Auricrystal, an evolved amber beetle with a faceted luminous shell, six articulated legs and crystal horns, performs four visibly distinct anatomy-specific knockout poses: loses support with legs spread; front legs fold as the shell tilts; tips onto its side with legs extended; settles with shell grounded and legs tucked. Right-facing profile, highly detailed painted fur, leaf, stone, crystal, shell and limb textures as appropriate; consistent identity, markings and scale. Generated as a transparent RGBA 2x2 sheet with four separated poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four substantially different collapse and rest poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",

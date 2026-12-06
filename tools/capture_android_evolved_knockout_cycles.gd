@@ -29,7 +29,7 @@ func _capture() -> void:
 		arena._update_player_appearance()
 		arena.ended = true
 		arena.match_won_for_blue = false
-		var asset := "%s-knockout-strip-v1.png" % str(evolution.name)
+		var asset := "%s-knockout-strip-v2.png" % str(evolution.name)
 		var sheet := Image.create(1280, 720, false, Image.FORMAT_RGBA8)
 		for frame_index in range(4):
 			arena.player_attack_flash = 0.0

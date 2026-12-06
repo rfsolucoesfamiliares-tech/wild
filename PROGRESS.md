@@ -1122,3 +1122,8 @@ A revisão runtime da alpha48 produziu quatro folhas 2×2, cada uma com quatro q
 `v0.1.0-alpha.49` foi publicada por Actions `47706866780` (export `146263293651`, publicação `146264155993`). APK arm64 de 152.725.556 bytes, SHA-256 `3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be`; checksum e ZIP conferidos, manifesto compilado confirmou landscape. Evidência `.agent/evidence/android-arena-loadout-hud-alpha49.md` e `.agent/evidence/android-release-v0.1.0-alpha.49.md`.
 
 As poses finais de Bramblefort, Tidecrest e Auricrystal ainda se parecem demais entre si. As imagens alpha48 foram revisadas na sessão gráfica temporária, mas não ficaram no checkout porque o desktop tem filesystem separado. Não há captura pós-fix nem teste físico em handset. A auditoria abrangente de espécies, estados, modos e texturas procedurais da seção 12 segue aberta.
+
+
+## Android alpha50 — correção explícita de paisagem e nocaute evoluído
+
+A solicitação sobre versões em retrato levou a uma revisão do caminho completo: `project.godot` já estava em `SCREEN_LANDSCAPE`, mas o preset Android deixava orientação sem opção explícita. O preset agora fixa `screen/orientation=0`; o smoke em 800×360/720×320 confere projeto e preset, e Actions continua inspecionando o manifesto binário do APK antes de publicar. As quatro formas evoluídas receberam novo nocaute com quatro poses de colapso/repouso substancialmente distintas e proveniência atualizada. `arena-recovery-visual-smoke` e o smoke Android de tela pequena passaram localmente com Godot 4.6.1; `validate_assets.py` passou com 126 tiras/117 integradas. Runtime phone-scale, Actions, APK e release alpha50 ainda pendentes.

@@ -1346,3 +1346,8 @@ The four aquatic swim sprite cycles render 30% larger and passed the Godot 4.6.1
 ## Android alpha49 — clear low-pose HUD
 
 The Android-landscape runtime sheets for alpha48 exposed the class/element loadout line crossing a losing fighter in low poses. `scripts/arena.gd` now hides the bottom-row label during knockdown/recovery and defeat; dense team layouts retain the label in the upper HUD row. `tests/arena_attack_visual_smoke.gd` checks normal, low-pose, loss, victory and dense-team visibility. Local smoke and both Actions validation/release runs passed. Release evidence is `.agent/evidence/android-release-v0.1.0-alpha.49.md`. The generated alpha48 sheets were reviewed in the isolated graphical desktop but not transferred into the repository; Bramblefort/Tidecrest/Auricrystal final-pose similarity remains open.
+
+
+## 2026-12-06 — correção do preset Android e revisão de nocaute
+
+A queixa de que versões recentes não iniciavam em paisagem motivou endurecer o preset Android, que não declarava orientação explicitamente. `export_presets.cfg` agora usa `screen/orientation=0` além da configuração `SCREEN_LANDSCAPE`; `android_mobile_screen_coverage_smoke.gd` exige ambas. O gate no workflow continua lendo o manifesto Android compilado com `aapt`. Nova revisão com quatro poses por evolução está integrada para Cindercrest, Bramblefort, Tidecrest e Auricrystal, com registros v2 e v1 marcados como substituídos no runtime. Validações locais: arena visual PASS; tela móvel PASS (800×360/720×320); validador de assets PASS (126 strips, 117 integradas). Captura runtime, APK e publicação Actions da alpha50 pendentes.

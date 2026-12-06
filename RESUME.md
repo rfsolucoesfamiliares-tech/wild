@@ -982,3 +982,8 @@ Release alpha47 publicada e APK/manifesto/checksum/ZIP conferidos. Os quatro nad
 ## Retomada Android — pós alpha49
 
 Release alpha49 validada com manifesto landscape e APK/checksum/ZIP conferidos. O rótulo de classe/elemento da arena se oculta em queda, recuperação e derrota; smoke confirma retorno em jogo normal/vitória e permanência no HUD superior denso. A auditoria visual segue na maior lacuna: finais de knockdown com poses próximas em Bramblefort, Tidecrest e Auricrystal, além da cobertura restante por estado/modo/textura procedural. Capturas runtime alpha48 foram revistas em 640×360, mas não foram persistidas devido à separação de filesystem do desktop. Não alegar revisão pós-fix ou teste físico.
+
+
+## Retomada — Android alpha50: orientação explícita
+
+A orientação `SCREEN_LANDSCAPE` da aplicação não bastou para a confiança do proprietário no APK final. Foi acrescentado `screen/orientation=0` ao preset Android e o smoke agora verifica esse valor junto com `project.godot`; Actions mantém inspeção de `AndroidManifest.xml` do APK compilado. Em paralelo, knockout das quatro evoluções foi substituído por quatro poses v2 específicas, com smoke de seleção e proveniência passando. Próximos passos: capturar/revisar runtime 640×360, registrar evidência; commit/push; validar e publicar APK alpha50 via Actions; baixar, verificar manifesto, SHA/ZIP; limpar caches temporários mantendo só o último APK útil. O goal §12 e teste físico Android continuam abertos.

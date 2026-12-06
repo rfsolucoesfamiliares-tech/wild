@@ -5339,6 +5339,45 @@
         ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md"
       ],
       "verification": "PASS: local Godot 4.7.2 arena animation smoke and Actions 47706528431 / 47706866780 passed; APK alpha49 published, downloaded, checksum and ZIP verified, and compiled Android manifest confirms landscape. Post-fix runtime screenshot and physical handset test remain open."
+    },
+    {
+      "id": "android.landscape_preset_regression_alpha50",
+      "status": "in_progress",
+      "depends_on": [
+        "android.landscape_regression_alpha48"
+      ],
+      "files": [
+        "export_presets.cfg",
+        "project.godot",
+        "tests/android_mobile_screen_coverage_smoke.gd",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "acceptance": "Explicitly force landscape in the Android export preset, assert project and preset settings in the compact-screen smoke, and verify the compiled APK manifest in Actions before release.",
+      "evidence": [
+        ".agent/evidence/android-landscape-preset-alpha50.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.50.md"
+      ],
+      "verification": "Local project/preset landscape smoke and existing compiled-manifest Actions gate are in place. Actions APK/release verification pending."
+    },
+    {
+      "id": "android.evolved_knockout_frames_alpha50",
+      "status": "in_progress",
+      "depends_on": [
+        "android.evolved_knockout_frames_alpha48"
+      ],
+      "files": [
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_attack_visual_smoke.gd",
+        "tools/process_evolved_reaction_art.py",
+        "tools/capture_android_evolved_knockout_cycles.gd",
+        "assets/art/animation-provenance.json"
+      ],
+      "acceptance": "Replace the four evolved knockout cycles with substantially different anatomy-specific collapse, impact and rest poses; preserve simulation/hitboxes and history, validate frame selection and assets, review Android phone-scale runtime captures and ship through a verified landscape Actions APK release.",
+      "evidence": [
+        ".agent/evidence/android-evolved-knockout-frames-alpha50.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.50.md"
+      ],
+      "verification": "Source sheets reviewed; local Godot arena visual smoke and asset provenance validator pass (126 strips/117 integrated). Phone-scale runtime capture, Actions APK and release verification pending."
     }
   ]
 }

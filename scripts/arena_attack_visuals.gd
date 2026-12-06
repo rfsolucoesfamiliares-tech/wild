@@ -81,10 +81,10 @@ const EVOLVED_MATCH_OUTCOME_STRIPS: Dictionary = {
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-match-outcome-strip-v1.png"),
 }
 const EVOLVED_KNOCKOUT_STRIPS: Dictionary = {
-	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-knockout-strip-v1.png"),
-	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-knockout-strip-v1.png"),
-	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-knockout-strip-v1.png"),
-	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-knockout-strip-v1.png"),
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-knockout-strip-v2.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-knockout-strip-v2.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-knockout-strip-v2.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-knockout-strip-v2.png"),
 }
 const EVOLVED_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-airborne-strip-v1.png"),

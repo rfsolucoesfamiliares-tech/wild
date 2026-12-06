@@ -258,8 +258,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md",
-  "next_action": "Continue the highest-impact remaining PROJECT_SPEC.md §12 animation and texture gap: audit base/evolved species and action states for genuine anatomy-specific sprite frame variation; retain Android phone-scale capture evidence, deterministic simulation/hitboxes, landscape APK manifest and Actions release gates.",
+  "last_checkpoint": ".agent/checkpoints/0255-android-alpha50-landscape-kno.md",
+  "next_action": "Capture and review the four evolved knockout v2 strips at Android phone scale, complete evidence/state, push the alpha50 candidate, validate Android export and explicit compiled landscape manifest in Actions, publish/download/verify APK and keep the full PROJECT_SPEC.md §12 audit active.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -773,7 +773,10 @@
     "GitHub Actions 47692224568: Android UI/touch/navigation/animation/provenance smokes, arm64 export, package ID, signature; release v0.1.0-alpha.44. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815, checksum and ZIP passed.",
     "Local Godot 4.7.2 arena_attack_visual_smoke after alpha49 HUD fix",
     "GitHub Actions 47706528431 push validation, Android export and landscape manifest gate",
-    "GitHub Actions 47706866780 Android release export and publish"
+    "GitHub Actions 47706866780 Android release export and publish",
+    "Godot 4.6.1 arena_attack_visual_smoke.gd: PASS with evolved knockout v2 selection, four distinct transparent frames and unchanged simulation hashes",
+    "Godot 4.6.1 android_mobile_screen_coverage_smoke.gd: PASS at 800x360 and 720x320; project and explicit Android export-preset landscape settings asserted",
+    "tools/validate_assets.py: PASS; 126 creature animation strips, 117 runtime-integrated, provenance hashes valid"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1352,7 +1355,10 @@
     "GitHub Actions 47692224568: Android UI/touch/navigation/animation/provenance smokes, arm64 export, package ID, signature; release v0.1.0-alpha.44. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815, checksum and ZIP passed.",
     "Local Godot 4.7.2 arena_attack_visual_smoke after alpha49 HUD fix",
     "GitHub Actions 47706528431 push validation, Android export and landscape manifest gate",
-    "GitHub Actions 47706866780 Android release export and publish"
+    "GitHub Actions 47706866780 Android release export and publish",
+    "Godot 4.6.1 arena_attack_visual_smoke.gd: PASS with evolved knockout v2 selection, four distinct transparent frames and unchanged simulation hashes",
+    "Godot 4.6.1 android_mobile_screen_coverage_smoke.gd: PASS at 800x360 and 720x320; project and explicit Android export-preset landscape settings asserted",
+    "tools/validate_assets.py: PASS; 126 creature animation strips, 117 runtime-integrated, provenance hashes valid"
   ],
   "tests_failed": [
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
@@ -3628,14 +3634,14 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "active_execution": "Alpha47 is published. Aquatic swim sprites are 30% larger and four 800x360 runtime sheets have been reviewed; Godot 4.6.1 Actions swim/UI/touch/gameplay smokes, APK export and landscape manifest gate passed. Continue the Android-only comprehensive animation/texture audit; physical handset validation remains open.",
-  "updated_at": "2026-12-06T22:02:27.926531+00:00",
+  "active_execution": "Android alpha50 candidate: explicit export preset landscape and evolved knockout v2 strips are integrated. Local visual smoke, mobile screen smoke and asset provenance pass. Runtime phone-scale capture, Actions compiled-manifest verification and APK release remain pending.",
+  "updated_at": "2026-12-06T22:35:00Z",
   "latest_operational_checkpoint": ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md",
   "operational_task": {
-    "id": "android.arena_low_pose_loadout_hud_alpha49",
-    "status": "complete",
-    "release_target": "v0.1.0-alpha.49",
-    "summary": "Removed the class/element loadout text overlap during low poses and defeat; local smoke and Actions Android release passed."
+    "id": "android.alpha50_landscape_and_knockout_revision",
+    "status": "in_progress",
+    "release_target": "v0.1.0-alpha.50",
+    "summary": "Explicitly pin landscape in Android export preset and integrate visually distinct evolved knockout v2 art; runtime/Actions/release verification pending."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3938,6 +3944,6 @@
     "apk_size_bytes": 152725556,
     "apk_sha256": "3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be"
   },
-  "current_release_target": "v0.1.0-alpha.49",
+  "current_release_target": "v0.1.0-alpha.50",
   "artifact_validation": "PASS alpha49 Android arm64-v8a: Actions 47706866780 passed all Android smokes, arena HUD animation state checks, and compiled APK landscape manifest gate; publish job 146264155993 released it. Downloaded APK SHA-256 3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be; checksum and ZIP integrity passed. build/ keeps only alpha49 APK/checksum/manifest; local .godot and generated import sidecars removed."
 }
