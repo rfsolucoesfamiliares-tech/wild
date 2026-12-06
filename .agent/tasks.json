@@ -4979,9 +4979,10 @@
         ".agent/evidence/android-evolution-transition-cindercrest-640x360.png",
         ".agent/evidence/android-evolution-transition-bramblefort-640x360.png",
         ".agent/evidence/android-evolution-transition-tidecrest-640x360.png",
-        ".agent/evidence/android-evolution-transition-auricrystal-640x360.png"
+        ".agent/evidence/android-evolution-transition-auricrystal-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.41.md"
       ],
-      "verification": "Alpha40 released. Alpha41 adds progressive evolved-form transitions; remaining §12 species/state/mode visual coverage, Bramblefort pose contrast, evolved scale consistency, procedural textures, small-phone menu and physical Android review remain open."
+      "verification": "Global audit remains open after alpha41. Outstanding: greater Bramblefort transition pose separation, consistent Tidecrest/Auricrystal scale, all species/state/mode visual review, procedural texture quality, small-phone menu review and physical Android evidence."
     },
     {
       "id": "android.aquatic_race_texture_v1",
@@ -5117,7 +5118,7 @@
     },
     {
       "id": "android.evolved_transformation_frames_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.animation_texture_audit_v2"
       ],
@@ -5146,9 +5147,10 @@
         ".agent/evidence/android-evolution-transition-cindercrest-640x360.png",
         ".agent/evidence/android-evolution-transition-bramblefort-640x360.png",
         ".agent/evidence/android-evolution-transition-tidecrest-640x360.png",
-        ".agent/evidence/android-evolution-transition-auricrystal-640x360.png"
+        ".agent/evidence/android-evolution-transition-auricrystal-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.41.md"
       ],
-      "verification": "Smokes and validators pass; 640x360 runtime captures reviewed. Actions/APK release v0.1.0-alpha.41 pending. Review recorded residual visual quality issues for iterative refinement."
+      "verification": "PASS: four species transition smoke, deterministic hash preserved, provenance/content validators pass, four reviewed OpenGL/Mesa 640x360 runtime captures; Actions 47684715447 export 146193561774 and publish 146194427330 passed. APK 146021664 bytes, SHA-256 761f972c0cd43cc4b1a7ddd9c6f864a390e0a46f817e396391dde8e4814e5b47; checksum/ZIP/package/signature/assets verified. Residual quality gaps remain open and the global §12 audit continues."
     }
   ]
 }

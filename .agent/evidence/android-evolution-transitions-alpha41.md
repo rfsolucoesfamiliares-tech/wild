@@ -16,4 +16,4 @@ A forma de origem e a evolução progressiva aparecem no runtime para as quatro 
 - `tools/validate_assets.py`: PASS, 113 tiras/112 runtime-integradas, proveniência íntegra.
 - `tools/validate_content.py`: PASS.
 - Capturas OpenGL runtime a 640×360: quatro folhas revisadas; cada uma mostra cinco etapas (origem + quatro poses).
-- GitHub Actions Android/APK alpha41: pendente até envio desta revisão.
+- GitHub Actions run 47684715447: export job 146193561774 e release job 146194427330 passaram. APK Android arm64 baixado; SHA-256 e ZIP passaram; quatro strips de transição estão embutidos e folhas brutas foram excluídas. Registro em android-release-v0.1.0-alpha.41.md.

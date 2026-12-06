@@ -914,4 +914,5 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 
 - O goal único foi atualizado com as prioridades Android exclusivas, paisagem, menus/controles táteis, publicação via Actions, qualidade visual e critérios de conclusão. Continua ativo.
 - Transições evolutivas por espécie mostram a forma de origem, quatro quadros anatômicos e reversão em ordem inversa. Smokes, provenance/conteúdo e capturas OpenGL/Mesa 640×360 passam. Evidência `.agent/evidence/android-evolution-transitions-alpha41.md`; checkpoint 0248.
-- Próximo: publicar o APK arm64 `v0.1.0-alpha.41` via GitHub Actions e verificar SHA/ZIP. Depois, refinar a variação sutil de Bramblefort e a escala variável de Tidecrest/Auricrystal; auditoria §12, handset e legibilidade dos menus continuam abertas.
+- Release `v0.1.0-alpha.41` publicada pelo Actions `47684715447`; APK arm64 146.021.664 bytes, SHA-256 `761f972c0cd43cc4b1a7ddd9c6f864a390e0a46f817e396391dde8e4814e5b47`, checksum/ZIP verificados. Registro `.agent/evidence/android-release-v0.1.0-alpha.41.md`.
+- Próximo: refinar a variação sutil de Bramblefort e a escala variável de Tidecrest/Auricrystal; auditoria §12, handset e legibilidade dos menus continuam abertas.
