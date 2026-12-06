@@ -236,7 +236,9 @@
     "android.landscape_android_build_gate_v1",
     "android.aquatic_race_phone_sprite_scale_v1",
     "android.arena_low_pose_loadout_hud_alpha49",
-    "android.evolved_knockout_frames_alpha48"
+    "android.evolved_knockout_frames_alpha48",
+    "android.landscape_preset_regression_alpha50",
+    "android.evolved_knockout_frames_alpha50"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -259,7 +261,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0255-android-alpha50-landscape-kno.md",
-  "next_action": "Capture and review the four evolved knockout v2 strips at Android phone scale, complete evidence/state, push the alpha50 candidate, validate Android export and explicit compiled landscape manifest in Actions, publish/download/verify APK and keep the full PROJECT_SPEC.md §12 audit active.",
+  "next_action": "Continue the highest-impact remaining PROJECT_SPEC.md §12 visual gap on Android: audit species/forms and all required action states/modes, preserve phone-scale runtime evidence in the repository where possible, then compile every new version through Actions and publish a verified landscape APK. Physical handset validation remains open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -776,7 +778,12 @@
     "GitHub Actions 47706866780 Android release export and publish",
     "Godot 4.6.1 arena_attack_visual_smoke.gd: PASS with evolved knockout v2 selection, four distinct transparent frames and unchanged simulation hashes",
     "Godot 4.6.1 android_mobile_screen_coverage_smoke.gd: PASS at 800x360 and 720x320; project and explicit Android export-preset landscape settings asserted",
-    "tools/validate_assets.py: PASS; 126 creature animation strips, 117 runtime-integrated, provenance hashes valid"
+    "tools/validate_assets.py: PASS; 126 creature animation strips, 117 runtime-integrated, provenance hashes valid",
+    "GitHub Actions push validation 47709719948: all Android gameplay/UI/touch smokes, asset validation, APK export, signature and compiled landscape manifest gate PASS",
+    "GitHub Actions release 47710014544: Android APK compiled, landscape manifest gate passed and v0.1.0-alpha.50 published",
+    "v0.1.0-alpha.50 downloaded APK: published SHA-256 matched; ZIP integrity passed; only latest APK/checksum/build manifest retained in build/",
+    "Godot 4.7.2/Mesa evolved knockout runtime capture: four species reviewed at 640x360 landscape; distinct v2 poses visible at phone scale",
+    "tools/validate_assets.py after visual review metadata update: PASS (126 strips, 117 runtime-integrated, provenance hashes valid)"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1358,7 +1365,12 @@
     "GitHub Actions 47706866780 Android release export and publish",
     "Godot 4.6.1 arena_attack_visual_smoke.gd: PASS with evolved knockout v2 selection, four distinct transparent frames and unchanged simulation hashes",
     "Godot 4.6.1 android_mobile_screen_coverage_smoke.gd: PASS at 800x360 and 720x320; project and explicit Android export-preset landscape settings asserted",
-    "tools/validate_assets.py: PASS; 126 creature animation strips, 117 runtime-integrated, provenance hashes valid"
+    "tools/validate_assets.py: PASS; 126 creature animation strips, 117 runtime-integrated, provenance hashes valid",
+    "GitHub Actions push validation 47709719948: all Android gameplay/UI/touch smokes, asset validation, APK export, signature and compiled landscape manifest gate PASS",
+    "GitHub Actions release 47710014544: Android APK compiled, landscape manifest gate passed and v0.1.0-alpha.50 published",
+    "v0.1.0-alpha.50 downloaded APK: published SHA-256 matched; ZIP integrity passed; only latest APK/checksum/build manifest retained in build/",
+    "Godot 4.7.2/Mesa evolved knockout runtime capture: four species reviewed at 640x360 landscape; distinct v2 poses visible at phone scale",
+    "tools/validate_assets.py after visual review metadata update: PASS (126 strips, 117 runtime-integrated, provenance hashes valid)"
   ],
   "tests_failed": [
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
@@ -2043,7 +2055,9 @@
     "android.arena_low_pose_loadout_hud_alpha49",
     ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
     ".agent/evidence/android-arena-loadout-hud-alpha49.md",
-    ".agent/evidence/android-release-v0.1.0-alpha.49.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.49.md",
+    ".agent/evidence/android-landscape-preset-alpha50.md",
+    ".agent/evidence/android-evolved-knockout-frames-alpha50.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2215,10 +2229,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "40bb120d2a7aadfba7d4153ccd7a3f99c27655f7b5356d3c287a9b83536dcc82",
-    "PROGRESS.md": "a9d29635b3a4a99ea9a39a1b3f3278f83ac7813a786b869210289b784b245fa2",
-    "RESUME.md": "05b4e97a3499127566993d55894a097ad1c69b6c33f7cd3ec3c22aa22e4926f3",
-    ".agent/tasks.json": "50f9b367904ff336c2d43fa79049544b244963b34edca17ddb5c2290765b5f49",
+    "IMPLEMENTATION.md": "9644cbd6e9f9879c4cf792ef56e7540a85141bf5c3d441a68255a2c1a4a84e8d",
+    "PROGRESS.md": "0b75f4925db49370e4fa368cfc867d4beb64bc77169f5e6c5a34a00e343123ba",
+    "RESUME.md": "f884c50a9d0cd20f54897a057a76a15d632399c3982cdf48522ac4d054e7198a",
+    ".agent/tasks.json": "e9849c4dfc85ea7c82a808d72d50b83681ebca46e75256a900b11cfe42cbaa5b",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -2577,7 +2591,7 @@
     ".agent/evidence/main-menu-section34-access-v1.md": "5a346f81bb356047028bd4ed29561fa358a129aae7dc3c3310f6b7d05551a8c5",
     ".agent/checkpoints/0184-main-menu-section34-routes.md": "0e42a992eeef6ccd208e9295503442ac57c94b526860be012323555e9f8554d6",
     ".agent/checkpoints/0185-android-actions-release.md": "be2800be4b49a0b8f626502d0cebd559680b8ce0effb1c13dd8fbdc321a0b54c",
-    "export_presets.cfg": "399c7110366888d65d4214f22891405f0db7486165ff31df2819d8fd7fa7c38c",
+    "export_presets.cfg": "4f1e73bbf7d52d1b0730b8afb742a18ecd5bfbd6500de7c2ab011b01f60a52fe",
     "tools/setup_godot_android_4_6_1.sh": "f441fb0771565ef3a929406c667eb6d8aa0de4c11e6afe9749313f167cfe19a4",
     ".github/workflows/build-linux-debug.yml": "966492fb4082f4af74e5ad137dfbe70f5ff94484a688cf45a6e6a1bacce9dfed",
     ".agent/checkpoints/0186-android-debug-keystore-variable.md": "702e91152df70a7c4bcee32011127abfe9f17583b1e73f5e9b14eec075dc9eec",
@@ -2592,7 +2606,7 @@
     ".agent/checkpoints/0217-android-exploration-run-frames.md": "0046634b3378dc1114e927d63e927a0122a4728da0b712d8262371ffb4e80946",
     ".agent/checkpoints/0218-android-alpha16-release.md": "ea0adda9c14b6e7f7f8341ea12c14e0bdf0d04bbfda48154d6f9a97cc6994066",
     "tests/exploration_smoke.gd": "7316ff0c39fba9dc765cb09e6ee2e6e9086103c5eebfcbe5eed1be4be6cef6ad",
-    "assets/art/animation-provenance.json": "b2c605150d74488a691d481a41915b87a6c3d4f03aec29307fe4e6fe0c7cb3db",
+    "assets/art/animation-provenance.json": "fc7c2015df87cd763f561ea9f5dd57d10b26773aaf2fa15027e99102a6f9c3ec",
     "assets/backgrounds/mosslight-ground-race.provenance.json": "e1a5f323256920b51877472a9b15035bd18be2a454258f290f03fb574c78f815",
     "assets/backgrounds/mosslight-ground-race-background-v1.png": "b1a92efc22446085d7f8643cf9a5ef0987e75f586ba64c140b5e7870421bcf30",
     "assets/backgrounds/mosslight-ground-race-source-v1.png": "1fd8139c92cefa7373f270ef26c9a138256c77e411102173374de1374e3f080f",
@@ -2635,8 +2649,8 @@
     "assets/art/animation_sources/auricrystal-knockdown-recovery-strip-v1.png": "05f0e6bd1fa5bca453d12e7b1af519433ac2028891efc5876d9233267f905f9a",
     ".agent/checkpoints/0245-android-evolved-airborne-landing.md": "cb691e6fa4fe7ca2c86eda2b91185192ac724ae7dbc10fde1b3938b8d427c83f",
     ".agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md": "cbc5192b5aa7717d9f910c790104818413f157da54bce9ff7e926c8b325506a3",
-    "scripts/arena_attack_visuals.gd": "b4294904cffca062c17aafc12146e17f27c0e61a4851c4cc039d2457c9ca288c",
-    "tests/arena_attack_visual_smoke.gd": "ecda384ce8ad52247aefba73d4324d2660034a9fec87b5709ca8bcef51038301",
+    "scripts/arena_attack_visuals.gd": "d5c8f6d26167d0ff1362c5e442fa97c82b57b33555c15991444357090d325d94",
+    "tests/arena_attack_visual_smoke.gd": "941fe801439784288e4956f8d143fbc809ea181cf2abd006a8d69b0ef132133d",
     "tools/process_evolved_reaction_art.py": "d44e2dbb41270f722490b278da81297c43105bfd2aff38a4b97cfc6e091e99f0",
     "tools/capture_android_evolved_airborne_landing.gd": "3f71bbf8b905c87a589244e27783199896f93702d2e60311909a3379cf1e2d53",
     "assets/art/source_sheets/tidecrest-airborne-source-v1.png": "650cfcc999e081b178d70ec0c67ca6498afd4184f33979d1a5ef2f55faeab5f6",
@@ -2736,9 +2750,13 @@
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import": "7e81e6396a6f7cee706036b7f196729f5e8defff87780f4c580044fbaea85527",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import": "53102103b1e5aaf00967ab66413220cced6d4fdbc3534e0272130e720f1c74a2",
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
-    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787",
+    ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
+    ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e",
+    ".agent/checkpoints/0255-android-alpha50-landscape-kno.md": "b7ffc456244fd959e156a29f553ccb902595027af397d2244c7988802a1a6393",
+    "tests/android_mobile_screen_coverage_smoke.gd": "4f835e7be179310e791c35c6e4a6d7c123d9d5a59193d190ba16bc46a0a4c82e"
   },
-  "last_implementation_commit": "c46489d5acec3e93f72e4487ca7dcbfd1ef37c68",
+  "last_implementation_commit": "46436b38278c15c6b9fde3f87d18c000bb0d8fec",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -3632,16 +3650,18 @@
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import": "7e81e6396a6f7cee706036b7f196729f5e8defff87780f4c580044fbaea85527",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import": "53102103b1e5aaf00967ab66413220cced6d4fdbc3534e0272130e720f1c74a2",
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
-    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787",
+    ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
+    ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
-  "active_execution": "Android alpha50 candidate: explicit export preset landscape and evolved knockout v2 strips are integrated. Local visual smoke, mobile screen smoke and asset provenance pass. Runtime phone-scale capture, Actions compiled-manifest verification and APK release remain pending.",
+  "active_execution": "Alpha50 published and verified: Android export preset explicitly pins landscape, Actions inspected compiled APK manifest, and the evolved knockout v2 runtime captures were reviewed at 640x360. Continue the Android-only PROJECT_SPEC.md §12 species/state/mode animation and texture audit; physical handset validation and screenshot retention remain open.",
   "updated_at": "2026-12-06T22:35:00Z",
   "latest_operational_checkpoint": ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md",
   "operational_task": {
     "id": "android.alpha50_landscape_and_knockout_revision",
-    "status": "in_progress",
+    "status": "complete",
     "release_target": "v0.1.0-alpha.50",
-    "summary": "Explicitly pin landscape in Android export preset and integrate visually distinct evolved knockout v2 art; runtime/Actions/release verification pending."
+    "summary": "Pinned landscape in the Android export preset, integrated and reviewed evolved knockout v2 frames, passed Actions compiled-manifest checks and published a verified APK."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3934,16 +3954,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.49",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.49",
-    "source_commit": "42e07ca25a5139270655f69aa289e2fe1cefdc8b",
-    "actions_build_run": "47706866780",
-    "actions_release_run": "47706866780",
-    "export_job": "146263293651",
-    "publish_job": "146264155993",
-    "apk_size_bytes": 152725556,
-    "apk_sha256": "3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be"
+    "tag": "v0.1.0-alpha.50",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.50",
+    "source_commit": "46436b38278c15c6b9fde3f87d18c000bb0d8fec",
+    "actions_build_run": "47710014544",
+    "actions_validation_run": "47709719948",
+    "export_job": "146273264020",
+    "publish_job": "146274174693",
+    "apk_size_bytes": 155790408,
+    "apk_sha256": "66cbf91f1527e09e7bb296e21f43f6ac545ae447c1f1862a7580ba2a5296d316"
   },
   "current_release_target": "v0.1.0-alpha.50",
-  "artifact_validation": "PASS alpha49 Android arm64-v8a: Actions 47706866780 passed all Android smokes, arena HUD animation state checks, and compiled APK landscape manifest gate; publish job 146264155993 released it. Downloaded APK SHA-256 3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be; checksum and ZIP integrity passed. build/ keeps only alpha49 APK/checksum/manifest; local .godot and generated import sidecars removed."
+  "artifact_validation": "PASS alpha50 Android arm64-v8a: Actions push validation 47709719948 and release run 47710014544 passed; compiled APK manifest explicitly declares landscape. Release APK downloaded; SHA-256 66cbf91f1527e09e7bb296e21f43f6ac545ae447c1f1862a7580ba2a5296d316 matched published checksum; ZIP integrity passed. build/ keeps only alpha50 APK/checksum/manifest."
 }

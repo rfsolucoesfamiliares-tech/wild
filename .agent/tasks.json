@@ -5342,7 +5342,7 @@
     },
     {
       "id": "android.landscape_preset_regression_alpha50",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_regression_alpha48"
       ],
@@ -5357,11 +5357,11 @@
         ".agent/evidence/android-landscape-preset-alpha50.md",
         ".agent/evidence/android-release-v0.1.0-alpha.50.md"
       ],
-      "verification": "Local project/preset landscape smoke and existing compiled-manifest Actions gate are in place. Actions APK/release verification pending."
+      "verification": "PASS: project and export preset landscape smoke at 800x360/720x320; Actions push run 47709719948 and release run 47710014544 passed; compiled APK manifest explicitly says landscape. Alpha50 APK checksum/ZIP verified. Physical handset test remains open."
     },
     {
       "id": "android.evolved_knockout_frames_alpha50",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.evolved_knockout_frames_alpha48"
       ],
@@ -5377,7 +5377,7 @@
         ".agent/evidence/android-evolved-knockout-frames-alpha50.md",
         ".agent/evidence/android-release-v0.1.0-alpha.50.md"
       ],
-      "verification": "Source sheets reviewed; local Godot arena visual smoke and asset provenance validator pass (126 strips/117 integrated). Phone-scale runtime capture, Actions APK and release verification pending."
+      "verification": "PASS: Godot 4.6.1 arena smoke and 126-strip provenance validator; four Godot 4.7.2/Mesa 640x360 landscape runtime captures reviewed at phone scale; frame selection and unchanged simulation hashes confirmed. Actions 47709719948 / 47710014544 published alpha50 with verified APK. PNGs were reviewed in an isolated desktop clone but not retained; HUD and global §12 audit remain open."
     }
   ]
 }

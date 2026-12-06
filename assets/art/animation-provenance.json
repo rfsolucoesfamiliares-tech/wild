@@ -3622,7 +3622,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3656,7 +3656,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3690,7 +3690,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3724,7 +3724,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Source pose sheet reviewed; Android runtime phone-scale review pending."
+        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
