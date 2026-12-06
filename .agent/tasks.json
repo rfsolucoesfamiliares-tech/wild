@@ -5278,7 +5278,7 @@
     },
     {
       "id": "android.landscape_regression_alpha48",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.animation_texture_audit_v2"
       ],
@@ -5292,7 +5292,7 @@
         ".agent/evidence/android-landscape-regression-alpha48.md",
         ".agent/evidence/android-release-v0.1.0-alpha.48.md"
       ],
-      "verification": "Alpha47 Actions log confirms the viewport smoke and APK manifest orientation gate passed. Alpha48 Actions/APK verification is pending."
+      "verification": "PASS: Actions 47703773678 export job 146253505817 inspected the compiled AndroidManifest and printed the explicit landscape PASS; 800x360 small-screen landscape smoke passed. Release 146254346991 published alpha48. Downloaded 152725556-byte APK checksum and ZIP integrity passed; artifact manifest records orientation=landscape. Physical handset validation remains separate."
     },
     {
       "id": "android.evolved_knockout_frames_alpha48",
@@ -5311,7 +5311,7 @@
       "evidence": [
         ".agent/evidence/android-evolved-knockout-frames-alpha48.md"
       ],
-      "verification": "Generated four transparent source sheets and four runtime strips; action smoke and Android export pending. Desktop clone did not complete runtime capture, so visual review remains open."
+      "verification": "PASS in Actions 47703773678: all four evolved forms have distinct authored knockout frames; timing, asset provenance and deterministic simulation checks passed. Android alpha48 APK was published and verified. Desktop clone could not complete a 640x360 graphical runtime capture, so phone-scale visual review remains open and this task stays in_progress."
     }
   ]
 }

@@ -1106,3 +1106,10 @@ As capturas de alpha45 mostravam nadadores pequenos em 800×360. Aumentei em 30%
 ## Android alpha47 publicada — nadadores maiores
 
 Aumentei em 30% a escala visual dos nadadores aquáticos. Actions `47698961138` e `47699274662` passaram nos smokes, exportaram o APK arm64 e verificaram `landscape` no manifesto; o release [v0.1.0-alpha.47](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.47) foi publicado. APK baixado, checksum e ZIP verificados; SHA-256 `cd8b79a03ccb2d2ccdda1dc2bc29414d2b0fc54fa716350fbc703d4282b53ae5`. As quatro capturas OpenGL/Mesa em 800×360 foram revisadas. A auditoria visual §12 e o teste em aparelho físico continuam abertos. Evidência `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md`.
+
+
+## Android alpha48 — orientação paisagem confirmada no APK
+
+A regressão de orientação foi fechada para a alpha48. GitHub Actions `47703773678` passou a smoke de menu Android em paisagem a 800×360 e inspecionou o `AndroidManifest.xml` exportado: `PASS: exported APK manifest forces Android landscape orientation`. A manifestação do build registra `orientation=landscape` após esse gate. A release `v0.1.0-alpha.48` foi publicada; APK arm64 de 152.725.556 bytes, SHA-256 `b3850763bd74c215506264d7092b67e66cac641397285741d8414262fd77976b`; checksum e integridade ZIP conferidos. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.48.md` e checkpoint 0253.
+
+As quatro formas evoluídas agora selecionam quadros de nocaute próprios; smoke, determinismo e proveniência passaram em Actions. A revisão de captura runtime 640×360 não foi concluída, portanto essa tarefa continua aberta para inspeção em escala de telefone. Não houve teste em handset físico. A auditoria completa de `PROJECT_SPEC.md` §12 continua como tarefa prioritária e mantém o goal ativo.

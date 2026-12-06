@@ -256,7 +256,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
+  "last_checkpoint": ".agent/checkpoints/0253-android-landscape-alpha48-release.md",
   "next_action": "Continue the highest-impact remaining PROJECT_SPEC.md §12 animation and texture gap: audit base/evolved species and action states for genuine anatomy-specific sprite frame variation; retain Android phone-scale capture evidence, deterministic simulation/hitboxes, landscape APK manifest and Actions release gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -3617,13 +3617,13 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "active_execution": "Alpha47 is published. Aquatic swim sprites are 30% larger and four 800x360 runtime sheets have been reviewed; Godot 4.6.1 Actions swim/UI/touch/gameplay smokes, APK export and landscape manifest gate passed. Continue the Android-only comprehensive animation/texture audit; physical handset validation remains open.",
-  "updated_at": "2026-12-06T20:48:28.648851+00:00",
-  "latest_operational_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
+  "updated_at": "2026-12-06T21:40:00+00:00",
+  "latest_operational_checkpoint": ".agent/checkpoints/0253-android-landscape-alpha48-release.md",
   "operational_task": {
-    "id": "android.landscape_android_build_gate_v1",
+    "id": "android.landscape_regression_alpha48",
     "status": "complete",
-    "release_target": "v0.1.0-alpha.44",
-    "summary": "Changed orientation enum to SCREEN_LANDSCAPE and verified the actual exported APK manifest via Actions; alpha44 checksum and ZIP passed."
+    "release_target": "v0.1.0-alpha.48",
+    "summary": "Actions verified project and compiled APK landscape orientation; alpha48 release APK checksum and ZIP integrity passed."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3916,16 +3916,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.47",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.47",
-    "source_commit": "a97ac1905c5d41e5dae7fe511a0d5567b75eb1bb",
-    "actions_build_run": "47699274662",
-    "actions_release_run": "47699274662",
-    "export_job": "146239342713",
-    "publish_job": "146240299143",
-    "apk_size_bytes": 149869391,
-    "apk_sha256": "cd8b79a03ccb2d2ccdda1dc2bc29414d2b0fc54fa716350fbc703d4282b53ae5"
+    "tag": "v0.1.0-alpha.48",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.48",
+    "source_commit": "5b338abd106b4880f0b42aafba3b762cd29c3554",
+    "actions_build_run": "47703773678",
+    "actions_release_run": "47703773678",
+    "export_job": "146253505817",
+    "publish_job": "146254346991",
+    "apk_size_bytes": 152725556,
+    "apk_sha256": "b3850763bd74c215506264d7092b67e66cac641397285741d8414262fd77976b"
   },
-  "current_release_target": "v0.1.0-alpha.47",
-  "artifact_validation": "PASS alpha47 Android arm64-v8a: Actions 47699274662 completed every Android smoke including four-species swim scale check, exported APK, and passed the explicit AndroidManifest landscape gate. Release APK downloaded; checksum cd8b79a03ccb2d2ccdda1dc2bc29414d2b0fc54fa716350fbc703d4282b53ae5 and ZIP integrity passed. build/ keeps only alpha47 APK/checksum/manifest. Full animation/texture audit and physical Android device validation remain open."
+  "current_release_target": "v0.1.0-alpha.48",
+  "artifact_validation": "PASS alpha48 Android arm64-v8a: Actions 47703773678 passed all Android smokes and exported APK manifest landscape gate, then published release 146254346991. APK downloaded; SHA-256 b3850763bd74c215506264d7092b67e66cac641397285741d8414262fd77976b; checksum and ZIP integrity passed. Build manifest states orientation=landscape. Landscape regression is closed; physical handset and full §12 visual/gameplay audit remain open."
 }
