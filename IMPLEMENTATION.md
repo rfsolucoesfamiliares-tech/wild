@@ -1105,3 +1105,8 @@ GitHub Actions exportou e publicou `v0.1.0-alpha.14` após os smokes Android, ve
 ## 2026-12-06 — Textura artística na arena Android
 
 A composição processual do cenário de combate foi substituída por textura de fundo original Rootstone, otimizada por pipeline reproduzível para 640×360 e 128 cores. Tela OpenGL de 800×360 demonstra visibilidade do HUD e criaturas sobre piso mais rico; orçamento RGB bruto ~0,66 MiB. Source, prompt, hash, processador e smoke estão documentados em `.agent/evidence/android-arena-texture-alpha15.md`. Revisão de texturas fora da arena e teste físico seguem abertos.
+
+
+## 2026-12-06 — Android alpha15 publicado
+
+GitHub Actions compilou e publicou `v0.1.0-alpha.15`; verificação pós-download de checksum e ZIP passou. O APK arm64 de 94.618.367 bytes foi mantido em `build/` local ignorado. Fundo Rootstone e capturas LAND foram revisados na dimensão real 800×360. Registro: `.agent/evidence/android-release-v0.1.0-alpha.15.md`. A prioridade visual permanece pendente em cenários/telas e famílias adicionais.

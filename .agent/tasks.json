@@ -4727,7 +4727,9 @@
         "tools/capture_android_arena_background.gd",
         ".agent/evidence/android-rootstone-arena-background-alpha15-800x360.png",
         ".agent/evidence/android-arena-texture-alpha15.md",
-        ".agent/checkpoints/0215-android-arena-texture.md"
+        ".agent/checkpoints/0215-android-arena-texture.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.15.md",
+        ".agent/checkpoints/0216-android-alpha15-release.md"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4804,7 +4806,7 @@
         ".agent/checkpoints/0212-android-alpha13-release.md",
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "After alpha14: arena background audit replaced flat procedural geometry with provenance-tracked Rootstone artwork, RGB 640x360/128-color palette; exact 800x360 OpenGL runtime screenshot reviewed with fighters/HUD visible. Asset processor/validator and focused background/animation smokes pass locally. The 16 alpha14 landing captures were corrected from accidental 1180x812 to exact 800x360. Alpha15 Actions build/release pending. Overall §12/family/mode coverage, additional procedural textures, and device validation remain open."
+      "verification": "PASS: Rootstone art pipeline/validator, focused background and creature animation smokes; runtime screenshot and all 16 corrected landing captures verified at 800x360. Actions push run 47623194780 and release run 47623343627/publish job 145999570401 passed, including UI/viewport/touch/pause/animation/background checks, arm64 APK package/signature validation. Downloaded release APK SHA-256 and ZIP integrity verified; retained locally in ignored build/. Remaining: additional texture/screen/mode/family/species animation coverage and physical Android validation."
     }
   ]
 }

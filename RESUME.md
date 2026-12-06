@@ -773,3 +773,6 @@ Alpha14 publicado e validado: `.agent/evidence/android-release-v0.1.0-alpha.14.m
 
 
 Alpha15: cenário Rootstone texturizado, captura Android exata de 800×360, processador/proveniência e smokes locais prontos. Próximo passo imediato: commit/push, Actions export, corrigir/repetir se necessário, release `v0.1.0-alpha.15`, validar APK/SHA/ZIP e manter build local. Depois seguir audit de texturas dos demais modos/telas e lacunas da §12; goal permanece ativo. Capturas LAND alpha14 foram corrigidas para dimensões reais; ver `.agent/evidence/android-landing-animation-alpha14.md`.
+
+
+Alpha15 publicado e verificado: `.agent/evidence/android-release-v0.1.0-alpha.15.md`; APK local em `build/`. Próximo objetivo de maior prioridade: continuar auditoria de texturas procedurais e cenários/modes Android além da arena; depois ampliar quadros nos estados/famílias em aberto da §12. As capturas LAND agora são realmente 800×360. Goal continua ativo.
