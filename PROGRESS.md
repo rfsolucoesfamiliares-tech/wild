@@ -892,3 +892,8 @@ Alpha20 publicada pelo GitHub Actions: `v0.1.0-alpha.20`; APK baixado, SHA-256 e
 ## 2026-12-06 — Ciclos de voo e céu texturizado Android (alpha21)
 
 A auditoria do circuito aéreo encontrou sprites estáticos com oscilação de posição e um céu de gradiente/geometria. Agora as quatro espécies-base usam ciclos próprios de quatro poses, e o fundo é uma paisagem ilustrada de vale a 640×360. A captura 800×360 levou ao aumento e separação horizontal dos corredores; anéis, nuvens de percurso e HUD permanecem visíveis. O smoke compara os quatro quadros reais por espécie e confirma que a seleção visual não muda tempo/distância; o gameplay smoke mantém verificações de curso, energia, colisão, pontuação, recompensa e replay. Proveniência, importação, fundo e capturas estão documentados em `.agent/evidence/android-aerial-flight-animation-alpha21.md`. `v0.1.0-alpha.21` foi publicado e o APK baixado passou checksum/ZIP; a CI validou package/signature e confirmou os novos recursos no pacote sem folhas brutas. Registro `.agent/evidence/android-release-v0.1.0-alpha.21.md`. A auditoria global §12 continua ativa.
+
+
+## 2026-12-06 — Android alpha22 em andamento
+
+A trilha de obstáculos agora reproduz sete estados com quadros próprios para cada uma das quatro espécies-base. Fundo e quatro obstáculos ilustrados substituem o cenário plano, rival/faixas ficam mais legíveis e HUD cresceu para 12–14 px na viewport Android 640×360. Capturas OpenGL reais e lacunas da §12 estão em `.agent/evidence/android-obstacle-course-animation-alpha22.md`; smoke, validador de arte/proveniência e captura passam. Próximo: commit/push, Actions, Release APK `v0.1.0-alpha.22`, validar pacote e checksum. O goal amplo continua aberto.

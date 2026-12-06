@@ -136,7 +136,24 @@ def main() -> None:
     assert len(aerial_image.getcolors(maxcolors=230401) or []) == aerial_background["palette_colors"]
     assert aerial_background["palette_colors"] > 10000, "aerial background should retain rich texture"
     assert sha256(aerial_path) == aerial_background["output_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race, aquatic-race, aerial-circuit and Rootstone backgrounds, provenance hashes)")
+    obstacle_background = json.loads((ROOT / "assets/backgrounds/obstacle-course.provenance.json").read_text())
+    assert sha256(ROOT / obstacle_background["source_file"]) == obstacle_background["source_sha256"]
+    assert sha256(ROOT / obstacle_background["generator_file"]) == obstacle_background["generator_sha256"]
+    obstacle_path = ROOT / obstacle_background["output_file"]
+    obstacle_image = Image.open(obstacle_path)
+    assert obstacle_image.mode == "RGB" and list(obstacle_image.size) == obstacle_background["dimensions"] == [640, 360]
+    assert len(obstacle_image.getcolors(maxcolors=193) or []) == obstacle_background["actual_unique_colors"] == 192
+    assert sha256(obstacle_path) == obstacle_background["output_sha256"]
+    obstacle_art = json.loads((ROOT / "assets/art/obstacle-course-obstacles.provenance.json").read_text())
+    assert sha256(ROOT / obstacle_art["source_sheet"]) == obstacle_art["source_sheet_sha256"]
+    assert sha256(ROOT / obstacle_art["generator_file"]) == obstacle_art["generator_sha256"]
+    for item in obstacle_art["assets"]:
+        item_path = ROOT / item["file"]
+        item_image = Image.open(item_path)
+        assert item_image.mode == "RGBA" and list(item_image.size) == item["dimensions"] == [256, 256]
+        assert item_image.getchannel("A").getbbox() and item_image.getchannel("A").getextrema()[0] == 0
+        assert sha256(item_path) == item["sha256"]
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(obstacle_art['assets'])} authored obstacle sprites, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race, aquatic-race, aerial-circuit, obstacle-course and Rootstone backgrounds, provenance hashes)")
 
 
 if __name__ == "__main__":

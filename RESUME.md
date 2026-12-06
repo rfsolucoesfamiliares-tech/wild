@@ -790,3 +790,8 @@ Atualização alpha20: o nado do texugo recebeu strip v2 com patas mais separada
 Alpha20 publicada: `.agent/evidence/android-release-v0.1.0-alpha.20.md`. APK local `build/anima-wilds-android-debug.apk` é o mais recente e passou SHA/ZIP; Actions confirmou assinatura/pacote. Caches temporários serão removidos após o registro. Continue auditoria abrangente §12 Android pelo task `android.animation_texture_audit_v2`.
 
 Alpha21 em preparação: quatro ciclos de voo específicos para cada espécie-base e fundo de vale texturizado agora integram o circuito aéreo. Revisão OpenGL 800×360 e validação visual registradas em `.agent/evidence/android-aerial-flight-animation-alpha21.md`; smoke de corrida/animação e provenance passam. Publicado como `v0.1.0-alpha.21`; APK do Actions verificado com checksum/ZIP, strips e fundo presentes, folhas brutas excluídas. Registro `.agent/evidence/android-release-v0.1.0-alpha.21.md`. Próximo: continuar o Goal Android-only e a auditoria global `PROJECT_SPEC.md`; caches locais ficam limpos.
+
+## Retomada — checkpoint 0228 / Android alpha22
+
+- Trilha de obstáculos usa quadros variados para sete estados e quatro espécies-base; fundo com textura e quatro objetos foram integrados. Capturas Mesa OpenGL exatas em 640×360 e revisão HUD estão em `.agent/evidence/android-obstacle-course-animation-alpha22.md`. Smoke do percurso e `tools/validate_assets.py` passam.
+- Próximo: criar checkpoint commit, push e publicar `v0.1.0-alpha.22` pelo GitHub Actions; corrigir/repetir falhas, baixar e verificar APK/ZIP/SHA/recursos, atualizar release e limpar caches. Continuar a auditoria aberta de `PROJECT_SPEC.md` §12; formas evoluídas, muitos estados de combate, texturas e validação em handset faltam.

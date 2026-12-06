@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "asset_id": "obstacle_course_obstacle_set_v1",
+  "source_sheet": "assets/art/source_sheets/obstacle-course-obstacles-source-v1.png",
+  "source_sheet_sha256": "10f91a59c6a8e82285d92b41a5c07b56d2a015bf8da03556131165e631b7472a",
+  "generator_file": "tools/process_obstacle_course_background.py",
+  "generator_sha256": "283cce32d73c35775892aed4d72c36f7245a8704b8363ff16d65e6940bf83791",
+  "prompt": "Create a transparent RGBA 2x2 game sprite atlas with exactly four separate woodland obstacle icons, one centered icon in each equal quadrant, generous transparent padding, no cell borders and no text. Top-left: short horizontal fallen log, warm bark with visible grain rings and moss. Top-right: low horizontal leafy branch with detailed bark and fern leaves, suitable to duck under. Bottom-left: rounded mossy boulder with richly defined stone planes and lichen. Bottom-right: small cluster of glossy red forest berries with leaves. Cohesive premium 2D hand-painted pixel-art game asset style, crisp distinct silhouettes and detailed materials readable at small phone size, side-view orthographic, soft edges with transparent alpha, no cast shadows, no ground or scenery. Keep each icon fully within its quadrant and do not duplicate objects.",
+  "tool": "built-in image_gen",
+  "model": "not exposed by tool response",
+  "created_at": "2026-12-06",
+  "assets": [
+    {
+      "asset_id": "obstacle_course_log_v1",
+      "file": "assets/art/obstacle-course-obstacles/log-v1.png",
+      "sha256": "d5cef0b942fd528144e59cb1936013fca1f5a534637221378531b47461cc0eb6",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "source_quadrant": "log"
+    },
+    {
+      "asset_id": "obstacle_course_branch_v1",
+      "file": "assets/art/obstacle-course-obstacles/branch-v1.png",
+      "sha256": "46f702798384d937db2d2a1c4be7be4c966bc05ac12622b4b759cef0a79b73b3",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "source_quadrant": "branch"
+    },
+    {
+      "asset_id": "obstacle_course_boulder_v1",
+      "file": "assets/art/obstacle-course-obstacles/boulder-v1.png",
+      "sha256": "39dba0d90f5d01ee3bc4d2999f7ada123c3f2d72fe9449c9d4b4baf0aad040a1",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "source_quadrant": "boulder"
+    },
+    {
+      "asset_id": "obstacle_course_berries_v1",
+      "file": "assets/art/obstacle-course-obstacles/berries-v1.png",
+      "sha256": "f7bbef60ca17396dae6d1ae57deeeef9e7561ccea5580a9447b9625c1248c4b1",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "source_quadrant": "berries"
+    }
+  ]
+}

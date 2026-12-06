@@ -1147,3 +1147,9 @@ As quatro poses do texugo agora separam melhor os movimentos das patas na escala
 ## 2026-12-06 — Ciclos de voo Android (alpha21)
 
 A corrida aérea agora seleciona quatro poses desenhadas de voo por espécie-base (raposa, texugo, lontra e besouro), com um fundo ilustrado texturizado de vale. A escala e distância dos corredores foram ajustadas depois de revisar renderizações OpenGL a 800×360. A simulação, hitboxes, curso e recompensas não mudam com os frames. `aerial_circuit_smoke.gd` verifica as poses, o fundo, o frame timer e isolamento da simulação; `tools/validate_assets.py` valida transparência, unicidade e hashes. Ainda é uma fatia do escopo visual geral; outros estados/modos e consistência pixel-art seguem abertos. Ver `.agent/evidence/android-aerial-flight-animation-alpha21.md`. Release `v0.1.0-alpha.21` passou pelo GitHub Actions; checksum/ZIP e inclusão de recursos foram conferidos em `.agent/evidence/android-release-v0.1.0-alpha.21.md`. Auditoria global ativa.
+
+## Android obstacle course — alpha22
+
+- A trilha de obstáculos escolhe strips existentes de quatro quadros (idle, run, airborne, dodge, landing, match outcome, knockout) para raposa, texugo, lontra e besouro. O estado visual segue timers existentes e não altera hitboxes, progressão, RNG ou regras de colisão.
+- Background ilustrado 640×360 e ilustrações específicas de tronco, galho, rocha e frutas foram integrados ao desenho do percurso. A cava usa polígonos/contornos procedurais. Faixas/rival receberam melhor separação e o HUD aumentou para caber legível em tela pequena.
+- Evidência renderizada na viewport Android real e lacunas: `.agent/evidence/android-obstacle-course-animation-alpha22.md`. Smoke e validador de assets passam. Este slice não cobre evoluções nem os restantes estados de combate da §12.

@@ -13,7 +13,32 @@ func _run() -> void:
 	root.get_node("GameState").selected_creature_id = "river_otter"
 	root.add_child(game)
 	await process_frame
-	assert(game.player_sprite.texture.resource_path.ends_with("river_otter.png"), "selected animal should run the obstacle course")
+	assert(game.player_sprite.texture.resource_path.ends_with("river-otter-idle-strip.png"), "selected animal should use species-specific idle frames before the start")
+	assert(game.player_sprite.hframes == 4 and game.OBSTACLE_BACKGROUND.get_image().get_size() == Vector2i(640, 360), "the course should use four-frame sprites and a textured landscape background")
+	for species_id in game.ANIMAL_ANIMATIONS:
+		for state_name in ["idle", "run", "airborne", "dodge", "landing", "match_outcome", "knockout"]:
+			game._apply_animal_animation(game.player_sprite, species_id, state_name, 0.23)
+			assert(game.player_sprite.texture.resource_path.contains(species_id.replace("_", "-") + "-"), "%s %s should select its own art" % [species_id, state_name])
+			assert(game.player_sprite.hframes == 4 and game.player_sprite.frame >= 0 and game.player_sprite.frame < 4, "%s %s should animate over four cells" % [species_id, state_name])
+	assert(game._player_animation_state() == "idle", "the menu should use idle anatomy")
+	game.started = true
+	assert(game._player_animation_state() == "run", "moving on the course should use the run cycle")
+	game.jump_timer = 0.2
+	assert(game._player_animation_state() == "airborne", "jumping should use an airborne pose cycle")
+	game.jump_timer = 0.0
+	game.duck_timer = 0.2
+	assert(game._player_animation_state() == "dodge", "ducking should use an anatomy-specific dodge cycle")
+	game.duck_timer = 0.0
+	game.landing_timer = 0.2
+	assert(game._player_animation_state() == "landing", "the end of a jump should use a drawn landing cycle")
+	game.landing_timer = 0.0
+	game.finished = true
+	game.won = true
+	assert(game._player_animation_state() == "match_outcome", "winning should use the drawn result cycle")
+	game.won = false
+	assert(game._player_animation_state() == "knockout", "losing should use a drawn knockout cycle")
+	game.finished = false
+	game.started = false
 	assert(game.jump_multiplier > 1.0, "river otter anatomy should extend its agile jump")
 	var daily_course: Array = game.track_items.duplicate(true)
 	game._build_course()

@@ -6,6 +6,52 @@ const FINISH_DISTANCE := 3600.0
 const LANES := ["esquerda", "centro", "direita"]
 const DIFFICULTIES := ["Trilha", "Desafio", "Vendaval"]
 const RIVAL_SPEEDS := [145.0, 159.0, 173.0]
+const RUN_FRAME_SECONDS := 0.115
+const OBSTACLE_BACKGROUND := preload("res://assets/backgrounds/obstacle-course-background-v1.png")
+const OBSTACLE_SPRITES := {
+	"log": preload("res://assets/art/obstacle-course-obstacles/log-v1.png"),
+	"branch": preload("res://assets/art/obstacle-course-obstacles/branch-v1.png"),
+	"boulder": preload("res://assets/art/obstacle-course-obstacles/boulder-v1.png"),
+	"berries": preload("res://assets/art/obstacle-course-obstacles/berries-v1.png"),
+}
+const ANIMAL_ANIMATIONS := {
+	"ember_fox": {
+		"idle": preload("res://assets/art/animation_sources/ember-fox-idle-strip.png"),
+		"run": preload("res://assets/art/animation_sources/ember-fox-run-strip-v1.png"),
+		"airborne": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
+		"dodge": preload("res://assets/art/animation_sources/ember-fox-dodge-strip-v1.png"),
+		"landing": preload("res://assets/art/animation_sources/ember-fox-landing-strip-v1.png"),
+		"match_outcome": preload("res://assets/art/animation_sources/ember-fox-match-outcome-strip-v1.png"),
+		"knockout": preload("res://assets/art/animation_sources/ember-fox-knockout-strip-v1.png"),
+	},
+	"moss_badger": {
+		"idle": preload("res://assets/art/animation_sources/moss-badger-idle-strip.png"),
+		"run": preload("res://assets/art/animation_sources/moss-badger-run-strip-v1.png"),
+		"airborne": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
+		"dodge": preload("res://assets/art/animation_sources/moss-badger-dodge-strip-v1.png"),
+		"landing": preload("res://assets/art/animation_sources/moss-badger-landing-strip-v1.png"),
+		"match_outcome": preload("res://assets/art/animation_sources/moss-badger-match-outcome-strip-v1.png"),
+		"knockout": preload("res://assets/art/animation_sources/moss-badger-knockout-strip-v1.png"),
+	},
+	"river_otter": {
+		"idle": preload("res://assets/art/animation_sources/river-otter-idle-strip.png"),
+		"run": preload("res://assets/art/animation_sources/river-otter-run-strip-v1.png"),
+		"airborne": preload("res://assets/art/animation_sources/river-otter-airborne-strip-v1.png"),
+		"dodge": preload("res://assets/art/animation_sources/river-otter-dodge-strip-v1.png"),
+		"landing": preload("res://assets/art/animation_sources/river-otter-landing-strip-v1.png"),
+		"match_outcome": preload("res://assets/art/animation_sources/river-otter-match-outcome-strip-v1.png"),
+		"knockout": preload("res://assets/art/animation_sources/river-otter-knockout-strip-v1.png"),
+	},
+	"amber_beetle": {
+		"idle": preload("res://assets/art/animation_sources/amber-beetle-idle-strip.png"),
+		"run": preload("res://assets/art/animation_sources/amber-beetle-run-strip-v1.png"),
+		"airborne": preload("res://assets/art/animation_sources/amber-beetle-airborne-strip-v1.png"),
+		"dodge": preload("res://assets/art/animation_sources/amber-beetle-dodge-strip-v1.png"),
+		"landing": preload("res://assets/art/animation_sources/amber-beetle-landing-strip-v1.png"),
+		"match_outcome": preload("res://assets/art/animation_sources/amber-beetle-match-outcome-strip-v1.png"),
+		"knockout": preload("res://assets/art/animation_sources/amber-beetle-knockout-strip-v1.png"),
+	},
+}
 
 var difficulty := 1
 var started := false
@@ -17,6 +63,8 @@ var rival_distance := 0.0
 var lane := 1
 var stamina := 100.0
 var jump_timer := 0.0
+var landing_timer := 0.0
+var outcome_elapsed := 0.0
 var jump_cooldown := 0.0
 var duck_timer := 0.0
 var duck_cooldown := 0.0
@@ -58,8 +106,8 @@ func _ready() -> void:
 	inventory = EquipmentInventoryScript.new(inventory_path)
 	_build_course()
 	_build_ui()
-	player_sprite = _create_animal(creature_id, "PlayerObstacleAnimal", Vector2(220.0, 285.0), 0.105)
-	rival_sprite = _create_animal("moss_badger", "MossBadgerCourseRival", Vector2(382.0, 250.0), 0.085)
+	player_sprite = _create_animal(creature_id, "PlayerObstacleAnimal", Vector2(220.0, 285.0), 0.145)
+	rival_sprite = _create_animal("moss_badger", "MossBadgerCourseRival", Vector2(485.0, 235.0), 0.16)
 	player_sprite.z_index = 5
 	rival_sprite.z_index = 5
 	_build_audio()
@@ -71,6 +119,9 @@ func _process(delta: float) -> void:
 	if started and not finished:
 		step_course(delta, 0, Input.is_action_pressed("light"), false, false)
 		_update_hud()
+		queue_redraw()
+	elif finished and outcome_elapsed < RUN_FRAME_SECONDS * 4.0:
+		outcome_elapsed = minf(RUN_FRAME_SECONDS * 4.0, outcome_elapsed + delta)
 		queue_redraw()
 
 
@@ -146,6 +197,7 @@ func step_course(delta: float, lane_delta: int = 0, sprint: bool = false, jump: 
 	if duck:
 		_try_duck()
 	var previous_distance := player_distance
+	var was_airborne := jump_timer > 0.0
 	elapsed += delta
 	if sprint and stamina > 0.0:
 		stamina = maxf(0.0, stamina - 37.0 * delta)
@@ -154,6 +206,9 @@ func step_course(delta: float, lane_delta: int = 0, sprint: bool = false, jump: 
 		stamina = minf(100.0, stamina + 19.0 * delta)
 		player_distance += 148.0 * delta
 	jump_timer = maxf(0.0, jump_timer - delta)
+	if was_airborne and jump_timer <= 0.0:
+		landing_timer = 0.30
+	landing_timer = maxf(0.0, landing_timer - delta)
 	jump_cooldown = maxf(0.0, jump_cooldown - delta)
 	duck_timer = maxf(0.0, duck_timer - delta)
 	duck_cooldown = maxf(0.0, duck_cooldown - delta)
@@ -166,6 +221,7 @@ func step_course(delta: float, lane_delta: int = 0, sprint: bool = false, jump: 
 func _try_jump() -> void:
 	if jump_cooldown <= 0.0 and stamina >= 6.0:
 		jump_timer = 0.52 * jump_multiplier
+		landing_timer = 0.0
 		jump_cooldown = 1.0
 		stamina = maxf(0.0, stamina - 6.0)
 
@@ -207,6 +263,7 @@ func _finish_course() -> void:
 	if finished:
 		return
 	finished = true
+	outcome_elapsed = 0.0
 	won = player_distance >= FINISH_DISTANCE and player_distance >= rival_distance
 	if won:
 		score += 500 + roundi(stamina * 3.0) + maxi(0, 1300 - roundi(elapsed * 23.0))
@@ -234,6 +291,8 @@ func _reset_course() -> void:
 	lane = 1
 	stamina = 100.0
 	jump_timer = 0.0
+	landing_timer = 0.0
+	outcome_elapsed = 0.0
 	jump_cooldown = 0.0
 	duck_timer = 0.0
 	duck_cooldown = 0.0
@@ -249,7 +308,7 @@ func _build_ui() -> void:
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(16.0, 14.0)
-	panel.size = Vector2(608.0, 82.0)
+	panel.size = Vector2(608.0, 96.0)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#282b26ec")
 	style.border_color = Color("#a2c28a")
@@ -259,10 +318,10 @@ func _build_ui() -> void:
 	layer.add_child(panel)
 	var stack := VBoxContainer.new()
 	panel.add_child(stack)
-	status_label = _new_label(stack, 12, Color("#f4e7c3"))
-	route_label = _new_label(stack, 10, Color("#c1d5aa"))
-	stamina_label = _new_label(stack, 10, Color("#e8d38d"))
-	result_label = _new_label(stack, 11, Color("#f5d889"))
+	status_label = _new_label(stack, 14, Color("#f4e7c3"))
+	route_label = _new_label(stack, 12, Color("#c1d5aa"))
+	stamina_label = _new_label(stack, 12, Color("#e8d38d"))
+	result_label = _new_label(stack, 13, Color("#f5d889"))
 
 
 func _new_label(parent: Control, size: int, color: Color) -> Label:
@@ -276,11 +335,17 @@ func _new_label(parent: Control, size: int, color: Color) -> Label:
 func _create_animal(id: String, node_name: String, at: Vector2, scale_value: float) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.name = node_name
-	sprite.texture = load("res://assets/creatures/%s.png" % id)
+	var base_texture: Texture2D = load("res://assets/creatures/%s.png" % id)
+	var animation_bank: Dictionary = ANIMAL_ANIMATIONS.get(id, ANIMAL_ANIMATIONS["ember_fox"])
+	var idle_texture: Texture2D = animation_bank["idle"]
+	sprite.texture = idle_texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.scale = Vector2.ONE * scale_value
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.scale = Vector2.ONE * scale_value * float(base_texture.get_height()) / float(idle_texture.get_height())
 	sprite.position = at
 	add_child(sprite)
+	_apply_animal_animation(sprite, id, "idle", 0.0)
 	return sprite
 
 
@@ -332,19 +397,10 @@ func _berry_count() -> int:
 
 func _draw() -> void:
 	var scroll := fposmod(player_distance, 28.0)
-	draw_rect(Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), Color("#33523e"))
-	for y in range(0, 360, 3):
-		var tint := float(y) / 360.0
-		draw_rect(Rect2(Vector2(0.0, float(y)), Vector2(640.0, 3.0)), Color("#59724c").lerp(Color("#6f543e"), tint * 0.62))
-	draw_colored_polygon(PackedVector2Array([Vector2(0.0, 100.0), Vector2(120.0, 120.0), Vector2(130.0, 250.0), Vector2(0.0, 280.0)]), Color("#2e463a", 0.56))
-	draw_colored_polygon(PackedVector2Array([Vector2(640.0, 82.0), Vector2(514.0, 122.0), Vector2(505.0, 260.0), Vector2(640.0, 285.0)]), Color("#2c483c", 0.62))
+	draw_texture_rect(OBSTACLE_BACKGROUND, Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), false)
 	for lane_index in range(3):
 		var lane_y := 154.0 + lane_index * 82.0
 		draw_line(Vector2(132.0, lane_y + 52.0), Vector2(520.0, lane_y + 52.0), Color("#c1ad79", 0.42), 2.0)
-	for index in range(16):
-		var leaf_x := fposmod(float(index * 71) - scroll, 690.0) - 22.0
-		var leaf_y := 128.0 + float((index * 43) % 205)
-		draw_line(Vector2(leaf_x, leaf_y + 12.0), Vector2(leaf_x + 7.0, leaf_y - 12.0), Color("#9bb474", 0.7), 2.5)
 	for index in track_items.size():
 		if cleared.has(index):
 			continue
@@ -352,31 +408,92 @@ func _draw() -> void:
 		var relative := float(item.distance) - player_distance
 		if relative < -50.0 or relative > 740.0:
 			continue
-		var x := 170.0 + int(item.lane) * 145.0
+		var x := 120.0 + int(item.lane) * 200.0
 		var y := 329.0 - relative * 0.29
 		match str(item.kind):
 			"log":
-				draw_rect(Rect2(Vector2(x - 17.0, y - 8.0), Vector2(34.0, 16.0)), Color("#915d3d"))
-				draw_circle(Vector2(x - 13.0, y), 8.0, Color("#c28d58"))
+				draw_texture_rect(OBSTACLE_SPRITES["log"], Rect2(Vector2(x - 42.0, y - 38.0), Vector2(84.0, 84.0)), false)
 			"gap":
-				draw_rect(Rect2(Vector2(x - 25.0, y - 8.0), Vector2(50.0, 18.0)), Color("#182826"))
+				_draw_course_gap(x, y)
 			"branch":
-				draw_line(Vector2(x - 22.0, y - 18.0), Vector2(x + 22.0, y - 18.0), Color("#825c42"), 10.0)
-			"boulder": draw_circle(Vector2(x, y - 3.0), 17.0, Color("#aaa58b"))
+				draw_texture_rect(OBSTACLE_SPRITES["branch"], Rect2(Vector2(x - 44.0, y - 63.0), Vector2(88.0, 88.0)), false)
+			"boulder":
+				draw_texture_rect(OBSTACLE_SPRITES["boulder"], Rect2(Vector2(x - 40.0, y - 45.0), Vector2(80.0, 80.0)), false)
 			"berries":
-				for berry in 3:
-					draw_circle(Vector2(x + berry * 8.0 - 8.0, y - 2.0), 6.0, Color("#cf6b64"))
+				draw_texture_rect(OBSTACLE_SPRITES["berries"], Rect2(Vector2(x - 35.0, y - 51.0), Vector2(70.0, 70.0)), false)
 	if is_instance_valid(player_sprite):
-		player_sprite.position.x = 185.0 + lane * 145.0
-		player_sprite.position.y = 285.0 - (18.0 if jump_timer > 0.0 else 0.0) + sin(elapsed * 8.0) * 2.0
-		player_sprite.scale.y = 0.075 if duck_timer > 0.0 else 0.105
-		player_sprite.modulate = Color("#ffe09b") if jump_timer > 0.0 or duck_timer > 0.0 else Color.WHITE
+		player_sprite.position.x = 120.0 + lane * 200.0
+		player_sprite.position.y = 285.0 - (18.0 if jump_timer > 0.0 else 0.0)
+		_apply_animal_animation(player_sprite, creature_id, _player_animation_state(), _player_animation_time())
 	if is_instance_valid(rival_sprite):
-		rival_sprite.position.y = clampf(250.0 - (rival_distance - player_distance) * 0.08, 135.0, 326.0)
+		rival_sprite.position.y = clampf(235.0 - (rival_distance - player_distance) * 0.08, 135.0, 300.0)
+		draw_circle(rival_sprite.position + Vector2(0.0, 24.0), 24.0, Color("#f3d78030"))
+		var rival_state := "idle" if not started else "run"
+		if finished:
+			rival_state = "knockout" if won else "match_outcome"
+		_apply_animal_animation(rival_sprite, "moss_badger", rival_state, outcome_elapsed if finished else elapsed + 0.23)
 	for x in range(36, 640, 36):
 		draw_rect(Rect2(Vector2(float(x) - scroll, 346.0), Vector2(20.0, 3.0)), Color("#d2bd81", 0.55))
 	if not started:
 		draw_string(ThemeDB.fallback_font, Vector2(174.0, 190.0), "ROOKROOT OBSTACLE RUN", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("#f1e4bd"))
+
+
+func _draw_course_gap(x: float, y: float) -> void:
+	var rim := PackedVector2Array([
+		Vector2(x - 37.0, y - 9.0), Vector2(x - 25.0, y - 16.0), Vector2(x - 11.0, y - 12.0),
+		Vector2(x + 2.0, y - 17.0), Vector2(x + 17.0, y - 11.0), Vector2(x + 36.0, y - 8.0),
+		Vector2(x + 31.0, y + 12.0), Vector2(x + 20.0, y + 18.0), Vector2(x + 6.0, y + 14.0),
+		Vector2(x - 8.0, y + 19.0), Vector2(x - 23.0, y + 12.0), Vector2(x - 35.0, y + 10.0),
+	])
+	var depth := PackedVector2Array([
+		Vector2(x - 30.0, y - 7.0), Vector2(x - 19.0, y - 10.0), Vector2(x - 7.0, y - 6.0),
+		Vector2(x + 8.0, y - 11.0), Vector2(x + 25.0, y - 5.0), Vector2(x + 28.0, y + 7.0),
+		Vector2(x + 15.0, y + 12.0), Vector2(x + 1.0, y + 8.0), Vector2(x - 11.0, y + 14.0),
+		Vector2(x - 25.0, y + 7.0),
+	])
+	draw_colored_polygon(rim, Color("#6c4c31"))
+	draw_colored_polygon(depth, Color("#16151a"))
+	draw_line(Vector2(x - 31.0, y - 7.0), Vector2(x - 12.0, y - 12.0), Color("#ddba70"), 2.0)
+	draw_line(Vector2(x + 8.0, y - 12.0), Vector2(x + 31.0, y - 7.0), Color("#c59652"), 2.0)
+	draw_line(Vector2(x - 24.0, y + 10.0), Vector2(x - 13.0, y + 6.0), Color("#94704a"), 2.0)
+	draw_line(Vector2(x + 13.0, y + 8.0), Vector2(x + 24.0, y + 10.0), Color("#94704a"), 2.0)
+	draw_circle(Vector2(x - 39.0, y - 7.0), 3.0, Color("#dfc18a"))
+	draw_circle(Vector2(x + 39.0, y - 5.0), 2.0, Color("#b58b5a"))
+
+
+func _player_animation_state() -> String:
+	if finished:
+		return "match_outcome" if won else "knockout"
+	if duck_timer > 0.0:
+		return "dodge"
+	if jump_timer > 0.0:
+		return "airborne"
+	if landing_timer > 0.0:
+		return "landing"
+	return "run" if started else "idle"
+
+
+func _player_animation_time() -> float:
+	match _player_animation_state():
+		"airborne": return maxf(0.0, 0.52 * jump_multiplier - jump_timer)
+		"dodge": return maxf(0.0, 0.58 - duck_timer)
+		"landing": return maxf(0.0, 0.30 - landing_timer)
+		"match_outcome", "knockout": return outcome_elapsed
+	return elapsed if started else 0.0
+
+
+func _apply_animal_animation(sprite: Sprite2D, species_id: String, animation_state: String, animation_time: float) -> void:
+	var animation_bank: Dictionary = ANIMAL_ANIMATIONS.get(species_id, ANIMAL_ANIMATIONS["ember_fox"])
+	var strip: Texture2D = animation_bank.get(animation_state, animation_bank["idle"])
+	if sprite.texture != strip:
+		sprite.texture = strip
+		sprite.hframes = 4
+		sprite.vframes = 1
+	var frame := int(floor(animation_time / RUN_FRAME_SECONDS))
+	if animation_state in ["landing", "match_outcome", "knockout"]:
+		frame = mini(frame, 3)
+	sprite.frame = posmod(frame, 4)
+	sprite.set_meta("obstacle_animation_state", animation_state)
 
 
 func _creature_name(id: String) -> String:
