@@ -21,9 +21,13 @@ func _run() -> void:
 	assert(is_equal_approx(float(persisted.get_value("audio", "Music")), 0.31), "music preference should survive reload")
 	settings.toggle_panel()
 	await process_frame
-	assert(settings._panel.visible, "F2 overlay should expose audio controls")
+	assert(settings._panel.visible, "audio overlay should expose audio controls")
 	assert(settings._sliders.size() == 4, "overlay should expose four independent category sliders")
-	settings.toggle_panel()
+	var close_button: Button = settings._panel.find_child("CloseSoundSettingsButton", true, false)
+	assert(close_button != null and close_button.custom_minimum_size.y >= 44.0, "audio settings should expose a finger-sized on-screen close button")
+	close_button.pressed.emit()
+	await process_frame
+	assert(not settings._panel.visible, "audio overlay should close from its on-screen control")
 	for category in previous:
 		settings.set_category_volume(category, float(previous[category]))
 	var arena = load("res://scenes/arena.tscn").instantiate()

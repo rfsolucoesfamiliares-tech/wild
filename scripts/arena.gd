@@ -779,6 +779,7 @@ var ui: CanvasLayer
 var controls_settings: Node
 var controls_panel: PanelContainer
 var controls_rows: VBoxContainer
+var controls_scroll: ScrollContainer
 var remap_action_pending := ""
 var player_bar: ColorRect
 var rival_bar: ColorRect
@@ -4155,27 +4156,42 @@ func _create_controls_panel() -> void:
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_color_override("font_color", Color("#e6d9ab"))
 	layout.add_child(heading)
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(400.0, 224.0)
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	layout.add_child(scroll)
+	controls_scroll = ScrollContainer.new()
+	controls_scroll.custom_minimum_size = Vector2(400.0, 224.0)
+	controls_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	controls_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	layout.add_child(controls_scroll)
 	controls_rows = VBoxContainer.new()
 	controls_rows.custom_minimum_size = Vector2(388.0, 0.0)
 	controls_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(controls_rows)
+	controls_scroll.add_child(controls_rows)
 	var footer := HBoxContainer.new()
 	footer.alignment = BoxContainer.ALIGNMENT_CENTER
 	layout.add_child(footer)
 	var reset_button := Button.new()
 	reset_button.text = "RESET DEFAULTS"
+	reset_button.custom_minimum_size.y = 44.0
 	reset_button.pressed.connect(_reset_controls)
 	footer.add_child(reset_button)
 	var close_button := Button.new()
 	close_button.text = "CLOSE"
+	close_button.custom_minimum_size.y = 44.0
 	close_button.pressed.connect(_toggle_controls_panel)
 	footer.add_child(close_button)
+	get_viewport().size_changed.connect(_resize_controls_panel)
+	_resize_controls_panel()
 	_refresh_controls_panel()
+
+
+func _resize_controls_panel() -> void:
+	if controls_panel == null or controls_scroll == null or controls_rows == null:
+		return
+	var viewport_size := get_viewport().get_visible_rect().size
+	var panel_size := Vector2(minf(430.0, maxf(300.0, viewport_size.x - 32.0)), minf(300.0, maxf(240.0, viewport_size.y - 24.0)))
+	controls_panel.size = panel_size
+	controls_panel.position = (viewport_size - panel_size) * 0.5
+	controls_scroll.custom_minimum_size = Vector2(maxf(260.0, panel_size.x - 30.0), maxf(140.0, panel_size.y - 76.0))
+	controls_rows.custom_minimum_size.x = maxf(250.0, panel_size.x - 42.0)
 
 
 func _refresh_controls_panel() -> void:
@@ -4187,12 +4203,13 @@ func _refresh_controls_panel() -> void:
 		var row := HBoxContainer.new()
 		var title := Label.new()
 		title.text = controls_settings.label_for(action)
-		title.custom_minimum_size = Vector2(112.0, 0.0)
+		title.custom_minimum_size = Vector2(112.0, 44.0)
+		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		title.add_theme_font_size_override("font_size", 9)
 		row.add_child(title)
 		var binding := Button.new()
 		binding.text = "PRESS INPUT" if remap_action_pending == action else controls_settings.binding_summary(action)
-		binding.custom_minimum_size = Vector2(252.0, 21.0)
+		binding.custom_minimum_size = Vector2(252.0, 44.0)
 		binding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		binding.add_theme_font_size_override("font_size", 8)
 		binding.pressed.connect(_begin_remap.bind(action))

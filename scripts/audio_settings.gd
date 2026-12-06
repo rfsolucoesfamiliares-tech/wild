@@ -8,6 +8,8 @@ const UI_CANCEL_PATH := "res://assets/audio/ui_cancel.wav"
 
 var _config := ConfigFile.new()
 var _panel: CanvasLayer
+var _overlay_root: Control
+var _panel_card: PanelContainer
 var _sliders: Dictionary = {}
 var _music_player: AudioStreamPlayer
 var _current_music_path := ""
@@ -163,6 +165,8 @@ func toggle_panel() -> void:
 	if not is_instance_valid(_panel):
 		_build_panel()
 	_panel.visible = not _panel.visible
+	if _panel.visible:
+		_resize_panel()
 	play_cue(UI_CANCEL_PATH if not _panel.visible else UI_CONFIRM_PATH, "UI", -12.0)
 
 
@@ -189,43 +193,81 @@ func _build_panel() -> void:
 	_panel.name = "AudioSettingsOverlay"
 	_panel.layer = 100
 	get_tree().root.add_child(_panel)
+	_overlay_root = Control.new()
+	_overlay_root.name = "OverlayRoot"
+	_overlay_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel.add_child(_overlay_root)
 	var backdrop := ColorRect.new()
 	backdrop.color = Color(0.025, 0.055, 0.045, 0.84)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_panel.add_child(backdrop)
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(360.0, 260.0)
-	card.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	card.position = Vector2(-180.0, -130.0)
-	_panel.add_child(card)
+	_overlay_root.add_child(backdrop)
+	_panel_card = PanelContainer.new()
+	_panel_card.name = "SoundSettingsCard"
+	_overlay_root.add_child(_panel_card)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 10)
-	card.add_child(column)
+	column.add_theme_constant_override("separation", 7)
+	_panel_card.add_child(column)
 	var title := Label.new()
-	title.text = "Sound settings  ·  F2 to close"
+	title.text = "Sound settings"
 	title.add_theme_color_override("font_color", Color("#f0d69b"))
+	title.add_theme_font_size_override("font_size", 18)
 	column.add_child(title)
+	var scroll := ScrollContainer.new()
+	scroll.name = "SoundSettingsScroll"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.custom_minimum_size.y = 112.0
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	var settings_rows := VBoxContainer.new()
+	settings_rows.add_theme_constant_override("separation", 4)
+	scroll.add_child(settings_rows)
 	for category in BUS_NAMES:
 		var row := HBoxContainer.new()
+		row.custom_minimum_size.y = 44.0
 		var label := Label.new()
 		label.text = category
 		label.custom_minimum_size.x = 100.0
+		label.custom_minimum_size.y = 44.0
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(label)
 		var slider := HSlider.new()
 		slider.min_value = 0.0
 		slider.max_value = 1.0
 		slider.step = 0.01
+		slider.custom_minimum_size.y = 44.0
 		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		slider.value = get_category_volume(category)
 		slider.value_changed.connect(_on_slider_changed.bind(category))
 		_sliders[category] = slider
 		row.add_child(slider)
-		column.add_child(row)
+		settings_rows.add_child(row)
 	var hint := Label.new()
 	hint.text = "Music, effects, ambience and interface are independent."
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(hint)
+	hint.custom_minimum_size.y = 32.0
+	settings_rows.add_child(hint)
+	var close_button := Button.new()
+	close_button.name = "CloseSoundSettingsButton"
+	close_button.text = "Close sound settings"
+	close_button.custom_minimum_size = Vector2(0.0, 44.0)
+	close_button.pressed.connect(toggle_panel)
+	column.add_child(close_button)
+	get_viewport().size_changed.connect(_resize_panel)
+	_resize_panel()
 	_panel.visible = false
+
+
+func _resize_panel() -> void:
+	if not is_instance_valid(_panel_card):
+		return
+	var viewport_size := get_viewport().get_visible_rect().size
+	var available := Vector2(maxf(300.0, viewport_size.x - 32.0), maxf(240.0, viewport_size.y - 24.0))
+	var card_size := Vector2(minf(420.0, available.x), minf(320.0, available.y))
+	_overlay_root.position = Vector2.ZERO
+	_overlay_root.size = viewport_size
+	_panel_card.custom_minimum_size = card_size
+	_panel_card.size = card_size
+	_panel_card.position = (viewport_size - card_size) * 0.5
 
 
 func _on_slider_changed(value: float, category: String) -> void:

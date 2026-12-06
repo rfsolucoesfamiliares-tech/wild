@@ -145,8 +145,8 @@ func _build_menu() -> void:
 	var collection_button := Button.new()
 	collection_button.name = "CollectionButton"
 	collection_button.text = "OPEN CREATURE COLLECTION"
-	collection_button.position = Vector2(392.0, 326.0)
-	collection_button.size = Vector2(216.0, 25.0)
+	collection_button.position = Vector2(392.0, 312.0)
+	collection_button.size = Vector2(216.0, 36.0)
 	collection_button.add_theme_font_size_override("font_size", 11)
 	collection_button.add_theme_color_override("font_color", Color("#f2eddc"))
 	collection_button.add_theme_stylebox_override("normal", _make_panel_style(Color("#1d3b30"), Color("#789c80")))
@@ -159,7 +159,7 @@ func _add_menu_button(parent: Container, caption: String, action: String, node_n
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(142.0, 21.0)
+	button.custom_minimum_size = Vector2(142.0, 28.0)
 	button.focus_mode = Control.FOCUS_ALL
 	button.add_theme_font_size_override("font_size", 11)
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
@@ -480,13 +480,14 @@ func _open_control_settings() -> void:
 		var row := HBoxContainer.new()
 		var label := Label.new()
 		label.text = controls_settings.label_for(action)
-		label.custom_minimum_size = Vector2(132.0, 0.0)
+		label.custom_minimum_size = Vector2(132.0, 44.0)
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		label.add_theme_font_size_override("font_size", 10)
 		row.add_child(label)
 		var binding := Button.new()
 		binding.name = "Binding_%s" % action
 		binding.text = controls_settings.binding_summary(action)
-		binding.custom_minimum_size = Vector2(260.0, 26.0)
+		binding.custom_minimum_size = Vector2(260.0, 44.0)
 		binding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		binding.add_theme_font_size_override("font_size", 10)
 		binding.pressed.connect(_begin_control_remap.bind(action))
@@ -614,7 +615,7 @@ func _make_dialog_button(caption: String, node_name: String) -> Button:
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(110.0, 28.0)
+	button.custom_minimum_size = Vector2(110.0, 36.0)
 	button.add_theme_stylebox_override("normal", _make_panel_style(Color("#1d3b30"), Color("#789c80")))
 	button.add_theme_stylebox_override("hover", _make_panel_style(Color("#d8e9cf"), Color("#f0d69b")))
 	return button

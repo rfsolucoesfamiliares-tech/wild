@@ -15,7 +15,7 @@ on:
         description: Android pre-release tag
         required: true
         type: string
-        default: v0.1.0-alpha.2
+        default: v0.1.0-alpha.3
 
 permissions:
   contents: read
@@ -44,6 +44,7 @@ jobs:
       - name: Run Android small-screen UI smoke
         run: |
           tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
+          tools/run-godot-check.sh .agent/logs/android-mobile-screen-coverage-smoke.log --headless --path . --script res://tests/android_mobile_screen_coverage_smoke.gd
           tools/run-godot-check.sh .agent/logs/android-touch-controls-smoke.log --headless --path . --script res://tests/android_touch_controls_smoke.gd
 
       - name: Install Java 17

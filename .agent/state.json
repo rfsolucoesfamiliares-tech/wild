@@ -240,7 +240,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0189-android-prerelease-published.md",
-  "next_action": "Continue Android-only adaptation by auditing remaining menus, settings, selection and pause screens at small landscape sizes, then extend touch navigation validation across gameplay routes and publish each compilable Android version via Actions.",
+  "next_action": "Commit the mobile-screen coverage fixes, build and publish Android alpha v0.1.0-alpha.3 through GitHub Actions, then continue Android-only adaptation of remaining gameplay and navigation screens.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1750,7 +1750,8 @@
     ".agent/evidence/android-small-screen-ui-v1.md",
     ".agent/evidence/android-touch-controls-v1.md",
     ".agent/evidence/android-release-v0.1.0-alpha.2.md",
-    ".agent/checkpoints/0191-android-touch-controls.md"
+    ".agent/checkpoints/0191-android-touch-controls.md",
+    ".agent/evidence/android-mobile-screen-coverage-v1.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2955,11 +2956,11 @@
     "updated_at_epoch_seconds": 1796492539
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0191-android-touch-controls.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0192-android-mobile-screen-coverage.md",
   "operational_task": {
     "id": "android.mobile_screen_coverage_v1",
     "status": "in_progress",
-    "verification": "Owner-prioritized landscape UI and virtual controls are implemented, locally tested and shipped in v0.1.0-alpha.2. Continue the Android-only goal by auditing remaining small-screen routes and touch navigation."
+    "verification": "Touch-only sound close path, larger settings/remap targets, centered safe panel and responsive arena remap dialog are implemented. Focused Android landscape, safe-area and regression smokes pass locally; Actions alpha3 build/release pending."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"
