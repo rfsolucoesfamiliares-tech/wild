@@ -4898,9 +4898,13 @@
         ".agent/evidence/android-cindercrest-landing-640x360.png",
         ".agent/evidence/android-bramblefort-airborne-640x360.png",
         ".agent/evidence/android-bramblefort-landing-640x360.png",
-        ".agent/evidence/android-release-v0.1.0-alpha.29.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.29.md",
+        ".agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md",
+        ".agent/checkpoints/0237-android-evolved-tidecrest-auricrystal-run.md",
+        ".agent/evidence/android-tidecrest-run-frames-640x360.png",
+        ".agent/evidence/android-auricrystal-run-frames-640x360.png"
       ],
-      "verification": "PASS alpha29 publicada: Cindercrest/Bramblefort têm strips próprios de quatro quadros para salto/queda/aterrissagem; smoke confirma frames e hash da simulação preservado. validate_assets confirma 81 strips/80 integradas; capturas runtime landscape 640x360 revisadas. Actions 47652320386 passou (export 146090977259, publish 146091610300). APK arm64 baixado, SHA-256 1f906ae55a1cbad17dcd0619181866882dff3f3a574526eac286ecf2fa7df5d9, ZIP/package/assinatura confirmados; novas tiras incluídas, folhas-fonte excluídas. PROJECT_SPEC.md §12 continua em andamento."
+      "verification": "PASS alpha30 pré-publicação: Tidecrest/Auricrystal receberam ilustrações evoluídas e strips RUN de quatro quadros; as quatro evoluções passam seleção MOVE/RUN e restauração com hashes de simulação preservados. Capturas 640x360 revisadas; validate_assets confirma 83 strips/82 runtime e validate_content passa. Actions e APK pendentes; auditoria integral PROJECT_SPEC.md §12 continua aberta."
     },
     {
       "id": "android.aquatic_race_texture_v1",

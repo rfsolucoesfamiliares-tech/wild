@@ -33,6 +33,26 @@ SPECS = (
         "visual_modifiers": ["rootstone_mantle", "branch_crown"],
         "prompt": "Edit the supplied Anima Wilds creature sprite into its level-15 evolution, Bramblefort. Preserve the same recognizable moss badger identity, broad low quadruped anatomy, face, scale, viewing angle, sturdy expression, and polished high-definition pixel-art rendering. Evolve it with a layered rootstone mantle integrated over its shoulders and back, plus a small natural branch crown; keep it clearly a badger with leaves and bark-like plates rather than armor worn by a person. Use earthy browns, moss green and muted stone. Keep the full creature visible, centered, in the same side-facing combat pose. Clean transparent background with real alpha; no ground plane, no glow outside the silhouette, no shadow, no scenery, no text, no frame, no extra creatures, no humanoid anatomy. Intended as a 2D PC game creature sprite; retain crisp readable silhouette at small sizes.",
     },
+    {
+        "id": "river_otter_evolved",
+        "name": "Tidecrest",
+        "source": "tidecrest-source.png",
+        "output": "tidecrest.png",
+        "reference": "assets/creatures/river_otter.png",
+        "evolution_id": "river_otter_evolved",
+        "visual_modifiers": ["pearl_fin_crown", "longer_tide_tail"],
+        "prompt": "Normalize the first authored Tidecrest run pose as the level-15 evolved river otter game sprite. Preserve the recognizable long-bodied otter anatomy, webbed paws, whiskered muzzle and flexible tail; retain the pearl fin crown, silvery blue fur, teal tide markings and flowing water-tail details. Keep the entire animal visible in the same side-facing view; clean alpha; no background, no ground, no extra characters or text.",
+    },
+    {
+        "id": "amber_beetle_evolved",
+        "name": "Auricrystal",
+        "source": "auricrystal-source.png",
+        "output": "auricrystal.png",
+        "reference": "assets/creatures/amber_beetle.png",
+        "evolution_id": "amber_beetle_evolved",
+        "visual_modifiers": ["split_crystal_horn", "sunplate_wings"],
+        "prompt": "Normalize the first authored Auricrystal run pose as the level-15 evolved amber beetle game sprite. Preserve the recognizable six-legged compact beetle anatomy, mandibles and segmented chitin; retain a split crystalline gold horn, amber faceted shell and sunplate insect wings. Keep the whole animal visible in the same side-facing view; clean alpha; no background, no ground, no extra characters or text.",
+    },
 )
 
 

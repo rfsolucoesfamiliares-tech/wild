@@ -436,7 +436,32 @@ func _run() -> void:
 	var evolved_run_assets := {
 		"ember_fox_evolved": "cindercrest-run-strip-v1.png",
 		"moss_badger_evolved": "bramblefort-run-strip-v1.png",
+		"river_otter_evolved": "tidecrest-run-strip-v1.png",
+		"amber_beetle_evolved": "auricrystal-run-strip-v1.png",
 	}
+	for species_index in range(4):
+		arena.player_species_index = species_index
+		var fighter: Dictionary = arena._current_fighter()
+		var evolution_id := str(fighter.evolution_id)
+		assert(ResourceLoader.exists(str(arena.evolution_catalog[evolution_id].get("texture", ""))), "%s should have an evolved creature texture" % evolution_id)
+		arena.player_is_evolved = true
+		arena._update_player_appearance()
+		var texture_path := str(arena.evolution_catalog[evolution_id].texture)
+		for movement_state in [1, 8]:
+			arena.player_animation_state = movement_state
+			var run_state_hash := str(arena._simulation_state_hash())
+			var frame_duration := 0.12 if movement_state == 1 else 0.085
+			for frame_index in range(4):
+				arena.player_animation_time = float(frame_index) * frame_duration
+				adapter._process(0.0)
+				assert(sprite.texture.resource_path.ends_with(str(evolved_run_assets[evolution_id])) and sprite.hframes == 4 and sprite.frame == frame_index, "%s should show distinct evolved run frame %d" % [evolution_id, frame_index])
+				assert(str(arena._simulation_state_hash()) == run_state_hash, "%s evolved run frames must preserve deterministic simulation" % evolution_id)
+		arena.player_animation_state = 0
+		arena.player_animation_time = 0.0
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path == texture_path and sprite.hframes == 1, "%s should restore its evolved idle texture" % evolution_id)
+		arena.player_is_evolved = false
+		arena._update_player_appearance()
 	var evolved_attack_assets := {
 		"ember_fox_evolved": "cindercrest-basic-attack-strip-v1.png",
 		"moss_badger_evolved": "bramblefort-basic-attack-strip-v2.png",
@@ -647,7 +672,7 @@ func _run() -> void:
 		arena._update_player_appearance()
 		adapter._process(0.0)
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome animations and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

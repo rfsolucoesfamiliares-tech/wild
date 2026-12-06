@@ -3,6 +3,8 @@ extends SceneTree
 const EVOLUTIONS := [
 	{"index": 0, "id": "ember_fox_evolved", "name": "cindercrest"},
 	{"index": 1, "id": "moss_badger_evolved", "name": "bramblefort"},
+	{"index": 2, "id": "river_otter_evolved", "name": "tidecrest"},
+	{"index": 3, "id": "amber_beetle_evolved", "name": "auricrystal"},
 ]
 
 
@@ -43,7 +45,7 @@ func _capture() -> void:
 			quit(1)
 			return
 		print("Captured four %s evolved run frames at 640x360" % str(evolution.name))
-	print("capture_android_evolved_run_cycles: PASS (Cindercrest and Bramblefort, native landscape 640x360)")
+	print("capture_android_evolved_run_cycles: PASS (Cindercrest, Bramblefort, Tidecrest and Auricrystal, native landscape 640x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SPECS = ("cindercrest", "bramblefort")
+SPECS = ("cindercrest", "bramblefort", "tidecrest", "auricrystal")
 CELL = (543, 724)
 SAFE = (520, 640)
 BASELINE = 676
@@ -38,6 +38,10 @@ def process(name: str) -> Path:
         y = BASELINE - size[1]
         strip.alpha_composite(frame, (x, y))
     strip.save(output, optimize=True, compress_level=9)
+    if name in {"tidecrest", "auricrystal"}:
+        portrait_dir = ROOT / "assets/art/evolution_sources"
+        portrait_dir.mkdir(parents=True, exist_ok=True)
+        frames[0].save(portrait_dir / f"{name}-source.png", optimize=True, compress_level=9)
     return output
 
 

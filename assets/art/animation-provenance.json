@@ -2254,6 +2254,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_run_v1",
+      "asset": "assets/art/animation_sources/tidecrest-run-strip-v1.png",
+      "asset_sha256": "4be22a5b14c9b0672bf06ccba619447e9673e1056b4ae37206a9bb73da06a689",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "source_sheet": "assets/art/source_sheets/tidecrest-run-source-v1.png",
+      "source_sheet_sha256": "e6a6354c0a3d6b73fc7b5d031f314eed86b79809594ab7b52c00544fdb57964e",
+      "prompt": "Four full-body Tidecrest run poses for the level-15 evolved river otter: pearl fin crown, long silvery blue-gray body, webbed limbs, teal tide marks, and an extended finned water tail. Four visibly redrawn phases: gathered low stride, forward reach and hind push, airborne bound, and planted settling stride. All frames face right and keep identical anatomy, scale and palette. Generated as transparent 2x2 RGBA pose sheet, then normalized to four runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved otter running cycle",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_run_v1",
+      "asset": "assets/art/animation_sources/auricrystal-run-strip-v1.png",
+      "asset_sha256": "5756cd3d17faa0de0da84d013ab56f9a230b09c8200757c239bd2ab9c1d30b3e",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "source_sheet": "assets/art/source_sheets/auricrystal-run-source-v1.png",
+      "source_sheet_sha256": "0df4b52bc0c1d31911751d3ab2faaf0784371f06a23e28f25da306cb801e43ee",
+      "prompt": "Four full-body Auricrystal run poses for the level-15 evolved amber beetle: six articulated insect legs, split crystalline horn, amber faceted shell and sunplate wings. Four visibly redrawn phases: braced scuttle, alternating leg drive, small forward bound with wings lifting, and planted braking stride. All frames face right and keep identical anatomy, scale and palette. Generated as transparent 2x2 RGBA pose sheet, then normalized to four runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved beetle running cycle",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

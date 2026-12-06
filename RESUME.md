@@ -1,3 +1,9 @@
+## Retomada atual — checkpoint 0237 / Android alpha30
+
+- Tidecrest e Auricrystal receberam textura de evolução e quatro frames próprios de corrida; smoke de MOVE/RUN/determinismo e validators passam; captura OpenGL 640×360 revisada. Evidência `.agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md`.
+- Próximo: enviar versão compilável via Actions, publicar `v0.1.0-alpha.30`, baixar/verificar APK e manter só APK/checksum/manifesto em `build/`; continuar a §12.
+- Outras ações/estados das duas formas, cobertura visual restante e aparelho Android físico continuam pendentes.
+
 ## Retomada atual — checkpoint 0236 / Android alpha29
 
 - Salto/queda/aterrissagem específicos de Cindercrest e Bramblefort concluídos e revisados; evidence `.agent/evidence/android-evolved-airborne-landing-alpha29.md`. Importação, smoke focado, validator (81 strips/80 runtime) e diff check passam.

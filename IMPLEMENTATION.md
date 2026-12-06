@@ -1195,3 +1195,8 @@ O adaptador visual seleciona strips próprios de Cindercrest/Bramblefort para kn
 ## Sprites de salto/queda/aterrissagem evoluídos — alpha29
 
 `arena_attack_visuals.gd` resolve strips próprios para Cindercrest/Bramblefort nos estados airborne e landing, incluindo restauração da textura evoluída após recuperação do estado. Foram adicionadas quatro folhas-fonte e quatro tiras processadas com proveniência. Smoke comprova seleção dos 4 quadros por evolução e hash de simulação inalterado; validator relata 81 tiras e 80 integradas. Capturas de runtime OpenGL 640×360 inspecionadas e anotadas em `.agent/evidence/android-evolved-airborne-landing-alpha29.md`. Não aprova o gate visual completo: restantes espécies/formas/modos/texturas e testes físicos Android continuam pendentes.
+
+
+## Formas evoluídas Tidecrest/Auricrystal e corrida — alpha30
+
+Foram criadas ilustrações RGBA e ciclos RUN de quatro poses para River Otter evoluída Tidecrest e Amber Beetle evoluída Auricrystal. Conteúdo da evolução agora referencia texturas válidas, tornando disponíveis suas transformações que antes não tinham imagem. A integração de movimento restaura a textura evoluída estática após a corrida. Smokes validam MOVE/RUN nas quatro evoluções e hashes inalterados; validadores aceitam 83 tiras (82 runtime) e catálogo. Capturas OpenGL runtime 640×360: `.agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md`. Ataques, defesa, impacto e demais estados dessas duas formas ainda são lacunas.
