@@ -19,4 +19,4 @@ Captured the updated runtime at an exact 800×360 landscape viewport for each cr
 - `.agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha47-800x360.png`
 - `.agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha47-800x360.png`
 
-Actions validation and APK release are pending. This is one readability improvement in one minigame and does not complete the broad species/form/state/mode animation and texture criteria.
+Actions [47698961138](https://github.com/rfsolucoesfamiliares-tech/wild/actions/runs/47698961138) and release [v0.1.0-alpha.47](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.47) passed. The exported APK manifest forces landscape; the published APK checksum and ZIP were verified. See `.agent/evidence/android-release-v0.1.0-alpha.47.md`. This is one readability improvement in one minigame and does not complete the broad species/form/state/mode animation and texture criteria.

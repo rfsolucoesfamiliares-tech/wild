@@ -973,3 +973,7 @@ Release alpha46 publicada via Actions; APK baixado, checksum/ZIP e manifesto lan
 ## Próxima fatia — escala dos nadadores
 
 Alpha47 candidata aumenta em 30% os sprites de nado. Capturas revisadas em 800×360 mostram as quatro espécies mais visíveis e ainda separadas do HUD/rival. Aguardar/validar Actions 4.6.1 e publicar APK; auditoria visual §12 e teste em aparelho real continuam abertos.
+
+## Android alpha47
+
+Release alpha47 publicada e APK/manifesto/checksum/ZIP conferidos. Os quatro nadadores agora estão 30% maiores em tela; captura runtime 800×360 revisada para cada espécie. Próximo: continuar auditoria dos quadros específicos por espécie, forma e estado. Sem teste físico Android ainda.

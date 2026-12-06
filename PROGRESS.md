@@ -1102,3 +1102,7 @@ Actions `47697416961` validou o commit e Actions `47697715606` compilou/publicou
 ## Android aquatic swimmers — alpha47 candidate
 
 As capturas de alpha45 mostravam nadadores pequenos em 800×360. Aumentei em 30% somente a escala visual dos quatro sprites aquáticos; quadro, faixas, simulação e HUD permanecem independentes. Capturei/revisei novas folhas de runtime para as quatro espécies em Godot 4.7.2/Mesa, com separação das faixas e sem sobreposição ao HUD. Smoke/Actions e release alpha47 pendentes. Evidência `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md`.
+
+## Android alpha47 publicada — nadadores maiores
+
+Aumentei em 30% a escala visual dos nadadores aquáticos. Actions `47698961138` e `47699274662` passaram nos smokes, exportaram o APK arm64 e verificaram `landscape` no manifesto; o release [v0.1.0-alpha.47](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.47) foi publicado. APK baixado, checksum e ZIP verificados; SHA-256 `cd8b79a03ccb2d2ccdda1dc2bc29414d2b0fc54fa716350fbc703d4282b53ae5`. As quatro capturas OpenGL/Mesa em 800×360 foram revisadas. A auditoria visual §12 e o teste em aparelho físico continuam abertos. Evidência `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md`.

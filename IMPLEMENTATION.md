@@ -1337,3 +1337,7 @@ GitHub Actions validated and published alpha46 with the aquatic phone HUD change
 ## Android aquatic swimmer phone scale — alpha47 candidate
 
 Aquatic swim sprites now render 30% larger. Four 800×360 runtime sheets were captured and reviewed using desktop Godot 4.7.2/Mesa; the official Actions build, smoke and landscape APK release remain pending. Evidence: `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md`.
+
+## Android alpha47 — aquatic swimmer scale
+
+The four aquatic swim sprite cycles render 30% larger and passed the Godot 4.6.1 Actions frame-selection/scale smoke. Four 800×360 Godot 4.7.2/Mesa runtime sheets were reviewed. Release alpha47 APK and compiled landscape manifest were verified. See `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md` and `.agent/evidence/android-release-v0.1.0-alpha.47.md`. The full §12 art audit remains open.

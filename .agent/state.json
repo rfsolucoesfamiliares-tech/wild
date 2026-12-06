@@ -233,7 +233,8 @@
     "distribution.github_actions_build_0182",
     "android.evolved_transformation_frames_v2",
     "android.arena_phone_hud_alpha43",
-    "android.landscape_android_build_gate_v1"
+    "android.landscape_android_build_gate_v1",
+    "android.aquatic_race_phone_sprite_scale_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -256,7 +257,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
-  "next_action": "Validate alpha47 aquatic swimmer scale with Android Actions/Godot 4.6.1, export and publish APK with landscape manifest, verify its checksum, then continue the highest-impact remaining creature state/form/mode animation and texture gaps in PROJECT_SPEC.md §12.",
+  "next_action": "Continue the highest-impact remaining PROJECT_SPEC.md §12 animation and texture gap: audit base/evolved species and action states for genuine anatomy-specific sprite frame variation; retain Android phone-scale capture evidence, deterministic simulation/hitboxes, landscape APK manifest and Actions release gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2105,8 +2106,8 @@
     "Alpha35 capture review: HUD/navigation labels remain small at the 640x360 phone viewport; revise/audit small-screen readability and confirm on physical Android device. Global PROJECT_SPEC.md §12 species/state/mode/procedural-texture audit remains incomplete.",
     "Alpha36 phone-scale capture: knockout/recovery sprites intersect the bottom energy label at 640x360 and navigation/HUD labels remain small; revise HUD positioning/sizing and review on a physical Android handset.",
     "Alpha44 corrected the portrait project setting to SCREEN_LANDSCAPE=0; GitHub Actions verified the exported APK manifest explicitly forces landscape. Physical Android device verification remains open.",
-    "Alpha45 aquatic race runtime review: 800x360 captures show small swimmer scale and tiny HUD text; no physical Android handset test yet. Evidence: .agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha45-800x360.png.",
-    "Alpha47 candidate: aquatic swimmer phone-scale readability improved by 30%; Actions APK and manifest verification pending. Full §12 art audit and physical Android validation remain open."
+    "Alpha45 aquatic review found small swimmers/tiny HUD; alpha46 made the HUD responsive and alpha47 increased swimmer scale by 30%. Physical Android validation and global animation/texture audit remain open.",
+    "Alpha47: aquatic swimmer phone scale improved by 30%, reviewed in four 800x360 captures and shipped; full §12 animation/texture audit and physical Android validation remain open."
   ],
   "blockers": [
     "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed.",
@@ -3615,8 +3616,8 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "active_execution": "Alpha47 candidate increases aquatic swim sprites by 30%; four exact 800x360 4.7.2/Mesa runtime capture sheets are reviewed. Official Actions Android tests/export/release and landscape manifest gate are pending. Continue the Android-only §12 audit; physical handset validation remains open.",
-  "updated_at": "2026-12-06",
+  "active_execution": "Alpha47 is published. Aquatic swim sprites are 30% larger and four 800x360 runtime sheets have been reviewed; Godot 4.6.1 Actions swim/UI/touch/gameplay smokes, APK export and landscape manifest gate passed. Continue the Android-only comprehensive animation/texture audit; physical handset validation remains open.",
+  "updated_at": "2026-12-06T20:48:28.648851+00:00",
   "latest_operational_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
   "operational_task": {
     "id": "android.landscape_android_build_gate_v1",
@@ -3915,16 +3916,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.46",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.46",
-    "source_commit": "f7183ee9af168f1c67fad7e7af3c5f0458b8206d",
-    "actions_build_run": "47697715606",
-    "actions_release_run": "47697715606",
-    "export_job": "146234426678",
-    "publish_job": "146235109468",
+    "tag": "v0.1.0-alpha.47",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.47",
+    "source_commit": "a97ac1905c5d41e5dae7fe511a0d5567b75eb1bb",
+    "actions_build_run": "47699274662",
+    "actions_release_run": "47699274662",
+    "export_job": "146239342713",
+    "publish_job": "146240299143",
     "apk_size_bytes": 149869391,
-    "apk_sha256": "d9cb4d9325f357b85464eb7f7c5c94bc11e59a791f838729354001eba25bb41b"
+    "apk_sha256": "cd8b79a03ccb2d2ccdda1dc2bc29414d2b0fc54fa716350fbc703d4282b53ae5"
   },
-  "current_release_target": "v0.1.0-alpha.46",
-  "artifact_validation": "PASS alpha46 Android arm64-v8a: GitHub Actions 47697715606 passed all Android smokes, aquatic phone HUD smoke, asset provenance, APK export, package/signature and explicit compiled AndroidManifest landscape gate. Published Release APK downloaded locally; checksum d9cb4d9325f357b85464eb7f7c5c94bc11e59a791f838729354001eba25bb41b and ZIP integrity passed. build/ contains only alpha46 APK/checksum/manifest. Physical handset and global PROJECT_SPEC.md §12 visual audit remain open."
+  "current_release_target": "v0.1.0-alpha.47",
+  "artifact_validation": "PASS alpha47 Android arm64-v8a: Actions 47699274662 completed every Android smoke including four-species swim scale check, exported APK, and passed the explicit AndroidManifest landscape gate. Release APK downloaded; checksum cd8b79a03ccb2d2ccdda1dc2bc29414d2b0fc54fa716350fbc703d4282b53ae5 and ZIP integrity passed. build/ keeps only alpha47 APK/checksum/manifest. Full animation/texture audit and physical Android device validation remain open."
 }
