@@ -681,7 +681,29 @@ func _run() -> void:
 		assert(attack_evolution_id == str(attack_form.id), "%s should be linked to its evolved form" % str(attack_form.name))
 		arena.player_is_evolved = true
 		arena._update_player_appearance()
-		arena.ended = false
+		var evolved_guard_asset := "%s-guard-strip-v1.png" % str(attack_form.name)
+		var evolved_guard_image: Image = load("res://assets/art/animation_sources/%s" % evolved_guard_asset).get_image()
+		assert(evolved_guard_image.get_width() == 2172 and evolved_guard_image.get_height() == 724 and evolved_guard_image.get_format() == Image.FORMAT_RGBA8, "%s guard should contain four transparent 543x724 frames" % str(attack_form.name))
+		var guard_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_guard_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			guard_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(guard_hashes[left] != guard_hashes[right], "%s guard frames must be genuinely different drawings" % str(attack_form.name))
+		arena.player_attack_flash = 0.0
+		arena.player_guarding = true
+		arena.player_animation_state = 6 # FighterAnim.GUARD.
+		for frame_index in range(4):
+			arena.player_animation_time = float(frame_index) * 0.12 + 0.001
+			var evolved_guard_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_guard_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved guard should show frame %d" % [str(attack_form.name), frame_index])
+			assert(str(arena._simulation_state_hash()) == evolved_guard_hash, "%s evolved guard frame selection must preserve combat determinism" % str(attack_form.name))
+		arena.player_guarding = false
 		arena.player_animation_state = 2 # FighterAnim.ATTACK.
 		arena.player_attack_heavy = false
 		arena.player_attack_duration = 0.4

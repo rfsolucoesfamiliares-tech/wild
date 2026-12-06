@@ -41,6 +41,8 @@ const EVOLVED_SPECIAL_STRIPS: Dictionary = {
 const EVOLVED_GUARD_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-guard-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-guard-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-guard-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-guard-strip-v1.png"),
 }
 const EVOLVED_HIT_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-hit-reaction-strip-v1.png"),
