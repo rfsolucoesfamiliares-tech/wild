@@ -4560,7 +4560,7 @@
     },
     {
       "id": "android.mobile_screen_coverage_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_small_screen_ui_v1",
         "android.virtual_controls_haptics_v1"
@@ -4578,9 +4578,27 @@
       "acceptance": "Audit existing Android menu, settings, selection, modal and gameplay-control screens at representative small landscape viewports. Fix clipping, unreadable text, unreachable controls or undersized touch targets; verify display-safe-area placement where the runtime exposes it. Record absent screen types (the current game has no pause menu) instead of expanding this task into unrelated gameplay features. Validate and ship the next compilable Android APK through Actions.",
       "evidence": [
         ".agent/evidence/android-mobile-screen-coverage-v1.md",
-        ".agent/checkpoints/0192-android-mobile-screen-coverage.md"
+        ".agent/checkpoints/0192-android-mobile-screen-coverage.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.3.md"
       ],
-      "verification": "Local PASS: full make test before final layout extension; focused Godot 4.6.1 smokes for small-screen menus, touch overlay, audio settings, arena and menu pass, including 800x360 and 720x320 modal/control bounds and DisplayServer safe-area checks. Actions alpha3 validation pending; pause menu is not currently implemented in the project."
+      "verification": "PASS: GitHub Actions run 47597984198 on commit 92e1e73fcf2043e449fc4ef9d2dd3f2d2c3eab08 imported resources, passed Android layout/touch/control safe-area smokes, exported and validated the arm64 APK, and published v0.1.0-alpha.3. Downloaded checksum and ZIP verification pass. Headset/device insets and physical haptics remain unverified; no pause menu currently exists."
+    },
+    {
+      "id": "android.in_game_pause_navigation_v1",
+      "status": "pending",
+      "depends_on": [
+        "android.mobile_screen_coverage_v1",
+        "android.virtual_controls_haptics_v1"
+      ],
+      "files": [
+        "scripts/android_touch_controls.gd",
+        "scripts/android_touch_overlay.gd",
+        "scripts/arena.gd",
+        "scripts/minigames/",
+        "tests/"
+      ],
+      "acceptance": "Add a touch-first in-game pause/navigation panel for Android with resume and safe return-to-menu actions, including handling Android system Back where available. It must remain interactive while gameplay is paused, work across arena/exploration/minigames, respect small landscape safe areas and preserve completed match/save state. Verify representative routes and export the next APK through GitHub Actions.",
+      "evidence": []
     }
   ]
 }

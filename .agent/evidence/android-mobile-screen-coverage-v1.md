@@ -7,4 +7,4 @@
 - The virtual joystick and all six command areas were checked against the runtime display-safe rectangle returned by `DisplayServer.get_display_safe_area()`; haptic/touch routing smoke still passes.
 - `make test` passed before the final panel/responsive additions; focused Android small-screen, settings, arena, touch and main-menu smokes passed after them.
 - The project currently has no in-game pause menu. Hardware notches and physical touch/haptics were not tested on a handset/emulator; headless safe-area checks use the runtime-reported rectangle.
-- GitHub Actions Android alpha3 export/release validation is pending.
+- GitHub Actions run `47597984198` passed both Android screen/control smokes, exported/validated the arm64 APK and published `v0.1.0-alpha.3`. The downloaded APK checksum and ZIP integrity passed.

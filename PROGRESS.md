@@ -777,3 +777,9 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 - Implementados layout landscape responsivo em 800×360, controles virtuais à direita/esquerda, multitouch/diagonal e pulso háptico curto em dispositivos Android compatíveis. Smokes focados e `make test` passaram.
 - Actions run `47595248898` publicou `v0.1.0-alpha.2` após validar import, APK arm64, package ID, ZIP e assinatura. Checksum `035e93d2e9e1710d1c82cc1d85ce73fb7c397077bc2b5d9daf7174ba671c08e6`; não houve teste físico em aparelho.
 - Foco permanece Android-only; próxima tarefa: ampliar auditoria de menus, configurações, seleção, pausa e navegação tátil em telas pequenas. Benchmark de combate segue pausado em 56.160 partidas.
+
+## 2026-12-06 — Cobertura de telas móveis e alpha3
+
+- Corrigidos o fechamento tátil do painel de som, alvos de remapeamento e posicionamento responsivo do painel de controles da arena. Smoke de menus/modais/seleção/arena e safe areas passou em viewports landscape 800×360 e 720×320; controles Android e vibração continuam passando.
+- Actions run `47597984198` publicou `v0.1.0-alpha.3`; APK arm64 57.820.158 bytes, SHA-256 `7299b8c0be0500126db2cc6523090fb917f3c0d43a1bdeea159c09ce8cd63ae5`. Verificação pós-download de checksum/ZIP passou. Sem teste físico de notch/haptics.
+- Nenhum menu de pausa existe no app hoje. Próxima unidade Android: pause/retorno touch-first, sem pausar a simulação do overlay.

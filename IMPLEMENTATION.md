@@ -1055,3 +1055,10 @@ O Goal único ativo passou a priorizar exclusivamente Android. O jogo já config
 - `window/handheld/orientation=1` mantém landscape; `window/stretch/aspect="expand"` permite adaptação do layout. Main menu, minigames hub e coleção centralizam conteúdo em landscape de 800×360 e usam alvos/fontes maiores. Capturas e smoke dedicado passam.
 - Overlay reutilizável oferece direcional inferior direito, seis botões inferiores esquerdos, movimento diagonal, multitouch, limpeza de ações e vibração curta/sutil por toque em Android compatível. Preset pede permissão VIBRATE.
 - `make test`, UI smoke 800×360 e touch smoke passaram. Actions run `47595248898` publicou APK `v0.1.0-alpha.2`; Actions verificou pacote, ZIP, assinatura e SHA-256. Sem alegação de teste físico. Evidência `.agent/evidence/android-release-v0.1.0-alpha.2.md`, checkpoint 0191.
+
+## 2026-12-06 — Cobertura Android em landscape pequeno
+
+- Painel de som agora se centraliza no viewport, torna seus quatro controles deslizantes roláveis e inclui botão de fechamento na tela. GUI usa explicitamente o caminho touch-to-button do Godot. Botões de menu, remapeamento e arena ampliados; modal de controles da arena responde à altura disponível e permanece acessível via rolagem.
+- Novo smoke cobre settings/audio/remap/support/community/new-world, minigames, coleção, arena e áreas de toque safe-area em 800×360 e 720×320. `make test` passou antes do último ajuste de resize da arena; smokes específicos Godot 4.6.1 passaram depois.
+- Actions `47597984198` publicou `v0.1.0-alpha.3`, APK arm64, SHA-256 `7299b8c0be0500126db2cc6523090fb917f3c0d43a1bdeea159c09ce8cd63ae5`. Dispositivo real não testado. Checkpoint 0192.
+- Próxima tarefa: criar pausa/retorno touch-first Android; atualmente não há pause menu em jogo.

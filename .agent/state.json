@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.mobile_screen_coverage_v1",
+  "current_task": "android.in_game_pause_navigation_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -220,7 +220,8 @@
     "phase1.main_menu_full_access",
     "distribution.android_debug_prerelease_v1",
     "android.landscape_small_screen_ui_v1",
-    "android.virtual_controls_haptics_v1"
+    "android.virtual_controls_haptics_v1",
+    "android.mobile_screen_coverage_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -231,7 +232,7 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "android.mobile_screen_coverage_v1"
+    "android.in_game_pause_navigation_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -240,7 +241,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0189-android-prerelease-published.md",
-  "next_action": "Commit the mobile-screen coverage fixes, build and publish Android alpha v0.1.0-alpha.3 through GitHub Actions, then continue Android-only adaptation of remaining gameplay and navigation screens.",
+  "next_action": "Implement a reusable touch-first pause/navigation overlay for Android with resume, settings access, return-to-menu, Android system Back handling where available, and preservation of match/save state; validate representative screens and ship the next APK via Actions.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1751,7 +1752,9 @@
     ".agent/evidence/android-touch-controls-v1.md",
     ".agent/evidence/android-release-v0.1.0-alpha.2.md",
     ".agent/checkpoints/0191-android-touch-controls.md",
-    ".agent/evidence/android-mobile-screen-coverage-v1.md"
+    ".agent/evidence/android-mobile-screen-coverage-v1.md",
+    ".agent/checkpoints/0192-android-mobile-screen-coverage.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.3.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2958,9 +2961,9 @@
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0192-android-mobile-screen-coverage.md",
   "operational_task": {
-    "id": "android.mobile_screen_coverage_v1",
-    "status": "in_progress",
-    "verification": "Touch-only sound close path, larger settings/remap targets, centered safe panel and responsive arena remap dialog are implemented. Focused Android landscape, safe-area and regression smokes pass locally; Actions alpha3 build/release pending."
+    "id": "android.in_game_pause_navigation_v1",
+    "status": "pending",
+    "verification": "Current alpha3 screen coverage is complete. Audit confirmed the app has no in-game pause menu, so the next Android-only task is a touch-accessible pause and return flow across gameplay screens."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

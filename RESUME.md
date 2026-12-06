@@ -714,3 +714,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - Implementadas e verificadas localmente as prioridades do proprietário: landscape, menus adaptados a 800×360, direcional virtual inferior direito, comandos inferiores esquerdos, multitouch/diagonal e pulso háptico curto em Android compatível.
 - `make test`, Android UI smoke, touch controls smoke e Actions run `47595248898` passaram. Release alpha `v0.1.0-alpha.2`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.2; APK arm64 57,811,763 bytes, SHA-256 `035e93d2e9e1710d1c82cc1d85ce73fb7c397077bc2b5d9daf7174ba671c08e6`. Dispositivo físico não testado.
 - Trabalho segue exclusivamente Android. Próxima unidade `android.mobile_screen_coverage_v1`: revisar demais telas e fluxos em landscape pequeno. Benchmark v5 continua pausado em 130 seeds/56.160 partidas com manifesto preservado.
+
+## Retomada — checkpoint 0192 / Android alpha3
+
+- Cobertura de menus, configurações, suporte, confirmação, seleção, arena e safe-area verificada em 800×360/720×320. Botão de fechamento do som é tocável, alvos remapeáveis têm 44 px e painel da arena se reposiciona para alturas curtas. Smokes focados Godot 4.6.1 passam; `make test` passou antes da última extensão de resize e regressões afetadas passaram depois.
+- Actions run `47597984198` publicou [alpha `v0.1.0-alpha.3`](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.3). APK 57.820.158 bytes; SHA-256 `7299b8c0be0500126db2cc6523090fb917f3c0d43a1bdeea159c09ce8cd63ae5`; checksum e ZIP passam. Sem teste em aparelho real.
+- Próxima unidade ativa: `android.in_game_pause_navigation_v1`. O projeto não tinha pause menu; implementar painel touch-first com retomar/voltar e suporte ao Back Android sem bloquear o overlay de pausa.
