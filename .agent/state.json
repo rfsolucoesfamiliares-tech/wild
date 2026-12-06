@@ -253,7 +253,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0237-android-evolved-tidecrest-auricrystal-run.md",
-  "next_action": "Publicar APK Android v0.1.0-alpha.30 via GitHub Actions; validar release/APK e continuar auditoria visual Android PROJECT_SPEC.md §12.",
+  "next_action": "Continuar a auditoria visual Android de PROJECT_SPEC.md §12 por espécie/form/estado; priorizar animações restantes e texturas procedurais e manter capturas em escala de celular.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -739,7 +739,10 @@
     "alpha30 Godot editor import and arena_attack_visual_smoke for all four evolved MOVE/RUN cycles",
     "alpha30 tools/validate_assets.py and tools/validate_content.py",
     "alpha30 Tidecrest/Auricrystal OpenGL runtime landscape 640x360 captures, visually inspected",
-    "alpha30 git diff --check"
+    "alpha30 git diff --check",
+    "GitHub Actions alpha30 Android export and full smoke/provenance suite plus APK signing/package validation and release publication",
+    "downloaded alpha30 release APK checksum and ZIP integrity",
+    "APK archive inspection for Tidecrest/Auricrystal evolved sprites and run strips plus exclusion of raw source sheets"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1294,7 +1297,10 @@
     "alpha30 four evolved form run strips select all distinct MOVE/RUN frames and restore correct evolved texture without changing deterministic simulation hash",
     "alpha30 asset provenance: 83 strips, 82 runtime-integrated",
     "alpha30 roster/evolution content validation passed",
-    "alpha30 Tidecrest and Auricrystal runtime captures reviewed at 640x360"
+    "alpha30 Tidecrest and Auricrystal runtime captures reviewed at 640x360",
+    "GitHub Actions 47654308233 export job 146097144372 and publish job 146097911675",
+    "alpha30 downloaded APK SHA-256 96b09bd397a1c8d4a42d938b5cbb3ea73c6d274913ca9abeb3139c7cc3c85ab4, 120273658 bytes, ZIP/package/signature validation",
+    "build/ contains exactly APK, SHA256SUMS and build manifest"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1949,7 +1955,8 @@
     ".agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md",
     ".agent/checkpoints/0237-android-evolved-tidecrest-auricrystal-run.md",
     ".agent/evidence/android-tidecrest-run-frames-640x360.png",
-    ".agent/evidence/android-auricrystal-run-frames-640x360.png"
+    ".agent/evidence/android-auricrystal-run-frames-640x360.png",
+    ".agent/evidence/android-release-v0.1.0-alpha.30.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2518,7 +2525,7 @@
     ".agent/evidence/android-release-v0.1.0-alpha.18.md": "2f02b5acc1126d0f137c7779f7f7b5aed26c1cb273d07269885b164481368a26",
     ".agent/checkpoints/0222-android-alpha18-release.md": "41ff1a637194ef2dda9bc80f8b9319222351cbf98b84c11101eaadef8f6ee2e2"
   },
-  "last_implementation_commit": "pending-alpha30",
+  "last_implementation_commit": "eb03ac6947afe3795f126973d6ec4758d4bc0a7a",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -3274,7 +3281,7 @@
     "build/ANDROID-SHA256SUMS": "68da980bbfb755c40d73b4489c6aeab3ff133511a10d4ec8d9edaaccd8413025",
     "build/ANDROID-BUILD-MANIFEST.txt": "3f788b14206d521366073b75891c12329da4ad5c3cd5ecb616980191bce294bd"
   },
-  "active_execution": "alpha30: arte evoluída e corrida Tidecrest/Auricrystal; publicação GitHub Actions pendente",
+  "active_execution": "alpha30: Tidecrest/Auricrystal arte evoluída e corrida publicada e validada; auditoria visual global continua",
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
   "operational_task": {
@@ -3434,17 +3441,17 @@
     ".agent/checkpoints/0235-android-evolved-recovery-outcome.md": "ef5237d1c82cb99df70eecf3c5a23058a574ff19622185a16af333908183f284"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.29",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.29",
-    "source_commit": "93a03ee1201a67a008937a1b6ebbc0859be39b75",
-    "actions_build_run": "47652320386",
-    "actions_release_run": "47652320386",
-    "export_job": "146090977259",
-    "publish_job": "146091610300",
-    "apk_sha256": "1f906ae55a1cbad17dcd0619181866882dff3f3a574526eac286ecf2fa7df5d9",
-    "apk_size_bytes": 118138242,
+    "tag": "v0.1.0-alpha.30",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.30",
+    "source_commit": "eb03ac6947afe3795f126973d6ec4758d4bc0a7a",
+    "actions_build_run": "47654308233",
+    "actions_release_run": "47654308233",
+    "export_job": "146097144372",
+    "publish_job": "146097911675",
+    "apk_sha256": "96b09bd397a1c8d4a42d938b5cbb3ea73c6d274913ca9abeb3139c7cc3c85ab4",
+    "apk_size_bytes": 120273658,
     "package": "com.rfsolucoesfamiliares.animawilds"
   },
-  "current_release_target": "v0.1.0-alpha.29",
-  "artifact_validation": "PASS local alpha30: Godot import/focused animation smoke; assets provenance 83 strips (82 runtime) and content validators; reviewed two runtime landscape 640x360 captures. Actions export/release and APK validation pending; retain only current APK/checksum/manifest in build/."
+  "current_release_target": "v0.1.0-alpha.30",
+  "artifact_validation": "PASS alpha30 release: GitHub Actions export/publish passed; downloaded APK checksum and ZIP verified; package ID and signature passed in Actions; evolved Tidecrest/Auricrystal textures and run strips included, raw source sheets excluded. build/ contains only current APK/checksum/manifest."
 }

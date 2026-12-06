@@ -965,3 +965,8 @@ Cindercrest e Bramblefort agora têm quadros próprios nos estados de salto, que
 ## Android alpha30 em preparação — Tidecrest/Auricrystal evoluídos
 
 Tidecrest e Auricrystal agora têm sprite evoluído e quatro quadros próprios de corrida; smoke verifica seleção dos quadros, restauração e determinismo, e validators de arte/conteúdo passam (83 strips, 82 runtime). Capturas runtime landscape 640×360 foram revisadas em `.agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md`. Actions/release pendentes; outras animações dessas formas, handset e auditoria global §12 continuam abertos.
+
+
+## Android alpha30 publicada
+
+`v0.1.0-alpha.30` compilada e publicada via Actions `47654308233` (export `146097144372`, publish `146097911675`). APK arm64 120.273.658 bytes; SHA-256 `96b09bd397a1c8d4a42d938b5cbb3ea73c6d274913ca9abeb3139c7cc3c85ab4`; download, checksum, ZIP, package e assinatura passaram. Inclui sprites evoluídos Tidecrest/Auricrystal e strips de corrida; folhas-fonte estão excluídas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.30.md`. Próximo: continuar a auditoria visual Android §12.

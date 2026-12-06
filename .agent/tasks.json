@@ -4902,9 +4902,10 @@
         ".agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md",
         ".agent/checkpoints/0237-android-evolved-tidecrest-auricrystal-run.md",
         ".agent/evidence/android-tidecrest-run-frames-640x360.png",
-        ".agent/evidence/android-auricrystal-run-frames-640x360.png"
+        ".agent/evidence/android-auricrystal-run-frames-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.30.md"
       ],
-      "verification": "PASS alpha30 pré-publicação: Tidecrest/Auricrystal receberam ilustrações evoluídas e strips RUN de quatro quadros; as quatro evoluções passam seleção MOVE/RUN e restauração com hashes de simulação preservados. Capturas 640x360 revisadas; validate_assets confirma 83 strips/82 runtime e validate_content passa. Actions e APK pendentes; auditoria integral PROJECT_SPEC.md §12 continua aberta."
+      "verification": "PASS alpha30 publicada: Tidecrest/Auricrystal receberam ilustrações evoluídas e strips RUN de quatro quadros; as quatro evoluções passam seleção MOVE/RUN/restauração com hashes de simulação preservados. Capturas 640x360 revisadas; validate_assets confirma 83 strips/82 runtime e validate_content passa. Actions 47654308233 (export 146097144372, publish 146097911675) passou. APK arm64 baixado, SHA-256 96b09bd397a1c8d4a42d938b5cbb3ea73c6d274913ca9abeb3139c7cc3c85ab4, ZIP/package/assinatura confirmados; sprites/strips incluídos, fontes excluídas. PROJECT_SPEC.md §12 continua em andamento."
     },
     {
       "id": "android.aquatic_race_texture_v1",
