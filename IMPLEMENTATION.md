@@ -1225,3 +1225,8 @@ Tidecrest/Auricrystal agora têm quatro poses próprias para ataque pesado. Smok
 ## Android alpha33 em preparação — ataques especiais evoluídos
 
 Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’água e pulso de cristal. Smoke verifica seleção/restauração/determinismo; importação e validators passam com 89 strips (88 integradas). Capturas runtime landscape 640×360 revisadas: `.agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md`. Actions/APK pendentes; cobertura global §12 continua aberta.
+
+
+## Android alpha33 publicada — especiais evoluídos
+
+`v0.1.0-alpha.33` compilada/publicada via Actions `47658853650` (export `146111513838`, publish `146112293792`). APK arm64 125.313.354 bytes, SHA-256 `0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06`; checksum, ZIP, package e assinatura passam. Evidência `.agent/evidence/android-release-v0.1.0-alpha.33.md`. `PROJECT_SPEC.md` §12 permanece aberto.

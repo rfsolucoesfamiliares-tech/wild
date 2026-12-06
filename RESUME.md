@@ -1,7 +1,7 @@
 ## Retomada atual — checkpoint 0240 / Android alpha33
 
 - Tidecrest/Auricrystal ganharam ataques especiais evoluídos com quatro quadros anatômicos; smoke, validators e capturas runtime 640×360 passam. Evidência `.agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md`.
-- Próximo: push, Actions exportar APK e publicar `v0.1.0-alpha.33`; verificar e manter somente APK/SHA/manifesto em `build/`.
+- `v0.1.0-alpha.33` publicada e verificada: Actions `47658853650`, export `146111513838`, publish `146112293792`; APK 125.313.354 bytes, SHA-256 `0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06`. Evidência `.agent/evidence/android-release-v0.1.0-alpha.33.md`; `build/` mantém apenas APK/checksum/manifesto.
 - Goal ativo; guarda, dano e demais estados evoluídos, outras espécies/modos/texturas e handset seguem pendentes.
 
 ## Retomada atual — checkpoint 0237 / Android alpha30

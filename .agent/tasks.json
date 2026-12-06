@@ -4918,9 +4918,10 @@
         ".agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md",
         ".agent/checkpoints/0240-android-evolved-tidecrest-auricrystal-special-attacks.md",
         ".agent/evidence/android-tidecrest-special-attack-640x360.png",
-        ".agent/evidence/android-auricrystal-special-attack-640x360.png"
+        ".agent/evidence/android-auricrystal-special-attack-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.33.md"
       ],
-      "verification": "PASS alpha33 local: ataques especiais evoluídos de Tidecrest/Auricrystal em quatro poses anatômicas. Smoke confirma seleção dos quatro frames, restauração e hashes determinísticos; capturas runtime 640x360 revisadas. Importação Godot, validate_assets (89 strips/88 runtime com proveniência) e validate_content passam. Actions/APK alpha33 pendentes; gate visual PROJECT_SPEC.md §12 segue aberto."
+      "verification": "PASS alpha33 publicada: especiais evoluídos Tidecrest/Auricrystal com quatro poses anatômicas; smoke confirma seleção, restauração e determinismo; capturas runtime 640x360 revisadas. Importação, validate_assets 89 strips/88 runtime, proveniência e validate_content passam. Actions `47658853650` (export `146111513838`, publish `146112293792`) passaram; APK 125313354 bytes, SHA-256 0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06, checksum/ZIP/package/assinatura verificados. PROJECT_SPEC.md §12 ainda aberto; sem handset físico."
     },
     {
       "id": "android.aquatic_race_texture_v1",

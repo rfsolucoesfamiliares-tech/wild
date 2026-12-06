@@ -3289,9 +3289,9 @@
     "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png.import": "9092da48f73e8d679d1408dab3bbe9a524f05dc14fcd50fc949d5ba350c949e4",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
-    "build/anima-wilds-android-debug.apk": "3a2e4c329aff41cc1b7448bb02af2ad4e9e290f397a345eca77f476c78842bc4",
-    "build/ANDROID-SHA256SUMS": "5eb604f9daffb6f99179a5b6fbbc9f7237d44ad4b9d503337bba4c5f0d48813b",
-    "build/ANDROID-BUILD-MANIFEST.txt": "9a97c8dd2ff81af03b20013e00374e088d125b87791708a147cdadfd5304ed16",
+    "build/anima-wilds-android-debug.apk": "0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06",
+    "build/ANDROID-SHA256SUMS": "000d9b161afa46baac0f1ef0e324d23b1025ff80ac0988829209f473930d4a87",
+    "build/ANDROID-BUILD-MANIFEST.txt": "c4e6ac07832cb17e5c68f667299589239b0d422fc0698d5e4b641cb1670d75e7",
     ".agent/evidence/android-release-v0.1.0-alpha.31.md": "cbe7678eaf0f962ce558b8d200e3817e341240f07a0f99c66c02ba292fea2f11",
     ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md": "a33641582db97e872fafe1f7b4a7605b820795941aeb31371a44005ffeef1c7c",
     ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md": "e1fd072afba1ca6a12d51b06a55ba49cd5f71eec727126943a1438e42d59a458",
@@ -3302,11 +3302,12 @@
     "assets/art/animation_sources/auricrystal-heavy-attack-strip-v1.png": "342c7c87a8b3ea3ae18e2bfe021c18568814f6c53b6845863c97a7e677fa54b5",
     ".agent/evidence/android-release-v0.1.0-alpha.32.md": "6876cf84bf65b4a7259a9d077219542a3ef600f6bc4a8b4a9041c84e75b6f7e1",
     ".agent/evidence/android-evolved-special-attacks-tidecrest-auricrystal-alpha33.md": "444e372ca59cf848a4ec06ae2c4bc026d301796b80387076089b5908ea392ad9",
-    ".agent/checkpoints/0240-android-evolved-tidecrest-auricrystal-special-attacks.md": "2ec541235963c08ba18e98381c4e421716736150229ba19fd6c42b14b11636d9",
+    ".agent/checkpoints/0240-android-evolved-tidecrest-auricrystal-special-attacks.md": "99d1353336833c49a1331b7a26685ab7be0bc74de26e8b0f9d8a8a3a26a9fee5",
     ".agent/evidence/android-tidecrest-special-attack-640x360.png": "78bb8e944316063e9e2160933c72763ddf95b17dd75bd95a357fb6a9454b36ac",
     ".agent/evidence/android-auricrystal-special-attack-640x360.png": "be60e0dd5e2b0570c50e12a871ad356171536da05befc6050641555690d7326a",
     "assets/art/animation_sources/tidecrest-special-attack-strip-v1.png": "003a058cf39b181ca292affa3a085516d4ebad67bb2401d2a930b2a7dff3669c",
-    "assets/art/animation_sources/auricrystal-special-attack-strip-v1.png": "64275195cb36dfc573eed1220d70830d125d6386de99ae6cf8a72875e1772f1a"
+    "assets/art/animation_sources/auricrystal-special-attack-strip-v1.png": "64275195cb36dfc573eed1220d70830d125d6386de99ae6cf8a72875e1772f1a",
+    ".agent/evidence/android-release-v0.1.0-alpha.33.md": "02084b0ca7765cb4d1faa6c9ca5029ec76bc38e2ce48b8375a01aa84331563a1"
   },
   "active_execution": "alpha31: ataques básicos Tidecrest/Auricrystal integrados e revisados; publicação GitHub Actions pendente",
   "updated_at": "2026-12-06",
@@ -3468,17 +3469,17 @@
     ".agent/checkpoints/0235-android-evolved-recovery-outcome.md": "ef5237d1c82cb99df70eecf3c5a23058a574ff19622185a16af333908183f284"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.32",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.32",
-    "source_commit": "5b28b976ea4b667de8ff5ef2fa2ae6a6289878d3",
-    "actions_build_run": "47657366317",
-    "actions_release_run": "47657366317",
-    "export_job": "146106803626",
-    "publish_job": "146107460553",
-    "apk_sha256": "3a2e4c329aff41cc1b7448bb02af2ad4e9e290f397a345eca77f476c78842bc4",
-    "apk_size_bytes": 123236138,
+    "tag": "v0.1.0-alpha.33",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.33",
+    "source_commit": "0967d4b206b399a0e5164cfdd94a9e37d2e2f511",
+    "actions_build_run": "47658853650",
+    "actions_release_run": "47658853650",
+    "export_job": "146111513838",
+    "publish_job": "146112293792",
+    "apk_sha256": "0eeb2a55d4edae3f03d72825d39dd2ef46469ffa649684d398ce27aede173f06",
+    "apk_size_bytes": 125313354,
     "package": "com.rfsolucoesfamiliares.animawilds"
   },
-  "current_release_target": "v0.1.0-alpha.32",
-  "artifact_validation": "PASS alpha33 local: especiais evoluídos Tidecrest/Auricrystal, smoke de frames/restauração/determinismo, validate_assets 89/88, validate_content e importação; capturas 640x360 revisadas. Actions/APK alpha33 pendentes; auditoria §12 ativa."
+  "current_release_target": "v0.1.0-alpha.33",
+  "artifact_validation": "PASS alpha33 publicada: Actions run 47658853650 (export 146111513838, publish 146112293792). APK arm64 125313354 bytes; SHA-256/ZIP conferidos, package/assinatura CI validados e especiais Tidecrest/Auricrystal presentes; source_sheets ausentes. build/ contém só APK/SHA/manifesto. Gate visual §12 segue aberto."
 }
