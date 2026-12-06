@@ -437,6 +437,10 @@ func _run() -> void:
 		"ember_fox_evolved": "cindercrest-run-strip-v1.png",
 		"moss_badger_evolved": "bramblefort-run-strip-v1.png",
 	}
+	var evolved_attack_assets := {
+		"ember_fox_evolved": "cindercrest-basic-attack-strip-v1.png",
+		"moss_badger_evolved": "bramblefort-basic-attack-strip-v2.png",
+	}
 	for species_index in range(2):
 		arena.player_species_index = species_index
 		var fighter: Dictionary = arena._current_fighter()
@@ -458,11 +462,50 @@ func _run() -> void:
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
 		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s should restore its evolved illustration after movement" % evolution_id)
+		var evolved_attack_asset := str(evolved_attack_assets[evolution_id])
+		var evolved_attack_strip: Texture2D = load("res://assets/art/animation_sources/%s" % evolved_attack_asset)
+		var evolved_attack_image := evolved_attack_strip.get_image()
+		assert(evolved_attack_image.get_width() == 2172 and evolved_attack_image.get_height() == 724, "%s attack strip should contain four 543x724 frames" % evolution_id)
+		var evolved_attack_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_attack_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			evolved_attack_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(evolved_attack_hashes[left] != evolved_attack_hashes[right], "%s attack frames must be genuinely different drawings" % evolution_id)
+		arena.player_animation_state = 2 # FighterAnim.ATTACK.
+		arena.player_attack_heavy = false
+		arena.player_attack_duration = 0.4
+		arena.player_attack_windup = 0.1
+		arena.player_attack_impact = 0.1
+		arena.player_attack_flash = 0.4
+		arena.player_special_pending = false
+		arena.player_hit_flash = 0.0
+		for frame_index in range(4):
+			arena.player_attack_elapsed = [0.0, 0.09, 0.16, 0.3][frame_index]
+			var evolved_attack_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_attack_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s basic attack should show evolved frame %d" % [evolution_id, frame_index])
+			assert(str(arena._simulation_state_hash()) == evolved_attack_state_hash, "%s evolved attack frame selection must preserve combat determinism" % evolution_id)
+		arena.player_attack_flash = 0.0
+		arena.player_attack_heavy = true
+		arena.player_attack_flash = 0.4
+		arena.player_attack_elapsed = 0.16
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s heavy attack should preserve evolved form while its separate art is uncovered" % evolution_id)
+		arena.player_attack_flash = 0.0
+		arena.player_attack_heavy = false
+		arena.player_animation_state = 0
+		arena.player_animation_time = 0.0
+		adapter._process(0.0)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 		adapter._process(0.0)
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic attack and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

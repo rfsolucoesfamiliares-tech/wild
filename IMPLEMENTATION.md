@@ -1154,3 +1154,7 @@ A corrida aérea agora seleciona quatro poses desenhadas de voo por espécie-bas
 - Background ilustrado 640×360 e ilustrações específicas de tronco, galho, rocha e frutas foram integrados ao desenho do percurso. A cava usa polígonos/contornos procedurais. Faixas/rival receberam melhor separação e o HUD aumentou para caber legível em tela pequena.
 - Evidência renderizada na viewport Android real e lacunas: `.agent/evidence/android-obstacle-course-animation-alpha22.md`. Smoke e validador de assets passam. Este slice não cobre evoluções nem os restantes estados de combate da §12.
 - Release Android alpha22 publicada e verificada em `.agent/evidence/android-release-v0.1.0-alpha.22.md`; o gate global de animação/textura permanece em andamento.
+
+## 2026-12-06 — Ataques básicos evoluídos Android (alpha24 em publicação)
+
+Cindercrest recebeu quatro poses de mordida e Bramblefort quatro poses de investida, com tiras específicas por forma e sem reaproveitar sprites da espécie-base. A captura OpenGL a 640×360 foi gerada e revisada para ambas; poses, silhueta e HUD permanecem legíveis. O smoke confirma seleção dos quatro frames, restauração visual e hash de simulação intacto; `tools/validate_assets.py` confirma 65 tiras e hashes de proveniência. Evidência `.agent/evidence/android-evolved-basic-attacks-alpha24.md`. §12 continua aberta para ataques pesados/especiais, defesa, dano, recuperação/resultados evoluídos, demais famílias/estados, texturas em outros modos e teste físico.

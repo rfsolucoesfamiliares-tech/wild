@@ -910,3 +910,7 @@ Cindercrest e Bramblefort agora têm quatro quadros próprios de corrida integra
 ## Android alpha23 publicada
 
 `v0.1.0-alpha.23` foi compilada e publicada pelo GitHub Actions; APK arm64 baixado e validado (SHA/ZIP/assinatura/package), com strips Cindercrest/Bramblefort incluídos e folhas brutas excluídas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.23.md`; próximo checkpoint `.agent/checkpoints/0230-android-alpha23-release.md`. Revisão runtime em tela pequena segue bloqueada pelo ambiente gráfico, e o gate visual completo §12 continua aberto.
+
+## Android alpha24 — ataques básicos evoluídos
+
+Capturas runtime 640×360 revisadas para quatro quadros de mordida Cindercrest e quatro quadros de investida Bramblefort; smoke e validador de assets/proveniência passam, com hash de simulação inalterado. Evidência `.agent/evidence/android-evolved-basic-attacks-alpha24.md`. Publicação Android alpha24 pelo Actions e validação do APK estão pendentes. Este slice não fecha a prioridade visual §12.

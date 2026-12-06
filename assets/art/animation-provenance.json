@@ -1678,6 +1678,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_basic_attack",
+      "asset": "assets/art/animation_sources/cindercrest-basic-attack-strip-v1.png",
+      "asset_sha256": "558c21303979bb7a63e727df99c548e4f13c1893abc6cb6d22a2dbcd1b77edc4",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-basic-attack-source-v1.png",
+      "source_sheet_sha256": "37f36ecf1d3474d9605ab36440119c81c16f6538d66eab750334975df48ebd07",
+      "prompt": "Draw four anatomy-specific Cindercrest basic bite-attack poses from the existing evolved fox reference: crouched anticipation, launch, bite contact and recovery. Preserve its ember crown, long flame mane, palette and identity. Each pose changes articulated limbs, head/jaw and mane/tail; transparent 2x2 sheet normalized into four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "bite lunge with distinct anticipation, contact and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_basic_attack",
+      "asset": "assets/art/animation_sources/bramblefort-basic-attack-strip-v2.png",
+      "asset_sha256": "cb540c00ccabf5d76fb45de0e068fbb0593928a9f0df09aa8c38ec46927d17c4",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-basic-attack-source-v2.png",
+      "source_sheet_sha256": "233ec58a3e775172b96ec655296c00acbd75e7d224f16745e87153b14aabf806",
+      "prompt": "Draw four anatomy-specific Bramblefort shoulder-ram poses from the existing evolved badger reference: low coiled windup, stretched hindleg drive, compressed shoulder contact and lifted recoil. Preserve its broad badger silhouette, rootstone mantle, branch crown, leaves and palette. Each pose changes articulated legs, head and shoulders; transparent 2x2 sheet normalized into four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "shoulder ram with drawn windup, drive, impact and recovery",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

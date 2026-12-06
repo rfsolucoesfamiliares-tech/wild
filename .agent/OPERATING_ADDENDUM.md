@@ -74,3 +74,7 @@ Audite explicitamente as espécies e estados de animação previstos na seção 
 ### Evoluções incluídas no critério visual
 
 As formas evoluídas fazem parte da auditoria de espécie/anatomia da §12. Uma forma evoluída não deve cair para o desenho da espécie-base durante movimento ou ação quando sua arte estiver habilitada. Cindercrest e Bramblefort agora têm ciclo MOVE/RUN próprio de quatro poses; isto não cobre ainda ataques/defesa/dano/recuperação/resultado dessas formas nem substitui a captura visual runtime em tela Android. Tidecrest e Auricrystal ainda não têm arte evoluída registrada. Manter todas essas lacunas explícitas e abertas.
+
+## Atualização de auditoria visual — checkpoint 0231
+
+A prioridade visual máxima inclui inspeção explícita das espécies, formas e estados de animação da §12 de `PROJECT_SPEC.md`: quadros realmente desenhados ou gerados com substancial variação anatômica, além de texturas ricas e específicas. A entrada do jogo nunca serve como evidência de qualidade para gameplay. Em 2026-12-06, as capturas de ataques básicos evoluídos foram confirmadas em runtime Android landscape 640×360 para Cindercrest e Bramblefort; evidência `.agent/evidence/android-evolved-basic-attacks-alpha24.md`. Essa entrega cobre somente dois ataques básicos. Todas as lacunas descritas na evidência e a auditoria do restante da §12 permanecem obrigatórias e abertas.
