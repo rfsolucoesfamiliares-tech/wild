@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "distribution.android_debug_prerelease_v1",
+  "current_task": "android.virtual_controls_haptics_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -217,10 +217,10 @@
     "distribution.github_actions_build_0178",
     "arena.casual_free_player_input_routing_v1",
     "distribution.github_actions_build_0180",
-    "phase1.main_menu_full_access"
+    "phase1.main_menu_full_access",
+    "distribution.android_debug_prerelease_v1"
   ],
   "pending_tasks": [
-    "distribution.android_debug_prerelease_v1",
     "arena.combat_lab.current_source_100k_v5",
     "arena.vertical_slice",
     "phase2.art_direction_validation",
@@ -228,7 +228,9 @@
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
-    "audio.full_catalog_v1"
+    "audio.full_catalog_v1",
+    "android.landscape_small_screen_ui_v1",
+    "android.virtual_controls_haptics_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -236,8 +238,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0188-android-app-icon.md",
-  "next_action": "Push Android arm64 Actions workflow/preset, wait for export and inspect its diagnostics; correct/retry failures; download and validate APK/checksum; publish v0.1.0-alpha.1 as a prerelease, then return to the running v5 combat benchmark manifest.",
+  "last_checkpoint": ".agent/checkpoints/0189-android-prerelease-published.md",
+  "next_action": "Validate the Android landscape menus and virtual touch controls on GitHub Actions, publish the alpha APK, then continue Android-only improvements to complete touch navigation and small-screen layouts.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -676,7 +678,8 @@
     "Android export workflow YAML parsed successfully; tools/setup_godot_android_4_6_1.sh passed bash -n",
     "GitHub Actions run 47589062558: Linux export and smoke PASS; Android export FAIL before APK creation because Godot required GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD; workflow corrected to expected variable",
     "GitHub Actions run 47589258485: Android signing config passed; export config invalid because ETC2/ASTC mobile texture imports were disabled. Enabled rendering/textures/vram_compression/import_etc2_astc=true for retry.",
-    "GitHub Actions run 47589595788: Android APK exported and signed but check correctly failed on missing project icon; assigned original Ember Fox art as icon for retry."
+    "GitHub Actions run 47589595788: Android APK exported and signed but check correctly failed on missing project icon; assigned original Ember Fox art as icon for retry.",
+    "GitHub Actions 47590418923: Linux packaged build/runtime smoke + Android APK export/package/signature/SHA validation + prerelease upload; downloaded release APK checksum and ZIP verified"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1740,7 +1743,9 @@
     ".agent/checkpoints/0185-android-actions-release.md",
     ".agent/checkpoints/0186-android-debug-keystore-variable.md",
     ".agent/checkpoints/0187-android-etc2-import.md",
-    ".agent/checkpoints/0188-android-app-icon.md"
+    ".agent/checkpoints/0188-android-app-icon.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.1.md",
+    ".agent/checkpoints/0189-android-prerelease-published.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2916,7 +2921,7 @@
     ".agent/evidence/local-linux-debug-build-v1.txt": "e3b1fcc142b3262bbded769c413c91f203aba8219c1db0f2add3bf61a5a6f16c",
     "export_presets.cfg": "70690299ec110aace67c52d15c17ed83cf34f6dc0918bd201c5b0c6d6e249d55",
     "README.md": "519d2539b573b568d55108e0ff8f8b0f5601f675863755655741a911a41191bb",
-    "build/anima-wilds-linux-debug.x86_64": "08ec36a74ff74991227f768a2511fec373d90653f106da039179907cdfdd9d39",
+    "build/anima-wilds-linux-debug.x86_64": "3cd8255aabd5191c4e39828907abf175684d9f8bf2947a13a15f976d26dccbb0",
     ".agent/logs/export-linux-debug.log": "ae8139c8bc6d0dbb76353ffd241f0f30ea7590c1611257d66eda752fd72605b4",
     ".agent/logs/local-linux-debug-headless-smoke.log": "f4c12d2bacb9c3dc42732906e2c8ca54d21c793344083599a8429b044159ebc4",
     ".agent/logs/local-linux-debug-graphical-smoke.log": "85a7bb0f080980eb1bb3ca0147c0012a8803c10de13cad9e6642b378bf903ee0",
@@ -2930,7 +2935,8 @@
     "build/actions-47569425110/anima-wilds-linux-debug.x86_64": "30cfb025b91dd5770928d7289d1ad762b0d9e1c8a1d6e6aeda4728e0ffb3a7e6",
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
-    ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a"
+    ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a",
+    "build/anima-wilds-android-debug.apk": "12f471180e3357ab9ea495d076afe10ab68e4cc0b59423d343c916e1eccc14f1"
   },
   "active_execution": {
     "task_id": "distribution.local_linux_debug_build_v1",
@@ -2943,14 +2949,12 @@
     "graphical_runtime_smoke": "PASS: Xvfb/OpenGL 120 frames, exit 0",
     "updated_at_epoch_seconds": 1796492539
   },
-  "updated_at": 1796513446,
-  "latest_operational_checkpoint": ".agent/checkpoints/0188-android-app-icon.md",
+  "updated_at": "2026-12-06",
+  "latest_operational_checkpoint": ".agent/checkpoints/0190-android-priorities.md",
   "operational_task": {
-    "id": "distribution.github_actions_build_0180",
-    "status": "complete",
-    "checkpoint": ".agent/checkpoints/0181-actions-build-casual-free-input.md",
-    "evidence": ".agent/evidence/github-actions-build-0180.md",
-    "verification": "PASS: Actions run 47582456560; verified artifact SHA-256 43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355."
+    "id": "android.virtual_controls_haptics_v1",
+    "status": "in_progress",
+    "verification": "Small-screen landscape UI and virtual controls/haptics are implemented; full make test and focused 800x360/multi-touch smokes pass locally. GitHub Actions Android build and release validation are pending."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

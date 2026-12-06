@@ -1041,3 +1041,11 @@ Na segunda tentativa (`47589258485`), o keystore deixou de falhar; o export do G
 ### Ícone do aplicativo Android
 
 Run `47589595788` gerou e assinou o APK, mas o check de erro bloqueou o upload pois o projeto não definia ícone. Reaproveitado o portrait original de Ember Fox em `assets/creatures/ember_fox.png` como ícone do app. Nova validação Actions pendente; checkpoint 0188.
+
+## 2026-12-06 — Release Android `v0.1.0-alpha.1`
+
+A Action `47590418923` gerou build Linux testada e APK arm64; validou package ID, assinatura e ZIP, calculou SHA-256 e publicou APK/checksum/manifesto no [release Android](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.1). O fluxo de release exige execução manual, sucesso de ambos builds e concede `contents:write` somente ao job publicador. A APK usa chave debug efêmera e não foi executada em dispositivo; não é release final nem Play Store. Evidência `.agent/evidence/android-release-v0.1.0-alpha.1.md`. A coleta v5 e GATE-07 permanecem abertos.
+
+## 2026-12-06 — Prioridade Android
+
+O Goal único ativo passou a priorizar exclusivamente Android. O jogo já configura orientação paisagem no projeto; isso não comprova adequação de menus, controles de toque ou haptics. Foram registradas as prioridades de menus legíveis em viewports pequenos, direcional virtual inferior direito, botões inferiores esquerdos e vibração curta/sutil em `.agent/OPERATING_ADDENDUM.md`. Benchmark fora do foco Android pausado no último lote completo (56.160/100.000), com manifesto preservado. Próxima unidade de implementação: `.agent/tasks.json`, `android.landscape_small_screen_ui_v1`.

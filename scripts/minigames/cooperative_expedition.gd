@@ -83,13 +83,16 @@ func _process(delta: float) -> void:
 		float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)),
 		float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))
 	)
+	var virtual_direction: Vector2 = get_node("/root/AndroidTouchControls").get_virtual_movement_vector()
+	if virtual_direction.length_squared() > 0.0:
+		direction = virtual_direction
 	var partner_direction := Vector2.ZERO
 	if local_coop:
 		partner_direction = Vector2(
 			float(Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_LEFT)),
 			float(Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_UP))
 		)
-	step_simulation(delta, direction, Input.is_key_pressed(KEY_E), partner_direction, Input.is_key_pressed(KEY_ENTER))
+	step_simulation(delta, direction, Input.is_action_pressed("special"), partner_direction, Input.is_key_pressed(KEY_ENTER))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

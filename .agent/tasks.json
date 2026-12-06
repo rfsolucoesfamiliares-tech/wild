@@ -4476,11 +4476,11 @@
         ".agent/evidence/github-actions-build-0182.md",
         ".agent/checkpoints/0183-actions-build-ai-combat-sampler.md"
       ],
-      "verification": "PASS: two-seed benchmark smoke (864/864, zero timeouts), sampler/aggregator unit tests and GitHub Actions run 47585556118. Full 100k v5 manifest remains in progress."
+      "verification": "PAUSED at owner direction to focus exclusively on Android. Resume safely from the 130 complete contiguous seeds / 56,160 matches in .agent/evidence/ai-combat-benchmark-100k-v5-progress.json; do not delete its manifest."
     },
     {
       "id": "distribution.android_debug_prerelease_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "distribution.github_actions_build_0180"
       ],
@@ -4490,16 +4490,69 @@
         ".github/workflows/build-linux-debug.yml",
         "Makefile",
         "README.md",
-        "project.godot"
+        "project.godot",
+        ".github/ANDROID-PRERELEASE.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.1.md"
       ],
       "acceptance": "Build a Godot 4.6.1 arm64 Android debug APK on GitHub Actions; validate package ID, APK integrity and signature; attach checksum/manifest; publish the validated APK as a clearly marked alpha pre-release without representing it as final 1.0 or Play Store production.",
       "evidence": [
         ".agent/checkpoints/0185-android-actions-release.md",
         ".agent/checkpoints/0186-android-debug-keystore-variable.md",
         ".agent/checkpoints/0187-android-etc2-import.md",
-        ".agent/checkpoints/0188-android-app-icon.md"
+        ".agent/checkpoints/0188-android-app-icon.md",
+        ".agent/checkpoints/0189-android-prerelease-published.md"
       ],
-      "verification": "IN PROGRESS: Android export reached APK creation and signing after enabling ETC2/ASTC. The strict checker caught the missing project icon; project now uses the original Ember Fox artwork. Retry pending."
+      "verification": "GitHub Actions run 47590418923: Linux export/runtime smoke, Android APK export/archive/package/signature/checksum and release publishing passed; v0.1.0-alpha.1 has APK, checksum and manifest assets. APK is debug-signed for test, not a production/Play Store build."
+    },
+    {
+      "id": "android.landscape_small_screen_ui_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "distribution.android_debug_prerelease_v1"
+      ],
+      "files": [
+        "project.godot",
+        "scenes/main_menu.tscn",
+        "scripts/main_menu.gd",
+        "scenes/",
+        "scripts/",
+        ".agent/OPERATING_ADDENDUM.md",
+        "tests/android_small_screen_ui_smoke.gd",
+        "tools/capture_android_landscape_menus.gd",
+        ".agent/evidence/android-main-menu-800x360.png",
+        ".agent/evidence/android-minigames-800x360.png",
+        ".agent/evidence/android-collection-800x360.png"
+      ],
+      "acceptance": "Android game remains in landscape and all primary menus/settings/pause/selection screens are touch-usable and legible at narrow and small landscape phone viewports, respect safe areas and avoid clipping/overlap. Verify screen captures/smokes at representative small resolutions and build Android on GitHub Actions.",
+      "evidence": [
+        ".agent/evidence/android-small-screen-ui-v1.md",
+        ".agent/evidence/android-main-menu-800x360.png",
+        ".agent/evidence/android-minigames-800x360.png",
+        ".agent/evidence/android-collection-800x360.png"
+      ],
+      "verification": "Local PASS: responsive landscape menu capture at 800x360 and android_small_screen_ui_smoke/main_menu_smoke. Android Actions APK validation is queued with the virtual-controls release commit."
+    },
+    {
+      "id": "android.virtual_controls_haptics_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.landscape_small_screen_ui_v1"
+      ],
+      "files": [
+        "scripts/",
+        "scenes/",
+        "project.godot",
+        "tests/",
+        ".agent/OPERATING_ADDENDUM.md",
+        "scripts/android_touch_controls.gd",
+        "scripts/android_touch_overlay.gd",
+        "tests/android_touch_controls_smoke.gd"
+      ],
+      "acceptance": "Add reusable Android on-screen touch controls to playable modes: movement/directional control anchored bottom-right and command buttons bottom-left; preserve multi-touch/diagonal input and route through existing game actions. On touch begin, use brief subtle vibration when supported; degrade silently when unsupported/disabled. Verify touch routing and Android Actions APK build.",
+      "evidence": [
+        ".agent/evidence/android-touch-controls-v1.md"
+      ],
+      "verification": "Local PASS: Android touch-controls smoke verifies bottom-right directional, bottom-left commands, multi-touch, diagonal movement, releases, arena command routing and haptic trigger count. Actions APK validation is queued with the release commit; no physical handset haptic test has been run."
     }
   ]
 }

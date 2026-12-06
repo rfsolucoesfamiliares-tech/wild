@@ -9,6 +9,21 @@ O quarto adendo prioritário sobre auto-otimização contextual, medições hone
 
 Os quatro textos originais estão preservados. Esta política compacta consolida as instruções sobrepostas: manter o Goal e gates integrais; recuperar só o contexto da unidade; escolher tarefas pela dependência/caminho crítico; reutilizar implementações e evidências válidas por hash; medir ganhos e custo antes de automatizar; validar em camadas proporcionais; e corrigir/reverter otimizações sem benefício líquido. Este índice não substitui `PROJECT_SPEC.md`, contratos de domínio nem os critérios das tarefas.
 
+
+## PRIORIDADE MÁXIMA DO PROPRIETÁRIO — ANDROID
+
+A partir de 2026-12-06, concentre o trabalho do Goal exclusivamente na experiência Android. Esta diretriz prioriza e detalha o mesmo Goal único Anima Wilds 1.0; não reduz os requisitos integrais de `PROJECT_SPEC.md`. Só execute trabalho não Android quando for uma dependência técnica indispensável para entregar/testar Android. A distribuição Android substitui a prioridade anterior de entrega voltada ao PC durante este ciclo.
+
+Ordem prioritária obrigatória:
+
+1. **Orientação paisagem:** iniciar e manter o jogo em landscape em celulares Android; não oferecer rotação retrato involuntária durante partida ou navegação. Preservar áreas seguras e ajustar o layout às proporções reais de telefone.
+2. **Menus legíveis em telas pequenas:** adaptar menu principal, seleção, configurações, pausa e demais rotas ao viewport de celular em landscape; controles, textos e foco/toque devem caber, ter tamanho legível e permanecer acessíveis em telas estreitas/baixas, sem clipping ou dependência de mouse.
+3. **Controles virtuais de toque:** incluir controle virtual visível durante a jogabilidade Android. O direcional de movimento fica no canto inferior **direito**; botões de comando ficam no canto inferior **esquerdo**, conforme a orientação explícita do proprietário. Suportar movimento diagonal e toques simultâneos, áreas de toque generosas e integração com as ações existentes do jogo.
+4. **Feedback háptico:** dar uma vibração breve e sutil ao iniciar toque/acionar controle em dispositivos Android compatíveis. Não vibrar continuamente enquanto o dedo estiver parado/arrastando; não depender do hardware háptico nem bloquear ação quando vibração não existir ou estiver desabilitada.
+5. **Verificação e distribuição:** validar orientação, layouts em viewports pequenos, roteamento de toque/combinações de dedos e APK Android no GitHub Actions; gerar novos releases Android somente depois da build e validação. Manter a build existente `v0.1.0-alpha.1` identificada como teste; não chamar build debug efêmera de release de produção/Play Store.
+
+Implemente primeiro uma rota de jogo representativa, depois reutilize o componente/contrato Android nos demais modos e menus. Não substitua lógica de simulação por UI, não altere o balanceamento para acomodar toque e não considere o simples preset landscape já existente como prova de experiência móvel completa. Registre evidências, limitações reais de dispositivo/emulador e checkpoints.
+
 ## Execução orientada a dependências
 
 - Use `.agent/tasks.json` como inventário incremental; represente dependências verdadeiras, mantenha em paralelo somente tarefas independentes e seguras, e atualize o caminho crítico/ação seguinte sem criar fases de planejamento prolongadas.

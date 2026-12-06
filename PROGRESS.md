@@ -759,3 +759,15 @@ A segunda tentativa (`47589258485`) avançou além do keystore, mas o Godot recu
 ### Android — ícone definido
 
 A terceira tentativa completou exportação e assinatura, mas a validação estrita detectou ícone ausente. Associada a arte original Ember Fox ao ícone de aplicativo; repetir o workflow para completar package/assinatura/checksum.
+
+## 2026-12-06 — Android alpha publicada
+
+- Actions run `47590418923` aprovou build/smoke Linux, export Android arm64 e publicação de `v0.1.0-alpha.1`; release inclui APK, checksum e manifesto. APK baixado do release passou checksum e integridade ZIP; a Action verificou package ID e assinatura.
+- É um APK de teste debug com chave efêmera, sem validação em dispositivo/Play Store. Evidência `.agent/evidence/android-release-v0.1.0-alpha.1.md`, checkpoint 0189.
+- Unidade Android concluída; coleta de combate v5 prossegue.
+
+## 2026-12-06 — Android passa a ser a prioridade exclusiva
+
+O proprietário direcionou todo o trabalho futuro exclusivamente ao Android e pediu que estes requisitos sejam prioridades explícitas do Goal: landscape, menus adaptados e legíveis em telas pequenas, direcional virtual no canto inferior direito, comandos no esquerdo e vibração tátil breve/sutil compatível com o dispositivo. O Goal nativo e `.agent/OPERATING_ADDENDUM.md` foram atualizados. O projeto já tem setting landscape, mas os demais critérios móveis ainda precisam ser implementados. Evidência de direção: checkpoint 0190.
+
+A coleta de combate não Android foi pausada por orientação do proprietário em 56.160 partidas/130 seeds contíguos; seu manifesto permanece disponível para retomada. Próxima unidade: `android.landscape_small_screen_ui_v1`.

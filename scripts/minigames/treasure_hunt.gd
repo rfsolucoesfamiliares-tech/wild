@@ -57,10 +57,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not started or finished:
 		return
-	var direction := Vector2(
-		float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
-		float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
-	)
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if direction.length_squared() > 0.0:
 		player_position += direction.normalized() * 155.0 * delta
 		player_position.x = clampf(player_position.x, FIELD_BOUNDS.position.x, FIELD_BOUNDS.end.x)

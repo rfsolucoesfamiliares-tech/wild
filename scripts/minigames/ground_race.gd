@@ -69,7 +69,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if race_started and not race_finished:
-		step_race(delta, 0, Input.is_key_pressed(KEY_SPACE), false)
+		step_race(delta, 0, Input.is_action_pressed("light"), false)
 		_update_hud()
 		queue_redraw()
 

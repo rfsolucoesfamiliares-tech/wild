@@ -696,3 +696,15 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Run `47589595788` exportou e assinou o APK, mas o checker parou corretamente ao detectar ícone de projeto ausente. `project.godot` agora aponta para a arte Ember Fox já existente.
 - Reexecutar Actions, baixar o APK após sucesso, verificar checksum e publicar `v0.1.0-alpha.1` como pre-release.
+
+## Retomada — checkpoint 0189 Android
+
+- Actions run `47590418923` aprovou export/smoke Linux, export APK Android e publicação. `v0.1.0-alpha.1` contém APK arm64, checksum e manifesto; arquivo baixado passou SHA/ZIP e Actions verificou pacote/assinatura.
+- Release: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.1. Build de teste debug com chave efêmera, não validada em dispositivo.
+- Unidade Android encerrada; tarefa ativa voltou ao benchmark v5 de 100k no manifesto `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`. Concluir análise e replay; remover `.godot`, `__pycache__` e diretórios temporários depois da coleta. GATE-07 e Goal 1.0 seguem abertos.
+
+## Retomada — checkpoint 0190 Android prioritário
+
+- O proprietário definiu Android como foco exclusivo a partir daqui. O Goal único continua Anima Wilds 1.0; o novo adendo prioritário exige landscape, menus legíveis/tocáveis em telas pequenas, direcional no canto inferior direito, botões de comando no inferior esquerdo e feedback háptico breve/sutil em hardware compatível.
+- O setting de orientação paisagem já existe; adaptação de menus/toque e controles ainda pendentes. Próxima unidade: `android.landscape_small_screen_ui_v1`; depois `android.virtual_controls_haptics_v1`. Builds Android compiláveis seguem pelo Actions.
+- Benchmark v5 fora do escopo foi parado no último lote: 130 seeds/56.160 partidas completas, manifesto `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json` preservado para retomada.

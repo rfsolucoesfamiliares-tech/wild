@@ -25,6 +25,8 @@ var last_feedback_path := ""
 var community_server_directory_path := CommunityServerDirectoryScript.DEFAULT_PATH
 var community_server_directory
 var remap_action_pending := ""
+var _responsive_nodes: Array[Control] = []
+var _responsive_base_positions: Dictionary = {}
 
 
 func _ready() -> void:
@@ -32,6 +34,8 @@ func _ready() -> void:
 	get_node("/root/AudioSettings").stop_ambience_track()
 	get_node("/root/AudioSettings").play_music_track(MENU_MUSIC, -12.0)
 	_build_menu()
+	get_viewport().size_changed.connect(_apply_responsive_layout)
+	_apply_responsive_layout()
 
 
 func _build_menu() -> void:
@@ -58,7 +62,7 @@ func _build_menu() -> void:
 	brand.add_theme_color_override("font_shadow_color", Color(0.02, 0.04, 0.035, 0.9))
 	brand.add_theme_constant_override("shadow_offset_x", 2)
 	brand.add_theme_constant_override("shadow_offset_y", 2)
-	add_child(brand)
+	_add_responsive_node(brand)
 
 	var tagline := Label.new()
 	tagline.text = "EXPLORE  ·  EVOLVE  ·  FUSE  ·  FIGHT"
@@ -66,14 +70,14 @@ func _build_menu() -> void:
 	tagline.size = Vector2(370.0, 24.0)
 	tagline.add_theme_font_size_override("font_size", 12)
 	tagline.add_theme_color_override("font_color", Color("#d8e9cf"))
-	add_child(tagline)
+	_add_responsive_node(tagline)
 
 	var menu_card := PanelContainer.new()
 	menu_card.name = "JourneyMenu"
 	menu_card.position = Vector2(34.0, 102.0)
 	menu_card.size = Vector2(330.0, 250.0)
 	menu_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.92), Color("#a1c292")))
-	add_child(menu_card)
+	_add_responsive_node(menu_card)
 	var menu_grid := GridContainer.new()
 	menu_grid.columns = 2
 	menu_grid.add_theme_constant_override("h_separation", 4)
@@ -104,7 +108,7 @@ func _build_menu() -> void:
 	roster_card.position = Vector2(392.0, 112.0)
 	roster_card.size = Vector2(216.0, 214.0)
 	roster_card.add_theme_stylebox_override("panel", _make_panel_style(Color(0.025, 0.09, 0.075, 0.86), Color("#789c80")))
-	add_child(roster_card)
+	_add_responsive_node(roster_card)
 	var roster_column := VBoxContainer.new()
 	roster_column.add_theme_constant_override("separation", 3)
 	roster_card.add_child(roster_column)
@@ -134,30 +138,30 @@ func _build_menu() -> void:
 		var name_label := Label.new()
 		name_label.text = str(creature.name)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.add_theme_font_size_override("font_size", 9)
+		name_label.add_theme_font_size_override("font_size", 11)
 		name_label.add_theme_color_override("font_color", Color("#e8ebd5"))
 		cell.add_child(name_label)
 		roster_grid.add_child(cell)
 	var collection_button := Button.new()
 	collection_button.name = "CollectionButton"
 	collection_button.text = "OPEN CREATURE COLLECTION"
-	collection_button.position = Vector2(392.0, 328.0)
-	collection_button.size = Vector2(216.0, 21.0)
-	collection_button.add_theme_font_size_override("font_size", 9)
+	collection_button.position = Vector2(392.0, 326.0)
+	collection_button.size = Vector2(216.0, 25.0)
+	collection_button.add_theme_font_size_override("font_size", 11)
 	collection_button.add_theme_color_override("font_color", Color("#f2eddc"))
 	collection_button.add_theme_stylebox_override("normal", _make_panel_style(Color("#1d3b30"), Color("#789c80")))
 	collection_button.add_theme_stylebox_override("hover", _make_panel_style(Color("#d8e9cf"), Color("#f0d69b")))
 	collection_button.pressed.connect(_on_menu_action.bind("collection"))
-	add_child(collection_button)
+	_add_responsive_node(collection_button)
 	buttons["collection"] = collection_button
 
 func _add_menu_button(parent: Container, caption: String, action: String, node_name: String) -> void:
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(142.0, 15.5)
+	button.custom_minimum_size = Vector2(142.0, 21.0)
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 9)
+	button.add_theme_font_size_override("font_size", 11)
 	button.add_theme_color_override("font_color", Color("#f2eddc"))
 	button.add_theme_color_override("font_hover_color", Color("#1c3026"))
 	button.add_theme_color_override("font_pressed_color", Color("#f3dfaa"))
@@ -169,6 +173,25 @@ func _add_menu_button(parent: Container, caption: String, action: String, node_n
 	buttons[action] = button
 	if buttons.size() == 1:
 		button.call_deferred("grab_focus")
+
+
+func _add_responsive_node(node: Control) -> void:
+	add_child(node)
+	_responsive_nodes.append(node)
+	_responsive_base_positions[node.get_instance_id()] = node.position
+
+
+func _apply_responsive_layout() -> void:
+	var viewport_size := get_viewport_rect().size
+	var offset_x := maxf(0.0, (viewport_size.x - 640.0) * 0.5)
+	for node in _responsive_nodes:
+		if is_instance_valid(node):
+			var base_position: Vector2 = _responsive_base_positions.get(node.get_instance_id(), node.position)
+			node.position = base_position + Vector2(offset_x, 0.0)
+	if is_instance_valid(info_overlay):
+		var panel := info_overlay.get_node_or_null("MenuInfoPanel") as Control
+		if panel != null:
+			panel.position = Vector2(maxf(12.0, (viewport_size.x - panel.size.x) * 0.5), maxf(10.0, (viewport_size.y - panel.size.y) * 0.5))
 
 
 func _make_panel_style(background: Color, border: Color) -> StyleBoxFlat:
@@ -458,14 +481,14 @@ func _open_control_settings() -> void:
 		var label := Label.new()
 		label.text = controls_settings.label_for(action)
 		label.custom_minimum_size = Vector2(132.0, 0.0)
-		label.add_theme_font_size_override("font_size", 9)
+		label.add_theme_font_size_override("font_size", 10)
 		row.add_child(label)
 		var binding := Button.new()
 		binding.name = "Binding_%s" % action
 		binding.text = controls_settings.binding_summary(action)
-		binding.custom_minimum_size = Vector2(260.0, 22.0)
+		binding.custom_minimum_size = Vector2(260.0, 26.0)
 		binding.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		binding.add_theme_font_size_override("font_size", 8)
+		binding.add_theme_font_size_override("font_size", 10)
 		binding.pressed.connect(_begin_control_remap.bind(action))
 		row.add_child(binding)
 		rows.add_child(row)
@@ -481,7 +504,7 @@ func _open_control_settings() -> void:
 	var status := Label.new()
 	status.name = "ControlSettingsStatus"
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status.add_theme_font_size_override("font_size", 9)
+	status.add_theme_font_size_override("font_size", 10)
 	status.add_theme_color_override("font_color", Color("#d8e9cf"))
 	content.add_child(status)
 	_show_info_overlay(content, "")
@@ -625,6 +648,7 @@ func _show_info_overlay(content: Control, close_name: String) -> void:
 		content.add_child(close_button)
 		buttons["credits_close"] = close_button
 	add_child(info_overlay)
+	_apply_responsive_layout()
 
 
 func _save_feedback() -> void:

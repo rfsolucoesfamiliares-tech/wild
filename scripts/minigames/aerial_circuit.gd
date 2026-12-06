@@ -67,7 +67,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if started and not finished:
-		step_circuit(delta, 0, Input.is_key_pressed(KEY_SPACE), false)
+		step_circuit(delta, 0, Input.is_action_pressed("light"), false)
 		_update_hud()
 		queue_redraw()
 

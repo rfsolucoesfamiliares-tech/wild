@@ -18,6 +18,8 @@ const MINIGAMES := [
 ]
 
 var minigame_buttons: Dictionary = {}
+var _responsive_nodes: Array[Control] = []
+var _responsive_base_positions: Dictionary = {}
 
 
 func _ready() -> void:
@@ -25,6 +27,8 @@ func _ready() -> void:
 	get_node("/root/AudioSettings").stop_ambience_track()
 	get_node("/root/AudioSettings").play_music_track("res://assets/audio/music_wildgames_carnival.wav", -12.0)
 	_build_hub()
+	get_viewport().size_changed.connect(_apply_responsive_layout)
+	_apply_responsive_layout()
 
 
 func _build_hub() -> void:
@@ -44,14 +48,14 @@ func _build_hub() -> void:
 	title.size = Vector2(360.0, 42.0)
 	title.add_theme_font_size_override("font_size", 28)
 	title.add_theme_color_override("font_color", Color("#f1d89c"))
-	add_child(title)
+	_add_responsive_node(title)
 	var subtitle := Label.new()
 	subtitle.text = "Twelve animal challenges · choose a trail"
 	subtitle.position = Vector2(32.0, 59.0)
 	subtitle.size = Vector2(410.0, 20.0)
 	subtitle.add_theme_font_size_override("font_size", 11)
 	subtitle.add_theme_color_override("font_color", Color("#d8e9cf"))
-	add_child(subtitle)
+	_add_responsive_node(subtitle)
 	var back := Button.new()
 	back.name = "BackButton"
 	back.text = "MAIN MENU"
@@ -59,7 +63,7 @@ func _build_hub() -> void:
 	back.size = Vector2(116.0, 32.0)
 	back.add_theme_font_size_override("font_size", 10)
 	back.pressed.connect(_return_to_menu)
-	add_child(back)
+	_add_responsive_node(back)
 	var card := PanelContainer.new()
 	card.name = "MinigameGridCard"
 	card.position = Vector2(28.0, 91.0)
@@ -74,7 +78,7 @@ func _build_hub() -> void:
 	panel_style.content_margin_top = 9.0
 	panel_style.content_margin_bottom = 9.0
 	card.add_theme_stylebox_override("panel", panel_style)
-	add_child(card)
+	_add_responsive_node(card)
 	var grid := GridContainer.new()
 	grid.name = "MinigameGrid"
 	grid.columns = 3
@@ -96,6 +100,21 @@ func _build_hub() -> void:
 		minigame_buttons[str(item.id)] = button
 		if minigame_buttons.size() == 1:
 			button.call_deferred("grab_focus")
+
+
+func _add_responsive_node(node: Control) -> void:
+	add_child(node)
+	_responsive_nodes.append(node)
+	_responsive_base_positions[node.get_instance_id()] = node.position
+
+
+func _apply_responsive_layout() -> void:
+	var viewport_size := get_viewport_rect().size
+	var offset_x := maxf(0.0, (viewport_size.x - 640.0) * 0.5)
+	for node in _responsive_nodes:
+		if is_instance_valid(node):
+			var base_position: Vector2 = _responsive_base_positions.get(node.get_instance_id(), node.position)
+			node.position = base_position + Vector2(offset_x, 0.0)
 
 
 func _launch_minigame(minigame_id: String) -> void:

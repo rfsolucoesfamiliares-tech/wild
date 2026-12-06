@@ -66,11 +66,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not started or finished:
 		return
-	var direction := Vector2(
-		float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
-		float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
-	)
-	step_simulation(delta, direction, Input.is_key_pressed(KEY_SPACE), false)
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	step_simulation(delta, direction, Input.is_action_pressed("light"), Input.is_action_pressed("dash"))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

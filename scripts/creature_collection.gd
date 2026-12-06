@@ -15,6 +15,8 @@ var detail_image: TextureRect
 var detail_stats: Label
 var detail_evolution: Label
 var use_button: Button
+var _responsive_nodes: Array[Control] = []
+var _responsive_base_positions: Dictionary = {}
 
 
 func _ready() -> void:
@@ -24,6 +26,8 @@ func _ready() -> void:
 	profile_store = ProfileStoreScript.new()
 	_load_catalog()
 	_build_view()
+	get_viewport().size_changed.connect(_apply_responsive_layout)
+	_apply_responsive_layout()
 	var current_id := str(get_node("/root/GameState").selected_creature_id)
 	_select_creature(current_id if _find_creature(current_id) != null else str(roster[0].id))
 
@@ -55,17 +59,17 @@ func _build_view() -> void:
 	title.size = Vector2(330.0, 38.0)
 	title.add_theme_font_size_override("font_size", 25)
 	title.add_theme_color_override("font_color", Color("#f1d89c"))
-	add_child(title)
+	_add_responsive_node(title)
 	var subtitle := Label.new()
 	subtitle.text = "Four known species · living records"
 	subtitle.position = Vector2(32.0, 52.0)
 	subtitle.size = Vector2(360.0, 20.0)
 	subtitle.add_theme_font_size_override("font_size", 10)
 	subtitle.add_theme_color_override("font_color", Color("#d8e9cf"))
-	add_child(subtitle)
+	_add_responsive_node(subtitle)
 	var list_card := _panel(Vector2(28.0, 83.0), Vector2(235.0, 258.0))
 	list_card.name = "CollectionRoster"
-	add_child(list_card)
+	_add_responsive_node(list_card)
 	var list := VBoxContainer.new()
 	list.add_theme_constant_override("separation", 8)
 	list_card.add_child(list)
@@ -84,7 +88,7 @@ func _build_view() -> void:
 		creature_buttons[str(creature.id)] = row
 	var detail_card := _panel(Vector2(275.0, 83.0), Vector2(337.0, 258.0))
 	detail_card.name = "CreatureRecord"
-	add_child(detail_card)
+	_add_responsive_node(detail_card)
 	var detail := Control.new()
 	detail.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	detail_card.add_child(detail)
@@ -130,6 +134,21 @@ func _build_view() -> void:
 	back.pressed.connect(_return_to_menu)
 	detail.add_child(back)
 	use_button.call_deferred("grab_focus")
+
+
+func _add_responsive_node(node: Control) -> void:
+	add_child(node)
+	_responsive_nodes.append(node)
+	_responsive_base_positions[node.get_instance_id()] = node.position
+
+
+func _apply_responsive_layout() -> void:
+	var viewport_size := get_viewport_rect().size
+	var offset_x := maxf(0.0, (viewport_size.x - 640.0) * 0.5)
+	for node in _responsive_nodes:
+		if is_instance_valid(node):
+			var base_position: Vector2 = _responsive_base_positions.get(node.get_instance_id(), node.position)
+			node.position = base_position + Vector2(offset_x, 0.0)
 
 
 func _select_creature(creature_id: String) -> void:

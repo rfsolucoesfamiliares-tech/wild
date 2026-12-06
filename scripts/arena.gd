@@ -1694,6 +1694,9 @@ func _capture_input_snapshot() -> Dictionary:
 	var rival_direction := Vector2.ZERO
 	if local_duel_mode:
 		direction = Vector2(float(Input.is_key_pressed(KEY_D)) - float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S)) - float(Input.is_key_pressed(KEY_W))).normalized()
+		var virtual_direction: Vector2 = get_node("/root/AndroidTouchControls").get_virtual_movement_vector()
+		if virtual_direction.length_squared() > 0.0:
+			direction = virtual_direction
 		rival_direction = Vector2(float(Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_LEFT)), float(Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_UP))).normalized()
 	return {"move": direction, "run": Input.is_key_pressed(KEY_Z) if local_duel_mode else Input.is_action_pressed("run"), "guard": Input.is_key_pressed(KEY_CTRL) if local_duel_mode else Input.is_action_pressed("guard"), "rival_move": rival_direction, "rival_guard": Input.is_key_pressed(KEY_I) if local_duel_mode else false}
 
@@ -1707,8 +1710,8 @@ func _queue_rival_combat_command(command: Dictionary) -> void:
 
 
 func _read_local_rival_attack_vertical_direction() -> int:
-	var up_pressed := Input.is_key_pressed(KEY_UP)
-	var down_pressed := Input.is_key_pressed(KEY_DOWN)
+	var up_pressed := Input.is_action_pressed("move_up")
+	var down_pressed := Input.is_action_pressed("move_down")
 	if up_pressed == down_pressed:
 		return 0
 	return -1 if up_pressed else 1
