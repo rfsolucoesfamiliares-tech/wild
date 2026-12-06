@@ -6,41 +6,48 @@ func _initialize() -> void:
 
 
 func _capture() -> void:
+	root.size = Vector2i(800, 360)
+	await process_frame
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	root.add_child(arena)
 	current_scene = arena
 	await process_frame
+	arena.set_process(false)
 	arena.set_physics_process(false)
 	var adapter: Node = arena.get_node("AttackAnimationVisuals")
+	adapter.set_process(false)
 	var state_names := ["guard", "dodge"]
 	for index in range(arena.arena_roster.size()):
 		arena.player_species_index = index
-		arena.rival_team[0].fighter_index = index
 		var fighter: Dictionary = arena._current_fighter()
-		arena.player_sprite.texture = load(str(fighter.idle_animation))
-		arena.player_sprite.hframes = 4
-		arena.player_sprite.frame = 0
-		arena.rival_sprite.texture = load(str(fighter.idle_animation))
-		arena.rival_sprite.hframes = 4
-		arena.rival_sprite.frame = 0
 		for state_name in state_names:
-			arena.player_guarding = state_name == "guard"
-			arena.rival_guarding = state_name == "guard"
-			arena.player_dash_animation_timer = 0.18 if state_name == "dodge" else 0.0
-			arena.player_dash_animation_elapsed = 0.09 if state_name == "dodge" else 0.0
-			arena.rival_team[0].dash_animation_remaining = 0.18 if state_name == "dodge" else 0.0
-			arena.rival_team[0].dash_elapsed = 0.09 if state_name == "dodge" else 0.0
-			arena._process(0.0)
-			adapter._process(0.0)
-			await process_frame
-			var output := ProjectSettings.globalize_path("res://.agent/evidence/arena-%s-%s-1280x720.png" % [fighter.id, state_name])
-			if root.get_texture().get_image().save_png(output) != OK:
-				push_error("could not save %s visual capture for %s" % [state_name, fighter.id])
+			var contact := Image.create(1600, 720, false, Image.FORMAT_RGBA8)
+			for frame_index in range(4):
+				arena.player_guarding = state_name == "guard"
+				arena.player_dash_animation_timer = 0.18 if state_name == "dodge" else 0.0
+				arena.player_dash_animation_elapsed = float(frame_index) * 0.045 + 0.001 if state_name == "dodge" else 0.0
+				arena.player_animation_state = 6 if state_name == "guard" else 3 # FighterAnim.GUARD / DASH.
+				arena.player_animation_time = float(frame_index) * 0.12 + 0.001 if state_name == "guard" else 0.0
+				adapter._process(0.0)
+				await process_frame
+				var rendered := root.get_texture().get_image()
+				if rendered.get_width() != 800 or rendered.get_height() != 360:
+					push_error("Expected 800x360 landscape viewport, got %dx%d" % [rendered.get_width(), rendered.get_height()])
+					quit(1)
+					return
+				var destination := Vector2i((frame_index % 2) * 800, (frame_index / 2) * 360)
+				contact.blit_rect(rendered, Rect2i(0, 0, 800, 360), destination)
+			var output := ProjectSettings.globalize_path("res://.agent/evidence/arena-%s-%s-frames-800x360.png" % [fighter.id, state_name])
+			if contact.save_png(output) != OK:
+				push_error("could not save %s frame-cycle capture for %s" % [state_name, fighter.id])
 				arena.queue_free()
 				await process_frame
 				quit(1)
 				return
-	print("capture_guard_dodge_visuals: PASS (eight 1280x720 OpenGL captures)")
+		arena.player_guarding = false
+		arena.player_dash_animation_timer = 0.0
+		arena.player_animation_state = 0
+	print("capture_guard_dodge_visuals: PASS (eight 2x2 frame-cycle sheets at 800x360; all 32 frames)")
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.2).timeout

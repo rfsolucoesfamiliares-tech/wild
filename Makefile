@@ -120,7 +120,7 @@ capture-heavy-attack-visuals: import
 	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-heavy-attack-visual-capture.log --path . --resolution 1280x720 --script res://tools/capture_heavy_attack_visuals.gd
 
 capture-guard-dodge-visuals: import
-	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-guard-dodge-visual-capture.log --path . --resolution 1280x720 --script res://tools/capture_guard_dodge_visuals.gd
+	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-guard-dodge-visual-capture.log --path . --resolution 800x360 --script res://tools/capture_guard_dodge_visuals.gd
 
 capture-special-visuals: import
 	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-special-visual-capture.log --path . --script res://tools/capture_roster_species_special_visuals.gd

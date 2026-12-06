@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0200-android-alpha7-release.md",
-  "next_action": "Continue anatomy-specific frame animation for defense/dodge, recovery and outcomes, audit exploration/minigame integration and procedural textures at Android phone scale, then publish each compiling Android APK through GitHub Actions.",
+  "last_checkpoint": ".agent/checkpoints/0201-android-defense-dodge-frames.md",
+  "next_action": "Publish the current compiling Android build as alpha8 through GitHub Actions, then continue recovery/outcome animation frames, procedural texture review and remaining phone-scale species/state coverage.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1769,7 +1769,23 @@
     ".agent/evidence/android-pause-navigation-v1.md",
     ".agent/evidence/android-release-v0.1.0-alpha.4.md",
     ".agent/checkpoints/0193-android-pause-navigation.md",
-    ".agent/checkpoints/0194-android-alpha4-release.md"
+    ".agent/checkpoints/0194-android-alpha4-release.md",
+    ".agent/evidence/android-creature-defense-dodge-animation-v1.md",
+    ".agent/checkpoints/0201-android-defense-dodge-frames.md",
+    ".agent/evidence/arena-ember_fox-guard-frames-800x360.png",
+    ".agent/evidence/arena-ember_fox-dodge-frames-800x360.png",
+    ".agent/evidence/arena-moss_badger-guard-frames-800x360.png",
+    ".agent/evidence/arena-moss_badger-dodge-frames-800x360.png",
+    ".agent/evidence/arena-river_otter-guard-frames-800x360.png",
+    ".agent/evidence/arena-river_otter-dodge-frames-800x360.png",
+    ".agent/evidence/arena-amber_beetle-guard-frames-800x360.png",
+    ".agent/evidence/arena-amber_beetle-dodge-frames-800x360.png",
+    ".agent/logs/android-small-screen-ui-smoke.log",
+    ".agent/logs/android-mobile-screen-coverage-smoke.log",
+    ".agent/logs/android-touch-controls-smoke.log",
+    ".agent/logs/android-pause-navigation-smoke.log",
+    ".agent/logs/arena-attack-visual-smoke.log",
+    ".agent/logs/arena-guard-dodge-visual-smoke.log"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",

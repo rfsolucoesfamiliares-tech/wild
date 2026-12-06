@@ -14,6 +14,18 @@ const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-airborne-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-airborne-strip-v1.png"),
 }
+const SPECIES_GUARD_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-guard-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-guard-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-guard-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-guard-strip-v1.png"),
+}
+const SPECIES_DODGE_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-dodge-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-dodge-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-dodge-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-dodge-strip-v1.png"),
+}
 const SPECIES_ATTACK_STRIPS: Dictionary = {
 	"ember_fox": EMBER_FOX_BITE_STRIP,
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png"),
@@ -60,6 +72,7 @@ const SPECIES_AIRBORNE_POSES: Dictionary = {
 var _overridden_sprite_ids: Dictionary = {}
 var _run_overridden_sprite_ids: Dictionary = {}
 var _airborne_overridden_sprite_ids: Dictionary = {}
+var _defense_overridden_sprite_strips: Dictionary = {}
 
 
 func _process(_delta: float) -> void:
@@ -86,6 +99,11 @@ func _process(_delta: float) -> void:
 	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time))
 	_apply_airborne_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
+		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0
+	)
+	_apply_defense_strip(
+		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
+		bool(arena.player_guarding), float(arena.player_dash_animation_timer), float(arena.player_dash_animation_elapsed),
 		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0
 	)
 	_apply_guard_dodge_pose(
@@ -164,6 +182,11 @@ func _process(_delta: float) -> void:
 	)
 	_apply_airborne_strip(
 		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
+		float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending) or float(arena.rival_hit_flash) > 0.0
+	)
+	_apply_defense_strip(
+		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
+		bool(arena.rival_guarding), rival_dash_remaining, rival_dash_elapsed,
 		float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending) or float(arena.rival_hit_flash) > 0.0
 	)
 
@@ -353,3 +376,45 @@ func _apply_airborne_strip(sprite: Sprite2D, fighter: Dictionary, animation_stat
 	else: # Land: braced impact pose.
 		sprite.frame = 3
 	_airborne_overridden_sprite_ids[sprite_id] = true
+
+
+func _apply_defense_strip(
+	sprite: Sprite2D,
+	fighter: Dictionary,
+	animation_state: int,
+	animation_time: float,
+	guarding: bool,
+	dash_remaining: float,
+	dash_elapsed: float,
+	higher_priority_action: bool
+) -> void:
+	if sprite == null:
+		return
+	var sprite_id := sprite.get_instance_id()
+	var species_id := str(fighter.get("id", ""))
+	var guard_strip: Texture2D = SPECIES_GUARD_STRIPS.get(species_id)
+	var dodge_strip: Texture2D = SPECIES_DODGE_STRIPS.get(species_id)
+	var selected_strip: Texture2D
+	var selected_frame := 0
+	if guarding and animation_state == 6 and guard_strip != null: # FighterAnim.GUARD.
+		selected_strip = guard_strip
+		selected_frame = posmod(floori(animation_time / 0.12), 4)
+	elif dash_remaining > 0.0 and animation_state == 3 and dodge_strip != null: # FighterAnim.DASH.
+		selected_strip = dodge_strip
+		var progress := clampf(dash_elapsed / 0.18, 0.0, 0.999)
+		selected_frame = mini(3, floori(progress * 4.0))
+	if higher_priority_action or selected_strip == null:
+		if _defense_overridden_sprite_strips.has(sprite_id):
+			var previous_strip: Texture2D = _defense_overridden_sprite_strips[sprite_id]
+			if sprite.texture == previous_strip:
+				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.vframes = 1
+				sprite.frame = 0
+			_defense_overridden_sprite_strips.erase(sprite_id)
+		return
+	sprite.texture = selected_strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.frame = selected_frame
+	_defense_overridden_sprite_strips[sprite_id] = selected_strip

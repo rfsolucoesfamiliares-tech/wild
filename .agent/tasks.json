@@ -4693,11 +4693,10 @@
         "tools/",
         ".agent/evidence/"
       ],
-      "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent distinct frame animation for priority arena states, starting with dedicated airborne frames and continuing through defense/dodge, recovery and outcomes. Audit exploration/minigame integration and procedural textures. Preserve deterministic combat and hitbox independence; inspect every delivered frame cycle and actual arena rendering at Android phone scale. Keep unimplemented states, screens, 12 families and 120 archetypes explicitly open; publish each new compilable Android APK through Actions.",
+      "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent, visibly distinct frame animation for priority arena states, including airborne, attack, defense/dodge and continuing recovery/outcomes. Audit every stated animation state against PROJECT_SPEC.md, exploration/minigame integration, and procedural texture quality. Review actual rendered frame cycles at Android phone scale and keep unresolved pose/readability gaps explicit. Preserve deterministic combat, hitboxes and performance; keep broader 12 families and 120 archetypes open until covered. Publish each new compiling Android APK through Actions.",
       "evidence": [
         ".agent/evidence/android-creature-run-cycle-roster-v1.md",
         ".agent/checkpoints/0197-android-run-cycle-roster.md",
-        ".agent/evidence/android-creature-run-cycle-roster-v1.md",
         ".agent/checkpoints/0198-android-alpha6-release.md",
         ".agent/evidence/android-creature-airborne-animation-v1.md",
         ".agent/evidence/animation-roster-contact-sheet-v1.png",
@@ -4706,7 +4705,23 @@
         "tests/arena_attack_visual_smoke.gd",
         "tools/capture_airborne_visuals.gd",
         ".agent/evidence/android-release-v0.1.0-alpha.7.md",
-        ".agent/checkpoints/0200-android-alpha7-release.md"
+        ".agent/checkpoints/0200-android-alpha7-release.md",
+        ".agent/evidence/android-creature-defense-dodge-animation-v1.md",
+        ".agent/checkpoints/0201-android-defense-dodge-frames.md",
+        ".agent/evidence/arena-ember_fox-guard-frames-800x360.png",
+        ".agent/evidence/arena-ember_fox-dodge-frames-800x360.png",
+        ".agent/evidence/arena-moss_badger-guard-frames-800x360.png",
+        ".agent/evidence/arena-moss_badger-dodge-frames-800x360.png",
+        ".agent/evidence/arena-river_otter-guard-frames-800x360.png",
+        ".agent/evidence/arena-river_otter-dodge-frames-800x360.png",
+        ".agent/evidence/arena-amber_beetle-guard-frames-800x360.png",
+        ".agent/evidence/arena-amber_beetle-dodge-frames-800x360.png",
+        ".agent/logs/android-small-screen-ui-smoke.log",
+        ".agent/logs/android-mobile-screen-coverage-smoke.log",
+        ".agent/logs/android-touch-controls-smoke.log",
+        ".agent/logs/android-pause-navigation-smoke.log",
+        ".agent/logs/arena-attack-visual-smoke.log",
+        ".agent/logs/arena-guard-dodge-visual-smoke.log"
       ]
     }
   ]

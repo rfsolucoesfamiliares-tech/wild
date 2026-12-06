@@ -580,6 +580,206 @@
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_guard_cycle_v1",
+      "asset": "assets/art/animation_sources/ember-fox-guard-strip-v1.png",
+      "asset_sha256": "d7a593c42663e91029b0bd5f103fd8f37f427266d17d9c326906eda3b30fd6fa",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact ember fox shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. brace, anatomy-specific shield, impact recoil, settled defense. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "brace, anatomy-specific shield, impact recoil, settled defense"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_dodge_cycle_v1",
+      "asset": "assets/art/animation_sources/ember-fox-dodge-strip-v1.png",
+      "asset_sha256": "0edf3ba8248d250437066dbb5dd7ca464ea449e6cfc5beb9ab33559196756101",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact ember fox shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. anticipation, lateral slip, evasive airborne arc, planted recovery. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anticipation, lateral slip, evasive airborne arc, planted recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "moss_badger_guard_cycle_v1",
+      "asset": "assets/art/animation_sources/moss-badger-guard-strip-v1.png",
+      "asset_sha256": "efe894921c83005542ba5bda28fd2d101aa7a2eaafdd3c7776ca6cfbd0398f6e",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact moss badger shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. brace, anatomy-specific shield, impact recoil, settled defense. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "brace, anatomy-specific shield, impact recoil, settled defense"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "moss_badger_dodge_cycle_v1",
+      "asset": "assets/art/animation_sources/moss-badger-dodge-strip-v1.png",
+      "asset_sha256": "8e9a797c9b18623d92ca3f07b505e61366ba6c3f4ac569c5fc3a10c7ed1de9e7",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact moss badger shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. anticipation, lateral slip, evasive airborne arc, planted recovery. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anticipation, lateral slip, evasive airborne arc, planted recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "river_otter_guard_cycle_v1",
+      "asset": "assets/art/animation_sources/river-otter-guard-strip-v1.png",
+      "asset_sha256": "02d90670b64140674612a74f8d98506bc8866be568d1a533a1f6a9af9c5bfc14",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact river otter shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. brace, anatomy-specific shield, impact recoil, settled defense. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "brace, anatomy-specific shield, impact recoil, settled defense"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "river_otter_dodge_cycle_v1",
+      "asset": "assets/art/animation_sources/river-otter-dodge-strip-v1.png",
+      "asset_sha256": "35748cd0585e8082c40f119fb47f39ad62f1dac3ad1d76cc32c438f5a2cce6c4",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact river otter shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. anticipation, lateral slip, evasive airborne arc, planted recovery. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anticipation, lateral slip, evasive airborne arc, planted recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "amber_beetle_guard_cycle_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-guard-strip-v1.png",
+      "asset_sha256": "bf55258752bfdffc1edd73a0c18e092875fd1495fcf4361075d2db4f506c4e43",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact amber beetle shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. brace, anatomy-specific shield, impact recoil, settled defense. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "brace, anatomy-specific shield, impact recoil, settled defense"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "amber_beetle_dodge_cycle_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-dodge-strip-v1.png",
+      "asset_sha256": "a12f0735befea6cd3b42e6ad9083f9632a164137d28cb7582c4fe59b00944e6a",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "prompt": "Four-frame transparent 2D sprite strip for the exact amber beetle shown in its creature reference; same right-facing three-quarter anatomy, identity, scale and baseline in all cells. anticipation, lateral slip, evasive airborne arc, planted recovery. Each frame has genuinely distinct anatomy-specific limb/body/tail/mantle/crest/shell pose and silhouette; no transform-only duplicates. Premium detailed pixel-painted style, full-alpha empty background, no scene, floor, labels, borders or watermark.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anticipation, lateral slip, evasive airborne arc, planted recovery"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frame_count": 4,
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
     }
   ]
 }

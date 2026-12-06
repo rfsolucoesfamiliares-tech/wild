@@ -65,6 +65,22 @@ func _run() -> void:
 	adapter._process(0.0)
 	assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-airborne-strip-v1.png") and arena.rival_sprite.frame == 1, "rival jump should display its selected species' authored airborne frame")
 	assert(str(arena._simulation_state_hash()) == rival_hash, "rival airborne frame selection must not mutate deterministic combat state")
+	arena.rival_guarding = true
+	arena.rival_animation_state = 6 # FighterAnim.GUARD.
+	arena.rival_animation_time = 0.36
+	var rival_guard_hash := str(arena._simulation_state_hash())
+	adapter._process(0.0)
+	assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-guard-strip-v1.png") and arena.rival_sprite.frame == 3, "rival guard should display its selected species' authored defense frame")
+	assert(str(arena._simulation_state_hash()) == rival_guard_hash, "rival guard frame selection must not mutate deterministic combat state")
+	arena.rival_guarding = false
+	arena.rival_team[0].dash_animation_remaining = 0.18
+	arena.rival_team[0].dash_elapsed = 0.15
+	arena.rival_animation_state = 3 # FighterAnim.DASH.
+	var rival_dodge_hash := str(arena._simulation_state_hash())
+	adapter._process(0.0)
+	assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-dodge-strip-v1.png") and arena.rival_sprite.frame == 3, "rival dodge should display its selected species' authored dodge frame")
+	assert(str(arena._simulation_state_hash()) == rival_dodge_hash, "rival dodge frame selection must not mutate deterministic combat state")
+	arena.rival_team[0].dash_animation_remaining = 0.0
 	arena.rival_animation_state = 0
 	adapter._process(0.0)
 
@@ -82,6 +98,18 @@ func _run() -> void:
 		"moss_badger": "moss-badger-airborne-strip-v1.png",
 		"river_otter": "river-otter-airborne-strip-v1.png",
 		"amber_beetle": "amber-beetle-airborne-strip-v1.png",
+	}
+	var guard_asset_names := {
+		"ember_fox": "ember-fox-guard-strip-v1.png",
+		"moss_badger": "moss-badger-guard-strip-v1.png",
+		"river_otter": "river-otter-guard-strip-v1.png",
+		"amber_beetle": "amber-beetle-guard-strip-v1.png",
+	}
+	var dodge_asset_names := {
+		"ember_fox": "ember-fox-dodge-strip-v1.png",
+		"moss_badger": "moss-badger-dodge-strip-v1.png",
+		"river_otter": "river-otter-dodge-strip-v1.png",
+		"amber_beetle": "amber-beetle-dodge-strip-v1.png",
 	}
 	for species_index in range(arena.arena_roster.size()):
 		arena.player_species_index = species_index
@@ -141,6 +169,45 @@ func _run() -> void:
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
 		assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s airborne animation should restore idle on landing end" % species_id)
+		for defense_action in ["guard", "dodge"]:
+			var defense_asset := str(guard_asset_names[species_id]) if defense_action == "guard" else str(dodge_asset_names[species_id])
+			var defense_strip: Texture2D = load("res://assets/art/animation_sources/%s" % defense_asset)
+			var defense_image := defense_strip.get_image()
+			assert(defense_image.get_width() == 2172 and defense_image.get_height() == 724, "%s %s strip should use four 543x724 cells" % [species_id, defense_action])
+			assert(defense_image.get_pixel(0, 0).a == 0.0, "%s %s strip must have a transparent background" % [species_id, defense_action])
+			var defense_hashes: Array[String] = []
+			for frame_index in range(4):
+				var frame_image := defense_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+				var digest := HashingContext.new()
+				digest.start(HashingContext.HASH_SHA256)
+				digest.update(frame_image.get_data())
+				defense_hashes.append(digest.finish().hex_encode())
+			for left in range(defense_hashes.size()):
+				for right in range(left + 1, defense_hashes.size()):
+					assert(defense_hashes[left] != defense_hashes[right], "%s %s frames %d and %d must be genuinely different images" % [species_id, defense_action, left, right])
+			for frame_index in range(4):
+				if defense_action == "guard":
+					arena.player_guarding = true
+					arena.player_dash_animation_timer = 0.0
+					arena.player_animation_state = 6 # FighterAnim.GUARD.
+					arena.player_animation_time = float(frame_index) * 0.12 + 0.001
+				else:
+					arena.player_guarding = false
+					arena.player_dash_animation_timer = 0.18
+					arena.player_dash_animation_elapsed = float(frame_index) * 0.045 + 0.001
+					arena.player_animation_state = 3 # FighterAnim.DASH.
+					arena.player_animation_time = 0.0
+				arena.player_attack_flash = 0.0
+				var defense_state_hash := str(arena._simulation_state_hash())
+				adapter._process(0.0)
+				assert(sprite.texture.resource_path.ends_with(defense_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s %s should display authored frame %d" % [species_id, defense_action, frame_index])
+				assert(str(arena._simulation_state_hash()) == defense_state_hash, "%s %s frame selection must not mutate deterministic combat state" % [species_id, defense_action])
+			arena.player_guarding = false
+			arena.player_dash_animation_timer = 0.0
+			arena.player_animation_state = 0
+			arena.player_animation_time = 0.0
+			adapter._process(0.0)
+			assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s %s animation should restore idle when it ends" % [species_id, defense_action])
 		arena.player_animation_state = 9
 		arena.player_animation_time = 0.1
 		arena.player_attack_flash = 0.2
@@ -150,7 +217,7 @@ func _run() -> void:
 		arena.player_attack_flash = 0.0
 		arena.player_animation_state = 0
 		adapter._process(0.0)
-	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN and jump/fall/landing strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN, airborne, guard and dodge strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

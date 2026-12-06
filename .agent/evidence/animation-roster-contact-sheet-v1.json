@@ -2,7 +2,7 @@
   "schema_version": 1,
   "tool": "tools/build_animation_contact_sheet.py",
   "source_manifest": "assets/art/animation-provenance.json",
-  "source_manifest_sha256": "5ee3f40af595985bab5c195cf4d48d30c96fa85b7e9068cc871a7ca4da08a389",
+  "source_manifest_sha256": "e42f4da76d2cd847680648e42b8f02658d593954d441919510a888ef1e61ec06",
   "matrix": {
     "species": [
       "ember_fox",
@@ -14,14 +14,16 @@
       "idle",
       "run",
       "airborne",
+      "guard",
+      "dodge",
       "attack",
       "special",
       "hit"
     ],
-    "entries": 24
+    "entries": 32
   },
   "canvas_size": [
-    2120,
+    2808,
     868
   ],
   "sources": [
@@ -39,6 +41,16 @@
       "asset_id": "ember_fox_airborne_jump_fall_land_v1",
       "path": "assets/art/animation_sources/ember-fox-airborne-strip-v1.png",
       "sha256": "edf9084f10f7d7bc85e8ef2bead984233b5db95f228773b71b97b9bda844c930"
+    },
+    {
+      "asset_id": "ember_fox_guard_cycle_v1",
+      "path": "assets/art/animation_sources/ember-fox-guard-strip-v1.png",
+      "sha256": "d7a593c42663e91029b0bd5f103fd8f37f427266d17d9c326906eda3b30fd6fa"
+    },
+    {
+      "asset_id": "ember_fox_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/ember-fox-dodge-strip-v1.png",
+      "sha256": "0edf3ba8248d250437066dbb5dd7ca464ea449e6cfc5beb9ab33559196756101"
     },
     {
       "asset_id": "ember_fox_bite_attack_v1",
@@ -71,6 +83,16 @@
       "sha256": "16fca4bd6e3049779065763cdd3074e731ff5473d3d87d2389d97eeb662fb904"
     },
     {
+      "asset_id": "moss_badger_guard_cycle_v1",
+      "path": "assets/art/animation_sources/moss-badger-guard-strip-v1.png",
+      "sha256": "efe894921c83005542ba5bda28fd2d101aa7a2eaafdd3c7776ca6cfbd0398f6e"
+    },
+    {
+      "asset_id": "moss_badger_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/moss-badger-dodge-strip-v1.png",
+      "sha256": "8e9a797c9b18623d92ca3f07b505e61366ba6c3f4ac569c5fc3a10c7ed1de9e7"
+    },
+    {
       "asset_id": "moss_badger_shoulder_ram_v1",
       "path": "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png",
       "sha256": "95901aa7c2cf14a0c16c58324602fe394531e181e22811bcba6c68cf71279fa0"
@@ -99,6 +121,16 @@
       "asset_id": "river_otter_airborne_jump_fall_land_v1",
       "path": "assets/art/animation_sources/river-otter-airborne-strip-v1.png",
       "sha256": "34997f50ad3d83989e5ec8a58c40b7aaa188be84a5b9f710049390fe957d4007"
+    },
+    {
+      "asset_id": "river_otter_guard_cycle_v1",
+      "path": "assets/art/animation_sources/river-otter-guard-strip-v1.png",
+      "sha256": "02d90670b64140674612a74f8d98506bc8866be568d1a533a1f6a9af9c5bfc14"
+    },
+    {
+      "asset_id": "river_otter_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/river-otter-dodge-strip-v1.png",
+      "sha256": "35748cd0585e8082c40f119fb47f39ad62f1dac3ad1d76cc32c438f5a2cce6c4"
     },
     {
       "asset_id": "river_otter_water_tail_sweep_v1",
@@ -131,6 +163,16 @@
       "sha256": "48ea8d29090bc0ce0881952cba35ee9aeb5643a190ebf85bc7898205a8bb9487"
     },
     {
+      "asset_id": "amber_beetle_guard_cycle_v1",
+      "path": "assets/art/animation_sources/amber-beetle-guard-strip-v1.png",
+      "sha256": "bf55258752bfdffc1edd73a0c18e092875fd1495fcf4361075d2db4f506c4e43"
+    },
+    {
+      "asset_id": "amber_beetle_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/amber-beetle-dodge-strip-v1.png",
+      "sha256": "a12f0735befea6cd3b42e6ad9083f9632a164137d28cb7582c4fe59b00944e6a"
+    },
+    {
       "asset_id": "amber_beetle_horn_thrust_v1",
       "path": "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png",
       "sha256": "6a787b1bf22d61b310ed4e7939d4228994183fccc14b0544830cb311eafe5d9d"
@@ -147,5 +189,5 @@
     }
   ],
   "output": ".agent/evidence/animation-roster-contact-sheet-v1.png",
-  "output_sha256": "9184c77ef0f98d076a27d76a65b58ede7d5af3c232ee0cb0bd986253afce6901"
+  "output_sha256": "8cf3360624e9e38b6245bd289e51e87c2ca8fe70f9a07a0842c5c84b249b6c63"
 }

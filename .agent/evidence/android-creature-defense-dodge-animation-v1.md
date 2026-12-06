@@ -1,0 +1,8 @@
+# Android creature defense and dodge animation v1
+
+- Added authored four-frame guard and dodge sprite strips for Ember Fox, Moss Badger, River Otter, and Amber Beetle. Each strip is 2172×724 with transparent 543×724 cells; the four frame pixel hashes differ.
+- The arena visual adapter selects guard frames from guard animation time and dodge frames from dash elapsed time. Attack/special/hit visuals retain priority. Frame selection does not mutate deterministic simulation state or combat hitboxes, and idle strips restore when the action ends.
+- Reviewed eight arena captures rendered at 800×360 (landscape phone-scale viewport), four frames per state/species: `arena-<species>-{guard,dodge}-frames-800x360.png`. These are desktop OpenGL captures at a phone-sized viewport, not physical-device captures.
+- The captures confirm clearly changing poses for several species. Some poses, especially the low sliding dodge and otter guard, lose anatomical readability at this scale. Treat these assets as an incremental improvement, not final art approval; author/review further variants during recovery, outcome and broader family coverage.
+- Verification: Godot 4.6.1 editor import, `validate_assets.py` (32 runtime-integrated strips), contact-sheet regeneration, Android small-screen UI/viewport/touch/pause smokes, `arena_attack_visual_smoke.gd`, and `arena_guard_dodge_visual_smoke.gd` passed. One viewport test reports an existing ObjectDB leak warning during shutdown; assertions pass.
+- Remaining scope: species/state cycles for recovery, knockdown, outcomes and other PROJECT_SPEC states; exploration/minigame rendering, procedural texture quality and broader 12-family/120-archetype coverage remain open. The Android goal remains active.
