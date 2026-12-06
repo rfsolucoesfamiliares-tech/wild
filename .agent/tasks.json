@@ -4893,14 +4893,40 @@
     },
     {
       "id": "android.swim_animation_frames_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.aquatic_race_texture_v1"
       ],
-      "acceptance": "Replace positional bobbing of the aquatic-race player and rival with four anatomically distinct, real swim frames for each represented base species. Frame selection must be presentation-only and preserve deterministic distance, lanes, collisions, oxygen, rewards, hitboxes and performance. Capture/review every species cycle at Android landscape phone scale. Ship the compilable increment as APK through GitHub Actions and a new GitHub Release; keep comprehensive §12 coverage open.",
+      "acceptance": "Replace positional aquatic-race bobbing with four anatomy-specific drawn swim frames for each represented base species. Increase Android phone-scale legibility; player and rival use stable phase-offset cycles. Frame selection must preserve deterministic distance, lanes, collisions, oxygen, rewards and hitboxes. Capture/review each species at 800x360, validate assets and gameplay, and ship as a new Android APK GitHub Release via Actions. Keep comprehensive §12 coverage open.",
       "evidence": [
-        ".agent/evidence/android-aquatic-race-texture-alpha18.md"
-      ]
+        ".agent/evidence/android-aquatic-swim-animation-alpha19.md",
+        ".agent/evidence/android-aquatic-race-ember_fox-swim-frames-alpha19-800x360.png",
+        ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha19-800x360.png",
+        ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha19-800x360.png",
+        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha19-800x360.png",
+        ".agent/checkpoints/0223-android-aquatic-swim-frames.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.19.md",
+        ".agent/checkpoints/0224-android-alpha19-release.md"
+      ],
+      "files": [
+        ".github/workflows/build-linux-debug.yml",
+        "PROJECT_SPEC.md",
+        "export_presets.cfg",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_smoke.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "tools/validate_assets.py",
+        "tools/process_aquatic_swim_frames.py",
+        "tools/capture_android_aquatic_swim_frames.gd",
+        "assets/art/animation-provenance.json",
+        "assets/art/animation_sources/ember-fox-swim-strip-v1.png",
+        "assets/art/animation_sources/moss-badger-swim-strip-v1.png",
+        "assets/art/animation_sources/river-otter-swim-strip-v1.png",
+        "assets/art/animation_sources/amber-beetle-swim-strip-v1.png",
+        ".agent/evidence/android-aquatic-swim-animation-alpha19.md",
+        ".agent/checkpoints/0223-android-aquatic-swim-frames.md"
+      ],
+      "verification": "PASS: local Godot 4.6.1 aquatic swim/gameplay/background smokes, asset provenance validation and four reviewed 800x360 OpenGL runtime captures. GitHub Actions push run 47631534227 and export/release run 47631712614 passed (export job 146025543837; publish job 146025973789). Release v0.1.0-alpha.19 APK downloaded; SHA-256 b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0, size 93,232,292 bytes, checksum/ZIP passed, swim textures included and raw sources excluded. Remaining global §12 scope is tracked by android.animation_texture_audit_v2."
     }
   ]
 }

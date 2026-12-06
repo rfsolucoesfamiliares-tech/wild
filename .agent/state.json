@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.swim_animation_frames_v1",
+  "current_task": "android.animation_texture_audit_v2",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -226,7 +226,8 @@
     "android.creature_sprite_frame_art_v1",
     "android.creature_sprite_frame_roster_v1",
     "android.ground_race_visual_v1",
-    "android.aquatic_race_texture_v1"
+    "android.aquatic_race_texture_v1",
+    "android.swim_animation_frames_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -3139,25 +3140,25 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "fd62ce69e6eda098eda3b736c3630366e1f0e59cdb091047f99e4cc679f3443d",
-    "artifact_bytes": 99707632,
-    "actions_push_run": 47628917242,
-    "actions_build_run": 47629084784,
-    "actions_release_run": 47629084784,
-    "release_tag": "v0.1.0-alpha.18",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.18",
-    "smoke": "PASS: Android UI, viewport, touch, pause/navigation, exploration, ground race, creature, arena background and aquatic race background smokes.",
-    "artifact_validation": "PASS: arm64 export, package/signature, release SHA-256 and APK ZIP integrity."
+    "artifact_sha256": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",
+    "artifact_bytes": 93232292,
+    "actions_push_run": 47631534227,
+    "actions_build_run": 47631712614,
+    "actions_release_run": 47631712614,
+    "release_tag": "v0.1.0-alpha.19",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.19",
+    "smoke": "PASS: Android small-screen UI, viewport, touch, pause/navigation, exploration, ground race, creature, arena background, aquatic background and aquatic swim animation smokes.",
+    "artifact_validation": "PASS: arm64 export, package/signature in Actions, downloaded APK SHA-256 and ZIP integrity, four swim textures packaged, raw source sheets/backgrounds excluded."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0222-android-alpha18-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0224-android-alpha19-release.md",
   "operational_task": {
-    "id": "android.swim_animation_frames_v1",
+    "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "Alpha18 underwater background increment released and verified. Next, replace positional bobbing with species-specific swim frames for Android."
+    "verification": "Aquatic four-frame cycles for all four base species released as v0.1.0-alpha.19 and verified. Continue the PROJECT_SPEC.md §12 audit across remaining states, species, modes and procedural textures; Moss Badger swim poses need additional contrast."
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "fd62ce69e6eda098eda3b736c3630366e1f0e59cdb091047f99e4cc679f3443d",
+    "build/anima-wilds-android-debug.apk": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
     ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
     "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
@@ -3165,7 +3166,7 @@
     "assets/backgrounds/aquatic-race-background-v1.png": "246460a56d2256ed209ae6f2499b8bb08cf44b8202ae2fc50d9f87115f2610c5",
     "assets/backgrounds/aquatic-race-background-v1.png.import": "9a466f59c518fac9fc929c3e8d8758622ef1679e693b2db3c86a126da8fb6720",
     "assets/backgrounds/aquatic-race.provenance.json": "0c9d872c450bdf4cf52795b3eec381943da7290c405b6cb8c5a7931faa804313",
-    "scripts/minigames/aquatic_race.gd": "42bf0651db439653a84a1ee9e27d53bd5fe779aadc8d3d231dd2d8e85914175b",
+    "scripts/minigames/aquatic_race.gd": "2990630db6c9106c2b999a4485a157f4a28ba4a452fee41b1dc3e8ada04f4378",
     "tools/process_aquatic_race_background.sh": "2800404c81fc37843c154620e7378adf4a22c9aec0798c9bcb1f93933efd82e2",
     "tools/validate_assets.py": "6f3d9d46a0351fceacb53d9c0267fd93b0312a18df97992279467b5b5040fdca",
     "tests/aquatic_race_background_visual_smoke.gd": "d88afc43333ad82a5a4b00144d35a0d86c9d5860559286941a73b5a876afa2a7",
@@ -3176,15 +3177,29 @@
     ".agent/evidence/android-aquatic-race-texture-alpha18.md": "92f52dfeaf08e5a1a9d25eb336a2fb67c7560ff92b2c0fccb2f8a27c2868c822",
     ".agent/checkpoints/0221-android-aquatic-race-texture.md": "1bef8fbc4877ea7afb05fdde597a63b422ceed4acfd664740fd93d561184c501",
     ".agent/evidence/android-release-v0.1.0-alpha.18.md": "2f02b5acc1126d0f137c7779f7f7b5aed26c1cb273d07269885b164481368a26",
-    ".agent/checkpoints/0222-android-alpha18-release.md": "41ff1a637194ef2dda9bc80f8b9319222351cbf98b84c11101eaadef8f6ee2e2"
+    ".agent/checkpoints/0222-android-alpha18-release.md": "41ff1a637194ef2dda9bc80f8b9319222351cbf98b84c11101eaadef8f6ee2e2",
+    ".agent/checkpoints/0223-android-aquatic-swim-frames.md": "344f748444bee2f097efdb356bce1e3891a5100ca9d65962179fce13b023f87e",
+    ".agent/evidence/android-aquatic-swim-animation-alpha19.md": "4396ad9a2eca8be14596ec9f108d05539580b8f660d762bf10cca1f8d3961fd3",
+    ".agent/evidence/android-aquatic-race-ember_fox-swim-frames-alpha19-800x360.png": "a4d5dc6ad4f7823ef5b793e30cb3c5f3a4cebc0cc54701165db81811cb7ab75a",
+    ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha19-800x360.png": "8fc73730ec01d3aae4a28ed5135a78671bc335cf1a39da1b38fa75cb6255f8f8",
+    ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha19-800x360.png": "00f71db01135ec8d5059a2a69c5232f843dcadd9ed39c2ee53f6484af625e2bd",
+    ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha19-800x360.png": "d58ad1801103bc4e8d192f70ac6798ae4622f8b4d78d589827fa29fea0f8dd39",
+    "assets/art/animation_sources/ember-fox-swim-strip-v1.png": "7e385ea657938b6dce9aeba6100c19e35e82a1b1039bfba13f0e404f639daf48",
+    "assets/art/animation_sources/moss-badger-swim-strip-v1.png": "56ef38614b25b174687adbc10935aa43606e4b7f963d55642b5ab642af4e2f5d",
+    "assets/art/animation_sources/river-otter-swim-strip-v1.png": "a7202f9ffeb3227897e247be2a8acd75350c79c20bf668943799188a3fdc0522",
+    "assets/art/animation_sources/amber-beetle-swim-strip-v1.png": "5a51cae97f6a9443a32fd0b74493201479608dd1fd88f8121f15b8ffc7798e1f",
+    ".agent/evidence/android-release-v0.1.0-alpha.19.md": "68a9ca8d8a49da542fdc177c8a91a19b179863197fb4bd718b32a712d515e585",
+    ".agent/checkpoints/0224-android-alpha19-release.md": "55ca888cf9e6bddffde0ac07243d3934efebc95c7dd7dc48b7fc0f9641d6259a",
+    "build/ANDROID-SHA256SUMS": "a02f3b48780da4cd294e6bc947a9ffc92c0960e732baedb04b22ba4af217f4f9",
+    "build/ANDROID-BUILD-MANIFEST.txt": "d56cafbe7f5b06259c1d7665fa5ddb3dc7a713f72a6662548e126d93aedfa5f0"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.18",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.18",
-    "source_commit": "0ee6da6cdf8da4ac41af03820b12140dba7346e7",
-    "actions_build_run": "47629084784",
-    "actions_release_run": "47629084784",
-    "apk_sha256": "fd62ce69e6eda098eda3b736c3630366e1f0e59cdb091047f99e4cc679f3443d",
-    "apk_size_bytes": 99707632
+    "tag": "v0.1.0-alpha.19",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.19",
+    "source_commit": "9e0d9a82d975fcab9a59eb140fa627b3ac9cd32b",
+    "actions_build_run": "47631712614",
+    "actions_release_run": "47631712614",
+    "apk_sha256": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",
+    "apk_size_bytes": 93232292
   }
 }

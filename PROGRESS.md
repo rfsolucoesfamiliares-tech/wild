@@ -878,3 +878,7 @@ A arena trocou o fundo de polígonos/linhas planas por arte original em pixel ar
 - Fundo aquático de gradientes/linhas foi substituído por arte original de caverna submersa com cáusticas, rochas, areia e flora texturizadas. Saída RGB 640×360/192 cores: 285 KB comprimidos, aproximadamente 0,66 MiB brutos; origem/processador/hashes validados.
 - Smokes de textura e fluxo de corrida, import Godot 4.6.1 e asset validator passam. Captura runtime OpenGL 800×360 revisada; jogadores e HUD continuam legíveis.
 - As animações de nado ainda usam oscilação de posição; estados/espécies restantes, outros minigames e Android físico continuam pendentes. Actions e APK alpha18 aguardam. Evidência: `.agent/evidence/android-aquatic-race-texture-alpha18.md`.
+
+## 2026-12-06 — Ciclos de nado por espécie (alpha19 em Actions)
+
+Quatro strips de quatro poses específicas foram integrados ao jogador e ao rival da Corrida Aquática, com alternância em fase oposta e escala ajustada para leitura em landscape 800×360. Raposa, lontra e besouro têm mudanças bem visíveis de membros/cauda; os quadros do texugo continuam mais sutis e estão registrados como lacuna. Capturas completas e limites: `.agent/evidence/android-aquatic-swim-animation-alpha19.md`. Os smokes locais e Actions passaram; `v0.1.0-alpha.19` foi publicado e o APK baixado passou checksum/ZIP. Detalhes em `.agent/evidence/android-release-v0.1.0-alpha.19.md`. A auditoria visual global e Goal permanecem ativos.
