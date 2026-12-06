@@ -1329,3 +1329,7 @@ Capturas gráficas dos quatro ciclos aquáticos revisadas a 800×360 por viewpor
 ## Android phone HUD follow-up
 
 The aquatic race HUD now expands to the landscape viewport, uses 15/13 px text and wraps long instructions. A focused smoke covers intro, race and result states at 800×360 and 720×320; local Godot 4.7.2 passed. Official Actions/Godot 4.6.1 and the next compiled APK manifest gate remain pending.
+
+## Android alpha46 release
+
+GitHub Actions validated and published alpha46 with the aquatic phone HUD change. The downloaded APK checksum and ZIP integrity passed, and the exported manifest explicitly forces landscape. Release details: `.agent/evidence/android-release-v0.1.0-alpha.46.md`. Physical Android validation and the full §12 animation/texture audit remain open.

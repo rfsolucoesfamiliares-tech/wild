@@ -256,7 +256,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
-  "next_action": "Continue Android-only PROJECT_SPEC.md §12 audit, prioritizing a concrete remaining phone-scale animation/texture gap; preserve landscape manifest, small-screen menu/HUD, touch/haptics gates and Actions APK release. Alpha45 includes four aquatic runtime capture sheets; its aquatic HUD/sprite scale and physical handset validation remain open.",
+  "next_action": "Continue the Android-only PROJECT_SPEC.md §12 audit with the highest-impact species/form/state/mode animation and texture gap; keep landscape manifest, small-screen menu/HUD, virtual touch/haptics and Actions APK release gates. Alpha46 improves aquatic phone HUD; swimmers remain visually small and no physical Android handset validation is recorded.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -3614,8 +3614,8 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "active_execution": "Alpha44 is published and the compiled APK manifest explicitly passed the landscape orientation gate. Continue the broader Android-only gameplay and §12 visual audit; physical device validation remains open.",
-  "updated_at": "2026-12-06",
+  "active_execution": "Alpha46 is published and the downloaded APK passed checksum/ZIP checks; GitHub Actions explicitly verified the compiled manifest forces landscape. The aquatic phone HUD now passes 800x360 and 720x320 coverage. Continue Android-only gameplay and §12 animation/texture audit; swimmer scale and physical-device validation remain open.",
+  "updated_at": "2026-12-06T20:32:12.062831+00:00",
   "latest_operational_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
   "operational_task": {
     "id": "android.landscape_android_build_gate_v1",
@@ -3914,16 +3914,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.44",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.44",
-    "source_commit": "54920ad3ad295078934c62128de0a9d07ff5e487",
-    "actions_build_run": "47692224568",
-    "actions_release_run": "47692224568",
-    "export_job": "146217081585",
-    "publish_job": "146218091258",
-    "apk_size_bytes": 149172628,
-    "apk_sha256": "f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815"
+    "tag": "v0.1.0-alpha.46",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.46",
+    "source_commit": "f7183ee9af168f1c67fad7e7af3c5f0458b8206d",
+    "actions_build_run": "47697715606",
+    "actions_release_run": "47697715606",
+    "export_job": "146234426678",
+    "publish_job": "146235109468",
+    "apk_size_bytes": 149869391,
+    "apk_sha256": "d9cb4d9325f357b85464eb7f7c5c94bc11e59a791f838729354001eba25bb41b"
   },
-  "current_release_target": "v0.1.0-alpha.45",
-  "artifact_validation": "PASS alpha44 Android arm64-v8a: source orientation is SCREEN_LANDSCAPE=0 and GitHub Actions 47692224568 passed the explicit compiled AndroidManifest.xml orientation gate. All UI/touch/navigation/animation/provenance smokes, export, package ID and signature passed. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815 and ZIP integrity passed. build/ holds only APK/checksum/manifest. Physical handset and full Android gameplay/§12 criteria remain open."
+  "current_release_target": "v0.1.0-alpha.46",
+  "artifact_validation": "PASS alpha46 Android arm64-v8a: GitHub Actions 47697715606 passed all Android smokes, aquatic phone HUD smoke, asset provenance, APK export, package/signature and explicit compiled AndroidManifest landscape gate. Published Release APK downloaded locally; checksum d9cb4d9325f357b85464eb7f7c5c94bc11e59a791f838729354001eba25bb41b and ZIP integrity passed. build/ contains only alpha46 APK/checksum/manifest. Physical handset and global PROJECT_SPEC.md §12 visual audit remain open."
 }

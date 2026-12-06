@@ -1094,3 +1094,7 @@ Com o desktop gráfico disponível, gerei e revisei capturas OpenGL/Mesa das qua
 ## Android aquatic HUD small-screen follow-up
 
 Expanded the aquatic race HUD to the landscape viewport, increased text to 15/13 px, and enabled wrapping. The focused phone smoke passes locally on Godot 4.7.2 at 800×360 and 720×320 for intro, race, and results states. The official Godot 4.6.1 Actions build and compiled APK landscape gate are pending. Evidence: `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.
+
+## Android alpha46 publicada — HUD da corrida aquática
+
+Actions `47697416961` validou o commit e Actions `47697715606` compilou/publicou [v0.1.0-alpha.46](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.46). Smoke do HUD, smokes Android e gate do `AndroidManifest` landscape passaram; APK baixado e checksum/ZIP conferidos. SHA-256 `d9cb4d9325f357b85464eb7f7c5c94bc11e59a791f838729354001eba25bb41b`, 149.869.391 bytes. `build/` contém só APK/checksum/manifest alpha46. A meta segue aberta: sem teste físico Android, nadadores ainda pequenos e auditoria §12 incompleta. Evidência `.agent/evidence/android-release-v0.1.0-alpha.46.md`.

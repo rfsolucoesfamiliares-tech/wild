@@ -5234,7 +5234,7 @@
     },
     {
       "id": "android.aquatic_race_phone_hud_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_small_screen_ui_v1"
       ],
@@ -5242,10 +5242,12 @@
         "scripts/minigames/aquatic_race.gd",
         "tests/aquatic_race_hud_mobile_smoke.gd",
         ".github/workflows/build-linux-debug.yml",
-        ".agent/evidence/android-moss-badger-swim-frames-alpha45.md"
+        ".agent/evidence/android-moss-badger-swim-frames-alpha45.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.46.md"
       ],
       "acceptance": "Fit the aquatic race HUD to small landscape Android screens, keep essential text legible and wrapped, verify intro/race/result states at 800x360 and 720x320, then pass the Android Actions export and compiled manifest landscape gate.",
-      "evidence": ".agent/evidence/android-moss-badger-swim-frames-alpha45.md"
+      "evidence": ".agent/evidence/android-moss-badger-swim-frames-alpha45.md",
+      "verification": "PASS: focused Godot 4.7.2 smoke covers intro/race/result at 800x360 and 720x320. GitHub Actions 47697416961 and Android release run 47697715606 passed the Godot 4.6.1 HUD smoke, other Android smokes, APK export and explicit compiled manifest landscape gate. Release alpha46 checksum/ZIP verified after download."
     }
   ]
 }

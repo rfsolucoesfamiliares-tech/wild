@@ -965,3 +965,7 @@ A sessão desktop permitiu capturar e revisar os quatro ciclos aquáticos em run
 ## Próxima fatia Android — HUD aquático
 
 O HUD aquático agora usa largura responsiva e fonte maior com quebra de linha. Smoke direcionado passou localmente em 800×360 e 720×320. Validar em Actions/Godot 4.6.1 e confirmar o manifesto landscape no próximo APK; a orientação do projeto já está em `SCREEN_LANDSCAPE=0`.
+
+## Android alpha46
+
+Release alpha46 publicada via Actions; APK baixado, checksum/ZIP e manifesto landscape verificados. HUD da Corrida Aquática ampliado e smoke validado em 800×360/720×320. Próximo: continuar auditoria visual §12, priorizando quadros/texturas de maior impacto. Teste físico Android e tamanho dos nadadores continuam pendentes.
