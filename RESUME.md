@@ -1,8 +1,8 @@
-## Retomada atual — checkpoint 0246 / alpha39 em preparação
+## Retomada atual — checkpoint 0246 / Android alpha39 publicada
 
 - Cindercrest, Bramblefort, Tidecrest e Auricrystal evoluídos têm agora quatro poses Idle selecionáveis, integradas no combate com hash de simulação inalterado.
 - Capturas OpenGL 640×360 revisadas; smoke de animação, importação Godot, `validate_assets.py` (105/104) e `validate_content.py` passaram. Relatório `.agent/evidence/android-evolved-idle-frames-alpha39.md`.
-- Próximo passo: publicar `v0.1.0-alpha.39` pelo GitHub Actions, confirmar APK e manter a auditoria visual global aberta. As variações Idle da raposa e do besouro são mais sutis; faltam revisão em aparelho, menus pequenos e demais lacunas de `PROJECT_SPEC.md` §12.
+- `v0.1.0-alpha.39` foi publicada pelo Actions run 47677897771; APK 139.588.197 bytes, SHA-256 `5f72ad784f37f1345a822d870f9f21ec05c30a8310fd7628a386c47312cac7ae`, checksum e ZIP conferidos. Evidência `.agent/evidence/android-release-v0.1.0-alpha.39.md`. Próximo passo: manter a auditoria visual global aberta. As variações Idle da raposa e do besouro são mais sutis; faltam revisão em aparelho, menus pequenos e demais lacunas de `PROJECT_SPEC.md` §12.
 
 ## Retomada atual — checkpoint 0245 / Android alpha38 publicada
 

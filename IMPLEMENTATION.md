@@ -1,8 +1,8 @@
 ## Idle evoluído por quadros — Android alpha39
 
 - As quatro formas evoluídas agora têm tiras Idle próprias de quatro quadros, selecionadas por evolução no combate. Quadros gerados e processados preservam identidade anatômica e transparência. Smoke confirma seleção/retorno de estado e hash da simulação inalterado.
-- Capturas OpenGL paisagem 640×360 revisadas por forma. A lontra tem amplitude mais clara; movimentos de respiração da raposa e do besouro são mais sutis. `validate_assets.py` reporta 105 tiras/104 runtime-integradas; `validate_content.py` passa. Evidências em `.agent/evidence/android-evolved-idle-frames-alpha39.md`.
-- Este incremento corrige a pose estática no Idle das evoluções, mas não fecha a matriz artística de `PROJECT_SPEC.md` §12. Legibilidade dos menus e revisão física Android também permanecem pendentes. Checkpoint 0246; release Actions alpha39 pendente.
+- Capturas OpenGL paisagem 640×360 revisadas por forma. A lontra tem amplitude mais clara; movimentos de respiração da raposa e do besouro são mais sutis. `validate_assets.py` reporta 105 tiras/104 runtime-integradas; `validate_content.py` passa. Evidências em `.agent/evidence/android-evolved-idle-frames-alpha39.md` e `.agent/evidence/android-release-v0.1.0-alpha.39.md`.
+- Este incremento corrige a pose estática no Idle das evoluções, mas não fecha a matriz artística de `PROJECT_SPEC.md` §12. Legibilidade dos menus e revisão física Android também permanecem pendentes. Checkpoint 0246; `v0.1.0-alpha.39` publicada pelo Actions (run 47677897771), APK verificada.
 
 # Implementação
 

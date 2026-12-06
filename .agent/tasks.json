@@ -4963,9 +4963,10 @@
         ".agent/evidence/android-evolved-idle-cindercrest-640x360.png",
         ".agent/evidence/android-evolved-idle-bramblefort-640x360.png",
         ".agent/evidence/android-evolved-idle-tidecrest-640x360.png",
-        ".agent/evidence/android-evolved-idle-auricrystal-640x360.png"
+        ".agent/evidence/android-evolved-idle-auricrystal-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.39.md"
       ],
-      "verification": "PASS alpha39 visual slice: four evolved Idle strips selected in runtime; smoke confirms distinct frames and unchanged simulation hash. Godot 4.7.2 import and OpenGL 640x360 runtime capture/review pass; validate_assets 105 strips/104 integrated; validate_content passes. Actions APK publication pending. Overall PROJECT_SPEC.md §12 remains in_progress."
+      "verification": "PASS alpha39: four evolved idle strips integrated; Godot smoke/import and validators passed; four 640x360 runtime captures reviewed. Actions run 47677897771 export job 146171855364 and publish job 146172689427 succeeded. Release v0.1.0-alpha.39 APK 139588197 bytes, SHA-256 5f72ad784f37f1345a822d870f9f21ec05c30a8310fd7628a386c47312cac7ae; checksum/ZIP verified. Full PROJECT_SPEC.md art matrix, small phone UI review and physical handset remain open."
     },
     {
       "id": "android.aquatic_race_texture_v1",
