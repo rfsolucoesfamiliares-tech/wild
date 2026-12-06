@@ -17,6 +17,8 @@ SPECS = (
     ("bramblefort", "knockdown-recovery", "v1"),
     ("cindercrest", "match-outcome", "v1"),
     ("bramblefort", "match-outcome", "v1"),
+    ("tidecrest", "match-outcome", "v1"),
+    ("auricrystal", "match-outcome", "v1"),
     ("cindercrest", "airborne", "v1"),
     ("bramblefort", "airborne", "v1"),
     ("cindercrest", "landing", "v1"),

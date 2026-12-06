@@ -2702,6 +2702,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_match_outcome_v1",
+      "asset": "assets/art/animation_sources/tidecrest-match-outcome-strip-v1.png",
+      "asset_sha256": "6d0f1b3b8ae6afb73e800b16a39239ac3df1aab4f3e6d8d28d1c44e00ad95479",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "source_sheet": "assets/art/source_sheets/tidecrest-match-outcome-source-v1.png",
+      "source_sheet_sha256": "07129feeb7cee683902af393cc54b8eb6dcf7c4926b7205416be7cbf1ce4119e",
+      "prompt": "Four outcome poses for the evolved Tidecrest otter: a visibly staggered, lowered stance with tail water folding inward; a full low collapse with forepaws tucked and water-tail pooled; a seated recovery lifting its chest and fin crown; and a proud upright victory with the water-tail arcing high. Preserve silver-blue fur, pale throat, pearl fin crown, teal markings and the exact otter anatomy. Generated as a transparent 2x2 RGBA pose sheet; each frame is cropped, aligned to a shared baseline and normalized to a four-frame 543x724 runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "tidecrest evolved defeat, recovery and victory outcomes with four anatomy-specific poses",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_match_outcome_v1",
+      "asset": "assets/art/animation_sources/auricrystal-match-outcome-strip-v1.png",
+      "asset_sha256": "7c62b111b331888a5e519f9c98e62bc604e56c7b81dfabd83a1946e9027c1b37",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "source_sheet": "assets/art/source_sheets/auricrystal-match-outcome-source-v1.png",
+      "source_sheet_sha256": "a4052629a8270efb87bdaa6db9f80bab57791aee1b09d1670c1e1deb16eb5c6f",
+      "prompt": "Four outcome drawings for the evolved Auricrystal beetle: staggered low stance with tilted shell and lowered split horn; full collapse on its side with six legs curled inward and eyes closed; low recovery brace lifting its head with six articulated legs and shell still tilted; dramatic victory rearing high on the rear four legs with both front legs raised, split crystal horn thrust skyward and shell plates fanned open. Keep amber chitin, layered gold shell, orange crystal facets and exact beetle anatomy. Generated as a transparent 2x2 RGBA pose sheet; each frame is cropped, aligned to a shared baseline and normalized to a four-frame 543x724 runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "auricrystal evolved defeat, recovery and victory outcomes with four anatomy-specific poses",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

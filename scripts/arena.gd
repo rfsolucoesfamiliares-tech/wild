@@ -5789,7 +5789,12 @@ func _update_hud() -> void:
 	loadout_label.position.y = 90.0 if dense_team_layout else 279.0
 	loadout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if dense_team_layout else HORIZONTAL_ALIGNMENT_CENTER
 	cooldown_label.position.y = 300.0
-	cooldown_label.visible = not dense_team_layout
+	var player_low_pose := player_animation_state == 13 or player_animation_state == 14
+	var result_covers_player := ended and not match_won_for_blue
+	var bottom_hud_visible := not dense_team_layout and not player_low_pose and not result_covers_player
+	cooldown_label.visible = bottom_hud_visible
+	if is_instance_valid(controls_hint_label):
+		controls_hint_label.visible = (local_duel_mode or arena_team_size <= 2 and not free_for_all_mode) and not player_low_pose and not result_covers_player
 	if progress_label != null:
 		var progress: Dictionary = profile_store.get_progress(str(_current_fighter().id))
 		var level := int(progress.level)

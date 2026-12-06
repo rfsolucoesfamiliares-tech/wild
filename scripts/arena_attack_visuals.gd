@@ -59,6 +59,8 @@ const EVOLVED_KNOCKDOWN_RECOVERY_STRIPS: Dictionary = {
 const EVOLVED_MATCH_OUTCOME_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-match-outcome-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-match-outcome-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-match-outcome-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-match-outcome-strip-v1.png"),
 }
 const EVOLVED_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-airborne-strip-v1.png"),
@@ -382,7 +384,7 @@ func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictiona
 			elif elapsed < 0.68:
 				selected_frame = posmod(floori(elapsed / 0.17), 2)
 			else:
-				selected_frame = posmod(floori((elapsed - 0.68) / 0.32), 2)
+				selected_frame = 1
 		elif not won and float(arena.match_end_visual_elapsed) < 0.68:
 			selected_strip = SPECIES_KNOCKOUT_STRIPS.get(str(fighter.get("id", "")))
 			selected_frame = mini(3, floori(float(arena.match_end_visual_elapsed) / 0.17))

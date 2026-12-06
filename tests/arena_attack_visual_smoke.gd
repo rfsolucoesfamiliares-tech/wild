@@ -631,7 +631,7 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		arena.ended = true
-		for result_case in [{"won":false,"elapsed":0.0,"frame":0},{"won":false,"elapsed":0.2,"frame":1},{"won":true,"elapsed":0.7,"frame":2},{"won":true,"elapsed":1.05,"frame":3}]:
+		for result_case in [{"won":false,"elapsed":0.0,"frame":0},{"won":false,"elapsed":0.2,"frame":1},{"won":false,"elapsed":0.9,"frame":1},{"won":true,"elapsed":0.7,"frame":2},{"won":true,"elapsed":1.05,"frame":3}]:
 			arena.match_won_for_blue = bool(result_case.won)
 			arena.match_end_visual_elapsed = float(result_case.elapsed)
 			var evolved_outcome_hash := str(arena._simulation_state_hash())
@@ -694,6 +694,34 @@ func _run() -> void:
 		for left in range(4):
 			for right in range(left + 1, 4):
 				assert(evolved_recovery_hashes[left] != evolved_recovery_hashes[right], "%s recovery frames must be distinct drawings" % evolved_recovery_asset)
+		var evolved_outcome_asset := "%s-match-outcome-strip-v1.png" % str(evolved_form.prefix)
+		var evolved_outcome_image: Image = load("res://assets/art/animation_sources/%s" % evolved_outcome_asset).get_image()
+		assert(evolved_outcome_image.get_width() == 2172 and evolved_outcome_image.get_height() == 724 and evolved_outcome_image.get_format() == Image.FORMAT_RGBA8, "%s outcome strip should contain four transparent 543x724 frames" % evolved_outcome_asset)
+		var evolved_outcome_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_outcome_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			evolved_outcome_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(evolved_outcome_hashes[left] != evolved_outcome_hashes[right], "%s outcome poses must be distinct drawings" % evolved_outcome_asset)
+		arena.ended = true
+		for outcome_case in [
+			{"won":false,"elapsed":0.0,"frame":0},
+			{"won":false,"elapsed":0.2,"frame":1},
+			{"won":false,"elapsed":0.9,"frame":1},
+			{"won":true,"elapsed":0.7,"frame":2},
+			{"won":true,"elapsed":1.05,"frame":3},
+		]:
+			arena.match_won_for_blue = bool(outcome_case.won)
+			arena.match_end_visual_elapsed = float(outcome_case.elapsed)
+			var outcome_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_outcome_asset) and sprite.hframes == 4 and sprite.frame == int(outcome_case.frame), "%s should present evolved outcome frame %d" % [recovery_evolution_id, outcome_case.frame])
+			assert(str(arena._simulation_state_hash()) == outcome_hash, "%s outcome frames must preserve deterministic simulation" % recovery_evolution_id)
+		arena.ended = false
 		var recovery_duration: float = float(arena._recovery_invulnerability_duration(recovery_fighter))
 		for recovery_case in [
 			{"state":13,"time":0.0,"frame":0,"knockdown":0.7,"recovery":0.0},
@@ -838,8 +866,27 @@ func _run() -> void:
 		assert(sprite.texture.resource_path == str(arena.evolution_catalog[attack_evolution_id].texture), "%s should restore evolved art after special" % str(attack_form.name))
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
+	arena.player_animation_state = 0
+	arena.ended = false
+	arena.local_duel_mode = false
+	arena.arena_team_size = 2
+	arena.free_for_all_mode = false
+	arena._update_hud()
+	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should be visible during normal combat")
+	for low_pose_state in [13, 14]:
+		arena.player_animation_state = low_pose_state
+		arena._update_hud()
+		assert(not arena.cooldown_label.visible and not arena.controls_hint_label.visible, "bottom HUD should clear the floor during knockdown and recovery poses")
+	arena.player_animation_state = 0
+	arena.ended = true
+	arena.match_won_for_blue = false
+	arena._update_hud()
+	assert(not arena.cooldown_label.visible and not arena.controls_hint_label.visible, "bottom HUD should clear the floor during defeat result art")
+	arena.ended = false
+	arena._update_hud()
+	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should return after the result state")
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy/special/guard/hit reaction/knockdown recovery and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have basic/heavy/special/guard/hit/knockdown/recovery/result, Cindercrest/Bramblefort also airborne/landing; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame
