@@ -972,21 +972,28 @@ func _run() -> void:
 	arena.arena_team_size = 2
 	arena.free_for_all_mode = false
 	arena._update_hud()
-	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should be visible during normal combat")
+	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible and arena.loadout_label.visible, "bottom HUD should be visible during normal combat")
 	for low_pose_state in [13, 14]:
 		arena.player_animation_state = low_pose_state
 		arena._update_hud()
-		assert(not arena.cooldown_label.visible and not arena.controls_hint_label.visible, "bottom HUD should clear the floor during knockdown and recovery poses")
+		assert(not arena.cooldown_label.visible and not arena.controls_hint_label.visible and not arena.loadout_label.visible, "bottom HUD and class/element text should clear the floor during knockdown and recovery poses")
 	arena.player_animation_state = 0
 	arena.ended = true
 	arena.match_won_for_blue = false
 	arena._update_hud()
-	assert(not arena.cooldown_label.visible and not arena.controls_hint_label.visible, "bottom HUD should clear the floor during defeat result art")
+	assert(not arena.cooldown_label.visible and not arena.controls_hint_label.visible and not arena.loadout_label.visible, "bottom HUD and class/element text should clear the floor during defeat result art")
 	arena.ended = false
 	arena._update_hud()
-	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should return after the result state")
+	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible and arena.loadout_label.visible, "bottom HUD should return after the result state")
+	arena.arena_team_size = 4
+	arena.player_animation_state = 13
+	arena._update_hud()
+	assert(arena.loadout_label.visible, "dense team HUD should keep class/element text in its upper row during a low pose")
+	arena.arena_team_size = 2
+	arena.player_animation_state = 0
+	arena._update_hud()
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/dodge/hit/knockdown/recovery/knockout/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/dodge/hit/knockdown/recovery/knockout/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; dense HUD stays in the upper row; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

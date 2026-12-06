@@ -5803,6 +5803,8 @@ func _update_hud() -> void:
 	var result_covers_player := ended and not match_won_for_blue
 	var bottom_hud_visible := not dense_team_layout and not player_low_pose and not result_covers_player
 	cooldown_label.visible = bottom_hud_visible
+	if is_instance_valid(loadout_label):
+		loadout_label.visible = dense_team_layout or (not player_low_pose and not result_covers_player)
 	if is_instance_valid(controls_hint_label):
 		controls_hint_label.visible = (local_duel_mode or arena_team_size <= 2 and not free_for_all_mode) and not player_low_pose and not result_covers_player
 	if progress_label != null:
