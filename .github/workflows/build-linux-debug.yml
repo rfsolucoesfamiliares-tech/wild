@@ -15,7 +15,7 @@ on:
         description: Android pre-release tag
         required: true
         type: string
-        default: v0.1.0-alpha.16
+        default: v0.1.0-alpha.17
 
 permissions:
   contents: read
@@ -55,6 +55,9 @@ jobs:
 
       - name: Run exploration animation smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/exploration-animation-smoke.log --headless --path . --script res://tests/exploration_smoke.gd
+
+      - name: Run ground race animation smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/ground-race-animation-smoke.log --headless --path . --script res://tests/ground_race_smoke.gd
 
       - name: Run creature animation smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/arena-attack-visual-smoke.log --headless --path . --script res://tests/arena_attack_visual_smoke.gd

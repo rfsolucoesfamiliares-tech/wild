@@ -1119,3 +1119,8 @@ O personagem da exploração agora percorre strips de idle e corrida específico
 ## 2026-12-06 — Android alpha16 publicado
 
 GitHub Actions push `47624757746` e release `47624924137`/publish job `146004529460` passaram. `v0.1.0-alpha.16` foi publicado; APK baixado, SHA-256 e integridade ZIP conferidos e salvo em `build/`. Registro: `.agent/evidence/android-release-v0.1.0-alpha.16.md`. A integração de corrida da exploração é uma fatia; a prioridade de frames/texturas e validação física permanece aberta.
+
+
+## 2026-12-06 — Corrida do Bosque com quadros e cenário Android (alpha17 em validação)
+
+A corrida deixou os sprites estáticos e passou a usar quatro quadros de corrida e idle das quatro espécies-base no jogador e no texugo rival. Um cenário original de pista Mosslight substitui as formas geométricas por detalhe de terra, rochas e vegetação, com três faixas legíveis e preenchimento landscape completo. O jogador e o rival agora aparecem separados na largada. Smoke de corrida, validador de assets/proveniência e capturas OpenGL em 800×360 passaram. A leitura das figuras pequenas continua em revisão; ataque/dano/queda/resultados, formas evoluídas, outros modos e aparelho real permanecem pendentes. Evidência: `.agent/evidence/android-ground-race-visual-alpha17.md`; próximo: publicar APK alpha17 pelo Actions.

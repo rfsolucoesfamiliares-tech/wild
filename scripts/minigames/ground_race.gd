@@ -4,6 +4,8 @@ const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const FINISH_DISTANCE := 4800.0
 const TRACK_SEED := 47021
+const RUN_FRAME_SECONDS := 0.12
+const IDLE_FRAME_SECONDS := 0.42
 const LANE_NAMES := ["left", "center", "right"]
 const HAZARDS := [
 	{"distance": 360.0, "lane": 1, "kind": "log"}, {"distance": 610.0, "lane": 0, "kind": "berries"},
@@ -47,6 +49,9 @@ var stamina_label: Label
 var best_time := 0.0
 var player_sprite: Sprite2D
 var rival_sprite: Sprite2D
+var background_sprite: Sprite2D
+var player_animation_elapsed := 0.0
+var rival_animation_elapsed := 0.0
 var start_signal: AudioStreamPlayer
 
 
@@ -60,6 +65,7 @@ func _ready() -> void:
 	inventory = EquipmentInventoryScript.new(inventory_path)
 	selected_creature_name = _creature_name(selected_creature_id)
 	best_time = _load_best_time()
+	_build_background()
 	_build_hud()
 	_build_racers()
 	_build_audio()
@@ -68,6 +74,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_update_racer_animations(delta)
 	if race_started and not race_finished:
 		step_race(delta, 0, Input.is_action_pressed("light"), false)
 		_update_hud()
@@ -198,6 +205,9 @@ func _reset_race() -> void:
 	score = 0
 	hits = 0
 	collected.clear()
+	player_animation_elapsed = 0.0
+	rival_animation_elapsed = 0.0
+	_update_racer_animations(0.0)
 	_update_hud()
 	queue_redraw()
 
@@ -235,21 +245,72 @@ func _build_hud() -> void:
 	stack.add_child(result_label)
 
 
+func _build_background() -> void:
+	background_sprite = Sprite2D.new()
+	background_sprite.name = "MosslightGroundRaceBackground"
+	background_sprite.texture = load("res://assets/backgrounds/mosslight-ground-race-background-v1.png")
+	background_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background_sprite.position = Vector2(400.0, 180.0)
+	background_sprite.scale = Vector2(1.25, 1.0)
+	background_sprite.z_index = -10
+	add_child(background_sprite)
+
+
 func _build_racers() -> void:
 	player_sprite = Sprite2D.new()
 	player_sprite.name = "PlayerRaceAnimal"
-	player_sprite.texture = load("res://assets/creatures/%s.png" % selected_creature_id)
-	player_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	player_sprite.scale = Vector2(0.105, 0.105)
+	_configure_racer_animation(player_sprite, selected_creature_id, 0.105)
 	player_sprite.position = Vector2(374.0, 286.0)
 	add_child(player_sprite)
 	rival_sprite = Sprite2D.new()
 	rival_sprite.name = "MossBadgerRival"
-	rival_sprite.texture = load("res://assets/creatures/moss_badger.png")
-	rival_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	rival_sprite.scale = Vector2(0.075, 0.075)
+	_configure_racer_animation(rival_sprite, "moss_badger", 0.075)
 	rival_sprite.position = Vector2(374.0, 250.0)
 	add_child(rival_sprite)
+	_update_racer_animations(0.0)
+
+
+func _configure_racer_animation(sprite: Sprite2D, creature_id: String, base_scale: float) -> void:
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var base_texture: Texture2D = load("res://assets/creatures/%s.png" % creature_id)
+	var normalized_id := creature_id.replace("_", "-")
+	var idle_path := "res://assets/art/animation_sources/%s-idle-strip.png" % normalized_id
+	var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % normalized_id
+	var idle_texture: Texture2D = load(idle_path) if ResourceLoader.exists(idle_path) else base_texture
+	var run_texture: Texture2D = load(run_path) if ResourceLoader.exists(run_path) else idle_texture
+	sprite.set_meta("race_idle_texture", idle_texture)
+	sprite.set_meta("race_run_texture", run_texture)
+	sprite.set_meta("race_has_frames", idle_texture != base_texture and idle_texture.get_width() % 4 == 0)
+	sprite.texture = idle_texture
+	sprite.hframes = 4 if bool(sprite.get_meta("race_has_frames")) else 1
+	sprite.vframes = 1
+	sprite.scale = Vector2.ONE * base_scale * float(base_texture.get_height()) / float(idle_texture.get_height())
+	sprite.frame = 0
+
+
+func _update_racer_animations(delta: float) -> void:
+	if not is_instance_valid(player_sprite) or not is_instance_valid(rival_sprite):
+		return
+	var moving := race_started and not race_finished
+	player_animation_elapsed += delta
+	rival_animation_elapsed += delta
+	_set_racer_animation_frame(player_sprite, player_animation_elapsed, moving)
+	_set_racer_animation_frame(rival_sprite, rival_animation_elapsed, moving)
+
+
+func _set_racer_animation_frame(sprite: Sprite2D, animation_elapsed: float, moving: bool) -> void:
+	if not bool(sprite.get_meta("race_has_frames", false)):
+		return
+	var idle_texture: Texture2D = sprite.get_meta("race_idle_texture")
+	var run_texture: Texture2D = sprite.get_meta("race_run_texture")
+	var texture: Texture2D = run_texture if moving else idle_texture
+	var frame_seconds := RUN_FRAME_SECONDS if moving else IDLE_FRAME_SECONDS
+	if sprite.texture != texture:
+		sprite.texture = texture
+		sprite.frame = 0
+	sprite.hframes = 4
+	sprite.frame = posmod(floori(animation_elapsed / frame_seconds), 4)
+
 
 
 func _build_audio() -> void:
@@ -282,17 +343,6 @@ func _update_hud() -> void:
 
 
 func _draw() -> void:
-	var background := Color("#17352e")
-	draw_rect(Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), background)
-	for y in range(118, 361, 32):
-		draw_rect(Rect2(Vector2(42.0, float(y)), Vector2(556.0, 2.0)), Color("#6c8b5b"))
-	for lane_index in range(3):
-		var x := 170.0 + lane_index * 150.0
-		draw_rect(Rect2(Vector2(x, 115.0), Vector2(1.0, 245.0)), Color("#45664a"))
-	var offset := fposmod(player_distance, 32.0)
-	for y in range(128, 361, 32):
-		var marker_y := float(y) + offset
-		draw_rect(Rect2(Vector2(304.0, marker_y), Vector2(32.0, 2.0)), Color("#d8c99c"))
 	for index in HAZARDS.size():
 		if collected.has(index):
 			continue
@@ -308,8 +358,8 @@ func _draw() -> void:
 		player_sprite.position.x = 224.0 + lane * 150.0
 		player_sprite.modulate = Color("#ffd68d") if dodge_timer > 0.0 else Color.WHITE
 	if is_instance_valid(rival_sprite):
-		rival_sprite.position.y = clampf(286.0 - (rival_distance - player_distance) * 0.24, 160.0, 338.0)
-	draw_rect(Rect2(Vector2(30.0, 344.0), Vector2(580.0, 5.0)), Color("#d4cb9e"))
+		rival_sprite.position.y = clampf(250.0 - (rival_distance - player_distance) * 0.24, 160.0, 338.0)
+	draw_rect(Rect2(Vector2(30.0, 344.0), Vector2(740.0, 5.0)), Color("#d4cb9e"))
 	if not race_started:
 		draw_string(ThemeDB.fallback_font, Vector2(212.0, 186.0), "MOSS TRAIL RACE", HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color("#f4e6bd"))
 

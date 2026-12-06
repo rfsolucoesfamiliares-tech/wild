@@ -26,7 +26,12 @@
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-06"
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "moss_badger_idle_breathing_v2",
@@ -53,7 +58,12 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated transparent 2x2 idle pose sheet"
-      }
+      },
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "river_otter_idle_breathing_v2",
@@ -80,7 +90,12 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated transparent 2x2 idle pose sheet"
-      }
+      },
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "amber_beetle_idle_breathing_v2",
@@ -107,7 +122,12 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated transparent 2x2 idle pose sheet"
-      }
+      },
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "ember_fox_bite_attack_v1",
@@ -416,11 +436,17 @@
         "transparent_background": true,
         "runtime_integrated": true,
         "pixel_distinct_frames": true,
-        "visual_review": ".agent/evidence/android-ember-fox-run-cycle-800x360.png"
+        "visual_review": ".agent/evidence/android-ember-fox-run-cycle-800x360.png",
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-06"
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "amber_beetle_run_gallop_v1",
@@ -441,11 +467,17 @@
         "transparent_background": true,
         "integrated": true,
         "distinct_frame_count": 4,
-        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-06"
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "moss_badger_run_gallop_v1",
@@ -466,11 +498,17 @@
         "transparent_background": true,
         "integrated": true,
         "distinct_frame_count": 4,
-        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-06"
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "river_otter_run_gallop_v1",
@@ -491,11 +529,17 @@
         "transparent_background": true,
         "integrated": true,
         "distinct_frame_count": 4,
-        "frame_selection_test": "tests/arena_attack_visual_smoke.gd"
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-06"
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena",
+        "exploration",
+        "minigame_ground_race"
+      ]
     },
     {
       "asset_id": "ember_fox_airborne_jump_fall_land_v1",

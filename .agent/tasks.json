@@ -4815,6 +4815,34 @@
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
       "verification": "PASS incremental Android delivery: Godot 4.6.1 exploration_smoke verifies four base species, four authored run frames each and idle restore. Four OpenGL contact sheets were reviewed at 800x360 per tile; full-scene scale still makes the character small. Actions push build 47624757746 and release workflow 47624924137/publish job 146004529460 passed; the arm64 APK was downloaded, checksum verified (SHA-256 addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03), ZIP integrity verified, and package/signature validated in CI. Release v0.1.0-alpha.16. Remaining: evolved forms, other states/families/modes, sprite legibility tuning, broad procedural texture audit and physical-device verification; task and global visual gate remain open."
+    },
+    {
+      "id": "android.ground_race_visual_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "minigames.ground_race_v1"
+      ],
+      "files": [
+        "scripts/minigames/ground_race.gd",
+        "tests/ground_race_smoke.gd",
+        "assets/backgrounds/mosslight-ground-race-source-v1.png",
+        "assets/backgrounds/mosslight-ground-race-background-v1.png",
+        "assets/backgrounds/mosslight-ground-race.provenance.json",
+        "tools/process_mosslight_ground_race_background.sh",
+        "tools/validate_assets.py",
+        "tools/capture_android_ground_race_frames.gd",
+        ".agent/evidence/android-ground-race-ember_fox-run-frames-800x360.png",
+        ".agent/evidence/android-ground-race-moss_badger-run-frames-800x360.png",
+        ".agent/evidence/android-ground-race-river_otter-run-frames-800x360.png",
+        ".agent/evidence/android-ground-race-amber_beetle-run-frames-800x360.png",
+        ".agent/evidence/android-ground-race-visual-alpha17.md",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "acceptance": "Replace the flat Android Mosslight ground-race background with a provenance-recorded rich 640x360 texture, integrate distinct four-frame idle/run sprite strips for the selected racer and rival across all four base species, keep simulation/rewards unchanged, ensure racers remain visually separated and background fills an 800x360 landscape viewport, and verify smoke, assets, reviewed runtime captures and Actions APK release. This increment does not complete §12 visual acceptance.",
+      "evidence": [
+        ".agent/evidence/android-ground-race-visual-alpha17.md"
+      ],
+      "verification": "PASS locally: Godot 4.6.1 ground_race_smoke covers four-species run/idle frame selection plus the existing win/loss, reward and replay routes. Asset validator confirms source/generator/output hashes and 640x360 RGB/128-color output. OpenGL 800x360 runtime contact sheets reviewed; four-frame run cycles visible and player/rival separated. GitHub Actions alpha17 APK delivery pending."
     }
   ]
 }

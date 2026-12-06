@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "asset": "mosslight-ground-race-background-v1",
+  "generation": {
+    "tool": "OpenAI image_gen image generation available in Codex",
+    "generated_utc": "2026-12-06",
+    "prompt_summary": "Original 2D Mosslight Grove ground-race track with three distinct lanes, rich dirt, foliage, stones, ferns, fungi, flowers, and sunbeams; no animals or UI.",
+    "exact_prompt_preserved": true,
+    "exact_prompt": "Create an original 2D landscape game background, 16:9 composition, lush high-end pixel art matching a hand-painted 16-bit RPG forest clearing. This is a playable ground-race track in Mosslight Grove: a wide dirt trail running vertically in perspective from foreground at bottom toward a distant soft vanishing point near the upper center, with three clearly readable parallel race lanes separated by subtle narrow mossy stone/leaf markers, centered around left-center-right. Natural packed earth with individual pebbles, tiny roots, fallen leaves and soft wheel/hoof scuffs; edge foliage, ferns, mushrooms, flowers, mossy stones, old trees, fireflies and sunbeams. Keep the middle and lower three lanes uncluttered and low-contrast enough for animal racers and small obstacles to remain legible; no characters, no props placed on the lanes, no text, no UI, no borders. Rich precise texture throughout the soil, foliage, stones and bark; warm golden morning light, teal-green shadows, layered depth, clear silhouette separation, consistent painterly pixel clusters, polished commercial pixel-art game environment. Ensure all three race paths remain visibly distinct all the way through the play area and background fills the entire canvas.",
+    "rights_note": "No third-party source image was supplied. OpenAI Terms of Use accessed 2026-12-06 state that, between the user and OpenAI and to the extent permitted by applicable law, the user owns Output. No project redistribution license has yet been selected.",
+    "terms_url": "https://openai.com/policies/terms-of-use/",
+    "terms_reviewed_utc": "2026-12-06"
+  },
+  "source_file": "assets/backgrounds/mosslight-ground-race-source-v1.png",
+  "source_sha256": "1fd8139c92cefa7373f270ef26c9a138256c77e411102173374de1374e3f080f",
+  "source_dimensions": [1672, 941],
+  "generator_file": "tools/process_mosslight_ground_race_background.sh",
+  "generator_sha256": "2ac0a7ea8722ccd8efe2f8b1ab3be4ecd5e93e34292289ea2117eb18a32d57e7",
+  "processing": "ImageMagick deterministic sRGB Lanczos resize-and-center-crop to 640x360, MEDIANCUT reduction to 128 colors, no dithering, RGB PNG, compression level 9.",
+  "output_file": "assets/backgrounds/mosslight-ground-race-background-v1.png",
+  "output_sha256": "b1a92efc22446085d7f8643cf9a5ef0987e75f586ba64c140b5e7870421bcf30",
+  "dimensions": [640, 360],
+  "palette_colors": 128,
+  "actual_unique_colors": 128,
+  "license": "Project redistribution license not yet assigned; assess under the project-wide open-source license when selected."
+}

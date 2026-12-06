@@ -14,7 +14,26 @@ func _run() -> void:
 	root.add_child(race)
 	await process_frame
 	assert(race.selected_creature_id == "moss_badger", "race should use the creature selected in exploration")
-	assert(race.player_sprite.texture.resource_path.ends_with("moss_badger.png") and race.rival_sprite.texture.resource_path.ends_with("moss_badger.png"), "both racers should remain animal sprites")
+	assert(race.background_sprite.texture.resource_path.ends_with("mosslight-ground-race-background-v1.png"), "race should use its authored textured track background")
+	assert(race.background_sprite.texture.get_size() == Vector2(640.0, 360.0), "race background should fit the landscape game viewport")
+	assert(race.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and race.player_sprite.hframes == 4, "the selected racer should use species-specific idle drawings")
+	assert(race.rival_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and race.rival_sprite.hframes == 4, "the rival should use its species-specific idle drawings")
+	assert(absf(race.player_sprite.position.y - race.rival_sprite.position.y) >= 30.0, "the two race animals should remain separately readable at the starting line")
+	for species_id in ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]:
+		race._configure_racer_animation(race.player_sprite, species_id, 0.105)
+		race.race_started = true
+		race.race_finished = false
+		var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % species_id.replace("_", "-")
+		for frame_index in range(4):
+			race.player_animation_elapsed = float(frame_index) * race.RUN_FRAME_SECONDS
+			race._update_racer_animations(0.0)
+			assert(race.player_sprite.texture.resource_path == run_path and race.player_sprite.frame == frame_index, "%s race movement should select drawn run frame %d" % [species_id, frame_index])
+		race.race_started = false
+		race.player_animation_elapsed = 0.0
+		race._update_racer_animations(0.0)
+		assert(race.player_sprite.texture.resource_path.ends_with("%s-idle-strip.png" % species_id.replace("_", "-")) and race.player_sprite.hframes == 4, "%s should restore its idle strip outside the race" % species_id)
+	race._configure_racer_animation(race.player_sprite, race.selected_creature_id, 0.105)
+	race._update_racer_animations(0.0)
 	assert(race.RIVAL_SPEEDS[0] < race.RIVAL_SPEEDS[1] and race.RIVAL_SPEEDS[1] < race.RIVAL_SPEEDS[2], "difficulty should change rival pace")
 	race.difficulty = 0
 	race.best_time = race._load_best_time()
@@ -40,7 +59,7 @@ func _run() -> void:
 	race.rival_distance = race.FINISH_DISTANCE - 10.0
 	race.step_race(0.1)
 	assert(race.race_finished and not race.player_won, "a faster rival should produce a clear loss result")
-	print("ground_race_smoke: PASS (animal racers, difficulty, win/loss, daily rewards, local record and replay)")
+	print("ground_race_smoke: PASS (four-species idle/run frames, animal racers, difficulty, win/loss, daily rewards, local record and replay)")
 	race.queue_free()
 	await process_frame
 	for suffix in ["profile.json", "profile.json.tmp", "inventory.json", "inventory.json.tmp", "records.json"]:

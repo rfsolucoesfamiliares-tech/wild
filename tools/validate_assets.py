@@ -101,7 +101,15 @@ def main() -> None:
     assert arena_background_image.mode == "RGB" and list(arena_background_image.size) == arena_background["dimensions"]
     assert len(arena_background_image.getcolors(maxcolors=257) or []) <= arena_background["palette_colors"]
     assert sha256(arena_background_path) == arena_background["output_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight and Rootstone arena backgrounds, provenance hashes)")
+    race_background = json.loads((ROOT / "assets/backgrounds/mosslight-ground-race.provenance.json").read_text())
+    assert sha256(ROOT / race_background["source_file"]) == race_background["source_sha256"]
+    assert sha256(ROOT / race_background["generator_file"]) == race_background["generator_sha256"]
+    race_background_path = ROOT / race_background["output_file"]
+    race_background_image = Image.open(race_background_path)
+    assert race_background_image.mode == "RGB" and list(race_background_image.size) == race_background["dimensions"]
+    assert len(race_background_image.getcolors(maxcolors=257) or []) <= race_background["palette_colors"]
+    assert sha256(race_background_path) == race_background["output_sha256"]
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race and Rootstone backgrounds, provenance hashes)")
 
 
 if __name__ == "__main__":

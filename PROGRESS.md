@@ -859,3 +859,11 @@ A arena trocou o fundo de polígonos/linhas planas por arte original em pixel ar
 ## 2026-12-06 — Android alpha16 publicado
 
 `v0.1.0-alpha.16` foi publicado pelo GitHub Actions após smokes Android e export arm64. APK baixado: 94.622.672 bytes, SHA-256 `addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03`; checksum e ZIP passaram. APK permanece em `build/`. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.16.md`. O Goal segue ativo para melhorar leitura dos sprites em tela, integrar estados/famílias/modos restantes, auditar texturas e testar em Android físico.
+
+
+## 2026-12-06 — Visual da corrida do Bosque (alpha17 em validação)
+
+- Corrida agora anima idle/corrida por quadros reais para as quatro espécies-base; rival e jogador ficam separados na largada.
+- Fundo processual de linhas/retângulos foi substituído por arte texturizada original e validada: 640×360 RGB, 128 cores, aproximadamente 0,66 MiB em memória bruta.
+- Smoke, validator e capturas 800×360 revisadas passaram. Variação existe nos strips, mas as figuras ainda são pequenas no frame completo.
+- Ações e estados restantes, formas evoluídas, outros modos, texturas adicionais e aparelho físico seguem pendentes. APK alpha17 ainda aguarda Actions.
