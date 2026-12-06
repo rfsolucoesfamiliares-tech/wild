@@ -1,3 +1,10 @@
+## Retomada atual — checkpoint 0242 / Android alpha35
+
+- Tidecrest/Auricrystal evoluídos receberam hit reaction em quatro quadros cada, com pose/anatomia específica. Smoke de seleção e determinismo, Godot import, validadores de assets/conteúdo e Actions Android passaram.
+- `v0.1.0-alpha.35` foi publicada em https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.35. Actions `47664828820` (export `146130311108`, publish `146131002053`); APK arm64 de 129.520.990 bytes, SHA-256 `9feb3f4278d8b79b3ed98d438aabec3d06cd6740b46cbbff977267b2b632e3ad`. `.agent/evidence/android-release-v0.1.0-alpha.35.md`.
+- Capturas Android landscape por quadro revisadas: `.agent/evidence/android-tidecrest-hit-reaction-640x360.png`, `.agent/evidence/android-auricrystal-hit-reaction-640x360.png`. As poses variam e não há recorte; HUD/menu está pequeno em 640×360 e teste em aparelho físico segue pendente.
+- Continuar goal ativo: auditar e corrigir lacunas §12 para todas as espécies/formas/estados/modos e texturas procedurais; priorizar quadros desenhados com variedade substancial e revisar legibilidade em celular.
+
 ## Retomada atual — checkpoint 0241 / Android alpha34
 
 - Tidecrest/Auricrystal têm defesa de quatro poses: escudo de água com cauda/patas e barreira cristalina com seis patas/casco; smoke de quadros distintos, seleção temporal e determinismo, validadores e Actions passaram.

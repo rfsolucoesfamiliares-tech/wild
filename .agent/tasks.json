@@ -4737,7 +4737,10 @@
         ".agent/evidence/android-amber_beetle-exploration-run-frames-800x360.png",
         ".agent/evidence/android-exploration-run-frames-alpha16.md",
         ".agent/evidence/android-release-v0.1.0-alpha.16.md",
-        ".agent/checkpoints/0218-android-alpha16-release.md"
+        ".agent/checkpoints/0218-android-alpha16-release.md",
+        ".agent/evidence/android-tidecrest-hit-reaction-640x360.png",
+        ".agent/evidence/android-auricrystal-hit-reaction-640x360.png",
+        ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4924,9 +4927,14 @@
         ".agent/evidence/android-evolved-guard-frames-tidecrest-auricrystal-alpha34.md",
         ".agent/evidence/android-release-v0.1.0-alpha.34.md",
         ".agent/evidence/android-tidecrest-guard-640x360.png",
-        ".agent/evidence/android-auricrystal-guard-640x360.png"
+        ".agent/evidence/android-auricrystal-guard-640x360.png",
+        ".agent/evidence/android-tidecrest-hit-reaction-640x360.png",
+        ".agent/evidence/android-auricrystal-hit-reaction-640x360.png",
+        ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md",
+        ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.35.md"
       ],
-      "verification": "PASS alpha34 code/Android workflow: four anatomy-specific guard poses for Tidecrest/Auricrystal; local smoke checks distinct frames, animation selection and unchanged simulation hashes. Godot import, validate_assets (91 strips/90 runtime) and validate_content pass. Actions run 47660624433, export 146117099641 and publish 146117758290 succeeded; APK SHA-256 84ae3f0874686c761af799a25f099a3b8af59151dd03fc71fa69d6d3187bd94a. Newly generated 640x360 landscape captures for Tidecrest/Auricrystal plus refreshed Cindercrest/Bramblefort guard and hit-reaction cycles were reviewed and saved; four distinct poses legible for each new species. Physical handset test, other species/states/procedural textures, and full PROJECT_SPEC.md §12 audit remain open."
+      "verification": "PASS alpha35: Tidecrest/Auricrystal hit reaction uses four visibly distinct anatomy-specific frames each; smoke confirms time-based selection and unchanged simulation hash. Godot import, asset/content validators (93 strips/92 runtime), Actions Android export/release and APK checksum/ZIP pass. Captures reviewed at landscape 640x360; HUD labels small and physical handset not tested. Remaining §12 coverage is incomplete."
     },
     {
       "id": "android.aquatic_race_texture_v1",
