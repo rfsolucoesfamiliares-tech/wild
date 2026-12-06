@@ -1076,3 +1076,7 @@ O Goal único ativo passou a priorizar exclusivamente Android. O jogo já config
 - Auditoria do runtime confirmou locomoção MOVE/RUN em frame 0 com apenas transformações de posição/escala; estados de ataque existentes já selecionavam faixas de quatro quadros. Um ciclo Ember Fox novo usa quatro poses ilustradas distintas (RGBA, 543×724 por frame), vinculado ao source image e registrado em `assets/art/animation-provenance.json`.
 - Adapter de apresentação seleciona MOVE/RUN frames sem mutar simulação, preserva prioridade de ataque/hit/especial e restaura idle ao parar. `arena_attack_visual_smoke`, `arena_smoke` e regressões Android pequenas passaram. Captura real do jogo a 800×360 revisada: `.agent/evidence/android-ember-fox-run-cycle-800x360.png`.
 - Primeira fatia, ainda não cobre outros animais/estados. Actions build e release Android alpha5 seguem pendentes; checkpoint 0195.
+
+## Android visual priority update (2026-12-06)
+
+Goal addendum explicitly prioritizes Android landscape, readable compact menus, lower-right virtual direction, lower-left commands and touch haptics. Visual acceptance now requires distinct sprite frames for actual gameplay animation and stronger player-visible procedural textures. The Ember Fox MOVE/RUN four-pose cycle is a reviewed vertical slice in alpha5, not full visual acceptance. Continue with `android.creature_sprite_frame_roster_v1` across remaining species/states and phone-scale texture review; keep the overall Goal active.

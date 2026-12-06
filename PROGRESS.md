@@ -796,3 +796,9 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 
 - Um ciclo Ember Fox de quatro poses genuinamente diferentes foi criado e ativado durante MOVE/RUN. A revisão em viewport 800×360 mostra silhuetas distintas em tamanho de celular. Testes confirmam quadro por estado temporal, idle restore, espécies com ataques existentes e hash de simulação imutável. Testes da arena, menus Android, controles virtuais, pausa e áudio passaram.
 - A correção agora cobre somente a vertical slice de movimento Ember Fox; demais espécies, modos de exploração/minigames e estados da especificação ainda precisam de produção/revisão. O pre-release alpha5 será compilado no Actions após commit.
+
+## 2026-12-06 — Ember Fox quadro a quadro e Android alpha5
+
+- O ciclo de corrida Ember Fox de quatro poses foi integrado no runtime. Actions `47601199952` e `47601325165` passaram; release Android `v0.1.0-alpha.5` publicado. APK arm64 baixado, checksum SHA-256 `5e55cf12754505a9fa52c223fd26d97853c3490ca5c346dc02e1a2dab056c70d` e integridade ZIP verificados.
+- Fechada a vertical slice de animação por quadros: somente Ember Fox em MOVE/RUN. Outros estados/espécies e texturas procedurais pobres continuam pendentes. Próxima tarefa: `android.creature_sprite_frame_roster_v1`; Goal Android-only segue ativo.
+- Goal atualizado para explicitar paisagem, controles táteis e as prioridades visuais: quadros de sprites distintos e texturas legíveis durante o gameplay.
