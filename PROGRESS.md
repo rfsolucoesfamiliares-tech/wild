@@ -1021,3 +1021,7 @@ Tidecrest e Auricrystal agora têm quadros específicos de resultado; os quatro 
 ## Android alpha38 — voo e aterrissagem de Tidecrest/Auricrystal
 
 As formas evoluídas Tidecrest e Auricrystal receberam tiras de quatro quadros próprios para voo (salto/queda) e aterrissagem; smoke confirma variação temporal, seleção, tiras transparentes 543×724 e hashes de simulação preservados. `validate_assets.py` passou (101 tiras/100 integradas), `validate_content.py` passou, e importação limpa Godot 4.7.2 terminou. Capturas runtime 640×360 revisadas para as quatro formas; evidência `.agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md`. Build e Release Android via Actions pendentes. HUD/menu ainda pequenos em escala de telefone; handset, cobertura das demais espécies/estados e qualidade de textura procedural permanecem lacunas da auditoria prioritária.
+
+## Android alpha38 publicada
+
+`v0.1.0-alpha.38` compilada e publicada pelo Actions `47674439738` (export `146160844872`, publish `146161634191`). APK arm64 de 135.855.542 bytes, SHA-256 `32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9`; checksum publicado confere e o ZIP interno passou. `build/` contém APK/checksum/manifesto. Evidência `.agent/evidence/android-release-v0.1.0-alpha.38.md`. Goal permanece ativo para a auditoria completa de `PROJECT_SPEC.md`; handset, legibilidade final e arte/estados restantes ainda pendentes.

@@ -1260,3 +1260,7 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 - Integradas tiras específicas de quatro quadros para voo e aterrissagem de Tidecrest/Auricrystal evoluídos, com articulação, inclinação e patas/cauda variadas. O estado visual não altera hitboxes, gameplay determinístico ou desempenho da simulação.
 - Godot 4.7.2 clean import, `arena_attack_visual_smoke`, `validate_assets.py` (101 strips/100 runtime) e `validate_content.py` passaram. Capturas runtime landscape em 640×360 revisadas; documentação e imagens em `.agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md`.
 - A entrega expande apenas dois tipos de animação para as duas formas evoluídas. A matriz restante de espécies/estados/modos, texturas procedurais, navegação em handset e qualidade Android continua sob auditoria de `PROJECT_SPEC.md`.
+
+### Release Android alpha38
+
+O GitHub Actions `47674439738` importou e validou o projeto, passou pelos smokes Android e publicou `v0.1.0-alpha.38` (jobs `146160844872` e `146161634191`). APK arm64 debug 135.855.542 bytes, SHA-256 `32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9`, checksum e ZIP conferidos localmente. Registro: `.agent/evidence/android-release-v0.1.0-alpha.38.md`. Escopo visual e testes em aparelho seguem abertos.

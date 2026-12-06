@@ -4956,9 +4956,10 @@
         ".agent/evidence/android-tidecrest-airborne-640x360.png",
         ".agent/evidence/android-tidecrest-landing-640x360.png",
         ".agent/evidence/android-auricrystal-airborne-640x360.png",
-        ".agent/evidence/android-auricrystal-landing-640x360.png"
+        ".agent/evidence/android-auricrystal-landing-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.38.md"
       ],
-      "verification": "PASS pré-release alpha38: Tidecrest/Auricrystal evoluídos receberam tiras próprias de quatro quadros de voo e aterrissagem; smoke verifica frames distintos/seleção, strips transparentes e hashes determinísticos inalterados. Godot clean import, validate_assets (101 strips/100 runtime), validate_content e capturas 640x360 para quatro formas passaram/revisadas. GitHub Actions/APK alpha38 pendentes; matriz completa de PROJECT_SPEC.md, riqueza procedural, HUD pequeno e handset não resolvidos."
+      "verification": "PASS alpha38: Tidecrest/Auricrystal evolved airborne/landing four-frame strips integrated; smoke, Godot clean import, validate_assets (101/100), validate_content and eight 640x360 runtime captures pass/reviewed. Actions run 47674439738 export job 146160844872 and publish job 146161634191 succeeded; v0.1.0-alpha.38 arm64 APK 135855542 bytes, SHA-256 32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9; checksum/ZIP verified. PROJECT_SPEC.md full animation/art matrix remains in progress; phone menus small and physical handset not tested."
     },
     {
       "id": "android.aquatic_race_texture_v1",

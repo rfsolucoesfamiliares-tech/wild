@@ -1,8 +1,9 @@
-## Retomada atual — checkpoint 0245 / Android alpha38
+## Retomada atual — checkpoint 0245 / Android alpha38 publicada
 
 - Tidecrest/Auricrystal evoluídos têm tiras próprias de quatro quadros de voo/aterrissagem. Smoke de seleção, quadros realmente distintos e hashes de simulação; import Godot, `validate_assets.py` (101/100 strips/runtime) e `validate_content.py` passaram.
 - Capturas runtime OpenGL landscape 640×360 das quatro formas foram revisadas em `.agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md`. HUD/menu ainda pequenos em escala de telefone; nenhum handset físico foi testado.
-- Publicar `v0.1.0-alpha.38` via GitHub Actions, conferir APK e limpar caches temporários. Continuar a prioridade visual máxima e manter o goal ativo: espécies/estados/modos e texturas procedurais restantes da §13 ainda não satisfazem a matriz completa.
+- `v0.1.0-alpha.38` publicada pelo Actions `47674439738`; APK arm64 135.855.542 bytes e SHA-256 conferidos, ZIP íntegro. `.agent/evidence/android-release-v0.1.0-alpha.38.md`. Cache `.godot` removido e `build/` contém só APK/checksum/manifesto.
+- Próximo: seguir prioridade máxima de frames realmente variados e texturas específicas/rich, realizar próxima fatia de maior impacto e revisar a 640×360. O goal permanece ativo: espécies/estados/modos, texturas procedurais ricas, legibilidade e testes em aparelho ainda não cobrem totalmente PROJECT_SPEC.md.
 
 ## Retomada atual — checkpoint 0242 / Android alpha35
 

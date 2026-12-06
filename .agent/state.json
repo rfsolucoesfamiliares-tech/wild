@@ -253,7 +253,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0245-android-evolved-airborne-landing.md",
-  "next_action": "Publicar v0.1.0-alpha.38 por GitHub Actions, verificar APK; continuar a auditoria prioritária de todas as espécies, estados, modos e texturas procedurais de PROJECT_SPEC.md, validar legibilidade em aparelho Android físico.",
+  "next_action": "Auditar a próxima maior lacuna de animação/arte da matriz PROJECT_SPEC.md; priorizar quadros realmente variados e texturas procedurais ricas, revisar em 640x360, manter Actions APK Release em cada versão compilável e testar em handset quando disponível.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1997,7 +1997,8 @@
     ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md",
     ".agent/evidence/android-evolved-knockdown-recovery-tidecrest-auricrystal-alpha36.md",
     ".agent/evidence/android-release-v0.1.0-alpha.36.md",
-    ".agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md"
+    ".agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.38.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2166,10 +2167,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "501a46356c2c817030c61d1c581bfaa0489a9372ee62b0e5a0d6fb82743365a7",
-    "PROGRESS.md": "4bc0d0623bc40d4354c2f87adc0060e080dc65c7c75a91bd6d696a751c846cfe",
-    "RESUME.md": "0a7c73f3d5cd5162b1893e46cd0ee696847fe0df37cba46a7b53e452425d2c1c",
-    ".agent/tasks.json": "5c09b04b2b379bce685f624fdde7e7d970406c2bf8fdcc6eaa95dcaf14d163ab",
+    "IMPLEMENTATION.md": "3b68904e9d51ac546e286e544020d8c11914cc1b81027d3a5ec79f021e66b78d",
+    "PROGRESS.md": "2b3bb775772d576b5541780e7594a2a927915935dd232895a0d735596978aeae",
+    "RESUME.md": "3e2259bfdb32e5c1664e45d242e1da6764394b30ec0b347fe593cb608919df4e",
+    ".agent/tasks.json": "286005435f01816e97cbe30867a51c5e29ca59d8b80ed0ec2a67b5562ec6c6d1",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -2606,7 +2607,8 @@
     ".agent/evidence/android-tidecrest-landing-640x360.png": "b976c38b130351e5b9e34785a5d3ac4b8838c5be1107110352ede727ddb8c775",
     ".agent/evidence/android-auricrystal-airborne-640x360.png": "37ce7246c1801d77f3efa57f766a59b6ab21fca7778148cc942a32fe61146316",
     ".agent/evidence/android-auricrystal-landing-640x360.png": "c23eb62f38592c9b88431ef28c3a0a898c618ce72057243300743d3bfa2a5e36",
-    ".agent/state.json": "ad0a6e0c00402855113e5e15cbc5f669c42ef74785bc9594461b2c5200e94509"
+    ".agent/state.json": "ad0a6e0c00402855113e5e15cbc5f669c42ef74785bc9594461b2c5200e94509",
+    ".agent/evidence/android-release-v0.1.0-alpha.38.md": "32009bfe419f75e3f4fc8c35a2922463f86d1dabac4b6b651159111404a8cc9e"
   },
   "last_implementation_commit": "d39f62ac0f0dd05eb102e86ed5de348ee28cb1c3",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2683,7 +2685,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "fdb0cb14ac498d1e52b92d01900c34a700fa24c2421243e5883095796f984a24",
+    "RESUME.md": "3e2259bfdb32e5c1664e45d242e1da6764394b30ec0b347fe593cb608919df4e",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -2725,9 +2727,9 @@
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
     "ACCEPTANCE_CRITERIA.md": "6559650aa86dc29900b06b1eeeb6a55b3553e096fa0fc284af93db65885baa58",
-    "IMPLEMENTATION.md": "98f19df7625a2440684f870b9a682278cba3dd9b15583a70fc8aeef00c3cb2e7",
-    "PROGRESS.md": "573256bb3e50225105ae047f651c19d3daea71e00b8608a93ab0c825b8e18256",
-    ".agent/tasks.json": "885a09d8fa24c3af7f0453b79ec59c8a40debdfa48d0ac8a5d9f80f3c95472e5",
+    "IMPLEMENTATION.md": "3b68904e9d51ac546e286e544020d8c11914cc1b81027d3a5ec79f021e66b78d",
+    "PROGRESS.md": "2b3bb775772d576b5541780e7594a2a927915935dd232895a0d735596978aeae",
+    ".agent/tasks.json": "286005435f01816e97cbe30867a51c5e29ca59d8b80ed0ec2a67b5562ec6c6d1",
     ".agent/dependencies.json": "d872442184441636be948e93b5fc7b91ba25766acaa6e489ba23626f93f678c3",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
     "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
@@ -3420,15 +3422,16 @@
     ".agent/evidence/android-tidecrest-airborne-640x360.png": "3c5d74214963f32ce668400990dbac0ff5b674679339c044e5bfb5eaffebb9be",
     ".agent/evidence/android-tidecrest-landing-640x360.png": "b976c38b130351e5b9e34785a5d3ac4b8838c5be1107110352ede727ddb8c775",
     ".agent/evidence/android-auricrystal-airborne-640x360.png": "37ce7246c1801d77f3efa57f766a59b6ab21fca7778148cc942a32fe61146316",
-    ".agent/evidence/android-auricrystal-landing-640x360.png": "c23eb62f38592c9b88431ef28c3a0a898c618ce72057243300743d3bfa2a5e36"
+    ".agent/evidence/android-auricrystal-landing-640x360.png": "c23eb62f38592c9b88431ef28c3a0a898c618ce72057243300743d3bfa2a5e36",
+    ".agent/evidence/android-release-v0.1.0-alpha.38.md": "32009bfe419f75e3f4fc8c35a2922463f86d1dabac4b6b651159111404a8cc9e"
   },
-  "active_execution": "alpha38: strips aéreos/aterrissagem Tidecrest/Auricrystal integradas; capturas 640x360 revisadas; Actions Android e APK pendentes; goal ativo.",
+  "active_execution": "alpha38 publicada e APK verificada; continuar auditoria prioritária de animações/texturas e experiência Android; goal ativo.",
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0245-android-evolved-airborne-landing.md",
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "PASS pré-release alpha38: Tidecrest/Auricrystal evoluídos receberam tiras próprias de quatro quadros de voo e aterrissagem; smoke verifica frames distintos/seleção, strips transparentes e hashes determinísticos inalterados. Godot clean import, validate_assets (101 strips/100 runtime), validate_content e capturas 640x360 para quatro formas passaram/revisadas. GitHub Actions/APK alpha38 pendentes; matriz completa de PROJECT_SPEC.md, riqueza procedural, HUD pequeno e handset não resolvidos.",
+    "verification": "PASS alpha38: Tidecrest/Auricrystal evolved airborne/landing four-frame strips integrated; smoke, Godot clean import, validate_assets (101/100), validate_content and eight 640x360 runtime captures pass/reviewed. Actions run 47674439738 export job 146160844872 and publish job 146161634191 succeeded; v0.1.0-alpha.38 arm64 APK 135855542 bytes, SHA-256 32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9; checksum/ZIP verified. PROJECT_SPEC.md full animation/art matrix remains in progress; phone menus small and physical handset not tested.",
     "evidence": [
       ".agent/checkpoints/0244-android-evolved-outcome-hud.md",
       ".agent/evidence/android-evolved-outcomes-tidecrest-auricrystal-alpha37.md",
@@ -3450,7 +3453,8 @@
       ".agent/evidence/android-tidecrest-airborne-640x360.png",
       ".agent/evidence/android-tidecrest-landing-640x360.png",
       ".agent/evidence/android-auricrystal-airborne-640x360.png",
-      ".agent/evidence/android-auricrystal-landing-640x360.png"
+      ".agent/evidence/android-auricrystal-landing-640x360.png",
+      ".agent/evidence/android-release-v0.1.0-alpha.38.md"
     ]
   },
   "operational_hashes": {
@@ -3508,7 +3512,7 @@
     "assets/art/animation_sources/amber-beetle-flight-strip-v1.png.import": "7079dc844c5b0ac4383d831cd1e3b35ad9577e5b43ce51829940b0b4ee80935e",
     ".agent/evidence/android-aerial-flight-animation-alpha21.md": "084e336837957584d015ab515d01163612f66260f482c9de4f222729f78969cb",
     ".agent/checkpoints/0227-android-aerial-flight-frames.md": "3fa4400dcfe0c07a8e7f93d619d45abef13a1d81dc29f24f86b8eedbb9c8bdb6",
-    ".agent/tasks.json": "dae8a7c81db09a2347a921ff6236f2ccd3adda03d6bd0cfcf64740a09c0db160",
+    ".agent/tasks.json": "286005435f01816e97cbe30867a51c5e29ca59d8b80ed0ec2a67b5562ec6c6d1",
     ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png": "68a025e55b0a5d0bcac60e7fc2d5ae2b9b755f6f74338751e2be305785cd80e9",
     ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png": "888040090e8f02bad805d7edc2d3369796cb1a1692985af0648a3ea5a9eeeb1d",
     ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png": "4d800496290d304144e4716965bfb240bcd41bbfc83a770a6d794d437c70695b",
@@ -3522,9 +3526,9 @@
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png": "8e1d49e13055edd9c8bfb438dc0225ad00963439c39b72302f16794b06e7185d",
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445",
     ".agent/evidence/android-release-v0.1.0-alpha.21.md": "8070002532edf5fbf8d3ca9de5be553c13d272de2c5fd72fb03ea6e857aab7f7",
-    "PROGRESS.md": "573256bb3e50225105ae047f651c19d3daea71e00b8608a93ab0c825b8e18256",
-    "IMPLEMENTATION.md": "98f19df7625a2440684f870b9a682278cba3dd9b15583a70fc8aeef00c3cb2e7",
-    "RESUME.md": "fdb0cb14ac498d1e52b92d01900c34a700fa24c2421243e5883095796f984a24",
+    "PROGRESS.md": "2b3bb775772d576b5541780e7594a2a927915935dd232895a0d735596978aeae",
+    "IMPLEMENTATION.md": "3b68904e9d51ac546e286e544020d8c11914cc1b81027d3a5ec79f021e66b78d",
+    "RESUME.md": "3e2259bfdb32e5c1664e45d242e1da6764394b30ec0b347fe593cb608919df4e",
     "scripts/minigames/obstacle_course.gd": "94deb948dfc7ec86babe3efcc705d26fd857247637cd89064c52ef983d191cf3",
     "tests/obstacle_course_smoke.gd": "9d654c643cd8b0ed4290ec59093f0c255add710a69e389b834eaebb48e0ff8dd",
     "tools/capture_android_obstacle_course_states.gd": "d8d802900304e6df4525293cf50b5b91aec6e97d79251f5db59550b9b4408fd7",
@@ -3657,18 +3661,20 @@
     ".agent/evidence/android-tidecrest-airborne-640x360.png": "3c5d74214963f32ce668400990dbac0ff5b674679339c044e5bfb5eaffebb9be",
     ".agent/evidence/android-tidecrest-landing-640x360.png": "b976c38b130351e5b9e34785a5d3ac4b8838c5be1107110352ede727ddb8c775",
     ".agent/evidence/android-auricrystal-airborne-640x360.png": "37ce7246c1801d77f3efa57f766a59b6ab21fca7778148cc942a32fe61146316",
-    ".agent/evidence/android-auricrystal-landing-640x360.png": "c23eb62f38592c9b88431ef28c3a0a898c618ce72057243300743d3bfa2a5e36"
+    ".agent/evidence/android-auricrystal-landing-640x360.png": "c23eb62f38592c9b88431ef28c3a0a898c618ce72057243300743d3bfa2a5e36",
+    ".agent/evidence/android-release-v0.1.0-alpha.38.md": "32009bfe419f75e3f4fc8c35a2922463f86d1dabac4b6b651159111404a8cc9e"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.37",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.37",
-    "source_commit": "c2b8abfe8ae57bc392a0e2e86e4bd5d9f6f7176b",
-    "actions_build_run": "47669410301",
-    "actions_release_run": "47669410301",
-    "export_job": "146144784003",
-    "publish_job": "146145582965",
-    "apk_sha256": "31f750cf85ba5a1598bd8c4eb6290996fe86787b32eab81edc27d0d4051730cc"
+    "tag": "v0.1.0-alpha.38",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.38",
+    "source_commit": "e0595be5d666910d308616c7c17a68ba1d2cbc16",
+    "actions_build_run": "47674439738",
+    "actions_release_run": "47674439738",
+    "export_job": "146160844872",
+    "publish_job": "146161634191",
+    "apk_size_bytes": 135855542,
+    "apk_sha256": "32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9"
   },
-  "current_release_target": "v0.1.0-alpha.37",
-  "artifact_validation": "PASS pré-release alpha38: Godot 4.7.2 import, arena_attack_visual_smoke, validate_assets (101 strips/100 runtime) e validate_content passaram; oito capturas OpenGL landscape 640x360 revisadas. Actions/APK pendentes. Matriz visual PROJECT_SPEC.md ainda incompleta; HUD/menu pequenos, handset não testado."
+  "current_release_target": "v0.1.0-alpha.38",
+  "artifact_validation": "PASS alpha38 Android arm64 debug APK, 135855542 bytes, SHA-256 32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9; Actions 47674439738 export/publish passed; checksum and ZIP verified. Local build/ holds only APK/checksum/manifest. Evolved airborne/landing frames reviewed at 640x360. Full PROJECT_SPEC.md visual matrix is incomplete; small menus and physical handset test remain open."
 }
