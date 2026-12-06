@@ -78,3 +78,7 @@ As formas evoluídas fazem parte da auditoria de espécie/anatomia da §12. Uma 
 ## Atualização de auditoria visual — checkpoint 0231
 
 A prioridade visual máxima inclui inspeção explícita das espécies, formas e estados de animação da §12 de `PROJECT_SPEC.md`: quadros realmente desenhados ou gerados com substancial variação anatômica, além de texturas ricas e específicas. A entrada do jogo nunca serve como evidência de qualidade para gameplay. Em 2026-12-06, as capturas de ataques básicos evoluídos foram confirmadas em runtime Android landscape 640×360 para Cindercrest e Bramblefort; evidência `.agent/evidence/android-evolved-basic-attacks-alpha24.md`. Essa entrega cobre somente dois ataques básicos. Todas as lacunas descritas na evidência e a auditoria do restante da §12 permanecem obrigatórias e abertas.
+
+## Atualização de auditoria visual — checkpoint 0232
+
+Cindercrest e Bramblefort também passaram a ter quatro quadros realmente distintos para ataques pesados, verificados em captura runtime landscape 640×360 e smoke sem mutação de determinismo. Registro `.agent/evidence/android-evolved-heavy-attacks-alpha25.md`. Especial, defesa, dano, recuperação/resultado das formas evoluídas e cobertura global de `PROJECT_SPEC.md` §12 continuam sem aprovação.

@@ -1742,6 +1742,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_heavy_attack",
+      "asset": "assets/art/animation_sources/cindercrest-heavy-attack-strip-v1.png",
+      "asset_sha256": "0626bc3f65c3cf5a4914e690a2378323779abfe91413bc455a2a1e5d2817df3e",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-heavy-attack-source-v1.png",
+      "source_sheet_sha256": "66553fb2a3bf1d602b98736a56c10bf82cb95b9501c347d76ae020532b9f5c2a",
+      "prompt": "Four sequential evolved Cindercrest heavy tail-sweep drawings: low coiled windup, explosive sideward pivot, extended flame-tail sweep, overshoot recovery. Preserve exact fox anatomy, ember crown, flame mane/tail, palette and identity; each frame changes spine, limbs, neck, jaw, tail and fire silhouette. Generated 2x2 transparent pose atlas and normalized to four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved heavy attack with distinct anticipation, drive, impact and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved heavy-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_heavy_attack",
+      "asset": "assets/art/animation_sources/bramblefort-heavy-attack-strip-v1.png",
+      "asset_sha256": "8fddbf8c2fbb57b233b247aaeae88663b01587ec5589e8e839a5fbfab2a8d80b",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-heavy-attack-source-v1.png",
+      "source_sheet_sha256": "24c2c34def9381dce2eaaac85062bb67036d37f3ff1fcb5f87c9fb37af324335",
+      "prompt": "Four sequential evolved Bramblefort heavy shoulder-ram drawings: deep charge windup, hindleg drive, shoulder/rootstone contact, recoil recovery. Preserve exact badger anatomy, rootstone mantle, branch crown, leaves, palette and identity; each frame changes legs, spine, shoulders and foliage silhouette. Generated 2x2 transparent pose atlas and normalized to four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved heavy attack with distinct anticipation, drive, impact and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved heavy-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

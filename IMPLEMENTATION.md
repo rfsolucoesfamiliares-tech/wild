@@ -1162,3 +1162,7 @@ Cindercrest recebeu quatro poses de mordida e Bramblefort quatro poses de invest
 ## Alpha24 publicada
 
 `v0.1.0-alpha.24` publicada e baixada para validação; Actions push `47643593969` e build/release `47643785450` passaram. APK arm64 de 101.916.787 bytes, SHA-256 `203cf050dc5c61efe6242eb5e40c9e537596147891f6c0b0e83aa5e7c7fba228`; checksum, ZIP, package/signature da CI, strips incluídas e folhas fonte excluídas confirmados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.24.md`.
+
+## 2026-12-06 — Ataques pesados das formas evoluídas Android (alpha25 em publicação)
+
+Cindercrest ganhou quatro quadros de varredura flamejante com a cauda; Bramblefort ganhou quatro quadros de investida pesada com o manto de pedra. Ambos são arte específica da forma evoluída, com poses distintas de preparação, impulso, impacto e recuperação. Capturas do jogo foram inspecionadas no viewport landscape 640×360. O smoke confirma seleção temporal e hash da simulação preservado; o validador confirma 67 strips, incluindo 66 integrados, e proveniência. Evidência `.agent/evidence/android-evolved-heavy-attacks-alpha25.md`. O gate §12 continua aberto.

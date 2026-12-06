@@ -818,3 +818,9 @@ Alpha21 em preparação: quatro ciclos de voo específicos para cada espécie-ba
 - §12 permanece aberta: heavy/special/defense/hit/knockdown/recovery/result das formas evoluídas, Tidecrest/Auricrystal, estados e espécies restantes, texturas em outros modos e revisão em Android físico.
 
 Alpha24 publicada e validada: `.agent/evidence/android-release-v0.1.0-alpha.24.md`. APK local foi substituído pelo arm64 alpha24 após SHA-256/ZIP e verificações Actions; `build/` contém somente APK/checksum/manifesto. Cindercrest/Bramblefort ataques básicos receberam revisão runtime a 640×360. Próxima ação: seguir cobrindo ataques/estados evoluídos e outras lacunas visuais da §12; não encerrar o Goal.
+
+## Retomada — checkpoint 0232 / Android alpha25
+
+- Cindercrest e Bramblefort têm quadros anatômicos próprios de ataque pesado. `arena_attack_visual_smoke.gd` e `tools/validate_assets.py` passam; capturas runtime Mesa OpenGL em 640×360 foram inspecionadas em `.agent/evidence/android-evolved-heavy-attacks-alpha25.md`.
+- Próximo: commit/push e Actions para compilar e publicar `v0.1.0-alpha.25`; conferir jobs, baixar/verificar APK, atualizar build/ e manter somente APK/checksum/manifesto. Remover caches.
+- §12 continua aberta: especiais, defesa, dano, queda/recuperação/resultados evoluídos, outras famílias, texturas em outros modos e validação em dispositivo físico.

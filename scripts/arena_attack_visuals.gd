@@ -22,6 +22,10 @@ const EVOLVED_ATTACK_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-basic-attack-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-basic-attack-strip-v2.png"),
 }
+const EVOLVED_HEAVY_ATTACK_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-heavy-attack-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-heavy-attack-strip-v1.png"),
+}
 const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
@@ -129,10 +133,13 @@ func _process(_delta: float) -> void:
 	var rival_fighter: Dictionary = arena.arena_roster[int(arena.rival_team[0].get("fighter_index", 1))]
 	var evolved_texture_path := ""
 	var evolved_attack_strip: Texture2D
+	var evolved_heavy_attack_strip: Texture2D
 	if bool(arena.player_is_evolved):
 		var evolution: Dictionary = arena.evolution_catalog.get(str(player_fighter.get("evolution_id", "")), {})
 		evolved_texture_path = str(evolution.get("texture", ""))
-		evolved_attack_strip = EVOLVED_ATTACK_STRIPS.get(str(player_fighter.get("evolution_id", "")))
+		var evolution_id := str(player_fighter.get("evolution_id", ""))
+		evolved_attack_strip = EVOLVED_ATTACK_STRIPS.get(evolution_id)
+		evolved_heavy_attack_strip = EVOLVED_HEAVY_ATTACK_STRIPS.get(evolution_id)
 	_apply_combat_strip(
 		arena.player_sprite,
 		player_fighter,
@@ -149,7 +156,8 @@ func _process(_delta: float) -> void:
 		0.18,
 		evolved_texture_path,
 		evolved_attack_strip,
-		bool(arena.player_attack_heavy)
+		bool(arena.player_attack_heavy),
+		evolved_heavy_attack_strip
 	)
 	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time), evolved_texture_path)
 	_apply_airborne_strip(
@@ -454,7 +462,8 @@ func _apply_combat_strip(
 	hit_duration: float,
 	evolved_texture_path: String = "",
 	evolved_attack_strip: Texture2D = null,
-	evolved_heavy_attack: bool = false
+	evolved_heavy_attack: bool = false,
+	evolved_heavy_attack_strip: Texture2D = null
 ) -> void:
 	if sprite == null:
 		return
@@ -464,6 +473,7 @@ func _apply_combat_strip(
 	var hit_strip: Texture2D = null if is_evolved else SPECIES_HIT_STRIPS.get(species_id)
 	var special_strip: Texture2D = null if is_evolved else SPECIES_SPECIAL_STRIPS.get(species_id)
 	var attack_strip: Texture2D = evolved_attack_strip if is_evolved else SPECIES_ATTACK_STRIPS.get(species_id)
+	var heavy_attack_strip: Texture2D = evolved_heavy_attack_strip if is_evolved else SPECIES_HEAVY_ATTACK_STRIPS.get(species_id)
 	var selected_strip: Texture2D
 	var selected_frame := 0
 	if hit_active and hit_strip != null:
@@ -472,6 +482,9 @@ func _apply_combat_strip(
 	elif special_active and special_strip != null:
 		selected_strip = special_strip
 		selected_frame = _attack_frame(special_elapsed, special_windup, special_impact)
+	elif attack_active and is_evolved and evolved_heavy_attack and heavy_attack_strip != null:
+		selected_strip = heavy_attack_strip
+		selected_frame = _attack_frame(attack_elapsed, attack_windup, attack_impact)
 	elif attack_active and attack_strip != null and not (is_evolved and evolved_heavy_attack):
 		selected_strip = attack_strip
 		selected_frame = _attack_frame(attack_elapsed, attack_windup, attack_impact)
