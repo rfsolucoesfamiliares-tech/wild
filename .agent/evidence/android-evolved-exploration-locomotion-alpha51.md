@@ -16,7 +16,12 @@ Exploration now selects four-frame, evolved-form-specific idle and run strips fo
 
 ## Visual evidence limits and remaining gap
 
-The four-frame Cindercrest run strip was inspected directly: the silhouettes and limb extension vary across the four poses, while the character remains small relative to the exploration viewport. This is source-strip inspection, not a rendered Android runtime capture. The runtime capture script now covers all four base species and all four evolved forms at 800×360, but this executor's desktop is isolated from the active clone, so its OpenGL capture could not be produced here. The all-form runtime capture, phone-scale legibility review, and physical handset check remain open; this slice does not close `PROJECT_SPEC.md` §12.
+Runtime OpenGL captures at exact 800x360 now cover idle and run for all four evolved forms. The Godot capture script passed and verified each selected frame index in the exploration runtime.
+
+- Captures: android-cindercrest-exploration-{idle,run}-frames-800x360.png, android-bramblefort-exploration-{idle,run}-frames-800x360.png, android-tidecrest-exploration-{idle,run}-frames-800x360.png, and android-auricrystal-exploration-{idle,run}-frames-800x360.png. Each 1600x720 sheet contains four actual 800x360 game frames.
+- Visual review: all eight sheets show visibly different anatomy-specific idle/run poses rather than position or scale-only motion. Runtime integration is confirmed for all four forms.
+- Remaining visual gap: the evolved creatures occupy few pixels in the full phone viewport, especially Tidecrest and Auricrystal, so their anatomy and pose detail remain difficult to read at native phone scale. Larger, clearer gameplay sprites and a physical handset review remain open.
+- Capture used Godot 4.7.2 and Mesa/llvmpipe on desktop at phone-resolution viewport. This is rendered runtime evidence, not a physical Android handset test. The global PROJECT_SPEC.md section 12 audit remains open.
 
 ## Actions release
 
