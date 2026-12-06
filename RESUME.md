@@ -832,3 +832,9 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 - Ataques especiais Cindercrest/Bramblefort agora têm quatro quadros específicos por forma; captura OpenGL runtime 640×360 inspecionada. Smoke mantém hash de simulação, e validator confirma 69 tiras/68 runtime: `.agent/evidence/android-evolved-special-attacks-alpha26.md`.
 - Commit/push e Actions de export/release `v0.1.0-alpha.26` pendentes. Depois baixar e verificar APK/SHA/ZIP/package/assinatura/recursos, manter apenas três artefatos atuais em `build/` e remover caches.
 - §12 permanece aberta: defesa, dano, recuperação/resultados evoluídos, outras espécies/estados/modos, texturas e aparelho Android físico.
+
+## Retomada — Android alpha26 publicada
+
+- Release `v0.1.0-alpha.26` publicada pelo Actions `47646347892`; export `146072085166`, publish `146072608783` passaram. APK arm64: 106.313.321 bytes, SHA `85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65`; download, checksum/ZIP, package/assinatura e inclusão dos strips especiais confirmados. Só APK, SHA e manifesto ficam em `build/`.
+- Evidências: `.agent/evidence/android-evolved-special-attacks-alpha26.md`, `.agent/evidence/android-release-v0.1.0-alpha.26.md`, checkpoint 0233.
+- Continue a auditoria `PROJECT_SPEC.md` §12: defesa/dano/recuperação/resultados evoluídos, demais espécies/estados/modos/texturas e validação física Android. O Goal continua ativo.

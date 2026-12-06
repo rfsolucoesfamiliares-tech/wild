@@ -4876,9 +4876,10 @@
         ".agent/evidence/android-evolved-special-attacks-alpha26.md",
         ".agent/checkpoints/0233-android-evolved-special-attacks.md",
         ".agent/evidence/android-cindercrest-special-attack-640x360.png",
-        ".agent/evidence/android-bramblefort-special-attack-640x360.png"
+        ".agent/evidence/android-bramblefort-special-attack-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.26.md"
       ],
-      "verification": "PASS pre-release alpha26 slice: four distinct evolved Cindercrest/Bramblefort special-attack frames selected at action timings; runtime Mesa OpenGL captures reviewed at 640x360 landscape. arena_attack_visual_smoke preserves simulation hashes; tools/validate_assets.py validates 69 strips (68 integrated) and provenance. GitHub Actions build/release and downloaded APK verification pending. Full PROJECT_SPEC.md §12 audit remains in progress."
+      "verification": "PASS alpha26 published: Cindercrest/Bramblefort evolved special attacks use four distinct frames; 640x360 runtime captures reviewed; smoke preserves deterministic combat hashes; asset/provenance validator passed. GitHub Actions 47646347892 succeeded (export 146072085166, publish 146072608783). Android arm64 APK 106,313,321 bytes, SHA-256 85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65; downloaded checksum/ZIP, package/signature CI, included strips and excluded raw sheets confirmed. PROJECT_SPEC.md §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

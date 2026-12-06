@@ -930,3 +930,7 @@ Release `v0.1.0-alpha.25` publicada e validada: APK arm64 104.039.272 bytes, SHA
 ## Android alpha26 — ataques especiais evoluídos
 
 Cindercrest e Bramblefort receberam quatro quadros próprios para os ataques especiais. Smoke temporal/determinismo, validador de assets/proveniência e capturas runtime 640×360 passam. Registros: `.agent/evidence/android-evolved-special-attacks-alpha26.md` e `.agent/checkpoints/0233-android-evolved-special-attacks.md`. Publicação Actions e verificação do APK estão pendentes; a auditoria global da §12 continua aberta.
+
+## Android alpha26 publicada
+
+`v0.1.0-alpha.26` compilada e publicada pelo GitHub Actions (`47646347892`; export `146072085166`, publicação `146072608783`). APK arm64 106.313.321 bytes, SHA-256 `85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65`; checksum/ZIP e package/assinatura CI conferidos. Bundle inclui os dois strips especiais evoluídos e exclui folhas PNG fonte. `build/` guarda somente APK/checksum/manifesto. Evidência `.agent/evidence/android-release-v0.1.0-alpha.26.md`. A auditoria visual completa §12 permanece aberta.

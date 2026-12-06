@@ -1174,3 +1174,7 @@ Cindercrest ganhou quatro quadros de varredura flamejante com a cauda; Bramblefo
 ## 2026-12-06 — Ataques especiais das formas evoluídas Android (alpha26 em preparação)
 
 Cindercrest recebeu quatro poses do estouro de fogo; Bramblefort, quatro poses da onda de raízes. Os frames foram integrados à timeline existente, são diferentes por quadro e forma, e a seleção não muda a simulação. Smoke, validator de proveniência e capturas runtime em 640×360 passaram. Evidência `.agent/evidence/android-evolved-special-attacks-alpha26.md`. Defesa, dano, recuperação/resultados evoluídos e restante da matriz §12 permanecem abertos.
+
+## Alpha26 publicada — Android
+
+GitHub Actions `47646347892` passou nos smokes Android, export arm64 e publicação de `v0.1.0-alpha.26`. O APK baixado tem 106.313.321 bytes e SHA-256 `85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65`; checksum/ZIP conferidos. As duas strips especiais evoluídas estão empacotadas e as folhas fonte foram excluídas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.26.md`. A auditoria §12 continua em andamento.

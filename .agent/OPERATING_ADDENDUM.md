@@ -86,3 +86,5 @@ Cindercrest e Bramblefort também passaram a ter quatro quadros realmente distin
 ## Atualização de auditoria visual — checkpoint 0233
 
 Cindercrest e Bramblefort agora têm quatro quadros desenhados e específicos para ataque especial, capturados e revisados em runtime 640×360; o smoke confirma quadros distintos e determinismo intacto. Evidência `.agent/evidence/android-evolved-special-attacks-alpha26.md`. Isso atende somente o estado especial dessas duas formas. Defesa, dano, queda/aterrissagem, recuperação e resultados, demais espécies/formas/modos, texturas e handset seguem abertos conforme `PROJECT_SPEC.md` §12.
+
+Release alpha26 validada: workflow `47646347892` exportou e publicou o APK arm64 de 106.313.321 bytes; SHA/ZIP, package e assinatura passaram, com strips especiais presentes e folhas brutas fora do APK. Registro `.agent/evidence/android-release-v0.1.0-alpha.26.md`. O gate global continua ativo.
