@@ -4861,7 +4861,7 @@
     },
     {
       "id": "android.aquatic_race_texture_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "minigames.aquatic_race_v1"
       ],
@@ -4885,9 +4885,22 @@
       "evidence": [
         ".agent/evidence/android-aquatic-race-texture-alpha18.md",
         ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
-        ".agent/checkpoints/0221-android-aquatic-race-texture.md"
+        ".agent/checkpoints/0221-android-aquatic-race-texture.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.18.md",
+        ".agent/checkpoints/0222-android-alpha18-release.md"
       ],
-      "verification": "Local PASS: Godot 4.6.1 import, aquatic_race_background_visual_smoke, aquatic_race_smoke, deterministic source processor, provenance validator, reviewed OpenGL/Mesa 800x360 capture. GitHub Actions alpha18 build/release pending."
+      "verification": "PASS: Godot 4.6.1 focused gameplay/texture smokes, deterministic RGB 640x360/192-color image generation, asset provenance validator and reviewed Android-landscape 800x360 OpenGL capture. GitHub Actions push `47628917242` and build/release `47629084784` passed; arm64 APK checksum `fd62ce69e6eda098eda3b736c3630366e1f0e59cdb091047f99e4cc679f3443d` and ZIP passed. Release v0.1.0-alpha.18."
+    },
+    {
+      "id": "android.swim_animation_frames_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.aquatic_race_texture_v1"
+      ],
+      "acceptance": "Replace positional bobbing of the aquatic-race player and rival with four anatomically distinct, real swim frames for each represented base species. Frame selection must be presentation-only and preserve deterministic distance, lanes, collisions, oxygen, rewards, hitboxes and performance. Capture/review every species cycle at Android landscape phone scale. Ship the compilable increment as APK through GitHub Actions and a new GitHub Release; keep comprehensive §12 coverage open.",
+      "evidence": [
+        ".agent/evidence/android-aquatic-race-texture-alpha18.md"
+      ]
     }
   ]
 }
