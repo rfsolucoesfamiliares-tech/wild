@@ -3044,35 +3044,35 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "c4df09b46d3620893314aaf9b7635105bd9a4c9c3d25ac4ebc1791d021fa0741",
-    "artifact_bytes": 84378968,
-    "actions_push_run": 47617337991,
-    "actions_build_run": 47617476350,
-    "actions_release_run": 47617476350,
-    "release_tag": "v0.1.0-alpha.12",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.12",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause/navigation and creature-animation smokes on push and release Actions runs.",
+    "artifact_sha256": "054c54d93e15040f1ff676ce56c8b3b5e68824e67feb715cc43ab9b48c3dabcf",
+    "artifact_bytes": 88226393,
+    "actions_push_run": 47619278411,
+    "actions_build_run": 47619437583,
+    "actions_release_run": 47619437583,
+    "release_tag": "v0.1.0-alpha.13",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause/navigation, animation frame coverage and determinism smokes on push/release Actions runs.",
     "artifact_validation": "PASS: Actions arm64 export, package/signature checks, downloaded release SHA-256 and ZIP integrity."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0210-android-alpha12-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0212-android-alpha13-release.md",
   "operational_task": {
     "id": "android.creature_animation_action_states_v1",
     "status": "in_progress",
-    "verification": "PASS: alpha12 push run 47617337991 and release run 47617476350 passed. Four distinct idle frames per base species were captured and reviewed at 800x360; the simulation hash remains unchanged. Asset/provenance validator passes for all 44 strips. APK checksum and ZIP verified. Remaining: priority action states across broader species, procedural texture audit, and physical-device verification.",
-    "release_tag": "v0.1.0-alpha.12",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.12"
+    "verification": "PASS: alpha13 push run 47619278411 and release run 47619437583. Four species now have four distinct heavy-attack drawings; runtime Android landscape captures reviewed at 800x360; player and rival phase-selection smokes pass without simulation hash changes. Assets/provenance validator passes for 48 runtime-integrated strips. APK checksum and ZIP verified. Remaining: other priority states/species, procedural texture quality, and physical-device validation.",
+    "release_tag": "v0.1.0-alpha.13",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13"
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "c4df09b46d3620893314aaf9b7635105bd9a4c9c3d25ac4ebc1791d021fa0741"
+    "build/anima-wilds-android-debug.apk": "054c54d93e15040f1ff676ce56c8b3b5e68824e67feb715cc43ab9b48c3dabcf"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.12",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.12",
-    "source_commit": "356e17b0f72bc0b6320e2bccae8965f7534643fc",
-    "actions_build_run": "47617337991",
-    "actions_release_run": "47617476350",
-    "apk_sha256": "c4df09b46d3620893314aaf9b7635105bd9a4c9c3d25ac4ebc1791d021fa0741",
-    "apk_size_bytes": 84378968
+    "tag": "v0.1.0-alpha.13",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13",
+    "source_commit": "c81f418d5e154787503aba4692313058ea09d853",
+    "actions_build_run": "47619278411",
+    "actions_release_run": "47619437583",
+    "apk_sha256": "054c54d93e15040f1ff676ce56c8b3b5e68824e67feb715cc43ab9b48c3dabcf",
+    "apk_size_bytes": 88226393
   }
 }

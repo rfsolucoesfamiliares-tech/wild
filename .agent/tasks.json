@@ -4764,9 +4764,11 @@
         ".agent/evidence/android-moss_badger-heavy-attack-frames-800x360.png",
         ".agent/evidence/android-river_otter-heavy-attack-frames-800x360.png",
         ".agent/evidence/android-amber_beetle-heavy-attack-frames-800x360.png",
-        "tools/capture_android_heavy_attack_visuals.gd"
+        "tools/capture_android_heavy_attack_visuals.gd",
+        ".agent/checkpoints/0212-android-alpha13-release.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "PASS: Alpha12 release and Android UI gates remain verified. Alpha13 local Godot smoke passed heavy-attack frame dimensions, alpha, distinct images, four phases for each player species, rival selection and unchanged simulation hashes. Asset/provenance validator passes for 48 runtime-integrated strips; live 800x360 captures reviewed. Actions alpha13 build/release pending; physical device and remaining states/textures stay open."
+      "verification": "PASS: Alpha13 Actions push run 47619278411 and release run 47619437583; Android UI, viewport, touch, pause/navigation, creature-animation, arm64 export/package/signature checks passed. Downloaded APK SHA-256 and ZIP integrity validated. Four heavy-attack frames per base species reviewed at 800x360, player/rival frame selector preserves simulation hashes; validator passes 48 integrated strips. Remaining: other priority states/species, texture quality, physical Android validation."
     }
   ]
 }

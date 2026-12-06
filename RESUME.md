@@ -757,3 +757,8 @@ Release `v0.1.0-alpha.12`: https://github.com/rfsolucoesfamiliares-tech/wild/rel
 ## 2026-12-06 — Ataques pesados alpha13 em validação
 
 Trabalho após alpha12 adiciona strips exclusivos de heavy attack para as quatro espécies-base. Smoke de frame/determinismo e capturas 800×360 passaram; assets/proveniência validam 48 estados integrados. Aguardando push e publicação APK pelo GitHub Actions como `v0.1.0-alpha.13`. Ver `.agent/evidence/android-heavy-attack-animation-alpha13.md`; demais estados, texturas e teste físico permanecem pendentes.
+
+
+## 2026-12-06 — Android alpha13 publicado
+
+`v0.1.0-alpha.13` está publicado: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13. Actions 47619278411 e 47619437583 passaram; APK arm64 baixado, checksum/ZIP verificados. Evidência em `.agent/evidence/android-release-v0.1.0-alpha.13.md`, checkpoint 0212. Quatro ataques pesados têm quadros específicos por espécie; o Goal segue ativo para completar os demais estados, famílias, texturas e validação física Android.
