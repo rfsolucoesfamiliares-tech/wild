@@ -805,3 +805,8 @@ Alpha21 em preparação: quatro ciclos de voo específicos para cada espécie-ba
 
 - Cindercrest e Bramblefort agora usam quatro poses anatômicas próprias em MOVE/RUN e restauram a ilustração evoluída ao parar. Smokes visual e de proveniência passam; detalhes e hashes em `.agent/evidence/android-evolved-run-frames-alpha23.md`.
 - A tentativa de captura runtime Android 640×360 foi bloqueada pelo executor gráfico e não conta como prova visual. Próximo: enviar compilação ao Actions, publicar `v0.1.0-alpha.23`, validar o APK, remover caches e continuar o gate visual §12. Formas evoluídas em ações de combate, Tidecrest/Auricrystal e demais estados permanecem lacunas.
+
+## Retomada — Android alpha23 publicada
+
+- Release `v0.1.0-alpha.23`: Actions push `47641019919`, build/publicação `47641197603`; APK arm64 SHA `6c0f7e53ffbfafba83ff79cc7720caa2f002ee04ae44b29a27cbdd2493c88837`, 100.117.699 bytes. ZIP/checksum local, package ID/assinatura Actions e inclusão das strips/exclusão das folhas brutas confirmados. Apenas os três artefatos atuais permanecem em `build/`.
+- Cindercrest/Bramblefort têm MOVE/RUN de quatro quadros. Captura runtime em 640×360 ainda pendente por falha gráfica; demais ações evoluídas e matriz §12 seguem abertas. Retomar com auditoria Android do estado/família mais impactante, sem encerrar o Goal.

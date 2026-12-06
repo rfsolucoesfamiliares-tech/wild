@@ -4860,9 +4860,11 @@
         ".agent/evidence/android-moss-badger-swim-frames-alpha20.md",
         ".agent/evidence/android-release-v0.1.0-alpha.20.md",
         ".agent/evidence/android-evolved-run-frames-alpha23.md",
-        ".agent/checkpoints/0229-android-evolved-run-frames.md"
+        ".agent/checkpoints/0229-android-evolved-run-frames.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.23.md",
+        ".agent/checkpoints/0230-android-alpha23-release.md"
       ],
-      "verification": "Focused alpha23 slice: Godot 4.6.1 arena_attack_visual_smoke PASS (base/evolved frames, restoration, simulation hashes unchanged); tools/validate_assets.py PASS (63 creature strips, 62 integrated). Real 640x360 runtime capture remains blocked by the executor graphical backend and is not claimed. GitHub Actions APK build/release is the next required step; the global PROJECT_SPEC.md §12 audit remains in progress."
+      "verification": "PASS: evolved Cindercrest/Bramblefort arena locomotion slice; local arena_attack_visual_smoke and tools/validate_assets.py passed. Actions push run 47641019919 and build/release run 47641197603 passed. Android arm64 APK 100,117,699 bytes; SHA-256 6c0f7e53ffbfafba83ff79cc7720caa2f002ee04ae44b29a27cbdd2493c88837; downloaded checksum/ZIP passed, Actions package/signature passed, evolved strips included/raw sheets excluded. Runtime phone-scale capture is still blocked; the comprehensive §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

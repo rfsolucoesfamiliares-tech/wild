@@ -3158,10 +3158,10 @@
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "Alpha23 evolved locomotion slice passes focused visual smoke and asset provenance validation. Cindercrest/Bramblefort MOVE/RUN have four distinct frames, static evolution art restores on idle, and simulation hashes stay unchanged. 640x360 runtime capture was blocked by the shared executor display; not claimed. Build/release alpha23 through Actions next; global §12 remains open."
+    "verification": "Alpha23 released; Actions push 47641019919 and build/release 47641197603 passed. Cindercrest/Bramblefort MOVE/RUN use four drawn evolved frames; local animation smoke and asset validator passed. APK verified with SHA/ZIP/package/signature; raw sources excluded. Runtime Android scale capture remains pending due shared graphics executor failure. Continue the comprehensive PROJECT_SPEC.md §12 audit."
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "3cfcad91e6eb1d0ed8c4c7c49fae31fbf6c03eafcfb5fe00144476aec5c8d8a3",
+    "build/anima-wilds-android-debug.apk": "6c0f7e53ffbfafba83ff79cc7720caa2f002ee04ae44b29a27cbdd2493c88837",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
     ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
     "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
@@ -3193,8 +3193,8 @@
     "assets/art/animation_sources/amber-beetle-swim-strip-v1.png": "5a51cae97f6a9443a32fd0b74493201479608dd1fd88f8121f15b8ffc7798e1f",
     ".agent/evidence/android-release-v0.1.0-alpha.19.md": "68a9ca8d8a49da542fdc177c8a91a19b179863197fb4bd718b32a712d515e585",
     ".agent/checkpoints/0224-android-alpha19-release.md": "55ca888cf9e6bddffde0ac07243d3934efebc95c7dd7dc48b7fc0f9641d6259a",
-    "build/ANDROID-SHA256SUMS": "c233d6aa379d4797eff50942580304fdbf517d84caf3747f55d749fb40b0ca51",
-    "build/ANDROID-BUILD-MANIFEST.txt": "40dd7d67787e3f6adc185d68e79a3c05a211bc579a62270da259d7ee2ce72f3e",
+    "build/ANDROID-SHA256SUMS": "23b3db9830b81e75ab313dff9caabd1cb573cca5cd242004efbf319afcf22498",
+    "build/ANDROID-BUILD-MANIFEST.txt": "0bdea09c6ac4efc7eed668b87a5c38351a793dd3e0f517a456f4db3bb1e40e21",
     ".agent/evidence/android-release-v0.1.0-alpha.20.md": "4105ea894cfb7be28b32559aa9091493369fae9c084be793067247ae452598ed",
     ".agent/checkpoints/0226-android-alpha20-release.md": "e22155cf26ef1c03d7e1fa2b26feeda6612a38a864b4ba40d1ce91450f60e544",
     ".github/workflows/build-linux-debug.yml": "562c32c7271e08f16a2f8f10e6ac6b450394a273b821d296b7fa50bf52caa821",
@@ -3218,7 +3218,7 @@
     "assets/art/animation_sources/amber-beetle-flight-strip-v1.png.import": "7079dc844c5b0ac4383d831cd1e3b35ad9577e5b43ce51829940b0b4ee80935e",
     ".agent/evidence/android-aerial-flight-animation-alpha21.md": "084e336837957584d015ab515d01163612f66260f482c9de4f222729f78969cb",
     ".agent/checkpoints/0227-android-aerial-flight-frames.md": "3fa4400dcfe0c07a8e7f93d619d45abef13a1d81dc29f24f86b8eedbb9c8bdb6",
-    ".agent/tasks.json": "0ff06f5b9f34c776c9a547a8c25fe6ef7f8c1b8253e3e153eaca5e5100e51ecb",
+    ".agent/tasks.json": "f5cbdc9c385ea2f5eb4611964716442061769e49966b343216906b2de543198f",
     ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png": "68a025e55b0a5d0bcac60e7fc2d5ae2b9b755f6f74338751e2be305785cd80e9",
     ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png": "888040090e8f02bad805d7edc2d3369796cb1a1692985af0648a3ea5a9eeeb1d",
     ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png": "4d800496290d304144e4716965bfb240bcd41bbfc83a770a6d794d437c70695b",
@@ -3232,9 +3232,9 @@
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png": "8e1d49e13055edd9c8bfb438dc0225ad00963439c39b72302f16794b06e7185d",
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445",
     ".agent/evidence/android-release-v0.1.0-alpha.21.md": "8070002532edf5fbf8d3ca9de5be553c13d272de2c5fd72fb03ea6e857aab7f7",
-    "PROGRESS.md": "97448adb6060b92ffff1fa231fb66eff3098ea5e75b2e2f7fe0501db8a60bfba",
+    "PROGRESS.md": "6ebf010472d4211cd11aab2083dacd4cb06547d5c1179b17ace222582869cdbf",
     "IMPLEMENTATION.md": "40e8402bccb0c6ecb933ec4d299646930d3327763912b488e727561963a0db9d",
-    "RESUME.md": "11f1fee56fcfe17f888567d0f5ef8f380c39a2b8913edcb8a90f618dd4842bf6",
+    "RESUME.md": "86b94efce34f69723cfc38e05be3a483a7d3f518f495f6f5c5ff5da3f57d95bc",
     "scripts/minigames/obstacle_course.gd": "94deb948dfc7ec86babe3efcc705d26fd857247637cd89064c52ef983d191cf3",
     "tests/obstacle_course_smoke.gd": "9d654c643cd8b0ed4290ec59093f0c255add710a69e389b834eaebb48e0ff8dd",
     "tools/capture_android_obstacle_course_states.gd": "d8d802900304e6df4525293cf50b5b91aec6e97d79251f5db59550b9b4408fd7",
@@ -3264,20 +3264,22 @@
     "assets/art/source_sheets/cindercrest-run-source-v1.png.import": "d4df820acc7c4afb53f5d1f9e27ea798bda934c19ff9ac582dd7796505fe8143",
     "assets/art/source_sheets/bramblefort-run-source-v1.png": "b5ce842c361ba4991a7fb31532e76053c3b676cfcfe591d69fb7f7f0282854f5",
     "assets/art/source_sheets/bramblefort-run-source-v1.png.import": "505bfc39b3078d4def682dcf552e013ce7374a9a6726579eb1df7381d4f18c4a",
-    ".agent/logs/arena-evolved-run-smoke.log": "4578359d298fbdba023df1c7fcdd8ec1d96e77fc9a68733dd280ee615f1edb95"
+    ".agent/logs/arena-evolved-run-smoke.log": "4578359d298fbdba023df1c7fcdd8ec1d96e77fc9a68733dd280ee615f1edb95",
+    ".agent/evidence/android-release-v0.1.0-alpha.23.md": "a8dab8521cd1451b7ae6e3707aae3e99b064003ad6a37004a5da201ab319258d",
+    ".agent/checkpoints/0230-android-alpha23-release.md": "ed432ec24a1a067495fdceaf32e4616ca5558fda7a7b6ea635e969dc3bdc1dae"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.21",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.21",
-    "source_commit": "e42cebe811d9c8ee6d03c86bdcf248b73d26d011",
-    "actions_push_run": "47635386671",
-    "actions_build_run": "47635577443",
-    "actions_release_run": "47635577443",
-    "export_job": "146037838542",
-    "publish_job": "146038303281",
-    "apk_sha256": "66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49",
-    "apk_size_bytes": 97694675
+    "tag": "v0.1.0-alpha.23",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.23",
+    "source_commit": "c4c7fe939a2ea5660f7e4075aba108e0bf15a3bc",
+    "actions_push_run": "47641019919",
+    "actions_build_run": "47641197603",
+    "actions_release_run": "47641197603",
+    "export_job": "146055763415",
+    "publish_job": "146056301424",
+    "apk_sha256": "6c0f7e53ffbfafba83ff79cc7720caa2f002ee04ae44b29a27cbdd2493c88837",
+    "apk_size_bytes": 100117699
   },
   "current_release_target": "v0.1.0-alpha.23",
-  "artifact_validation": "PASS: alpha22 arm64 APK; Actions export/signature/package validation; downloaded SHA-256 and ZIP; four course obstacle textures/background included; raw source sheets excluded."
+  "artifact_validation": "PASS: alpha23 arm64 APK; Actions export/signature/package validation; downloaded SHA-256 and ZIP; evolved Cindercrest/Bramblefort run strips present, source sheets excluded."
 }

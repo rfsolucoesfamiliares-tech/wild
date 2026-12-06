@@ -906,3 +906,7 @@ A trilha de obstáculos agora reproduz sete estados com quadros próprios para c
 ## 2026-12-06 — Corrida das evoluções alpha23 em preparação
 
 Cindercrest e Bramblefort agora têm quatro quadros próprios de corrida integrados à arena; `arena_attack_visual_smoke` e `tools/validate_assets.py` passam, sem mudança dos hashes de simulação. A captura em runtime 640×360 não foi validada por falha do ambiente gráfico (backend dummy / X11 `BadShmSeg`); isso fica explicitado em `.agent/evidence/android-evolved-run-frames-alpha23.md`. Próximo: build Android Actions e novo Release alpha23, validar APK/assinatura/checksum/ZIP, limpar caches e seguir a auditoria §12. Formas evoluídas em outras ações, outras espécies/estados, leitura visual runtime e validação em handset seguem pendentes.
+
+## Android alpha23 publicada
+
+`v0.1.0-alpha.23` foi compilada e publicada pelo GitHub Actions; APK arm64 baixado e validado (SHA/ZIP/assinatura/package), com strips Cindercrest/Bramblefort incluídos e folhas brutas excluídas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.23.md`; próximo checkpoint `.agent/checkpoints/0230-android-alpha23-release.md`. Revisão runtime em tela pequena segue bloqueada pelo ambiente gráfico, e o gate visual completo §12 continua aberto.
