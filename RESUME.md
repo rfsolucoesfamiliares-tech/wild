@@ -1,3 +1,9 @@
+## Retomada atual — checkpoint 0238 / Android alpha31
+
+- Ataques básicos de Tidecrest/Auricrystal usam quatro poses próprias; smoke e validators passam, duas capturas 640×360 revisadas. Evidência `.agent/evidence/android-evolved-tidecrest-auricrystal-basic-attacks-alpha31.md`.
+- Próximo: commit/push e Actions para publicar `v0.1.0-alpha.31`; verificar APK, manter três artefatos atuais e continuar §12.
+- Outras ações/estados das formas, cobertura visual restante e aparelho Android físico continuam pendentes.
+
 ## Retomada atual — checkpoint 0237 / Android alpha30
 
 - Tidecrest e Auricrystal receberam textura de evolução e quatro frames próprios de corrida; smoke de MOVE/RUN/determinismo e validators passam; captura OpenGL 640×360 revisada. Evidência `.agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md`.

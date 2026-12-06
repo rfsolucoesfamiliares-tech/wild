@@ -1200,3 +1200,8 @@ O adaptador visual seleciona strips próprios de Cindercrest/Bramblefort para kn
 ## Formas evoluídas Tidecrest/Auricrystal e corrida — alpha30
 
 Foram criadas ilustrações RGBA e ciclos RUN de quatro poses para River Otter evoluída Tidecrest e Amber Beetle evoluída Auricrystal. Conteúdo da evolução agora referencia texturas válidas, tornando disponíveis suas transformações que antes não tinham imagem. A integração de movimento restaura a textura evoluída estática após a corrida. Smokes validam MOVE/RUN nas quatro evoluções e hashes inalterados; validadores aceitam 83 tiras (82 runtime) e catálogo. Capturas OpenGL runtime 640×360: `.agent/evidence/android-evolved-tidecrest-auricrystal-run-alpha30.md`. Ataques, defesa, impacto e demais estados dessas duas formas ainda são lacunas.
+
+
+## Ataques básicos Tidecrest/Auricrystal — alpha31
+
+Tidecrest agora executa uma varredura lateral com a cauda e água; Auricrystal executa uma estocada com o chifre cristalino e suas seis pernas articuladas. Ambas as formas usam quatro quadros próprios de preparação, impacto e recuperação, com textura evoluída restaurada após o ataque. Smoke focado preserva determinismo; validators reportam 85 tiras/84 integradas e conteúdo válido. Capturas runtime 640×360: `.agent/evidence/android-evolved-tidecrest-auricrystal-basic-attacks-alpha31.md`. Restantes estados evoluídos continuam abertos.

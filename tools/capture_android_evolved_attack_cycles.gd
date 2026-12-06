@@ -3,6 +3,8 @@ extends SceneTree
 const EVOLUTIONS := [
 	{"index": 0, "id": "ember_fox_evolved", "name": "cindercrest", "windup": 0.1, "impact": 0.1},
 	{"index": 1, "id": "moss_badger_evolved", "name": "bramblefort", "windup": 0.12, "impact": 0.08},
+	{"index": 2, "id": "river_otter_evolved", "name": "tidecrest", "windup": 0.1, "impact": 0.1},
+	{"index": 3, "id": "amber_beetle_evolved", "name": "auricrystal", "windup": 0.1, "impact": 0.1},
 ]
 const ELAPSED := [0.0, 0.09, 0.16, 0.3]
 
@@ -58,7 +60,7 @@ func _capture() -> void:
 		arena.player_attack_flash = 0.0
 		adapter._process(0.0)
 		print("Captured four evolved %s attack frames at 640x360" % str(evolution.name))
-	print("capture_android_evolved_attack_cycles: PASS (Cindercrest/Bramblefort, native landscape 640x360)")
+	print("capture_android_evolved_attack_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal, native landscape 640x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

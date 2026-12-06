@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SPECS = (("cindercrest", "v1"), ("bramblefort", "v2"))
+SPECS = (("cindercrest", "v1"), ("bramblefort", "v2"), ("tidecrest", "v1"), ("auricrystal", "v1"))
 CELL = (543, 724)
 SAFE = (520, 640)
 BASELINE = 676

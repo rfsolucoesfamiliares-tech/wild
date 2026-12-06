@@ -2318,6 +2318,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_basic_attack_v1",
+      "asset": "assets/art/animation_sources/tidecrest-basic-attack-strip-v1.png",
+      "asset_sha256": "56eb47f3c2f9dc39e5b780ef202194967b0cf98c9a2bd6d88b93ee401d0ecacc",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-basic-attack-source-v1.png",
+      "source_sheet_sha256": "a6f5f98a36948fb59963d8b99e58855e18482a1625633627925351f832935877",
+      "prompt": "Four full-body Tidecrest basic-attack poses for the evolved river otter. Preserve the elongated otter spine, webbed paws, pearl fin crown, silvery blue-gray fur, teal tide markings and long finned tail. Redraw anticipation with a coiled tail, tail whip with braced forepaws, decisive lateral tail strike with flowing water ribbon, and recoil/recovery. Each frame changes limbs, torso bend and tail angle; transparent 2x2 generated sheet processed to a four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific basic attack",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_basic_attack_v1",
+      "asset": "assets/art/animation_sources/auricrystal-basic-attack-strip-v1.png",
+      "asset_sha256": "0dc4229d1ab73d1ddfcecff7d40e0dda7a01386d6bc520d8538457acc5bd4ff5",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-basic-attack-source-v1.png",
+      "source_sheet_sha256": "8a7be82b4bb2fabfb17e4a301d624076a67a98013189989840adae9bb87faf38",
+      "prompt": "Four full-body Auricrystal basic-attack poses for the evolved amber beetle. Preserve six articulated insect legs, segmented gold chitin, split crystal horn, mandibles and sunplate wings. Redraw braced anticipation, legs driving forward, decisive crystal-horn thrust with restrained impact glint, and recoil/recovery with wings settling. Each frame changes leg articulation, shell pitch and wing/horn pose; transparent 2x2 generated sheet processed to a four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific basic attack",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }
