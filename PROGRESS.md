@@ -1082,3 +1082,7 @@ Não houve teste em aparelho físico; a auditoria da seção 12, legibilidade do
 ## 2026-12-06 — Moss Badger swim art alpha45 candidate
 
 Revisão da lacuna de nado: os quadros do texugo mudavam pouco a silhueta das patas. Integrei uma nova tira transparente 4×1 com alcance, compressão do remo, chute traseiro e recuperação, registrando geração e hash na proveniência. O runtime escolhe v3; a validação de assets e o smoke de nado em Godot 4.6.1 passaram sem alterar a simulação. A captura de runtime em tela não pôde ser feita pelo renderizador dummy local. Actions Android/export, manifesto landscape e release alpha45 ainda são necessários. Evidência: `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.
+
+## Android alpha45 publicada — nado do Moss Badger
+
+Actions `47694051630` validou o commit; Actions `47694384252` exportou e publicou [v0.1.0-alpha.45](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.45). O APK Android arm64 tem 149.865.106 bytes, SHA-256 `32ea994a7474a8745bb4855e97b4217cb6baae03bfab75e1e5697e9a7f02a6a1`; checksum e ZIP passaram. Log de export confirmou manifesto `landscape`; smokes, assets, pacote e assinatura passaram. Só o APK mais recente permanece local. Captura gráfica de runtime e teste físico continuam pendentes; auditoria §12 continua aberta. Evidências: `.agent/evidence/android-moss-badger-swim-frames-alpha45.md` e `.agent/evidence/android-release-v0.1.0-alpha.45.md`.

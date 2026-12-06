@@ -4990,7 +4990,7 @@
         ".agent/evidence/android-moss-badger-swim-frames-alpha45.md",
         ".agent/checkpoints/0252-android-moss-badger-swim-alpha45.md"
       ],
-      "verification": "Pending GitHub Actions Android export, exported-manifest landscape assertion, release publication and APK verification for alpha45. Focused local Godot 4.6.1 smoke and asset provenance checks passed.",
+      "verification": "PASS incremental alpha45: provenance and focused Godot 4.6.1 animation/simulation smoke; Actions 47694051630 push gate and 47694384252 Android export/release passed, including landscape APK manifest, checksum, ZIP, package and signing. Full §12 scope remains open.",
       "files": [
         "assets/art/animation_sources/moss-badger-swim-strip-v3.png",
         "assets/art/animation-provenance.json",

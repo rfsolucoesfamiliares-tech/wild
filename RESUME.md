@@ -953,3 +953,7 @@ Não houve teste em aparelho físico; a auditoria da seção 12, legibilidade do
 ## 2026-12-06 — Retomada visual Android alpha45
 
 A orientação do APK compilado foi corrigida e comprovada em alpha44 (manifesto Android exige `landscape`). Próxima fatia visual: nova tira Moss Badger v3 para nado aquático, com quatro fases mais distintas de patas. `validate_assets.py` e `aquatic_race_swim_animation_smoke.gd` passam em Godot 4.6.1; o renderizador headless dummy não fornece textura para captura em tela. Publicar/verificar alpha45 por Actions, remover caches locais, e depois continuar a auditoria global §12 e validação física. Evidência: `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.
+
+## Android alpha45 publicada — retomada
+
+Release v0.1.0-alpha.45 publicada por Actions 47694384252; APK arm64 exportado com manifesto landscape, checksum/ZIP/package/assinatura aprovados. O nado do Moss Badger usa a tira v3. Manter o Goal aberto: sem teste em aparelho físico, sem captura runtime da nova tira neste ambiente e ainda há lacunas no escopo §12. Próximo: continuar auditoria visual Android e resolver a lacuna restante de maior impacto.

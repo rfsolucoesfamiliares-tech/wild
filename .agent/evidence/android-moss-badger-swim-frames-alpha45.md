@@ -21,6 +21,6 @@ Generated a new transparent 4×1 Moss Badger strip with distinct foreleg reach, 
 - Godot 4.6.1 aquatic swim animation smoke: PASS; all four creatures load four frames, Moss Badger selects v3, player/rival frame timing works, and the simulation remains unchanged.
 - Android landscape runtime screenshots: not captured in this environment. The headless dummy renderer returned a null viewport texture; no graphical runtime visual review is claimed here. The strip itself was reviewed at source resolution.
 - Local `.godot` imports/caches and generated `.uid` files are transient and removed before checkpoint.
-- Actions Android export/release and APK checksum/manifest validation: pending candidate alpha45.
+- Actions push validation `47694051630` and export/release `47694384252` passed. The exported APK manifest explicitly forces Android landscape; v3 texture was found in the APK. Release APK checksum/ZIP, package and signature passed. Full artifact details: `.agent/evidence/android-release-v0.1.0-alpha.45.md`.
 
 This slice improves one state for one base species in the aquatic minigame. It does not close the broader §12 animation and texture audit.

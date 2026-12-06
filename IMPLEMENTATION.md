@@ -1317,3 +1317,7 @@ Não houve teste em aparelho físico; a auditoria da seção 12, legibilidade do
 ## Android alpha45 candidate — Moss Badger swim strip
 
 Moss Badger aquatic swim runtime now uses the provenance-recorded v3 four-frame strip. Asset validation and the focused Godot 4.6.1 frame-selection/simulation-isolation smoke pass. Phone-scale runtime capture was unavailable under the local dummy renderer. Actions Android export, landscape manifest assertion and pre-release publication remain the required release gate. See `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.
+
+## Android alpha45 — animação aquática do Moss Badger
+
+A tira v3 com quatro silhuetas anatômicas foi integrada e passou proveniência e smoke de seleção/isolamento da simulação. Release Android alpha45 publicada pelo Actions com manifesto landscape e APK validado. Captura runtime/handset permanecem abertos. Detalhes em `.agent/evidence/android-moss-badger-swim-frames-alpha45.md` e `.agent/evidence/android-release-v0.1.0-alpha.45.md`.

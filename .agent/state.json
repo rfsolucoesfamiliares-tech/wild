@@ -256,7 +256,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
-  "next_action": "Validate and publish the Moss Badger aquatic swim v3 Android APK via GitHub Actions; verify landscape in exported manifest and APK integrity, remove local import/cache files, then continue the highest-impact open Android §12 visual gap.",
+  "next_action": "Continue the highest-impact remaining Android-only gap in PROJECT_SPEC.md §12. Alpha45 APK is verified and is the only local build artifact; keep landscape, phone UI/touch/haptics and Actions release gates. Physical handset validation, runtime screenshot for Moss Badger swim v3, and the broad species/form/state/mode/texture audit remain open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
