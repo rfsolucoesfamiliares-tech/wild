@@ -11,6 +11,7 @@ const AQUATIC_SWIM_STRIPS := {
 }
 const FINISH_DISTANCE := 3200.0
 const SWIM_FRAME_SECONDS := 0.16
+const AQUATIC_SWIM_VISUAL_SCALE_MULTIPLIER := 1.3
 const DEPTH_NAMES := ["superfície", "recife", "fundo"]
 const DIFFICULTIES := ["Lago", "Corrente", "Maré"]
 const RIVAL_SPEEDS := [145.0, 158.0, 171.0]
@@ -287,7 +288,7 @@ func _new_racer(creature_id: String, node_name: String, at: Vector2, scale_value
 	sprite.texture = swim_texture if swim_texture != null else base_texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	sprite.hframes = 4 if swim_texture != null else 1
-	sprite.scale = Vector2.ONE * scale_value * (1.85 if swim_texture != null else 1.0)
+	sprite.scale = Vector2.ONE * scale_value * (1.85 * AQUATIC_SWIM_VISUAL_SCALE_MULTIPLIER if swim_texture != null else 1.0)
 	sprite.position = at
 	add_child(sprite)
 	return sprite

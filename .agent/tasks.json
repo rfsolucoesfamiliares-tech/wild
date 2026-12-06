@@ -4992,9 +4992,10 @@
         ".agent/evidence/android-aquatic-race-ember_fox-swim-frames-alpha45-800x360.png",
         ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha45-800x360.png",
         ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha45-800x360.png",
-        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha45-800x360.png"
+        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha45-800x360.png",
+        ".agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md"
       ],
-      "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open.",
+      "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open. Alpha47 candidate: reviewed four 800x360 4.7.2/Mesa runtime sheets after 30% swimmer scale increase; official Actions 4.6.1 release validation pending.",
       "files": [
         "assets/art/animation_sources/moss-badger-swim-strip-v3.png",
         "assets/art/animation-provenance.json",
@@ -5248,6 +5249,24 @@
       "acceptance": "Fit the aquatic race HUD to small landscape Android screens, keep essential text legible and wrapped, verify intro/race/result states at 800x360 and 720x320, then pass the Android Actions export and compiled manifest landscape gate.",
       "evidence": ".agent/evidence/android-moss-badger-swim-frames-alpha45.md",
       "verification": "PASS: focused Godot 4.7.2 smoke covers intro/race/result at 800x360 and 720x320. GitHub Actions 47697416961 and Android release run 47697715606 passed the Godot 4.6.1 HUD smoke, other Android smokes, APK export and explicit compiled manifest landscape gate. Release alpha46 checksum/ZIP verified after download."
+    },
+    {
+      "id": "android.aquatic_race_phone_sprite_scale_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.swim_animation_frames_v1",
+        "android.aquatic_race_phone_hud_v1"
+      ],
+      "files": [
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "tools/capture_android_aquatic_swim_frames.gd",
+        ".agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md"
+      ],
+      "acceptance": "Increase aquatic swimmer readability at Android phone scale for all four represented species while preserving separate lanes and the HUD. Capture/review 800x360 runtime sheets, assert scale/frame selection for every species, and ship a validated Android landscape APK through Actions. Keep the comprehensive §12 audit open.",
+      "evidence": [
+        ".agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md"
+      ]
     }
   ]
 }

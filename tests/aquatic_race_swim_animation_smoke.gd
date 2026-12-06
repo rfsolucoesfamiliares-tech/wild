@@ -39,6 +39,8 @@ func _run() -> void:
 		game.set_process(false)
 		assert(game.player_sprite.texture.resource_path == resource_path and game.player_sprite.hframes == 4, "%s player must use its species-specific swim strip" % species_id)
 		assert(game.rival_sprite.texture.resource_path.ends_with("river-otter-swim-strip-v1.png") and game.rival_sprite.hframes == 4, "the rival must use river otter swim frames")
+		assert(is_equal_approx(game.player_sprite.scale.x, 0.105 * 1.85 * game.AQUATIC_SWIM_VISUAL_SCALE_MULTIPLIER), "%s player swim art must use the Android phone-scale multiplier" % species_id)
+		assert(is_equal_approx(game.rival_sprite.scale.x, 0.09 * 1.85 * game.AQUATIC_SWIM_VISUAL_SCALE_MULTIPLIER), "the river-otter rival swim art must use the Android phone-scale multiplier")
 		game.race_started = true
 		game._update_hud()
 		for frame_index in range(4):

@@ -969,3 +969,7 @@ O HUD aquático agora usa largura responsiva e fonte maior com quebra de linha. 
 ## Android alpha46
 
 Release alpha46 publicada via Actions; APK baixado, checksum/ZIP e manifesto landscape verificados. HUD da Corrida Aquática ampliado e smoke validado em 800×360/720×320. Próximo: continuar auditoria visual §12, priorizando quadros/texturas de maior impacto. Teste físico Android e tamanho dos nadadores continuam pendentes.
+
+## Próxima fatia — escala dos nadadores
+
+Alpha47 candidata aumenta em 30% os sprites de nado. Capturas revisadas em 800×360 mostram as quatro espécies mais visíveis e ainda separadas do HUD/rival. Aguardar/validar Actions 4.6.1 e publicar APK; auditoria visual §12 e teste em aparelho real continuam abertos.

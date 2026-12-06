@@ -1333,3 +1333,7 @@ The aquatic race HUD now expands to the landscape viewport, uses 15/13 px text a
 ## Android alpha46 release
 
 GitHub Actions validated and published alpha46 with the aquatic phone HUD change. The downloaded APK checksum and ZIP integrity passed, and the exported manifest explicitly forces landscape. Release details: `.agent/evidence/android-release-v0.1.0-alpha.46.md`. Physical Android validation and the full §12 animation/texture audit remain open.
+
+## Android aquatic swimmer phone scale — alpha47 candidate
+
+Aquatic swim sprites now render 30% larger. Four 800×360 runtime sheets were captured and reviewed using desktop Godot 4.7.2/Mesa; the official Actions build, smoke and landscape APK release remain pending. Evidence: `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md`.

@@ -1098,3 +1098,7 @@ Expanded the aquatic race HUD to the landscape viewport, increased text to 15/13
 ## Android alpha46 publicada — HUD da corrida aquática
 
 Actions `47697416961` validou o commit e Actions `47697715606` compilou/publicou [v0.1.0-alpha.46](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.46). Smoke do HUD, smokes Android e gate do `AndroidManifest` landscape passaram; APK baixado e checksum/ZIP conferidos. SHA-256 `d9cb4d9325f357b85464eb7f7c5c94bc11e59a791f838729354001eba25bb41b`, 149.869.391 bytes. `build/` contém só APK/checksum/manifest alpha46. A meta segue aberta: sem teste físico Android, nadadores ainda pequenos e auditoria §12 incompleta. Evidência `.agent/evidence/android-release-v0.1.0-alpha.46.md`.
+
+## Android aquatic swimmers — alpha47 candidate
+
+As capturas de alpha45 mostravam nadadores pequenos em 800×360. Aumentei em 30% somente a escala visual dos quatro sprites aquáticos; quadro, faixas, simulação e HUD permanecem independentes. Capturei/revisei novas folhas de runtime para as quatro espécies em Godot 4.7.2/Mesa, com separação das faixas e sem sobreposição ao HUD. Smoke/Actions e release alpha47 pendentes. Evidência `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md`.
