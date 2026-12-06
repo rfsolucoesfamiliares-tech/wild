@@ -8,6 +8,12 @@ const SPECIES_RUN_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-run-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-run-strip-v1.png"),
 }
+const SPECIES_AIRBORNE_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-airborne-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-airborne-strip-v1.png"),
+}
 const SPECIES_ATTACK_STRIPS: Dictionary = {
 	"ember_fox": EMBER_FOX_BITE_STRIP,
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png"),
@@ -53,6 +59,7 @@ const SPECIES_AIRBORNE_POSES: Dictionary = {
 
 var _overridden_sprite_ids: Dictionary = {}
 var _run_overridden_sprite_ids: Dictionary = {}
+var _airborne_overridden_sprite_ids: Dictionary = {}
 
 
 func _process(_delta: float) -> void:
@@ -77,6 +84,10 @@ func _process(_delta: float) -> void:
 		0.18
 	)
 	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time))
+	_apply_airborne_strip(
+		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
+		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0
+	)
 	_apply_guard_dodge_pose(
 		arena.player_sprite,
 		player_fighter,
@@ -150,6 +161,10 @@ func _process(_delta: float) -> void:
 		rival_attack_impact,
 		float(arena.rival_facing),
 		float(arena.rival_hit_flash) > 0.0 or bool(arena.rival_special_pending)
+	)
+	_apply_airborne_strip(
+		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
+		float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending) or float(arena.rival_hit_flash) > 0.0
 	)
 
 
@@ -310,3 +325,31 @@ func _apply_run_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: in
 		sprite.vframes = 1
 		sprite.frame = 0
 	_run_overridden_sprite_ids.erase(sprite_id)
+
+
+func _apply_airborne_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool) -> void:
+	if sprite == null:
+		return
+	var sprite_id := sprite.get_instance_id()
+	var species_id := str(fighter.get("id", ""))
+	var strip: Texture2D = SPECIES_AIRBORNE_STRIPS.get(species_id)
+	var active := animation_state in [9, 10, 11] # JUMP, FALL, LAND from Arena.FighterAnim.
+	if higher_priority_action or not active or strip == null:
+		if _airborne_overridden_sprite_ids.has(sprite_id):
+			if sprite.texture == strip:
+				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.vframes = 1
+				sprite.frame = 0
+			_airborne_overridden_sprite_ids.erase(sprite_id)
+		return
+	sprite.texture = strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	if animation_state == 9: # Jump: anticipation then take-off.
+		sprite.frame = 0 if animation_time < 0.08 else 1
+	elif animation_state == 10: # Fall: alternate extended and braced descent frames.
+		sprite.frame = 2 + posmod(floori(animation_time / 0.13), 2)
+	else: # Land: braced impact pose.
+		sprite.frame = 3
+	_airborne_overridden_sprite_ids[sprite_id] = true

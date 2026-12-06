@@ -59,6 +59,14 @@ func _run() -> void:
 	assert(str(arena.rival_sprite.texture.resource_path).ends_with("moss-badger-shoulder-ram-strip-v1.png"), "rival attack should resolve the rival species' authored strip")
 	arena.rival_attack_flash = 0.0
 	adapter._process(0.0)
+	arena.rival_animation_state = 9 # FighterAnim.JUMP.
+	arena.rival_animation_time = 0.09
+	var rival_hash := str(arena._simulation_state_hash())
+	adapter._process(0.0)
+	assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-airborne-strip-v1.png") and arena.rival_sprite.frame == 1, "rival jump should display its selected species' authored airborne frame")
+	assert(str(arena._simulation_state_hash()) == rival_hash, "rival airborne frame selection must not mutate deterministic combat state")
+	arena.rival_animation_state = 0
+	adapter._process(0.0)
 
 	arena.player_attack_flash = 0.0
 	arena.player_special_pending = false
@@ -68,6 +76,12 @@ func _run() -> void:
 		"moss_badger": "moss-badger-run-strip-v1.png",
 		"river_otter": "river-otter-run-strip-v1.png",
 		"amber_beetle": "amber-beetle-run-strip-v1.png",
+	}
+	var airborne_asset_names := {
+		"ember_fox": "ember-fox-airborne-strip-v1.png",
+		"moss_badger": "moss-badger-airborne-strip-v1.png",
+		"river_otter": "river-otter-airborne-strip-v1.png",
+		"amber_beetle": "amber-beetle-airborne-strip-v1.png",
 	}
 	for species_index in range(arena.arena_roster.size()):
 		arena.player_species_index = species_index
@@ -101,7 +115,42 @@ func _run() -> void:
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
 		assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s movement should restore its idle strip on stopping" % species_id)
-	print("arena_attack_visual_smoke: PASS (four species-specific attack strips and four distinct MOVE/RUN frames per playable species, transparent cells, idle restore, rival selection, unchanged simulation hashes)")
+		var airborne_asset := str(airborne_asset_names[species_id])
+		var airborne_strip: Texture2D = load("res://assets/art/animation_sources/%s" % airborne_asset)
+		var airborne_image := airborne_strip.get_image()
+		assert(airborne_image.get_width() == 2172 and airborne_image.get_height() == 724, "%s airborne strip should use four 543x724 cells" % species_id)
+		assert(airborne_image.get_pixel(0, 0).a == 0.0, "%s airborne strip must have transparent background" % species_id)
+		var airborne_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := airborne_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			airborne_hashes.append(digest.finish().hex_encode())
+		for left in range(airborne_hashes.size()):
+			for right in range(left + 1, airborne_hashes.size()):
+				assert(airborne_hashes[left] != airborne_hashes[right], "%s airborne frames %d and %d must be genuinely different images" % [species_id, left, right])
+		for airborne_case in [{"state":9,"time":0.0,"frame":0},{"state":9,"time":0.09,"frame":1},{"state":10,"time":0.0,"frame":2},{"state":10,"time":0.14,"frame":3},{"state":11,"time":0.0,"frame":3}]:
+			arena.player_animation_state = int(airborne_case.state)
+			arena.player_animation_time = float(airborne_case.time)
+			var airborne_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(airborne_asset) and sprite.hframes == 4 and sprite.frame == int(airborne_case.frame), "%s airborne state %d at %s should show authored frame %d" % [species_id, airborne_case.state, airborne_case.time, airborne_case.frame])
+			assert(str(arena._simulation_state_hash()) == airborne_hash, "%s airborne frame selection must not mutate deterministic combat state" % species_id)
+		arena.player_animation_state = 0
+		arena.player_animation_time = 0.0
+		adapter._process(0.0)
+		assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s airborne animation should restore idle on landing end" % species_id)
+		arena.player_animation_state = 9
+		arena.player_animation_time = 0.1
+		arena.player_attack_flash = 0.2
+		arena.player_attack_elapsed = 0.16
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path.ends_with(str(expected_attacks[species_id])), "%s active attack should keep priority over airborne frames" % species_id)
+		arena.player_attack_flash = 0.0
+		arena.player_animation_state = 0
+		adapter._process(0.0)
+	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN and jump/fall/landing strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

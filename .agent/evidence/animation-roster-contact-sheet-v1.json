@@ -2,7 +2,7 @@
   "schema_version": 1,
   "tool": "tools/build_animation_contact_sheet.py",
   "source_manifest": "assets/art/animation-provenance.json",
-  "source_manifest_sha256": "ec4b91d73165bee59d0923114266f1c98b96fd6afbcf5e08565f82f8c2f3cc47",
+  "source_manifest_sha256": "5ee3f40af595985bab5c195cf4d48d30c96fa85b7e9068cc871a7ca4da08a389",
   "matrix": {
     "species": [
       "ember_fox",
@@ -13,14 +13,15 @@
     "states": [
       "idle",
       "run",
+      "airborne",
       "attack",
       "special",
       "hit"
     ],
-    "entries": 20
+    "entries": 24
   },
   "canvas_size": [
-    1776,
+    2120,
     868
   ],
   "sources": [
@@ -33,6 +34,11 @@
       "asset_id": "ember_fox_run_cycle_v1",
       "path": "assets/art/animation_sources/ember-fox-run-strip-v1.png",
       "sha256": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9"
+    },
+    {
+      "asset_id": "ember_fox_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/ember-fox-airborne-strip-v1.png",
+      "sha256": "edf9084f10f7d7bc85e8ef2bead984233b5db95f228773b71b97b9bda844c930"
     },
     {
       "asset_id": "ember_fox_bite_attack_v1",
@@ -60,6 +66,11 @@
       "sha256": "466282b36a332e669e7e54a40f1a28b43037272330cddf94bf0b33bdc806d717"
     },
     {
+      "asset_id": "moss_badger_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/moss-badger-airborne-strip-v1.png",
+      "sha256": "16fca4bd6e3049779065763cdd3074e731ff5473d3d87d2389d97eeb662fb904"
+    },
+    {
       "asset_id": "moss_badger_shoulder_ram_v1",
       "path": "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png",
       "sha256": "95901aa7c2cf14a0c16c58324602fe394531e181e22811bcba6c68cf71279fa0"
@@ -83,6 +94,11 @@
       "asset_id": "river_otter_run_gallop_v1",
       "path": "assets/art/animation_sources/river-otter-run-strip-v1.png",
       "sha256": "be3bb42915fb5c1ad63a8c097cf5c591e541ad9645201e7d08457f72fab7b047"
+    },
+    {
+      "asset_id": "river_otter_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/river-otter-airborne-strip-v1.png",
+      "sha256": "34997f50ad3d83989e5ec8a58c40b7aaa188be84a5b9f710049390fe957d4007"
     },
     {
       "asset_id": "river_otter_water_tail_sweep_v1",
@@ -110,6 +126,11 @@
       "sha256": "e079db6a9981f5febadb53b86ae4e8dade5f8f103c1f778d9bd4598286555758"
     },
     {
+      "asset_id": "amber_beetle_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/amber-beetle-airborne-strip-v1.png",
+      "sha256": "48ea8d29090bc0ce0881952cba35ee9aeb5643a190ebf85bc7898205a8bb9487"
+    },
+    {
       "asset_id": "amber_beetle_horn_thrust_v1",
       "path": "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png",
       "sha256": "6a787b1bf22d61b310ed4e7939d4228994183fccc14b0544830cb311eafe5d9d"
@@ -126,5 +147,5 @@
     }
   ],
   "output": ".agent/evidence/animation-roster-contact-sheet-v1.png",
-  "output_sha256": "fd802e8f0a3092f823edcaf3df8bd13cadca15e2576e5b6144ffefdf31290003"
+  "output_sha256": "9184c77ef0f98d076a27d76a65b58ede7d5af3c232ee0cb0bd986253afce6901"
 }

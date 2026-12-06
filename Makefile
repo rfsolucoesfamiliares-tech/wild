@@ -114,7 +114,7 @@ arena-airborne-visual-smoke: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-airborne-visual-smoke.log --headless --path . --script res://tests/arena_airborne_visual_smoke.gd
 
 capture-airborne-visuals: import
-	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-airborne-visual-capture.log --path . --resolution 1280x720 --script res://tools/capture_airborne_visuals.gd
+	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-airborne-visual-capture.log --path . --resolution 800x360 --script res://tools/capture_airborne_visuals.gd
 
 capture-heavy-attack-visuals: import
 	GODOT_BIN="$(GODOT)" xvfb-run -a tools/run-godot-check.sh .agent/logs/arena-heavy-attack-visual-capture.log --path . --resolution 1280x720 --script res://tools/capture_heavy_attack_visuals.gd

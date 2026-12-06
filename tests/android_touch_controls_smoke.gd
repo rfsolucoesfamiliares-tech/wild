@@ -7,7 +7,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	root.size = Vector2i(800, 360)
-	await process_frame
+	await physics_frame
 	var controls: CanvasLayer = root.get_node("AndroidTouchControls")
 	controls.force_enabled_for_test = true
 	var arena = load("res://scenes/arena.tscn").instantiate()
