@@ -1915,7 +1915,8 @@
     ".agent/evidence/android-cindercrest-knockdown-recovery-640x360.png",
     ".agent/evidence/android-cindercrest-match-outcome-640x360.png",
     ".agent/evidence/android-bramblefort-knockdown-recovery-640x360.png",
-    ".agent/evidence/android-bramblefort-match-outcome-640x360.png"
+    ".agent/evidence/android-bramblefort-match-outcome-640x360.png",
+    ".agent/evidence/android-release-v0.1.0-alpha.28.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3394,20 +3395,23 @@
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
     "build/anima-wilds-android-debug.apk": "39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa",
     "build/ANDROID-SHA256SUMS": "68da980bbfb755c40d73b4489c6aeab3ff133511a10d4ec8d9edaaccd8413025",
-    "build/ANDROID-BUILD-MANIFEST.txt": "3f788b14206d521366073b75891c12329da4ad5c3cd5ecb616980191bce294bd"
+    "build/ANDROID-BUILD-MANIFEST.txt": "3f788b14206d521366073b75891c12329da4ad5c3cd5ecb616980191bce294bd",
+    ".agent/evidence/android-release-v0.1.0-alpha.28.md": "295909454c01aead2cdc79fb0a1dbd18bc77e9f371419da8b322eadbe2a0377b",
+    ".agent/evidence/android-evolved-recovery-outcome-alpha28.md": "75e155c4778eedeb643c7bcd809b548e1b661a6dabec0d32833ea51bd7e27bc8",
+    ".agent/checkpoints/0235-android-evolved-recovery-outcome.md": "ef5237d1c82cb99df70eecf3c5a23058a574ff19622185a16af333908183f284"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.27",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.27",
-    "source_commit": "2841ef9534e23e77f1d4ea67964018afb9ea6536",
-    "actions_push_run": "47648504716 (cancelled by concurrency after release workflow started)",
-    "actions_build_run": "47648515364",
-    "actions_release_run": "47648515364",
-    "export_job": "146078984265",
-    "publish_job": "146079491211",
-    "apk_sha256": "39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa",
-    "apk_size_bytes": 110541670
+    "tag": "v0.1.0-alpha.28",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.28",
+    "source_commit": "9b43cbc5abc78315f3ef23329f59d117f4bb39e0",
+    "actions_build_run": "47650335373",
+    "actions_release_run": "47650335373",
+    "export_job": "146084693130",
+    "publish_job": "146085336851",
+    "apk_sha256": "58624d9292a9bbe74c78478884dfb3f6fbc9f7d2a91f6a354ebd1d0b0e1d7135",
+    "apk_size_bytes": 113963163,
+    "package": "com.rfsolucoesfamiliares.animawilds"
   },
-  "current_release_target": "v0.1.0-alpha.27",
-  "artifact_validation": "Pré-release alpha28: strips evoluídas de recuperação/resultado integradas; publicação Actions pendente. build/ ainda contém alpha27 validada."
+  "current_release_target": "v0.1.0-alpha.28",
+  "artifact_validation": "PASS alpha28 Android arm64 debug APK; Actions Android smokes, package/signature validation; downloaded checksum/ZIP passed; evolved Cindercrest/Bramblefort recovery and outcome strips included, raw source sheets excluded. Local build/ contains only current APK, checksum and manifest."
 }

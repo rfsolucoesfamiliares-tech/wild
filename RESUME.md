@@ -856,3 +856,7 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 - Cindercrest e Bramblefort ganharam knockdown/recuperação e resultados com quatro quadros de arte distintos por estado; smoke determinístico, provenance e quatro capturas 640×360 passaram. Registro `.agent/evidence/android-evolved-recovery-outcome-alpha28.md`.
 - Preparar/publicar alpha28 pelo Actions, baixar e verificar APK, manter `build/` com APK/SHA/manifesto e remover caches. A auditoria visual §12 e o goal seguem ativos.
 - Pendências: salto/queda/aterrissagem evoluídos, outras espécies/formas/modos, texturas procedurais e validação física Android.
+
+## Android alpha28 publicada
+
+`v0.1.0-alpha.28` foi publicada pelo Actions `47650335373`, export `146084693130`, publish `146085336851`. APK arm64 113.963.163 bytes; SHA-256 `58624d9292a9bbe74c78478884dfb3f6fbc9f7d2a91f6a354ebd1d0b0e1d7135`; checksum/ZIP, package e assinatura da CI confirmados. Novas tiras de recuperação/resultado estão no bundle e folhas brutas foram excluídas. Registro `.agent/evidence/android-release-v0.1.0-alpha.28.md`. Goal segue aberto para a auditoria completa §12.

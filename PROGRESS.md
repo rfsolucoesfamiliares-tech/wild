@@ -946,3 +946,7 @@ Cindercrest/Bramblefort receberam quadros próprios para guarda e reação a dan
 ## Android alpha28 — queda, recuperação e resultado evoluídos
 
 Cindercrest e Bramblefort receberam quadros realmente diferentes para knockdown/recuperação e resultado de partida. Smoke de seleção temporal e hashes de simulação e validador/proveniência passaram; são 77 strips/76 integradas. Quatro capturas runtime landscape 640×360 foram revisadas: `.agent/evidence/android-evolved-recovery-outcome-alpha28.md`. Salto/queda/aterrissagem evoluídos, demais espécies/formas/modos, texturas procedurais, validação física e revisão integral §12 permanecem abertos. Publicar alpha28 via Actions e verificar APK.
+
+## Android alpha28 publicada
+
+`v0.1.0-alpha.28` publicada via Actions `47650335373` (export `146084693130`, publish `146085336851`). APK arm64 de 113.963.163 bytes, SHA-256 `58624d9292a9bbe74c78478884dfb3f6fbc9f7d2a91f6a354ebd1d0b0e1d7135`; download, checksum, ZIP, package/signature da CI e inclusão das quatro tiras novas confirmados; folhas fonte ausentes do APK. `build/` mantém somente APK/SHA/manifesto. Release: `.agent/evidence/android-release-v0.1.0-alpha.28.md`. §12 segue aberta.
