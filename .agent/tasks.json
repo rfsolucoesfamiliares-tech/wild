@@ -4716,7 +4716,9 @@
         "assets/art/animation_sources/river-otter-landing-strip-v1.png",
         "assets/art/animation_sources/amber-beetle-landing-strip-v1.png",
         "tools/capture_android_landing_visuals.gd",
-        ".agent/checkpoints/0213-android-landing-frames.md"
+        ".agent/checkpoints/0213-android-landing-frames.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.14.md",
+        ".agent/checkpoints/0214-android-alpha14-release.md"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4793,7 +4795,7 @@
         ".agent/checkpoints/0212-android-alpha13-release.md",
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "Landing alpha14 (local): quatro strips RGBA específicos por espécie, quatro quadros com hashes distintos, mudança temporal de 30 ms, captura de runtime 800x360 por quadro; asset validator, contact-sheet builder e arena visual smoke passaram sem alteração dos hashes de simulação. Evidências e limites em .agent/evidence/android-landing-animation-alpha14.md. Aguardando CI push/release alpha14; não há validação física Android. Os novos quadros não fecham o audit visual total; faltam acabamento de texturas procedurais e revisão/expansão em outros modos/famílias da §12."
+      "verification": "PASS: landing-frame local validator, 13-state contact builder and focused arena animation smoke; 16 runtime captures reviewed at 800x360. Alpha14 Actions push run 47621245336 and release run 47621436570/publish job 145993616705 passed. Downloaded APK SHA-256 and ZIP integrity verified; APK retained in ignored build/. Four species landing state gains four genuinely distinct poses each. Remaining: other visual states/screens/families, procedural texture quality, and physical Android validation."
     }
   ]
 }

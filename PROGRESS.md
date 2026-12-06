@@ -833,3 +833,8 @@ Quatro strips dedicados adicionam desenhos anatômicos de wind-up, lançamento, 
 - A aterrissagem passou de uma pose fixa para quatro quadros ilustrados por espécie-base, selecionados durante os 120 ms do estado LAND.
 - O smoke verifica transparência, diversidade de pixels, troca dos quatro quadros e hash de simulação preservado; validador e contato de 52 combinações/13 estados passaram. Dezesseis capturas de runtime 800×360 foram revisadas.
 - Evidência e lacunas restantes: `.agent/evidence/android-landing-animation-alpha14.md`. Texturas procedurais, cobertura fora da arena/roster-base e validação física Android seguem abertas; compilar/publicar alpha14 em Actions.
+
+
+## 2026-12-06 — Android alpha14 publicado
+
+`v0.1.0-alpha.14` publicado: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.14. Actions push `47621245336`, release `47621436570` e publish job `145993616705` passaram. APK arm64 baixado, SHA-256/ZIP verificados; mantido localmente em `build/`. Quadros de aterrissagem de quatro espécies revisados em capturas 800×360. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.14.md`. Goal visual continua aberto para texturas, telas/famílias adicionais e teste físico Android.

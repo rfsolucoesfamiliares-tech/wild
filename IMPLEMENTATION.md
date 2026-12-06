@@ -1095,3 +1095,8 @@ Cada espécie-base agora tem um strip próprio de ataque pesado com quatro quadr
 ## 2026-12-06 — Alpha14 visual: aterrissagem em quadros
 
 Adicionados strips LAND de quatro frames transparentes para raposa, texugo, lontra e besouro. Seleção sequencial a 30 ms por quadro percorre impacto, compressão, recuperação e estabilização sem mudar hitboxes ou simulação. Smoke focal, validador de assets e contato com 13 estados/52 combinações passaram; revisão visual baseada em capturas 800×360. A arte de aterrissagem fecha uma lacuna de estado, não a qualidade global prevista em `PROJECT_SPEC.md`: texturas procedurais e conteúdo de outras telas/famílias permanecem pendentes. Capturas, verificações e auditoria: `.agent/evidence/android-landing-animation-alpha14.md`.
+
+
+## 2026-12-06 — Android alpha14 publicado
+
+GitHub Actions exportou e publicou `v0.1.0-alpha.14` após os smokes Android, verificações do pacote arm64 e assinatura. APK baixado do release e conferido por SHA-256/ZIP, preservado em `build/` local sem rastrear build/cache. Evidência completa: `.agent/evidence/android-release-v0.1.0-alpha.14.md`. A cobertura de aterrissagem é um incremento; a revisão abrangente de texturas, famílias/modos e aparelho real permanece pendente.
