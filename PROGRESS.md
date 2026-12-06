@@ -826,3 +826,10 @@ Auditoria do runtime encontrou os quatro quadros nos strips, mas a animação ma
 ## 2026-12-06 — Quadros de ataques pesados no Android
 
 Quatro strips dedicados adicionam desenhos anatômicos de wind-up, lançamento, impacto e recuperação para raposa, texugo, lontra e besouro. A sequência agora usa os mesmos estágios temporais do combate para jogador e rival. `arena_attack_visual_smoke` passou incluindo hashes de simulação; contato de 48 estados e capturas 800×360 foram revisados. O material adiciona ~24 MiB de texturas RGBA na memória importada estimada; validar aparelho físico continua pendente. Próximo build/release Actions: alpha13.
+
+
+## 2026-12-06 — Quadros reais de aterrissagem por espécie
+
+- A aterrissagem passou de uma pose fixa para quatro quadros ilustrados por espécie-base, selecionados durante os 120 ms do estado LAND.
+- O smoke verifica transparência, diversidade de pixels, troca dos quatro quadros e hash de simulação preservado; validador e contato de 52 combinações/13 estados passaram. Dezesseis capturas de runtime 800×360 foram revisadas.
+- Evidência e lacunas restantes: `.agent/evidence/android-landing-animation-alpha14.md`. Texturas procedurais, cobertura fora da arena/roster-base e validação física Android seguem abertas; compilar/publicar alpha14 em Actions.

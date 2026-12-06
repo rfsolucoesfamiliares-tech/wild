@@ -1090,3 +1090,8 @@ As quatro espécies agora também percorrem seus quatro quadros de repouso duran
 
 
 Cada espécie-base agora tem um strip próprio de ataque pesado com quatro quadros desenhados de carga, avanço, impacto e recuperação. A apresentação seleciona essas poses para jogador e rival sem alterar simulação ou hitboxes; o smoke verifica cada fase das quatro espécies. Contato de 48 estados e capturas 800×360 estão em `.agent/evidence/android-heavy-attack-animation-alpha13.md`. Validação local de assets e smoke passaram; Actions/release alpha13 aguardando. Outros estados, famílias e texturas ainda não atendem a §12.
+
+
+## 2026-12-06 — Alpha14 visual: aterrissagem em quadros
+
+Adicionados strips LAND de quatro frames transparentes para raposa, texugo, lontra e besouro. Seleção sequencial a 30 ms por quadro percorre impacto, compressão, recuperação e estabilização sem mudar hitboxes ou simulação. Smoke focal, validador de assets e contato com 13 estados/52 combinações passaram; revisão visual baseada em capturas 800×360. A arte de aterrissagem fecha uma lacuna de estado, não a qualidade global prevista em `PROJECT_SPEC.md`: texturas procedurais e conteúdo de outras telas/famílias permanecem pendentes. Capturas, verificações e auditoria: `.agent/evidence/android-landing-animation-alpha14.md`.

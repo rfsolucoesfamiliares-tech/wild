@@ -172,6 +172,12 @@ func _run() -> void:
 		"river_otter": "river-otter-airborne-strip-v1.png",
 		"amber_beetle": "amber-beetle-airborne-strip-v1.png",
 	}
+	var landing_asset_names := {
+		"ember_fox": "ember-fox-landing-strip-v1.png",
+		"moss_badger": "moss-badger-landing-strip-v1.png",
+		"river_otter": "river-otter-landing-strip-v1.png",
+		"amber_beetle": "amber-beetle-landing-strip-v1.png",
+	}
 	var guard_asset_names := {
 		"ember_fox": "ember-fox-guard-strip-v1.png",
 		"moss_badger": "moss-badger-guard-strip-v1.png",
@@ -237,13 +243,35 @@ func _run() -> void:
 		for left in range(airborne_hashes.size()):
 			for right in range(left + 1, airborne_hashes.size()):
 				assert(airborne_hashes[left] != airborne_hashes[right], "%s airborne frames %d and %d must be genuinely different images" % [species_id, left, right])
-		for airborne_case in [{"state":9,"time":0.0,"frame":0},{"state":9,"time":0.09,"frame":1},{"state":10,"time":0.0,"frame":2},{"state":10,"time":0.14,"frame":3},{"state":11,"time":0.0,"frame":3}]:
+		for airborne_case in [{"state":9,"time":0.0,"frame":0},{"state":9,"time":0.09,"frame":1},{"state":10,"time":0.0,"frame":2},{"state":10,"time":0.14,"frame":3}]:
 			arena.player_animation_state = int(airborne_case.state)
 			arena.player_animation_time = float(airborne_case.time)
 			var airborne_hash := str(arena._simulation_state_hash())
 			adapter._process(0.0)
 			assert(sprite.texture.resource_path.ends_with(airborne_asset) and sprite.hframes == 4 and sprite.frame == int(airborne_case.frame), "%s airborne state %d at %s should show authored frame %d" % [species_id, airborne_case.state, airborne_case.time, airborne_case.frame])
 			assert(str(arena._simulation_state_hash()) == airborne_hash, "%s airborne frame selection must not mutate deterministic combat state" % species_id)
+		var landing_asset := str(landing_asset_names[species_id])
+		var landing_strip: Texture2D = load("res://assets/art/animation_sources/%s" % landing_asset)
+		var landing_image := landing_strip.get_image()
+		assert(landing_image.get_width() == 2172 and landing_image.get_height() == 724 and landing_image.get_format() == Image.FORMAT_RGBA8, "%s landing strip should use four transparent 543x724 cells" % species_id)
+		assert(landing_image.get_pixel(0, 0).a < 0.01, "%s landing strip must preserve transparency" % species_id)
+		var landing_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := landing_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			landing_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(landing_hashes[left] != landing_hashes[right], "%s landing frames %d and %d must be genuinely different images" % [species_id, left, right])
+		for frame_index in range(4):
+			arena.player_animation_state = 11 # FighterAnim.LAND.
+			arena.player_animation_time = float(frame_index) * 0.03 + 0.001
+			var landing_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(landing_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s landing should display authored frame %d" % [species_id, frame_index])
+			assert(str(arena._simulation_state_hash()) == landing_hash, "%s landing frame selection must not mutate deterministic combat state" % species_id)
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)

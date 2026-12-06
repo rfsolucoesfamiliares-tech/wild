@@ -20,6 +20,12 @@ const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-airborne-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-airborne-strip-v1.png"),
 }
+const SPECIES_LANDING_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-landing-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-landing-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-landing-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-landing-strip-v1.png"),
+}
 const SPECIES_GUARD_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-guard-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-guard-strip-v1.png"),
@@ -518,11 +524,12 @@ func _apply_airborne_strip(sprite: Sprite2D, fighter: Dictionary, animation_stat
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
-	var strip: Texture2D = SPECIES_AIRBORNE_STRIPS.get(species_id)
+	var strip: Texture2D = SPECIES_LANDING_STRIPS.get(species_id) if animation_state == 11 else SPECIES_AIRBORNE_STRIPS.get(species_id)
 	var active := animation_state in [9, 10, 11] # JUMP, FALL, LAND from Arena.FighterAnim.
 	if higher_priority_action or not active or strip == null:
 		if _airborne_overridden_sprite_ids.has(sprite_id):
-			if sprite.texture == strip:
+			var previous_strip: Texture2D = _airborne_overridden_sprite_ids[sprite_id]
+			if sprite.texture == previous_strip:
 				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
 				sprite.hframes = 4 if fighter.has("idle_animation") else 1
 				sprite.vframes = 1
@@ -536,9 +543,9 @@ func _apply_airborne_strip(sprite: Sprite2D, fighter: Dictionary, animation_stat
 		sprite.frame = 0 if animation_time < 0.08 else 1
 	elif animation_state == 10: # Fall: alternate extended and braced descent frames.
 		sprite.frame = 2 + posmod(floori(animation_time / 0.13), 2)
-	else: # Land: braced impact pose.
-		sprite.frame = 3
-	_airborne_overridden_sprite_ids[sprite_id] = true
+	else: # Land: authored impact, compression, rebound, and settle poses.
+		sprite.frame = mini(floori(animation_time / 0.03), 3)
+	_airborne_overridden_sprite_ids[sprite_id] = strip
 
 
 func _apply_defense_strip(

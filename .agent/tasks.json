@@ -4691,9 +4691,34 @@
         "assets/art/animation-provenance.json",
         "tests/",
         "tools/",
-        ".agent/evidence/"
+        ".agent/evidence/",
+        ".agent/evidence/android-landing-animation-alpha14.md",
+        ".agent/evidence/android-animation-review-alpha14.png",
+        ".agent/evidence/android-animation-review-alpha14.json",
+        ".agent/evidence/android-ember_fox-landing-frame-0-800x360.png",
+        ".agent/evidence/android-ember_fox-landing-frame-1-800x360.png",
+        ".agent/evidence/android-ember_fox-landing-frame-2-800x360.png",
+        ".agent/evidence/android-ember_fox-landing-frame-3-800x360.png",
+        ".agent/evidence/android-moss_badger-landing-frame-0-800x360.png",
+        ".agent/evidence/android-moss_badger-landing-frame-1-800x360.png",
+        ".agent/evidence/android-moss_badger-landing-frame-2-800x360.png",
+        ".agent/evidence/android-moss_badger-landing-frame-3-800x360.png",
+        ".agent/evidence/android-river_otter-landing-frame-0-800x360.png",
+        ".agent/evidence/android-river_otter-landing-frame-1-800x360.png",
+        ".agent/evidence/android-river_otter-landing-frame-2-800x360.png",
+        ".agent/evidence/android-river_otter-landing-frame-3-800x360.png",
+        ".agent/evidence/android-amber_beetle-landing-frame-0-800x360.png",
+        ".agent/evidence/android-amber_beetle-landing-frame-1-800x360.png",
+        ".agent/evidence/android-amber_beetle-landing-frame-2-800x360.png",
+        ".agent/evidence/android-amber_beetle-landing-frame-3-800x360.png",
+        "assets/art/animation_sources/ember-fox-landing-strip-v1.png",
+        "assets/art/animation_sources/moss-badger-landing-strip-v1.png",
+        "assets/art/animation_sources/river-otter-landing-strip-v1.png",
+        "assets/art/animation_sources/amber-beetle-landing-strip-v1.png",
+        "tools/capture_android_landing_visuals.gd",
+        ".agent/checkpoints/0213-android-landing-frames.md"
       ],
-      "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent, visibly distinct drawn frames for every priority arena state; transformations alone do not count. Audit all PROJECT_SPEC §12 states by species, review Android phone-scale captures and procedural texture quality, and record gaps with evidence. Preserve deterministic combat, hitboxes and Android performance; keep broader 12 families and 120 archetypes open until covered. Publish each compiling Android APK through Actions.",
+      "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
         ".agent/evidence/android-creature-run-cycle-roster-v1.md",
         ".agent/checkpoints/0197-android-run-cycle-roster.md",
@@ -4768,7 +4793,7 @@
         ".agent/checkpoints/0212-android-alpha13-release.md",
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "PASS: Alpha13 Actions push run 47619278411 and release run 47619437583; Android UI, viewport, touch, pause/navigation, creature-animation, arm64 export/package/signature checks passed. Downloaded APK SHA-256 and ZIP integrity validated. Four heavy-attack frames per base species reviewed at 800x360, player/rival frame selector preserves simulation hashes; validator passes 48 integrated strips. Remaining: other priority states/species, texture quality, physical Android validation."
+      "verification": "Landing alpha14 (local): quatro strips RGBA específicos por espécie, quatro quadros com hashes distintos, mudança temporal de 30 ms, captura de runtime 800x360 por quadro; asset validator, contact-sheet builder e arena visual smoke passaram sem alteração dos hashes de simulação. Evidências e limites em .agent/evidence/android-landing-animation-alpha14.md. Aguardando CI push/release alpha14; não há validação física Android. Os novos quadros não fecham o audit visual total; faltam acabamento de texturas procedurais e revisão/expansão em outros modos/famílias da §12."
     }
   ]
 }

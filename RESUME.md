@@ -762,3 +762,8 @@ Trabalho após alpha12 adiciona strips exclusivos de heavy attack para as quatro
 ## 2026-12-06 — Android alpha13 publicado
 
 `v0.1.0-alpha.13` está publicado: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13. Actions 47619278411 e 47619437583 passaram; APK arm64 baixado, checksum/ZIP verificados. Evidência em `.agent/evidence/android-release-v0.1.0-alpha.13.md`, checkpoint 0212. Quatro ataques pesados têm quadros específicos por espécie; o Goal segue ativo para completar os demais estados, famílias, texturas e validação física Android.
+
+
+## 2026-12-06 — Retomada alpha14
+
+O estado LAND agora usa quatro quadros desenhados e específicos para cada uma das quatro espécies-base; ver `.agent/evidence/android-landing-animation-alpha14.md`. Validação de assets, contato 13×4, smoke de animação e 16 capturas Android landscape 800×360 passaram localmente, com hashes determinísticos preservados. Próximo: commit/push, deixar GitHub Actions compilar, corrigir/repetir se falhar, executar workflow de publicação `v0.1.0-alpha.14`, baixar e verificar APK/SHA/ZIP e manter artefatos locais. Goal permanece ativo: texturas, mais estados/telas/famílias e validação física ainda não estão concluídos.

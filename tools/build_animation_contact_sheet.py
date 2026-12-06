@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 PROVENANCE = ROOT / "assets/art/animation-provenance.json"
 SPECIES = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
-STATES = ["idle", "run", "airborne", "guard", "dodge", "attack", "heavy_attack", "special", "hit", "recovery", "knockout", "outcome"]
-STATE_LABELS = {"idle": "IDLE", "run": "MOVE / RUN", "airborne": "JUMP / FALL / LAND", "guard": "DEFENSE", "dodge": "DODGE", "attack": "BASIC ATTACK", "heavy_attack": "HEAVY ATTACK", "special": "SPECIAL", "hit": "HIT REACTION", "recovery": "KNOCKDOWN / RECOVERY", "knockout": "KNOCKOUT", "outcome": "VICTORY / DEFEAT"}
+STATES = ["idle", "run", "airborne", "landing", "guard", "dodge", "attack", "heavy_attack", "special", "hit", "recovery", "knockout", "outcome"]
+STATE_LABELS = {"idle": "IDLE", "run": "MOVE / RUN", "airborne": "JUMP / FALL", "landing": "LANDING", "guard": "DEFENSE", "dodge": "DODGE", "attack": "BASIC ATTACK", "heavy_attack": "HEAVY ATTACK", "special": "SPECIAL", "hit": "HIT REACTION", "recovery": "KNOCKDOWN / RECOVERY", "knockout": "KNOCKOUT", "outcome": "VICTORY / DEFEAT"}
 SPECIES_LABELS = {
     "ember_fox": "EMBER FOX",
     "moss_badger": "MOSS BADGER",
@@ -40,6 +40,8 @@ def state_for(asset_id: str) -> str:
         return "idle"
     if "_run_" in asset_id:
         return "run"
+    if "_landing_" in asset_id:
+        return "landing"
     if "_airborne_" in asset_id:
         return "airborne"
     if "_guard_" in asset_id:
@@ -94,7 +96,7 @@ def main() -> None:
     title_font = ImageFont.load_default(size=24)
     label_font = ImageFont.load_default(size=16)
     draw.text((32, 22), "ANIMA WILDS  ·  BASE ROSTER ANIMATION REVIEW", fill=(241, 216, 156), font=title_font)
-    draw.text((32, 58), "4 species | 12 authored animation states including heavy attacks, knockout and victory/defeat | RGBA strips", fill=(216, 233, 207), font=label_font)
+    draw.text((32, 58), "4 species | 13 authored animation states including dedicated landing, heavy attacks, knockout and victory/defeat | RGBA strips", fill=(216, 233, 207), font=label_font)
 
     for column, state in enumerate(STATES):
         x = GRID_ORIGIN[0] + column * (CELL_SIZE[0] + GAP)
