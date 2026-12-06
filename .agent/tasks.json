@@ -4731,7 +4731,9 @@
         ".agent/evidence/arena-river_otter-knockdown-recovery-frames-800x360.png",
         ".agent/evidence/arena-amber_beetle-knockdown-recovery-frames-800x360.png",
         ".agent/logs/arena-recovery-visual-smoke.log",
-        "tools/capture_knockdown_recovery_visuals.gd"
+        "tools/capture_knockdown_recovery_visuals.gd",
+        ".agent/evidence/android-release-v0.1.0-alpha.9.md",
+        ".agent/checkpoints/0204-android-alpha9-release.md"
       ]
     }
   ]

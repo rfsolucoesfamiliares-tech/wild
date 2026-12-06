@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0203-android-knockdown-recovery-frames.md",
-  "next_action": "Publish the recovery-frame Android build as alpha9 through GitHub Actions. Continue section 12 coverage for knockout and outcomes, channeling/transformation/evolution, interactions/rest, applicable swimming/flying, and audit procedural textures across phone-scale routes.",
+  "last_checkpoint": ".agent/checkpoints/0204-android-alpha9-release.md",
+  "next_action": "Continue PROJECT_SPEC §12 visual coverage: knockout, victory/defeat, interaction/rest, channeling/transformation/evolution, applicable swimming/flying; audit procedural textures and remaining Android routes at phone scale.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1795,7 +1795,9 @@
     ".agent/evidence/arena-river_otter-knockdown-recovery-frames-800x360.png",
     ".agent/evidence/arena-amber_beetle-knockdown-recovery-frames-800x360.png",
     ".agent/logs/arena-recovery-visual-smoke.log",
-    "tools/capture_knockdown_recovery_visuals.gd"
+    "tools/capture_knockdown_recovery_visuals.gd",
+    ".agent/evidence/android-release-v0.1.0-alpha.9.md",
+    ".agent/checkpoints/0204-android-alpha9-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3039,14 +3041,14 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "ae14a86c5b3d69c45df9873b2ba8d7240d5381a151c56ce92f6338836ae1c34e",
-    "artifact_bytes": 73315901,
-    "actions_push_run": 47609569036,
-    "actions_build_run": 47609678434,
-    "actions_release_run": 47609678434,
-    "release_tag": "v0.1.0-alpha.8",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.8",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species attack, MOVE/RUN, airborne, guard and dodge frame animation",
+    "artifact_sha256": "03ba1cd43f64e8076ffbe024c7931c56c94164d566433ead6509402b1b5f56e6",
+    "artifact_bytes": 76655466,
+    "actions_push_run": 47610970726,
+    "actions_build_run": 47611106889,
+    "actions_release_run": 47611106889,
+    "release_tag": "v0.1.0-alpha.9",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.9",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery frame animation",
     "artifact_validation": "PASS: Actions Android export, package/signature checks, downloaded release SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
