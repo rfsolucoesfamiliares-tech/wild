@@ -232,7 +232,8 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "android.in_game_pause_navigation_v1"
+    "android.in_game_pause_navigation_v1",
+    "android.creature_sprite_frame_art_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -240,8 +241,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0189-android-prerelease-published.md",
-  "next_action": "Implement a reusable touch-first pause/navigation overlay for Android with resume, settings access, return-to-menu, Android system Back handling where available, and preservation of match/save state; validate representative screens and ship the next APK via Actions.",
+  "last_checkpoint": ".agent/checkpoints/0193-android-pause-navigation.md",
+  "next_action": "Concluir teste de navegação Android pausada, documentar checkpoint, validar a compilação Actions e publicar o APK alpha4. Depois iniciar auditoria e vertical slice de quadros de sprites com identidade visual distinta.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2959,11 +2960,11 @@
     "updated_at_epoch_seconds": 1796492539
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0192-android-mobile-screen-coverage.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0193-android-pause-navigation.md",
   "operational_task": {
     "id": "android.in_game_pause_navigation_v1",
-    "status": "pending",
-    "verification": "Current alpha3 screen coverage is complete. Audit confirmed the app has no in-game pause menu, so the next Android-only task is a touch-accessible pause and return flow across gameplay screens."
+    "status": "in_progress",
+    "verification": "Pause overlay, touch resume/sound/return, Android Back/Escape and safe return are implemented. Focused local smoke passes for arena, exploration and minigame, including 800x360/720x320 pause target bounds and unchanged saved progression. GitHub Actions export/release validation is pending."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

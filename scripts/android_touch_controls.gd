@@ -9,6 +9,7 @@ var touch_overlay: Control
 
 func _ready() -> void:
 	layer = 100
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	touch_overlay = Control.new()
 	touch_overlay.name = "TouchOverlay"
 	touch_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -29,6 +30,8 @@ func _refresh_visibility() -> void:
 	var supports_touch := scene != null and not MENU_SCENES.has(str(scene.name))
 	touch_overlay.visible = supports_touch and (OS.has_feature("android") or force_enabled_for_test)
 	if not touch_overlay.visible:
+		if get_tree().paused:
+			get_tree().paused = false
 		touch_overlay.release_all_inputs()
 	touch_overlay.queue_redraw()
 

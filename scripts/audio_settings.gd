@@ -21,6 +21,7 @@ var cue_history: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_buses()
 	_config.load(SETTINGS_PATH)
 	for category in BUS_NAMES:
@@ -170,6 +171,10 @@ func toggle_panel() -> void:
 	play_cue(UI_CANCEL_PATH if not _panel.visible else UI_CONFIRM_PATH, "UI", -12.0)
 
 
+func is_panel_visible() -> bool:
+	return is_instance_valid(_panel) and _panel.visible
+
+
 func _ensure_buses() -> void:
 	for bus_name in BUS_NAMES:
 		var bus_index := AudioServer.get_bus_index(bus_name)
@@ -191,7 +196,8 @@ func _apply_volume(category: String, value: float) -> void:
 func _build_panel() -> void:
 	_panel = CanvasLayer.new()
 	_panel.name = "AudioSettingsOverlay"
-	_panel.layer = 100
+	_panel.layer = 101
+	_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().root.add_child(_panel)
 	_overlay_root = Control.new()
 	_overlay_root.name = "OverlayRoot"

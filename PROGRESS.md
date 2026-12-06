@@ -783,3 +783,9 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 - Corrigidos o fechamento tátil do painel de som, alvos de remapeamento e posicionamento responsivo do painel de controles da arena. Smoke de menus/modais/seleção/arena e safe areas passou em viewports landscape 800×360 e 720×320; controles Android e vibração continuam passando.
 - Actions run `47597984198` publicou `v0.1.0-alpha.3`; APK arm64 57.820.158 bytes, SHA-256 `7299b8c0be0500126db2cc6523090fb917f3c0d43a1bdeea159c09ce8cd63ae5`. Verificação pós-download de checksum/ZIP passou. Sem teste físico de notch/haptics.
 - Nenhum menu de pausa existe no app hoje. Próxima unidade Android: pause/retorno touch-first, sem pausar a simulação do overlay.
+
+## 2026-12-06 — Navegação de pausa Android (em validação de distribuição)
+
+- Botão de pausa e painel touch-first agora funcionam no overlay mesmo com árvore pausada; Retomar mantém cena/partida, Som abre o mixer sem despausar e voltar ao menu despausa com segurança. KEY_ESCAPE (mapeamento do Back Android) controla pausar/retomar; multiplayer remoto `Network*` não é congelado por pausa local.
+- Smokes locais Godot 4.6.1 passaram em arena, exploração, minigame e alvos safe-area 800×360/720×320; progressão do perfil não muda ao pausar. Actions export e release Android alpha4 aguardam commit.
+- Prioridade visual adicional registrada: a especificação já exige arte 2D premium e sistema híbrido com spritesheets; a observação de quadros insuficientemente distintos e texturas pobres exige auditoria/implementação, não foi tratada como concluída pela arte de entrada. Próxima tarefa após alpha4: `.agent/tasks.json` / `android.creature_sprite_frame_art_v1`.

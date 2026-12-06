@@ -57,6 +57,7 @@ test: import package-local-servers
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/android-mobile-screen-coverage-smoke.log --headless --path . --script res://tests/android_mobile_screen_coverage_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/android-touch-controls-smoke.log --headless --path . --script res://tests/android_touch_controls_smoke.gd
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/android-pause-navigation-smoke.log --headless --path . --script res://tests/android_pause_navigation_smoke.gd
 
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-ui-smoke.log --headless --path . --script res://tests/rpg_battle_ui_smoke.gd
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/rpg-battle-ledger-smoke.log --headless --path . --script res://tests/rpg_battle_ledger_smoke.gd

@@ -4585,7 +4585,7 @@
     },
     {
       "id": "android.in_game_pause_navigation_v1",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "android.mobile_screen_coverage_v1",
         "android.virtual_controls_haptics_v1"
@@ -4593,11 +4593,40 @@
       "files": [
         "scripts/android_touch_controls.gd",
         "scripts/android_touch_overlay.gd",
+        "scripts/audio_settings.gd",
         "scripts/arena.gd",
         "scripts/minigames/",
         "tests/"
       ],
-      "acceptance": "Add a touch-first in-game pause/navigation panel for Android with resume and safe return-to-menu actions, including handling Android system Back where available. It must remain interactive while gameplay is paused, work across arena/exploration/minigames, respect small landscape safe areas and preserve completed match/save state. Verify representative routes and export the next APK through GitHub Actions.",
+      "acceptance": "Add a touch-first in-game pause/navigation panel for Android with resume, sound settings and safe return-to-menu actions, including handling Android system Back where available. It must remain interactive while gameplay is paused, work across arena/exploration/minigames, respect small landscape safe areas and preserve completed match/save state. Verify representative routes and export the next APK through GitHub Actions.",
+      "evidence": [
+        ".agent/evidence/android-pause-navigation-v1.md",
+        ".agent/checkpoints/0193-android-pause-navigation.md",
+        ".agent/logs/android-pause-navigation-smoke.log",
+        ".agent/logs/android-touch-controls-smoke.log",
+        ".agent/logs/android-mobile-screen-coverage-smoke.log",
+        ".agent/logs/audio-settings-smoke.log"
+      ],
+      "verification": "PASS: focused Godot 4.6.1 smokes cover touch pause/resume, sound settings open/back close while still paused, Android Back/Escape, safe target bounds at 800x360 and 720x320, unchanged arena progression, exploration/menu return and minigame resume/return. Actions APK and release pending."
+    },
+    {
+      "id": "android.creature_sprite_frame_art_v1",
+      "status": "pending",
+      "depends_on": [
+        "android.in_game_pause_navigation_v1",
+        "android.virtual_controls_haptics_v1"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        ".agent/OPERATING_ADDENDUM.md",
+        "scripts/arena_attack_visuals.gd",
+        "scripts/creature_visuals.gd",
+        "assets/art/animation_sources/",
+        "tools/",
+        "tests/",
+        ".agent/evidence/"
+      ],
+      "acceptance": "Audit the actual Android landscape runtime animations and procedural textures against PROJECT_SPEC.md sections 7, 9 and 12. Deliver and visually inspect a representative vertical slice with genuinely distinct authored/procedurally rendered sprite frames for creature idle, locomotion and attack; show clear pose/silhouette changes and readable texture at phone scale. Position/scale-only motion does not satisfy frame animation. Preserve species anatomy, combat timing/hitboxes and Android performance; include frame/contact-sheet and runtime evidence, tests for frame switching/alignment, then record what remains before scaling to all species/states. Build the next compilable APK through GitHub Actions.",
       "evidence": []
     }
   ]

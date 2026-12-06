@@ -7,6 +7,7 @@ config/icon="res://assets/creatures/ember_fox.png"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/description="Original animal-creature action RPG"
+quit_on_go_back=false
 
 [input_devices]
 pointing/emulate_mouse_from_touch=true

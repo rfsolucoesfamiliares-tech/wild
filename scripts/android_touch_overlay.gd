@@ -4,6 +4,8 @@ const JOYSTICK_RADIUS := 52.0
 const JOYSTICK_DEADZONE := 0.24
 const BUTTON_RADIUS := 26.0
 const BUTTON_TOUCH_RADIUS := 33.0
+const PAUSE_BUTTON_SIZE := Vector2(48.0, 44.0)
+const PAUSE_PANEL_SIZE := Vector2(420.0, 208.0)
 const BUTTONS := [
 	{"action":"light", "label":"HIT", "color":Color("#e8b36f")},
 	{"action":"heavy", "label":"HEAVY", "color":Color("#d9805d")},
@@ -12,6 +14,7 @@ const BUTTONS := [
 	{"action":"jump", "label":"JUMP", "color":Color("#a6c98a")},
 	{"action":"guard", "label":"GUARD", "color":Color("#d2c47e")},
 ]
+const MENU_SCENES := ["AnimaWildsMainMenu", "WildgamesHub", "WildCompanyCollection", "NetworkCoopLab"]
 const MOVEMENT_ACTIONS := ["move_left", "move_right", "move_up", "move_down"]
 
 var _touch_roles: Dictionary = {}
@@ -20,13 +23,22 @@ var _active_move_actions: Dictionary = {}
 var _joystick_finger := -1
 var _joystick_vector := Vector2.ZERO
 var _haptic_pulse_count := 0
+var _pause_panel_open := false
+var _pause_settings_open := false
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
 	queue_redraw()
+
+
+func _process(_delta: float) -> void:
+	if _pause_settings_open and not _audio_settings_visible():
+		_pause_settings_open = false
+		queue_redraw()
 
 
 func _on_viewport_size_changed() -> void:
@@ -37,6 +49,17 @@ func _on_viewport_size_changed() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not visible:
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if _pause_supported():
+			if _pause_settings_open:
+				_close_pause_settings()
+				get_viewport().set_input_as_handled()
+			elif _pause_panel_open:
+				resume_game()
+			else:
+				pause_game()
+			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed:
@@ -53,7 +76,37 @@ func _input(event: InputEvent) -> void:
 func _begin_touch(index: int, position: Vector2) -> void:
 	if _touch_roles.has(index):
 		return
+	if _pause_settings_open:
+		return
+	if _pause_panel_open:
+		var buttons := _pause_panel_buttons()
+		if buttons.resume.has_point(position):
+			_touch_roles[index] = {"kind":"pause_resume"}
+			_trigger_haptic()
+			resume_game()
+			get_viewport().set_input_as_handled()
+			return
+		if buttons.menu.has_point(position):
+			_touch_roles[index] = {"kind":"pause_menu"}
+			_trigger_haptic()
+			return_to_menu()
+			get_viewport().set_input_as_handled()
+			return
+		if buttons.settings.has_point(position):
+			_touch_roles[index] = {"kind":"pause_settings"}
+			_open_pause_settings()
+			_trigger_haptic()
+			get_viewport().set_input_as_handled()
+			return
+		get_viewport().set_input_as_handled()
+		return
 	var safe_bounds := _safe_bounds()
+	if _pause_supported() and _pause_button_rect().has_point(position):
+		pause_game()
+		_touch_roles[index] = {"kind":"pause"}
+		_trigger_haptic()
+		get_viewport().set_input_as_handled()
+		return
 	if position.x >= safe_bounds.position.x + safe_bounds.size.x * 0.55 and position.y >= safe_bounds.position.y + safe_bounds.size.y * 0.38 and _joystick_finger < 0:
 		_joystick_finger = index
 		_touch_roles[index] = {"kind":"joystick"}
@@ -81,7 +134,7 @@ func _end_touch(index: int) -> void:
 		_joystick_finger = -1
 		_joystick_vector = Vector2.ZERO
 		_update_movement_actions(Vector2.ZERO)
-	else:
+	elif str(role.kind) == "button":
 		_set_virtual_action(str(role.action), false)
 	queue_redraw()
 	get_viewport().set_input_as_handled()
@@ -180,6 +233,120 @@ func get_virtual_movement_vector() -> Vector2:
 	return _joystick_vector
 
 
+func _pause_supported() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null or not visible:
+		return false
+	var scene_name := str(scene.name)
+	return not scene_name.begins_with("Network") and not MENU_SCENES.has(scene_name)
+
+
+func pause_game() -> void:
+	if _pause_panel_open or not _pause_supported():
+		return
+	release_all_inputs()
+	_pause_panel_open = true
+	get_tree().paused = true
+	queue_redraw()
+
+
+func resume_game() -> void:
+	if not _pause_panel_open:
+		return
+	_pause_panel_open = false
+	_close_pause_settings()
+	get_tree().paused = false
+	queue_redraw()
+
+
+func return_to_menu() -> void:
+	if not _pause_panel_open:
+		return
+	_pause_panel_open = false
+	_close_pause_settings()
+	get_tree().paused = false
+	release_all_inputs()
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+func _pause_button_rect() -> Rect2:
+	var safe := _safe_bounds()
+	return Rect2(Vector2(safe.end.x - PAUSE_BUTTON_SIZE.x - 18.0, safe.position.y + 18.0), PAUSE_BUTTON_SIZE)
+
+
+func _pause_panel_buttons() -> Dictionary:
+	var safe := _safe_bounds()
+	var size := Vector2(minf(PAUSE_PANEL_SIZE.x, safe.size.x - 32.0), minf(PAUSE_PANEL_SIZE.y, safe.size.y - 32.0))
+	var panel := Rect2(safe.position + (safe.size - size) * 0.5, size)
+	var margin := 18.0
+	var gap := 8.0
+	var button_height := 52.0
+	var button_width := (size.x - margin * 2.0 - gap * 2.0) / 3.0
+	var y := panel.end.y - margin - button_height
+	return {
+		"panel":panel,
+		"resume":Rect2(Vector2(panel.position.x + margin, y), Vector2(button_width, button_height)),
+		"settings":Rect2(Vector2(panel.position.x + margin + button_width + gap, y), Vector2(button_width, button_height)),
+		"menu":Rect2(Vector2(panel.position.x + margin + (button_width + gap) * 2.0, y), Vector2(button_width, button_height)),
+	}
+
+
+func _audio_settings_visible() -> bool:
+	var settings := get_node_or_null("/root/AudioSettings")
+	return settings != null and settings.is_panel_visible()
+
+
+func _open_pause_settings() -> void:
+	var settings := get_node_or_null("/root/AudioSettings")
+	if settings == null:
+		return
+	settings.toggle_panel()
+	_pause_settings_open = settings.is_panel_visible()
+	queue_redraw()
+
+
+func _close_pause_settings() -> void:
+	if not _audio_settings_visible():
+		_pause_settings_open = false
+		return
+	get_node("/root/AudioSettings").toggle_panel()
+	_pause_settings_open = false
+	queue_redraw()
+
+
+func _draw_pause_panel() -> void:
+	var buttons := _pause_panel_buttons()
+	var panel: Rect2 = buttons.panel
+	draw_rect(Rect2(Vector2.ZERO, get_viewport_rect().size), Color(0.015, 0.025, 0.025, 0.7), true)
+	draw_rect(panel, Color("#152b29"), true)
+	draw_rect(panel, Color("#c2d3a2"), false, 2.0)
+	var font := ThemeDB.fallback_font
+	if font == null:
+		return
+	var title := "PAUSED"
+	var title_size := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 24)
+	draw_string(font, Vector2(panel.get_center().x - title_size.x * 0.5, panel.position.y + 54.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 24, Color("#f1ecd9"))
+	_draw_pause_button(buttons.resume, "RESUME", Color("#668f62"))
+	_draw_pause_button(buttons.settings, "SOUND", Color("#496a70"))
+	_draw_pause_button(buttons.menu, "RETURN TO\nMENU", Color("#76534a"))
+
+
+func _draw_pause_button(rect: Rect2, label: String, color: Color) -> void:
+	draw_rect(rect, color, true)
+	draw_rect(rect, Color("#f1ecd9"), false, 2.0)
+	var font := ThemeDB.fallback_font
+	if font == null:
+		return
+	var lines := label.split("\n")
+	var font_size := 12
+	var line_height := float(font_size + 2)
+	var first_baseline := rect.get_center().y - (line_height * (lines.size() - 1.0) * 0.5) + 4.0
+	for index in lines.size():
+		var line: String = lines[index]
+		var size := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+		draw_string(font, Vector2(rect.get_center().x - size.x * 0.5, first_baseline + line_height * index), line, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size, Color("#fff8e8"))
+
+
 func _trigger_haptic() -> void:
 	_haptic_pulse_count += 1
 	if OS.has_feature("android"):
@@ -222,6 +389,9 @@ func _button_center(action: String) -> Vector2:
 func _draw() -> void:
 	if not visible:
 		return
+	if _pause_panel_open and not _pause_settings_open:
+		_draw_pause_panel()
+		return
 	var base := _joystick_center()
 	draw_circle(base, JOYSTICK_RADIUS + 6.0, Color(0.015, 0.035, 0.035, 0.42))
 	draw_circle(base, JOYSTICK_RADIUS, Color(0.12, 0.23, 0.19, 0.66))
@@ -244,3 +414,9 @@ func _draw() -> void:
 			var label := str(button.label)
 			var label_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
 			draw_string(font, center + Vector2(-label_width * 0.5, 4.0), label, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 9, Color("#f8f1dc"))
+	if _pause_supported():
+		var pause_rect := _pause_button_rect()
+		draw_rect(pause_rect, Color(0.015, 0.035, 0.035, 0.6), true)
+		draw_rect(pause_rect, Color("#f2eddc", 0.92), false, 2.0)
+		draw_rect(Rect2(pause_rect.position + Vector2(16.0, 12.0), Vector2(5.0, 20.0)), Color("#f2eddc"), true)
+		draw_rect(Rect2(pause_rect.position + Vector2(27.0, 12.0), Vector2(5.0, 20.0)), Color("#f2eddc"), true)

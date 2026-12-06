@@ -1062,3 +1062,9 @@ O Goal único ativo passou a priorizar exclusivamente Android. O jogo já config
 - Novo smoke cobre settings/audio/remap/support/community/new-world, minigames, coleção, arena e áreas de toque safe-area em 800×360 e 720×320. `make test` passou antes do último ajuste de resize da arena; smokes específicos Godot 4.6.1 passaram depois.
 - Actions `47597984198` publicou `v0.1.0-alpha.3`, APK arm64, SHA-256 `7299b8c0be0500126db2cc6523090fb917f3c0d43a1bdeea159c09ce8cd63ae5`. Dispositivo real não testado. Checkpoint 0192.
 - Próxima tarefa: criar pausa/retorno touch-first Android; atualmente não há pause menu em jogo.
+
+## 2026-12-06 — Pausa e navegação de gameplay Android
+
+- Overlay Android agora permanece ativo durante pause e oferece botão superior direito, painel central com Retomar/Som/Voltar ao menu e intercepta Escape/Back Android. O mixer permanece tocável sem despausar a partida. Virtual input é limpo antes de congelar a partida; ao sair, a árvore é reativada antes da navegação. Multiplayer `Network*` fica fora de pause local para não congelar simulação remota.
+- Smoke focal cobre arena, exploração, minigame, retorno e retomada, alvo seguro em 800×360/720×320 e progressão salva inalterada. Controle tátil e cobertura de telas existentes passaram; Actions/APK alpha4 pendente.
+- Evidência local `.agent/evidence/android-pause-navigation-v1.md`; checkpoint 0193. Próxima unidade: auditar e melhorar quadros de sprites/texturas na vertical slice Android, conforme nova prioridade visual do proprietário e requisitos já descritos nas seções 7, 9 e 12 da especificação.
