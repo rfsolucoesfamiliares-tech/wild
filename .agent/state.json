@@ -6,7 +6,7 @@
   "spec_sha256": "343b404c01c569af455e49866fc57bacdd04ddd26ca7f497e65345c0dcdddb7a",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.evolved_transformation_frames_v2",
+  "current_task": "android.animation_texture_audit_v2",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -230,7 +230,8 @@
     "android.swim_animation_frames_v1",
     "android.moss_badger_swim_pose_v2",
     "android.obstacle_course_anatomy_animation_v1",
-    "distribution.github_actions_build_0182"
+    "distribution.github_actions_build_0182",
+    "android.evolved_transformation_frames_v2"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -253,7 +254,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0249-android-evolution-transition-v2.md",
-  "next_action": "Commit the v2 transition art, provenance, capture and evidence unit; push main and dispatch Actions for v0.1.0-alpha.42; correct any workflow failures, verify release APK checksum/ZIP/package, then continue the global Android §12, small-screen and physical-device gaps.",
+  "next_action": "Continue the Android-only audit of PROJECT_SPEC.md §12 by choosing the next highest-impact uncovered species/state/mode visual gap; also resolve phone-scale menu/HUD readability and physical-device validation before any final goal completion.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -758,7 +759,9 @@
     "OpenGL/Mesa 640x360 runtime captures reviewed for all four evolved forms",
     "Alpha42 transition art: strips v2 visually reviewed but not yet captured in runtime or validated through Android Actions.",
     "Godot 4.7.2 OpenGL/Mesa runtime capture, four evolution transitions at 640x360: PASS; 1920x720 contact sheets reviewed.",
-    "Godot v2 PNG import pass generated .import metadata; temporary .godot/imported cache removed after capture."
+    "Godot v2 PNG import pass generated .import metadata; temporary .godot/imported cache removed after capture.",
+    "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated.",
+    "GitHub Actions 47688924749: full Android smoke/provenance suite, arm64 APK export, package ID and signing; release v0.1.0-alpha.42 published. Downloaded APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1329,9 +1332,12 @@
     "tools/validate_assets.py",
     "tools/validate_content.py",
     "OpenGL/Mesa 640x360 runtime captures reviewed for all four evolved forms",
-    "capture_android_evolution_transition.gd: PASS for cindercrest, bramblefort, tidecrest, auricrystal at 640x360."
+    "capture_android_evolution_transition.gd: PASS for cindercrest, bramblefort, tidecrest, auricrystal at 640x360.",
+    "GitHub Actions 47688924749: full Android smoke/provenance suite, arm64 APK export, package ID and signing; release v0.1.0-alpha.42 published. Downloaded APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed."
   ],
-  "tests_failed": [],
+  "tests_failed": [
+    "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
+  ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
     ".agent/evidence/arena-960x540.png",
@@ -2001,7 +2007,8 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png",
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import",
-    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import"
+    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import",
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2170,10 +2177,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "f41a4b57eda5ac4ebaf16ee6b6ca85e725d9aa689a0b3feb4aa5d33599cb3939",
-    "PROGRESS.md": "fdb8b7a4a653e4ff83c6574820d8a5e30ebc6724e0b9203f90588f4640b529c8",
-    "RESUME.md": "c04bfacfadefdf88df6bcae9d202af5bc95efe78586ef03488ba8bef5512757a",
-    ".agent/tasks.json": "ff12e6302feb79fa43d63db3b4da05f127c909a23d2ba8f2577656f6f1cf9f77",
+    "IMPLEMENTATION.md": "40bb120d2a7aadfba7d4153ccd7a3f99c27655f7b5356d3c287a9b83536dcc82",
+    "PROGRESS.md": "a9d29635b3a4a99ea9a39a1b3f3278f83ac7813a786b869210289b784b245fa2",
+    "RESUME.md": "05b4e97a3499127566993d55894a097ad1c69b6c33f7cd3ec3c22aa22e4926f3",
+    ".agent/tasks.json": "50f9b367904ff336c2d43fa79049544b244963b34edca17ddb5c2290765b5f49",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -2576,9 +2583,9 @@
     ".agent/checkpoints/0242-android-evolved-tidecrest-auricrystal-hit-reaction.md": "a182a91a179ae70d1f04887874a9fe2c73c85ab9a2a83d455440345d1afda04a",
     ".agent/evidence/android-evolved-hit-reaction-tidecrest-auricrystal-alpha35.md": "4357cbe01adf1e280c559978e814a7c99b78221e33a9a744408c46668fdde3a8",
     ".agent/evidence/android-release-v0.1.0-alpha.35.md": "4e739e096e97f59f2f981ad4263336bff558791a7310fd8ff3d6d6e332a5106c",
-    "build/anima-wilds-android-debug.apk": "5f72ad784f37f1345a822d870f9f21ec05c30a8310fd7628a386c47312cac7ae",
-    "build/ANDROID-SHA256SUMS": "05187242f8d6171b22dd58386b0184754f56a06a2c39627ef965f0a948b7205c",
-    "build/ANDROID-BUILD-MANIFEST.txt": "d190213cd7ca65a56701c2b8931e7b85e25ab46ae15900d687ceacfc7caf759d",
+    "build/anima-wilds-android-debug.apk": "088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29",
+    "build/ANDROID-SHA256SUMS": "ddb7139c144303f78ce3f16fd26f2f59b604dbe6a34ddd0b78b12f8e5cd4ce8b",
+    "build/ANDROID-BUILD-MANIFEST.txt": "b48ad2e81bd56952d17ee45ede77d74398485da64ffca194f5b8c40519b9ff95",
     ".agent/evidence/android-tidecrest-knockdown-recovery-640x360.png": "0bb0bc695e0f04acbcf1c3e0b5f0cb5467a8f55b9d69b30a671a8ca7312d177a",
     ".agent/evidence/android-auricrystal-knockdown-recovery-640x360.png": "5e46c049e3b0bcac96f0dbdf69ffd8e8c22106404ce3ae4ddcd9969e19d5e636",
     ".agent/checkpoints/0243-android-evolved-tidecrest-auricrystal-recovery.md": "403455392408eab1e3b919a85b8127ffb487389c5370733fd5e82ce6b83d789a",
@@ -2667,11 +2674,11 @@
     ".agent/evidence/android-evolution-transition-bramblefort-640x360.png": "9f44736b49db49ced2a94addacb3079f12e1ed251334fd15fa4a1559bb41bf4d",
     ".agent/evidence/android-evolution-transition-tidecrest-640x360.png": "e5eb5b3c1ab8375e5ba9a6ac6196e0e2d4627a4e19762e56a787ff822fbdbee5",
     ".agent/evidence/android-evolution-transition-auricrystal-640x360.png": "fa9a51a1872675455fd5f69660eed1ab876627433ab8ceec1a22ca6bc617ee33",
-    "tests/arena_evolution_transition_smoke.gd": "da75ebe17c1ca8e46beba0690aea9dd141736dcd42d02569b84e06eaea126ccc",
+    "tests/arena_evolution_transition_smoke.gd": "68a932f500bcfa57bda4ed7be0f44fa37e97f9dd72e90f6cb6f1bad879d0c02c",
     "tools/capture_android_evolution_transition.gd": "e606b851ea4915dafae044c9f3bb630f38387a17539737ba4360e3d09fc1ab72",
     "tools/process_evolution_transition_art.py": "d83af79a16b79c8accd84a3c021dae257ce386d0a5f65ec19923155b2e339c0b",
     ".agent/evidence/android-release-v0.1.0-alpha.41.md": "9b5b7d0561f26d6ba06cb234b23092f62bb5d146528c271c529444a1becb4cc5",
-    ".agent/checkpoints/0249-android-evolution-transition-v2.md": "8e7380700819f0664adc758200b5279b48c2d044754a27ae31cb5a7425203ebe",
+    ".agent/checkpoints/0249-android-evolution-transition-v2.md": "4aa9348410edfa9872bd94c993b913dd31ee1eb5cc25b3d4b339e0008d2abdf0",
     ".agent/evidence/android-evolution-transitions-alpha42.md": "d5fb1053e21fb73b7ecb452ada0d5336fb1c2499a011c3923357243d1703c7c9",
     ".agent/evidence/android-evolution-transition-v2-cindercrest-alpha42-640x360.png": "a790505dedce7f4520d7b6c48fb17cec2e321b530e3ee32add798cbb0738b429",
     ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha42-640x360.png": "f84426923c78d017e691f1b3101ce8ff05359aec9fa65951c8cd393930ed4911",
@@ -2690,9 +2697,10 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png": "4c2688ac83d72dc3ff0d492ca1431b7df57ab3f04c5875842c6b4e49c4df458c",
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import": "7e81e6396a6f7cee706036b7f196729f5e8defff87780f4c580044fbaea85527",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import": "53102103b1e5aaf00967ab66413220cced6d4fdbc3534e0272130e720f1c74a2",
-    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50"
+    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "last_implementation_commit": "e0595be5d666910d308616c7c17a68ba1d2cbc16",
+  "last_implementation_commit": "c46489d5acec3e93f72e4487ca7dcbfd1ef37c68",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -2767,7 +2775,7 @@
     ".agent/checkpoints/0061-aquatic-race-minigame.md": "4954f24dbdb0f84ac183bcaf584e050c56663c66f8d64f8b4a1617bfb2207581",
     ".agent/logs/aquatic-race-smoke.log": "68a6a5d071de9e4644f3b92b2748b258e406bbc8d6eb1680fdad4d202662625c",
     ".agent/logs/aquatic-race-capture.log": "aa3e21156748c55b1d9f00bc389c4ef961891abd623c6763323816fefd01b056",
-    "RESUME.md": "c04bfacfadefdf88df6bcae9d202af5bc95efe78586ef03488ba8bef5512757a",
+    "RESUME.md": "05b4e97a3499127566993d55894a097ad1c69b6c33f7cd3ec3c22aa22e4926f3",
     "assets/audio/aerial_circuit_start.wav": "c28e23616bd00dc1d2e99fd55a52f0a40bd6b6c9ea8b57c956ac67662e721a47",
     "assets/audio/aerial_circuit_start.wav.import": "6d1c68e8b76d85651551dae6a906ea43024331fbc811f19ba28516d35b538761",
     "assets/audio/aerial_ring.wav": "8308704f6a69ee21ddb0089293d91d526c949250d8f00d17d83dadcc208f9ad0",
@@ -2809,9 +2817,9 @@
     ".agent/evidence/gate-progress-audit-v9.md": "c32c2d279fb20636ca8e6ae2cc0915ab16e59b4390d113e50496a5afad712848",
     ".agent/checkpoints/0064-flag-capture-minigame.md": "8c35570d227ec0dc142f8ad96ac9b77760b2ee2ce8c2f2e6724092c001c7a09b",
     "ACCEPTANCE_CRITERIA.md": "6559650aa86dc29900b06b1eeeb6a55b3553e096fa0fc284af93db65885baa58",
-    "IMPLEMENTATION.md": "f41a4b57eda5ac4ebaf16ee6b6ca85e725d9aa689a0b3feb4aa5d33599cb3939",
-    "PROGRESS.md": "fdb8b7a4a653e4ff83c6574820d8a5e30ebc6724e0b9203f90588f4640b529c8",
-    ".agent/tasks.json": "ff12e6302feb79fa43d63db3b4da05f127c909a23d2ba8f2577656f6f1cf9f77",
+    "IMPLEMENTATION.md": "40bb120d2a7aadfba7d4153ccd7a3f99c27655f7b5356d3c287a9b83536dcc82",
+    "PROGRESS.md": "a9d29635b3a4a99ea9a39a1b3f3278f83ac7813a786b869210289b784b245fa2",
+    ".agent/tasks.json": "50f9b367904ff336c2d43fa79049544b244963b34edca17ddb5c2290765b5f49",
     ".agent/dependencies.json": "d872442184441636be948e93b5fc7b91ba25766acaa6e489ba23626f93f678c3",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
     "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
@@ -3444,9 +3452,9 @@
     "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png.import": "9092da48f73e8d679d1408dab3bbe9a524f05dc14fcd50fc949d5ba350c949e4",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
-    "build/anima-wilds-android-debug.apk": "5f72ad784f37f1345a822d870f9f21ec05c30a8310fd7628a386c47312cac7ae",
-    "build/ANDROID-SHA256SUMS": "05187242f8d6171b22dd58386b0184754f56a06a2c39627ef965f0a948b7205c",
-    "build/ANDROID-BUILD-MANIFEST.txt": "d190213cd7ca65a56701c2b8931e7b85e25ab46ae15900d687ceacfc7caf759d",
+    "build/anima-wilds-android-debug.apk": "088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29",
+    "build/ANDROID-SHA256SUMS": "ddb7139c144303f78ce3f16fd26f2f59b604dbe6a34ddd0b78b12f8e5cd4ce8b",
+    "build/ANDROID-BUILD-MANIFEST.txt": "b48ad2e81bd56952d17ee45ede77d74398485da64ffca194f5b8c40519b9ff95",
     ".agent/evidence/android-release-v0.1.0-alpha.31.md": "cbe7678eaf0f962ce558b8d200e3817e341240f07a0f99c66c02ba292fea2f11",
     ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md": "a33641582db97e872fafe1f7b4a7605b820795941aeb31371a44005ffeef1c7c",
     ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md": "e1fd072afba1ca6a12d51b06a55ba49cd5f71eec727126943a1438e42d59a458",
@@ -3562,11 +3570,11 @@
     ".agent/evidence/android-evolution-transition-bramblefort-640x360.png": "9f44736b49db49ced2a94addacb3079f12e1ed251334fd15fa4a1559bb41bf4d",
     ".agent/evidence/android-evolution-transition-tidecrest-640x360.png": "e5eb5b3c1ab8375e5ba9a6ac6196e0e2d4627a4e19762e56a787ff822fbdbee5",
     ".agent/evidence/android-evolution-transition-auricrystal-640x360.png": "fa9a51a1872675455fd5f69660eed1ab876627433ab8ceec1a22ca6bc617ee33",
-    "tests/arena_evolution_transition_smoke.gd": "da75ebe17c1ca8e46beba0690aea9dd141736dcd42d02569b84e06eaea126ccc",
+    "tests/arena_evolution_transition_smoke.gd": "68a932f500bcfa57bda4ed7be0f44fa37e97f9dd72e90f6cb6f1bad879d0c02c",
     "tools/capture_android_evolution_transition.gd": "e606b851ea4915dafae044c9f3bb630f38387a17539737ba4360e3d09fc1ab72",
     "tools/process_evolution_transition_art.py": "d83af79a16b79c8accd84a3c021dae257ce386d0a5f65ec19923155b2e339c0b",
     ".agent/evidence/android-release-v0.1.0-alpha.41.md": "9b5b7d0561f26d6ba06cb234b23092f62bb5d146528c271c529444a1becb4cc5",
-    ".agent/checkpoints/0249-android-evolution-transition-v2.md": "8e7380700819f0664adc758200b5279b48c2d044754a27ae31cb5a7425203ebe",
+    ".agent/checkpoints/0249-android-evolution-transition-v2.md": "4aa9348410edfa9872bd94c993b913dd31ee1eb5cc25b3d4b339e0008d2abdf0",
     ".agent/evidence/android-evolution-transitions-alpha42.md": "d5fb1053e21fb73b7ecb452ada0d5336fb1c2499a011c3923357243d1703c7c9",
     ".agent/evidence/android-evolution-transition-v2-cindercrest-alpha42-640x360.png": "a790505dedce7f4520d7b6c48fb17cec2e321b530e3ee32add798cbb0738b429",
     ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha42-640x360.png": "f84426923c78d017e691f1b3101ce8ff05359aec9fa65951c8cd393930ed4911",
@@ -3585,16 +3593,17 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png": "4c2688ac83d72dc3ff0d492ca1431b7df57ab3f04c5875842c6b4e49c4df458c",
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import": "7e81e6396a6f7cee706036b7f196729f5e8defff87780f4c580044fbaea85527",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import": "53102103b1e5aaf00967ab66413220cced6d4fdbc3534e0272130e720f1c74a2",
-    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50"
+    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "active_execution": "Alpha39 publicada pelo GitHub Actions e APK verificada; continuar auditoria prioritária de animações/texturas, experiência Android e escopo jogável; goal ativo.",
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0249-android-evolution-transition-v2.md",
   "operational_task": {
     "id": "android.evolved_transformation_frames_v2",
-    "status": "in_progress",
+    "status": "complete",
     "release_target": "v0.1.0-alpha.42",
-    "summary": "Higher-contrast evolution pose sheets and normalized central body scale are integrated into v2 strips; Android runtime captures and Actions APK verification are pending."
+    "summary": "Four evolution transition v2 strips, normalized core scale, runtime OpenGL captures, provenance, Actions validation and Android release verified."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3651,7 +3660,7 @@
     "assets/art/animation_sources/amber-beetle-flight-strip-v1.png.import": "7079dc844c5b0ac4383d831cd1e3b35ad9577e5b43ce51829940b0b4ee80935e",
     ".agent/evidence/android-aerial-flight-animation-alpha21.md": "084e336837957584d015ab515d01163612f66260f482c9de4f222729f78969cb",
     ".agent/checkpoints/0227-android-aerial-flight-frames.md": "3fa4400dcfe0c07a8e7f93d619d45abef13a1d81dc29f24f86b8eedbb9c8bdb6",
-    ".agent/tasks.json": "ff12e6302feb79fa43d63db3b4da05f127c909a23d2ba8f2577656f6f1cf9f77",
+    ".agent/tasks.json": "50f9b367904ff336c2d43fa79049544b244963b34edca17ddb5c2290765b5f49",
     ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png": "68a025e55b0a5d0bcac60e7fc2d5ae2b9b755f6f74338751e2be305785cd80e9",
     ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png": "888040090e8f02bad805d7edc2d3369796cb1a1692985af0648a3ea5a9eeeb1d",
     ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png": "4d800496290d304144e4716965bfb240bcd41bbfc83a770a6d794d437c70695b",
@@ -3665,9 +3674,9 @@
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png": "8e1d49e13055edd9c8bfb438dc0225ad00963439c39b72302f16794b06e7185d",
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445",
     ".agent/evidence/android-release-v0.1.0-alpha.21.md": "8070002532edf5fbf8d3ca9de5be553c13d272de2c5fd72fb03ea6e857aab7f7",
-    "PROGRESS.md": "fdb8b7a4a653e4ff83c6574820d8a5e30ebc6724e0b9203f90588f4640b529c8",
-    "IMPLEMENTATION.md": "f41a4b57eda5ac4ebaf16ee6b6ca85e725d9aa689a0b3feb4aa5d33599cb3939",
-    "RESUME.md": "c04bfacfadefdf88df6bcae9d202af5bc95efe78586ef03488ba8bef5512757a",
+    "PROGRESS.md": "a9d29635b3a4a99ea9a39a1b3f3278f83ac7813a786b869210289b784b245fa2",
+    "IMPLEMENTATION.md": "40bb120d2a7aadfba7d4153ccd7a3f99c27655f7b5356d3c287a9b83536dcc82",
+    "RESUME.md": "05b4e97a3499127566993d55894a097ad1c69b6c33f7cd3ec3c22aa22e4926f3",
     "scripts/minigames/obstacle_course.gd": "94deb948dfc7ec86babe3efcc705d26fd857247637cd89064c52ef983d191cf3",
     "tests/obstacle_course_smoke.gd": "9d654c643cd8b0ed4290ec59093f0c255add710a69e389b834eaebb48e0ff8dd",
     "tools/capture_android_obstacle_course_states.gd": "d8d802900304e6df4525293cf50b5b91aec6e97d79251f5db59550b9b4408fd7",
@@ -3740,9 +3749,9 @@
     "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png.import": "9092da48f73e8d679d1408dab3bbe9a524f05dc14fcd50fc949d5ba350c949e4",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
-    "build/anima-wilds-android-debug.apk": "5f72ad784f37f1345a822d870f9f21ec05c30a8310fd7628a386c47312cac7ae",
-    "build/ANDROID-SHA256SUMS": "05187242f8d6171b22dd58386b0184754f56a06a2c39627ef965f0a948b7205c",
-    "build/ANDROID-BUILD-MANIFEST.txt": "d190213cd7ca65a56701c2b8931e7b85e25ab46ae15900d687ceacfc7caf759d",
+    "build/anima-wilds-android-debug.apk": "088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29",
+    "build/ANDROID-SHA256SUMS": "ddb7139c144303f78ce3f16fd26f2f59b604dbe6a34ddd0b78b12f8e5cd4ce8b",
+    "build/ANDROID-BUILD-MANIFEST.txt": "b48ad2e81bd56952d17ee45ede77d74398485da64ffca194f5b8c40519b9ff95",
     ".agent/evidence/android-release-v0.1.0-alpha.28.md": "295909454c01aead2cdc79fb0a1dbd18bc77e9f371419da8b322eadbe2a0377b",
     ".agent/evidence/android-evolved-recovery-outcome-alpha28.md": "75e155c4778eedeb643c7bcd809b548e1b661a6dabec0d32833ea51bd7e27bc8",
     ".agent/checkpoints/0235-android-evolved-recovery-outcome.md": "ef5237d1c82cb99df70eecf3c5a23058a574ff19622185a16af333908183f284",
@@ -3860,11 +3869,11 @@
     ".agent/evidence/android-evolution-transition-auricrystal-640x360.png": "fa9a51a1872675455fd5f69660eed1ab876627433ab8ceec1a22ca6bc617ee33",
     "PROJECT_SPEC.md": "343b404c01c569af455e49866fc57bacdd04ddd26ca7f497e65345c0dcdddb7a",
     "scripts/arena.gd": "fdd27abdabdec01aca8a60c343bf666dc70bd28ac64842568d3a625f0e3d0834",
-    "tests/arena_evolution_transition_smoke.gd": "da75ebe17c1ca8e46beba0690aea9dd141736dcd42d02569b84e06eaea126ccc",
+    "tests/arena_evolution_transition_smoke.gd": "68a932f500bcfa57bda4ed7be0f44fa37e97f9dd72e90f6cb6f1bad879d0c02c",
     "tools/capture_android_evolution_transition.gd": "e606b851ea4915dafae044c9f3bb630f38387a17539737ba4360e3d09fc1ab72",
     "tools/process_evolution_transition_art.py": "d83af79a16b79c8accd84a3c021dae257ce386d0a5f65ec19923155b2e339c0b",
     ".agent/evidence/android-release-v0.1.0-alpha.41.md": "9b5b7d0561f26d6ba06cb234b23092f62bb5d146528c271c529444a1becb4cc5",
-    ".agent/checkpoints/0249-android-evolution-transition-v2.md": "8e7380700819f0664adc758200b5279b48c2d044754a27ae31cb5a7425203ebe",
+    ".agent/checkpoints/0249-android-evolution-transition-v2.md": "4aa9348410edfa9872bd94c993b913dd31ee1eb5cc25b3d4b339e0008d2abdf0",
     ".agent/evidence/android-evolution-transitions-alpha42.md": "d5fb1053e21fb73b7ecb452ada0d5336fb1c2499a011c3923357243d1703c7c9",
     ".agent/evidence/android-evolution-transition-v2-cindercrest-alpha42-640x360.png": "a790505dedce7f4520d7b6c48fb17cec2e321b530e3ee32add798cbb0738b429",
     ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha42-640x360.png": "f84426923c78d017e691f1b3101ce8ff05359aec9fa65951c8cd393930ed4911",
@@ -3883,19 +3892,20 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png": "4c2688ac83d72dc3ff0d492ca1431b7df57ab3f04c5875842c6b4e49c4df458c",
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import": "7e81e6396a6f7cee706036b7f196729f5e8defff87780f4c580044fbaea85527",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import": "53102103b1e5aaf00967ab66413220cced6d4fdbc3534e0272130e720f1c74a2",
-    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50"
+    "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.41",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.41",
-    "source_commit": "c853ceaa7064c3abad44b275284d88459a1775e8",
-    "actions_build_run": "47684715447",
-    "actions_release_run": "47684715447",
-    "export_job": "146193561774",
-    "publish_job": "146194427330",
-    "apk_size_bytes": 146021664,
-    "apk_sha256": "761f972c0cd43cc4b1a7ddd9c6f864a390e0a46f817e396391dde8e4814e5b47"
+    "tag": "v0.1.0-alpha.42",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.42",
+    "source_commit": "c46489d5acec3e93f72e4487ca7dcbfd1ef37c68",
+    "actions_build_run": "47688924749",
+    "actions_release_run": "47688924749",
+    "export_job": "146206706540",
+    "publish_job": "146207572578",
+    "apk_size_bytes": 149172628,
+    "apk_sha256": "088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29"
   },
-  "current_release_target": "v0.1.0-alpha.42",
-  "artifact_validation": "PASS for four Android landscape OpenGL/Mesa 640x360 transition captures; Actions alpha42 build/export/release and APK integrity checks pending. Temporary transfer files and .godot caches removed; build/ retained only release artifacts."
+  "current_release_target": "v0.1.0-alpha.43",
+  "artifact_validation": "PASS alpha42 Android arm64-v8a release: all Android workflow smokes, v2 transition smoke, asset provenance, export, package ID and signing passed; downloaded APK SHA-256 and ZIP integrity passed. Four v2 strips embedded; raw sources excluded; build/ holds only APK, checksum and manifest. Overall Android goal remains active for the rest of PROJECT_SPEC.md §12, small-screen menus/HUD and physical-device validation."
 }

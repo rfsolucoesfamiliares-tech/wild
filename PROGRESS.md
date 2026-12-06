@@ -1050,5 +1050,8 @@ As formas evoluídas Tidecrest e Auricrystal receberam tiras de quatro quadros p
 ## 2026-12-06 — Revisão alpha42 das transições evolutivas
 
 - Gerei e revisei novas poses para Bramblefort, Tidecrest e Auricrystal, além de reprocessar Cindercrest com a limpeza e normalização de escala atualizadas. Bramblefort mostra fases intermediárias mais distintas; Tidecrest e Auricrystal mantêm o núcleo corporal em escala consistente entre os quadros.
-- Integração das quatro tiras v2, verificação de escala central no smoke e registros de proveniência estão sendo preparados. A validação OpenGL 640×360 foi concluída e registrada; o APK via Actions e a revisão de menus/handset ainda estão pendentes.
-- Limites da evidência atual: as folhas de arte são revisadas isoladamente; só capturas runtime alpha42 podem comprovar o efeito no jogo. A auditoria global `PROJECT_SPEC.md` §12 continua aberta.
+- Integração das quatro tiras v2, teste de escala central no smoke e registros de proveniência foram concluídos. Quatro capturas OpenGL/Mesa em 640×360 foram revisadas; Actions `47688924749` publicou `v0.1.0-alpha.42`, com APK/checksum/ZIP/package/assinatura verificados.
+- Esta evidência cobre somente as transições de evolução na arena. A matriz global `PROJECT_SPEC.md` §12, legibilidade de menus/HUD em telas pequenas e validação em aparelho físico continuam abertas.
+
+- `v0.1.0-alpha.42` publicada por Actions `47688924749`; export `146206706540`, release `146207572578`. APK arm64 de 149.172.628 bytes, SHA-256 `088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29`; checksum, ZIP, package e assinatura validados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.42.md`.
+- Próxima unidade: seguir a matriz Android `PROJECT_SPEC.md` §12 pela lacuna visual de maior impacto; telas pequenas e aparelho físico continuam pendentes. Goal permanece ativo.
