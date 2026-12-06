@@ -50,6 +50,12 @@ const EVOLVED_GUARD_STRIPS: Dictionary = {
 	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-guard-strip-v1.png"),
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-guard-strip-v1.png"),
 }
+const EVOLVED_DODGE_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-dodge-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-dodge-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-dodge-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-dodge-strip-v1.png"),
+}
 const EVOLVED_HIT_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-hit-reaction-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-hit-reaction-strip-v1.png"),
@@ -190,6 +196,7 @@ func _process(_delta: float) -> void:
 	var evolved_heavy_attack_strip: Texture2D
 	var evolved_special_strip: Texture2D
 	var evolved_guard_strip: Texture2D
+	var evolved_dodge_strip: Texture2D
 	var evolved_hit_strip: Texture2D
 	var evolved_recovery_strip: Texture2D
 	var evolved_outcome_strip: Texture2D
@@ -204,6 +211,7 @@ func _process(_delta: float) -> void:
 		evolved_heavy_attack_strip = EVOLVED_HEAVY_ATTACK_STRIPS.get(evolution_id)
 		evolved_special_strip = EVOLVED_SPECIAL_STRIPS.get(evolution_id)
 		evolved_guard_strip = EVOLVED_GUARD_STRIPS.get(evolution_id)
+		evolved_dodge_strip = EVOLVED_DODGE_STRIPS.get(evolution_id)
 		evolved_hit_strip = EVOLVED_HIT_STRIPS.get(evolution_id)
 		evolved_recovery_strip = EVOLVED_KNOCKDOWN_RECOVERY_STRIPS.get(evolution_id)
 		evolved_outcome_strip = EVOLVED_MATCH_OUTCOME_STRIPS.get(evolution_id)
@@ -242,7 +250,8 @@ func _process(_delta: float) -> void:
 		bool(arena.player_guarding), float(arena.player_dash_animation_timer), float(arena.player_dash_animation_elapsed),
 		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0,
 		evolved_texture_path,
-		evolved_guard_strip
+		evolved_guard_strip,
+		evolved_dodge_strip
 	)
 	_apply_guard_dodge_pose(
 		arena.player_sprite,
@@ -716,14 +725,15 @@ func _apply_defense_strip(
 	dash_elapsed: float,
 	higher_priority_action: bool,
 	evolved_texture_path: String = "",
-	evolved_guard_strip: Texture2D = null
+	evolved_guard_strip: Texture2D = null,
+	evolved_dodge_strip: Texture2D = null
 ) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
 	var guard_strip: Texture2D = evolved_guard_strip if not evolved_texture_path.is_empty() else SPECIES_GUARD_STRIPS.get(species_id)
-	var dodge_strip: Texture2D = SPECIES_DODGE_STRIPS.get(species_id)
+	var dodge_strip: Texture2D = evolved_dodge_strip if not evolved_texture_path.is_empty() and evolved_dodge_strip != null else SPECIES_DODGE_STRIPS.get(species_id)
 	var selected_strip: Texture2D
 	var selected_frame := 0
 	if guarding and animation_state == 6 and guard_strip != null: # FighterAnim.GUARD.

@@ -1,3 +1,9 @@
+## Esquiva evoluída por quadros — Android alpha40
+
+- Cindercrest, Bramblefort, Tidecrest e Auricrystal agora têm quatro poses anatômicas distintas de esquiva; o runtime escolhe pelo tempo de dash e mantém o hash determinístico de combate.
+- Smoke de animação, captura OpenGL em escala de celular 640×360, validação de assets (109 tiras/108 integradas), conteúdo e diff passam. Evidência: `.agent/evidence/android-evolved-dodge-frames-alpha40.md`; checkpoint 0247.
+- O gate visual global de `PROJECT_SPEC.md` §12 continua aberto; esta fatia corrige somente esquiva evoluída. Build/release Android alpha40 pelo GitHub Actions pendente nesta etapa.
+
 ## Idle evoluído por quadros — Android alpha39
 
 - As quatro formas evoluídas agora têm tiras Idle próprias de quatro quadros, selecionadas por evolução no combate. Quadros gerados e processados preservam identidade anatômica e transparência. Smoke confirma seleção/retorno de estado e hash da simulação inalterado.

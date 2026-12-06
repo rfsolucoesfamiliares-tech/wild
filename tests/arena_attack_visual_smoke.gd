@@ -896,6 +896,43 @@ func _run() -> void:
 		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % str(attack_form.name)) and sprite.hframes == 4, "%s should restore evolved idle art after special" % str(attack_form.name))
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
+	for dodge_form in [
+		{"index":0,"name":"cindercrest"}, {"index":1,"name":"bramblefort"},
+		{"index":2,"name":"tidecrest"}, {"index":3,"name":"auricrystal"},
+	]:
+		arena.player_species_index = int(dodge_form.index)
+		arena.player_is_evolved = true
+		arena._update_player_appearance()
+		var dodge_asset := "%s-dodge-strip-v1.png" % str(dodge_form.name)
+		var dodge_image: Image = load("res://assets/art/animation_sources/%s" % dodge_asset).get_image()
+		assert(dodge_image.get_width() == 2172 and dodge_image.get_height() == 724 and dodge_image.get_format() == Image.FORMAT_RGBA8, "%s dodge should have four transparent 543x724 frames" % str(dodge_form.name))
+		assert(dodge_image.get_pixel(0, 0).a == 0.0, "%s dodge must have a transparent background" % str(dodge_form.name))
+		var dodge_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := dodge_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			dodge_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(dodge_hashes[left] != dodge_hashes[right], "%s dodge frames must be four distinct anatomical drawings" % str(dodge_form.name))
+		arena.player_guarding = false
+		arena.player_attack_flash = 0.0
+		arena.player_hit_flash = 0.0
+		arena.player_special_pending = false
+		arena.player_animation_state = 3 # FighterAnim.DASH.
+		arena.player_dash_animation_timer = 0.18
+		for frame_index in range(4):
+			arena.player_dash_animation_elapsed = [0.01,0.05,0.10,0.15][frame_index]
+			var dodge_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(dodge_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved dodge should show anatomy-specific frame %d" % [str(dodge_form.name), frame_index])
+			assert(str(arena._simulation_state_hash()) == dodge_state_hash, "%s evolved dodge frame selection must preserve deterministic combat state" % str(dodge_form.name))
+		arena.player_dash_animation_timer = 0.0
+		arena.player_animation_state = 0
+		arena.player_is_evolved = false
+		arena._update_player_appearance()
 	arena.player_animation_state = 0
 	arena.ended = false
 	arena.local_duel_mode = false
@@ -916,7 +953,7 @@ func _run() -> void:
 	arena._update_hud()
 	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should return after the result state")
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/hit/knockdown/recovery/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/dodge/hit/knockdown/recovery/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

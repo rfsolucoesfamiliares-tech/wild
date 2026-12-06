@@ -3026,6 +3026,138 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_dodge_v1",
+      "asset": "assets/art/animation_sources/cindercrest-dodge-strip-v1.png",
+      "asset_sha256": "745e93cc4bd30f95499969e7723f4e13f5bd328a72fbddf3b17e87429358a14d",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-dodge-source-v1.png",
+      "source_sheet_sha256": "1e1a02b0b4e6fe0bfd329d0014e3acc4cf318c5434437353bd577fc5e82c9988",
+      "prompt": "The evolved ember fox coils low, springs sideways with forepaws tucked and its flame mane and large tail swept back, twists with forepaw extended, then lands in a ready crouch. Preserve Cindercrest’s fire-gold markings and cream ruff; all four frames use different anatomy-specific limb, torso, head and tail poses. Generated as an RGBA 2x2 sheet, then cleaned using the dominant opaque character component and composed with a shared baseline into four 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved dodge/evasion with four anatomy-specific poses",
+        "source_sheet_layout": "generated transparent 2x2 pose sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved dodge pose sheet",
+        "visual_review": "Revisado em runtime em captura OpenGL Android landscape 640x360 por forma; quatro poses anatômicas distintas e troca de quadro validada sem alterar hash de combate."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_dodge_v1",
+      "asset": "assets/art/animation_sources/bramblefort-dodge-strip-v1.png",
+      "asset_sha256": "505a6a88beeaaa2e518033e6e38259bc4cb429ba7c02033d1f7426b477a4c1f3",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-dodge-source-v1.png",
+      "source_sheet_sha256": "87ad80f628e4d69e4ef58571ef31f89ae9d9342320e5b5f373c28a39c77014fe",
+      "prompt": "The evolved moss badger bends all four stout legs under its leaf-and-stone mantle, rolls a shoulder with paws tucked, shifts sideways with its head and mantle tilted, then lands braced. Preserve Bramblefort’s layered leaves, stone plates and broad badger anatomy; draw four distinct limb and mantle poses. Generated as an RGBA 2x2 sheet, then cleaned using the dominant opaque character component and composed with a shared baseline into four 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved dodge/evasion with four anatomy-specific poses",
+        "source_sheet_layout": "generated transparent 2x2 pose sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved dodge pose sheet",
+        "visual_review": "Revisado em runtime em captura OpenGL Android landscape 640x360 por forma; quatro poses anatômicas distintas e troca de quadro validada sem alterar hash de combate."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_dodge_v1",
+      "asset": "assets/art/animation_sources/tidecrest-dodge-strip-v1.png",
+      "asset_sha256": "b0941da0d0c435940dda7b9aab52c67c88707ca04a3d7ed634af1d8561407ecb",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-dodge-source-v1.png",
+      "source_sheet_sha256": "60b4c8b0ac86563c0bac75fa061380053534a46d1fd1b7f156bb4a22c8485202",
+      "prompt": "The evolved aquatic otter lowers its shoulders and webbed paws with fin-tail coiled, glides close to the ground, curls while sweeping its tail above the back, then lands on the opposite forepaw with tail counterbalancing. Preserve Tidecrest’s blue pearl crest and aquatic markings; four distinct body, paw and fin-tail drawings. Generated as an RGBA 2x2 sheet, then cleaned using the dominant opaque character component and composed with a shared baseline into four 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved dodge/evasion with four anatomy-specific poses",
+        "source_sheet_layout": "generated transparent 2x2 pose sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved dodge pose sheet",
+        "visual_review": "Revisado em runtime em captura OpenGL Android landscape 640x360 por forma; quatro poses anatômicas distintas e troca de quadro validada sem alterar hash de combate."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_dodge_v1",
+      "asset": "assets/art/animation_sources/auricrystal-dodge-strip-v1.png",
+      "asset_sha256": "5db47f09b4c77a78b0d255bb2a1185dd48baba04c37abe015ae928139d8ce231",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-dodge-source-v1.png",
+      "source_sheet_sha256": "547bb74606ae48e9097ca60ce196f2781ce746aa38e83bd3018e80c9267b723a",
+      "prompt": "The evolved amber beetle spreads its six legs, pushes sideways with paired quartz horns counterbalancing, pivots over planted legs under its faceted shell, then lands onto its front four legs and resets the rear pair. Preserve Auricrystal’s gold shell, bronze underbody and paired horns; four distinct articulated insect poses. Generated as an RGBA 2x2 sheet, then cleaned using the dominant opaque character component and composed with a shared baseline into four 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved dodge/evasion with four anatomy-specific poses",
+        "source_sheet_layout": "generated transparent 2x2 pose sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved dodge pose sheet",
+        "visual_review": "Revisado em runtime em captura OpenGL Android landscape 640x360 por forma; quatro poses anatômicas distintas e troca de quadro validada sem alterar hash de combate."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

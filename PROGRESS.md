@@ -1031,3 +1031,10 @@ As formas evoluídas Tidecrest e Auricrystal receberam tiras de quatro quadros p
 - Corrigi a volta a imagem estática em repouso para as quatro evoluções com tiras próprias de quatro quadros. Seleção runtime, retorno de estados, hash determinístico, validação dos assets/conteúdo e quatro capturas 640×360 foram revisados. Evidência `.agent/evidence/android-evolved-idle-frames-alpha39.md`; checkpoint 0246. As variações de Cindercrest/Auricrystal são mais suaves, e a inspeção global de `PROJECT_SPEC.md` §12, menus pequenos e aparelho físico continuam pendentes.
 
 - Actions run `47677897771` compilou e publicou o APK Android em `v0.1.0-alpha.39`; SHA-256 e ZIP conferidos. Evidência `.agent/evidence/android-release-v0.1.0-alpha.39.md`.
+
+
+## Android alpha40 — esquiva evoluída
+
+- Corrigida lacuna direta da matriz artística: as quatro formas evoluídas tinham somente esquiva genérica das formas base. Ciclos próprios de quatro quadros foram integrados e revisados no runtime em 640×360.
+- `arena_attack_visual_smoke`, `validate_assets.py` (109/108), `validate_content.py` e `git diff --check` passaram; hashes de combate mantidos. Relatório `.agent/evidence/android-evolved-dodge-frames-alpha40.md`, checkpoint 0247.
+- Próxima etapa: compilar e publicar o APK alpha40 pelo Actions. Auditoria global §12, revisão em aparelho e menus de tela pequena continuam pendentes.

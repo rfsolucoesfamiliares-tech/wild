@@ -4964,9 +4964,15 @@
         ".agent/evidence/android-evolved-idle-bramblefort-640x360.png",
         ".agent/evidence/android-evolved-idle-tidecrest-640x360.png",
         ".agent/evidence/android-evolved-idle-auricrystal-640x360.png",
-        ".agent/evidence/android-release-v0.1.0-alpha.39.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.39.md",
+        ".agent/checkpoints/0247-android-evolved-dodge.md",
+        ".agent/evidence/android-evolved-dodge-frames-alpha40.md",
+        ".agent/evidence/android-evolved-dodge-cindercrest-640x360.png",
+        ".agent/evidence/android-evolved-dodge-bramblefort-640x360.png",
+        ".agent/evidence/android-evolved-dodge-tidecrest-640x360.png",
+        ".agent/evidence/android-evolved-dodge-auricrystal-640x360.png"
       ],
-      "verification": "PASS alpha39: four evolved idle strips integrated; Godot smoke/import and validators passed; four 640x360 runtime captures reviewed. Actions run 47677897771 export job 146171855364 and publish job 146172689427 succeeded. Release v0.1.0-alpha.39 APK 139588197 bytes, SHA-256 5f72ad784f37f1345a822d870f9f21ec05c30a8310fd7628a386c47312cac7ae; checksum/ZIP verified. Full PROJECT_SPEC.md art matrix, small phone UI review and physical handset remain open."
+      "verification": "PASS local alpha40 slice: four evolved dodge strips imported, integrated, distinct, selected by dodge phase; combat simulation hash unchanged. OpenGL runtime captures for all four forms reviewed at 640x360. arena_attack_visual_smoke.gd, validate_assets.py (109 strips/108 runtime integrated), validate_content.py and git diff --check PASS. Actions release v0.1.0-alpha.40 pending. Full PROJECT_SPEC.md §12 scope remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",
