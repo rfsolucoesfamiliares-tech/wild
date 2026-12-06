@@ -3984,8 +3984,8 @@ func _create_hud() -> void:
 	controls_button.text = "KEYS"
 	controls_button.tooltip_text = "Controls and key remapping"
 	controls_button.position = Vector2(435.0, 82.0)
-	controls_button.size = Vector2(64.0, 22.0)
-	controls_button.add_theme_font_size_override("font_size", 10)
+	controls_button.size = Vector2(64.0, 44.0)
+	controls_button.add_theme_font_size_override("font_size", 12)
 	controls_button.pressed.connect(_toggle_controls_panel)
 	ui.add_child(controls_button)
 	var audio_button := Button.new()
@@ -3993,15 +3993,15 @@ func _create_hud() -> void:
 	audio_button.text = "SFX"
 	audio_button.tooltip_text = "Sound settings"
 	audio_button.position = Vector2(505.0, 82.0)
-	audio_button.size = Vector2(60.0, 22.0)
-	audio_button.add_theme_font_size_override("font_size", 10)
+	audio_button.size = Vector2(60.0, 44.0)
+	audio_button.add_theme_font_size_override("font_size", 12)
 	audio_button.pressed.connect(func(): get_node("/root/AudioSettings").toggle_panel())
 	ui.add_child(audio_button)
 	arena_ruleset_option = OptionButton.new()
 	arena_ruleset_option.name = "ArenaRulesetOption"
 	arena_ruleset_option.position = Vector2(17.0, 82.0)
-	arena_ruleset_option.size = Vector2(116.0, 22.0)
-	arena_ruleset_option.add_theme_font_size_override("font_size", 10)
+	arena_ruleset_option.size = Vector2(116.0, 44.0)
+	arena_ruleset_option.add_theme_font_size_override("font_size", 12)
 	for entry in [{"id":"exhibition","label":"EXHIBITION"},{"id":"casual","label":"CASUAL"},{"id":"free","label":"FREE"}]:
 		arena_ruleset_option.add_item(str(entry.label))
 		arena_ruleset_option.set_item_metadata(arena_ruleset_option.item_count - 1, str(entry.id))
@@ -4022,8 +4022,8 @@ func _create_hud() -> void:
 	mode_button.text = "TEAM %dV%d" % [arena_team_size, arena_team_size]
 	mode_button.tooltip_text = "Cycle arena teams and modes"
 	mode_button.position = Vector2(271.0, 82.0)
-	mode_button.size = Vector2(92.0, 22.0)
-	mode_button.add_theme_font_size_override("font_size", 10)
+	mode_button.size = Vector2(92.0, 44.0)
+	mode_button.add_theme_font_size_override("font_size", 12)
 	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
 	arena_mode_button_ref = mode_button
 	ui.add_child(mode_button)
@@ -4032,8 +4032,8 @@ func _create_hud() -> void:
 	local_duel_button_ref.text = "2P"
 	local_duel_button_ref.tooltip_text = "Enable local two-player mode"
 	local_duel_button_ref.position = Vector2(369.0, 82.0)
-	local_duel_button_ref.size = Vector2(60.0, 22.0)
-	local_duel_button_ref.add_theme_font_size_override("font_size", 10)
+	local_duel_button_ref.size = Vector2(60.0, 44.0)
+	local_duel_button_ref.add_theme_font_size_override("font_size", 12)
 	local_duel_button_ref.pressed.connect(_toggle_local_duel_mode)
 	ui.add_child(local_duel_button_ref)
 	tournament_button = Button.new()
@@ -4041,8 +4041,8 @@ func _create_hud() -> void:
 	tournament_button.text = "CUP"
 	tournament_button.tooltip_text = "Tournament bracket"
 	tournament_button.position = Vector2(209.0, 82.0)
-	tournament_button.size = Vector2(56.0, 22.0)
-	tournament_button.add_theme_font_size_override("font_size", 10)
+	tournament_button.size = Vector2(56.0, 44.0)
+	tournament_button.add_theme_font_size_override("font_size", 12)
 	tournament_button.pressed.connect(_on_tournament_button_pressed)
 	ui.add_child(tournament_button)
 	competitive_trial_button = Button.new()
@@ -4050,14 +4050,14 @@ func _create_hud() -> void:
 	competitive_trial_button.text = "TRIAL"
 	competitive_trial_button.tooltip_text = "Competitive normalized trial"
 	competitive_trial_button.position = Vector2(139.0, 82.0)
-	competitive_trial_button.size = Vector2(64.0, 22.0)
-	competitive_trial_button.add_theme_font_size_override("font_size", 10)
+	competitive_trial_button.size = Vector2(64.0, 44.0)
+	competitive_trial_button.add_theme_font_size_override("font_size", 12)
 	competitive_trial_button.pressed.connect(_on_competitive_trial_button_pressed)
 	ui.add_child(competitive_trial_button)
 	_create_competitive_loadout_popup()
 	boss_warning_label = Label.new()
 	boss_warning_label.name = "BossWarning"
-	boss_warning_label.position = Vector2(190.0, 128.0)
+	boss_warning_label.position = Vector2(190.0, 132.0)
 	boss_warning_label.size = Vector2(320.0, 24.0)
 	boss_warning_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	boss_warning_label.add_theme_color_override("font_color", Color("#fff0c2"))
@@ -4069,7 +4069,7 @@ func _create_hud() -> void:
 	ui.add_child(boss_warning_label)
 	tournament_status_label = Label.new()
 	tournament_status_label.name = "TournamentStatus"
-	tournament_status_label.position = Vector2(20.0, 128.0)
+	tournament_status_label.position = Vector2(20.0, 132.0)
 	tournament_status_label.size = Vector2(600.0, 24.0)
 	tournament_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tournament_status_label.add_theme_color_override("font_color", Color("#fff0c2"))
@@ -4102,7 +4102,7 @@ func _create_hud() -> void:
 	controls.visible = arena_team_size <= 2
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls.add_theme_color_override("font_color", Color("d5dce2"))
-	controls.add_theme_font_size_override("font_size", 9)
+	controls.add_theme_font_size_override("font_size", 12)
 	ui.add_child(controls)
 
 	combo_label = Label.new()
@@ -4124,17 +4124,17 @@ func _create_hud() -> void:
 
 	cooldown_label = Label.new()
 	cooldown_label.position = Vector2(20.0, 300.0)
-	cooldown_label.size = Vector2(600.0, 17.0)
+	cooldown_label.size = Vector2(600.0, 20.0)
 	cooldown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cooldown_label.add_theme_color_override("font_color", Color("#c4d8e6"))
-	cooldown_label.add_theme_font_size_override("font_size", 10)
+	cooldown_label.add_theme_font_size_override("font_size", 12)
 	ui.add_child(cooldown_label)
 
 	loadout_label = Label.new()
 	loadout_label.position = Vector2(20.0, 279.0)
-	loadout_label.size = Vector2(600.0, 18.0)
+	loadout_label.size = Vector2(600.0, 20.0)
 	loadout_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	loadout_label.add_theme_font_size_override("font_size", 11)
+	loadout_label.add_theme_font_size_override("font_size", 12)
 	ui.add_child(loadout_label)
 
 	progress_label = Label.new()
@@ -4142,7 +4142,7 @@ func _create_hud() -> void:
 	progress_label.size = Vector2(600.0, 18.0)
 	progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress_label.add_theme_color_override("font_color", Color("#e5d6a3"))
-	progress_label.add_theme_font_size_override("font_size", 10)
+	progress_label.add_theme_font_size_override("font_size", 11)
 	ui.add_child(progress_label)
 	_create_controls_panel()
 

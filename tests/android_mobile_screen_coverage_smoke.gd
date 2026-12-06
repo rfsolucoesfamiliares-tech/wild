@@ -121,7 +121,8 @@ func _run() -> void:
 		for left_index in range(arena_button_controls.size()):
 			var left_rect: Rect2 = arena_button_controls[left_index].get_global_rect()
 			_assert_rect_inside(left_rect, viewport_size, "arena top-row button")
-			assert(left_rect.size.x >= 44.0, "arena top-row button must remain a usable Android touch target")
+			assert(left_rect.size.x >= 44.0 and left_rect.size.y >= 44.0, "arena top-row button must remain a finger-sized Android touch target")
+			assert(arena_button_controls[left_index].get_theme_font_size("font_size") >= 12, "arena top-row labels must remain legible on small phones")
 			furthest_button_bottom = maxf(furthest_button_bottom, left_rect.end.y)
 			for right_index in range(left_index + 1, arena_button_controls.size()):
 				var right_rect: Rect2 = arena_button_controls[right_index].get_global_rect()

@@ -1290,3 +1290,9 @@ A alternância de evolução agora mostra a arte da forma de origem, quatro quad
 
 - `v0.1.0-alpha.42` publicada por Actions `47688924749`; export `146206706540`, release `146207572578`. APK arm64 de 149.172.628 bytes, SHA-256 `088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29`; checksum, ZIP, package e assinatura validados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.42.md`.
 - Próxima unidade: seguir a matriz Android `PROJECT_SPEC.md` §12 pela lacuna visual de maior impacto; telas pequenas e aparelho físico continuam pendentes. Goal permanece ativo.
+
+## 2026-12-06 — Android phone HUD alpha43 candidate
+
+Ajustei a faixa superior da arena para telefone: sete controles agora têm 44 px de altura e fonte 12; o status desce para ficar separado da linha de toque. Controles de ajuda, energia e loadout tiveram texto ampliado. A smoke `android_mobile_screen_coverage_smoke.gd` exige esses alvos e fontes em 800×360 e 720×320, além de conferir colisões/clipping já existentes.
+
+A validação por GitHub Actions e a publicação alpha43 ainda estão pendentes. A captura gráfica local não pôde ser produzida: o Godot em modo headless usa renderizador dummy e não oferece a textura da janela; a sessão de desktop compartilhada não forneceu acesso funcional à janela do checkout. Não registro revisão visual desta alteração nem teste em aparelho físico. Manter legibilidade visual e validação física entre as lacunas abertas.

@@ -245,7 +245,8 @@
     "android.creature_sprite_frame_art_v1",
     "android.creature_sprite_frame_roster_v1",
     "android.animation_texture_audit_v2",
-    "android.swim_animation_frames_v1"
+    "android.swim_animation_frames_v1",
+    "android.arena_phone_hud_alpha43"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -253,8 +254,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0249-android-evolution-transition-v2.md",
-  "next_action": "Continue the Android-only audit of PROJECT_SPEC.md §12 by choosing the next highest-impact uncovered species/state/mode visual gap; also resolve phone-scale menu/HUD readability and physical-device validation before any final goal completion.",
+  "last_checkpoint": ".agent/checkpoints/0250-android-arena-phone-hud.md",
+  "next_action": "Push the alpha43 phone-HUD candidate, let GitHub Actions validate it, fix/retry failures, then publish the Android APK release and verify its checksum/archive/package/signature. Continue small-phone visual and physical-device evidence afterward.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2008,7 +2009,9 @@
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import",
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import",
-    ".agent/evidence/android-release-v0.1.0-alpha.42.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md",
+    ".agent/evidence/android-arena-phone-hud-alpha43.md",
+    ".agent/checkpoints/0250-android-arena-phone-hud.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3596,14 +3599,14 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "active_execution": "Alpha39 publicada pelo GitHub Actions e APK verificada; continuar auditoria prioritária de animações/texturas, experiência Android e escopo jogável; goal ativo.",
+  "active_execution": "Android arena phone HUD candidate implemented; Actions validation and alpha43 APK publication pending; comprehensive §12 audit and physical-device evidence remain open.",
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0249-android-evolution-transition-v2.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0250-android-arena-phone-hud.md",
   "operational_task": {
-    "id": "android.evolved_transformation_frames_v2",
-    "status": "complete",
-    "release_target": "v0.1.0-alpha.42",
-    "summary": "Four evolution transition v2 strips, normalized core scale, runtime OpenGL captures, provenance, Actions validation and Android release verified."
+    "id": "android.arena_phone_hud_alpha43",
+    "status": "in_progress",
+    "release_target": "v0.1.0-alpha.43",
+    "summary": "Increase arena phone touch-target height and label size; CI/export/release verification pending."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",

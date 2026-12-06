@@ -4980,9 +4980,11 @@
         ".agent/evidence/android-evolution-transition-bramblefort-640x360.png",
         ".agent/evidence/android-evolution-transition-tidecrest-640x360.png",
         ".agent/evidence/android-evolution-transition-auricrystal-640x360.png",
-        ".agent/evidence/android-release-v0.1.0-alpha.41.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.41.md",
+        ".agent/evidence/android-arena-phone-hud-alpha43.md",
+        ".agent/checkpoints/0250-android-arena-phone-hud.md"
       ],
-      "verification": "Global audit remains open after alpha41. Outstanding: greater Bramblefort transition pose separation, consistent Tidecrest/Auricrystal scale, all species/state/mode visual review, procedural texture quality, small-phone menu review and physical Android evidence."
+      "verification": "Android arena HUD touch targets/type increased and mobile-screen smoke assertions added; `git diff --check` passes. GitHub Actions and alpha43 release pending. No refreshed visual capture or handset verification claimed. Global §12 audit remains open for all other species/forms/states/modes/textures."
     },
     {
       "id": "android.aquatic_race_texture_v1",
@@ -5180,6 +5182,21 @@
         ".agent/evidence/android-release-v0.1.0-alpha.42.md"
       ],
       "verification": "PASS: four species-specific v2 strips integrated; four 640x360 OpenGL/Mesa runtime captures reviewed; provenance passed; Actions 47688924749 export job 146206706540 and release job 146207572578 passed all Android smokes, package ID/signature and release publication. Downloaded 149172628-byte APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed. Initial run 47688632635 failed on static Variant inference and was fixed before successful repeat."
+    },
+    {
+      "id": "android.arena_phone_hud_alpha43",
+      "status": "in_progress",
+      "depends_on": [
+        "android.in_game_pause_navigation_v1"
+      ],
+      "acceptance": "Make the arena top-row controls usable on compact landscape phones: at least 44 logical pixels high, legible labels, no overlap/clipping, and status copy below the row. Ensure the Android mobile screen coverage smoke guards these conditions at 800x360 and 720x320; deliver the compilable version through Actions as a verified Android APK release.",
+      "evidence": [
+        ".agent/evidence/android-arena-phone-hud-alpha43.md",
+        ".agent/checkpoints/0250-android-arena-phone-hud.md",
+        "tests/android_mobile_screen_coverage_smoke.gd",
+        "scripts/arena.gd"
+      ],
+      "verification": "Implementation and geometry/font assertions are present; GitHub Actions validation and alpha43 APK release remain pending."
     }
   ]
 }
