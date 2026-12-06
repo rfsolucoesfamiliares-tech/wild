@@ -1143,3 +1143,7 @@ Adicionei quatro quadros desenhados por espécie-base (Ember Fox, Moss Badger, R
 As quatro poses do texugo agora separam melhor os movimentos das patas na escala de captura 800×360. O arquivo v1 continua arquivado com hash/proveniência, e o runtime aponta para um strip v2 de mesmas dimensões. Capturas reais, frame smoke, gameplay smoke e validator passam; total de 57 strips na provenance, sendo 56 ativos em runtime, pois o v1 texugo está supersedido. Evidência: `.agent/evidence/android-moss-badger-swim-frames-alpha20.md`. Export e pre-release `v0.1.0-alpha.20` estão pendentes pelo Actions.
 
 `v0.1.0-alpha.20` foi publicado e conferido: `.agent/evidence/android-release-v0.1.0-alpha.20.md`. O APK contém a textura do texugo v2 e exclui as folhas brutas de origem.
+
+## 2026-12-06 — Ciclos de voo Android (alpha21)
+
+A corrida aérea agora seleciona quatro poses desenhadas de voo por espécie-base (raposa, texugo, lontra e besouro), com um fundo ilustrado texturizado de vale. A escala e distância dos corredores foram ajustadas depois de revisar renderizações OpenGL a 800×360. A simulação, hitboxes, curso e recompensas não mudam com os frames. `aerial_circuit_smoke.gd` verifica as poses, o fundo, o frame timer e isolamento da simulação; `tools/validate_assets.py` valida transparência, unicidade e hashes. Ainda é uma fatia do escopo visual geral; outros estados/modos e consistência pixel-art seguem abertos. Ver `.agent/evidence/android-aerial-flight-animation-alpha21.md`; release Actions `v0.1.0-alpha.21` pendente.

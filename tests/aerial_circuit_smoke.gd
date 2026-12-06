@@ -13,7 +13,25 @@ func _run() -> void:
 	root.get_node("GameState").selected_creature_id = "amber_beetle"
 	root.add_child(game)
 	await process_frame
-	assert(game.player_sprite.texture.resource_path.ends_with("amber_beetle.png"), "selected flying animal should appear on the course")
+	assert(game.player_sprite.texture.resource_path.ends_with("amber-beetle-flight-strip-v1.png"), "selected flying animal should use its species flight cycle")
+	assert(game.player_sprite.hframes == 4 and game.player_sprite.vframes == 1, "flight sprites should expose four animation poses")
+	assert(game.AERIAL_BACKGROUND.get_image().get_size() == Vector2i(640, 360), "aerial course should use the authored detailed sky texture")
+	for species_id in game.FLIGHT_STRIPS:
+		game._set_flight_texture(game.player_sprite, species_id)
+		var species_image: Image = game.player_sprite.texture.get_image()
+		var hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image: Image = species_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			hashes.append(digest.finish().hex_encode())
+		assert(hashes.size() == 4 and hashes[0] != hashes[1] and hashes[1] != hashes[2] and hashes[2] != hashes[3] and hashes[3] != hashes[0], "%s flight poses should all be visually distinct" % species_id)
+	var visual_distance: float = game.player_distance
+	var visual_elapsed: float = game.elapsed
+	for frame_index in range(4):
+		assert(game._flight_frame(float(frame_index) * game.FLIGHT_FRAME_SECONDS, 0, true) == frame_index, "flight frame timer should select all four poses")
+	assert(game.player_distance == visual_distance and game.elapsed == visual_elapsed, "flight frame selection must not alter deterministic race simulation")
 	assert(game.flight_multiplier > 1.0 and game.wing_efficiency < 1.0, "amber beetle should have a natural flight and wing-energy advantage")
 	var daily_course: Array = game.track_items.duplicate(true)
 	game._build_course()

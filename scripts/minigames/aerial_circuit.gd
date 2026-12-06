@@ -6,6 +6,14 @@ const FINISH_DISTANCE := 3200.0
 const ALTITUDE_NAMES := ["baixa", "média", "alta"]
 const DIFFICULTIES := ["Brisa", "Rajada", "Tempestade"]
 const RIVAL_SPEEDS := [145.0, 159.0, 172.0]
+const FLIGHT_FRAME_SECONDS := 0.115
+const FLIGHT_STRIPS := {
+    "ember_fox": preload("res://assets/art/animation_sources/ember-fox-flight-strip-v1.png"),
+    "moss_badger": preload("res://assets/art/animation_sources/moss-badger-flight-strip-v1.png"),
+    "river_otter": preload("res://assets/art/animation_sources/river-otter-flight-strip-v1.png"),
+    "amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-flight-strip-v1.png"),
+}
+const AERIAL_BACKGROUND := preload("res://assets/backgrounds/aerial-circuit-background-v1.png")
 
 var difficulty := 1
 var started := false
@@ -20,6 +28,7 @@ var tuck_timer := 0.0
 var tuck_cooldown := 0.0
 var score := 0
 var collisions := 0
+var flight_flapping := false
 var track_items: Array[Dictionary] = []
 var collected: Dictionary = {}
 var profile_path := "user://anima_wilds_profile.json"
@@ -56,10 +65,12 @@ func _ready() -> void:
 	inventory = EquipmentInventoryScript.new(inventory_path)
 	_build_course()
 	_build_ui()
-	player_sprite = _create_racer(creature_id, "PlayerSkywing", Vector2(210.0, 180.0), 0.105)
-	rival_sprite = _create_racer("amber_beetle", "AmberBeetleRival", Vector2(385.0, 170.0), 0.085)
+	player_sprite = _create_racer(creature_id, "PlayerSkywing", Vector2(210.0, 180.0), 0.135)
+	rival_sprite = _create_racer("amber_beetle", "AmberBeetleRival", Vector2(520.0, 170.0), 0.115)
 	player_sprite.z_index = 5
 	rival_sprite.z_index = 5
+	_set_flight_texture(player_sprite, creature_id)
+	_set_flight_texture(rival_sprite, "amber_beetle")
 	_build_audio()
 	_update_hud()
 	queue_redraw()
@@ -133,6 +144,7 @@ func start_circuit() -> void:
 func step_circuit(delta: float, altitude_delta: int = 0, flap: bool = false, tuck: bool = false) -> void:
 	if not started or finished or delta <= 0.0:
 		return
+	flight_flapping = flap
 	altitude = clampi(altitude + altitude_delta, 0, 2)
 	if tuck:
 		_try_tuck()
@@ -226,6 +238,9 @@ func _reset_circuit() -> void:
 	tuck_cooldown = 0.0
 	score = 0
 	collisions = 0
+	flight_flapping = false
+	if is_instance_valid(player_sprite): player_sprite.frame = 0
+	if is_instance_valid(rival_sprite): rival_sprite.frame = 0
 	_build_course()
 	_update_hud()
 	queue_redraw()
@@ -319,19 +334,10 @@ func _ring_count() -> int:
 
 func _draw() -> void:
 	var scroll := fposmod(player_distance, 34.0)
-	draw_rect(Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), Color("#7aaac4"))
-	for y in range(0, 360, 3):
-		var tint := float(y) / 360.0
-		draw_rect(Rect2(Vector2(0.0, float(y)), Vector2(640.0, 3.0)), Color("#91c3d4").lerp(Color("#293a62"), tint))
-	draw_colored_polygon(PackedVector2Array([Vector2(40.0, 0.0), Vector2(82.0, 0.0), Vector2(210.0, 342.0), Vector2(147.0, 342.0)]), Color("#fff0be", 0.1))
-	draw_colored_polygon(PackedVector2Array([Vector2(470.0, 0.0), Vector2(506.0, 0.0), Vector2(444.0, 342.0), Vector2(402.0, 342.0)]), Color("#fff0be", 0.08))
+	draw_texture_rect(AERIAL_BACKGROUND, Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), false)
+	# Subtle course guides retain lane readability over the detailed sky art.
 	for y in [110.0, 226.0]:
-		draw_line(Vector2(0.0, y), Vector2(640.0, y), Color("#e4e7d1", 0.35), 2.0)
-	for index in range(13):
-		var cloud_x := fposmod(float(index * 101) - scroll * 0.28, 740.0) - 50.0
-		var cloud_y := 42.0 + float((index * 67) % 275)
-		for puff in 3:
-			draw_circle(Vector2(cloud_x + puff * 13.0, cloud_y + (puff % 2) * 3.0), 8.0 + float((index + puff) % 4), Color("#f4f1df", 0.34))
+		draw_line(Vector2(0.0, y), Vector2(640.0, y), Color("#d8e9e7", 0.22), 1.0)
 	for index in track_items.size():
 		if collected.has(index):
 			continue
@@ -351,17 +357,39 @@ func _draw() -> void:
 			"updraft": draw_arc(Vector2(item_x, item_y), 15.0, 0.1, TAU * 0.85, 24, Color("#a9eef0"), 3.0)
 			"cloud":
 				for puff in 3:
-					draw_circle(Vector2(item_x + puff * 13.0, item_y + (puff % 2) * 5.0), 11.0, Color("#66738b"))
+					var cloud_center := Vector2(item_x + puff * 13.0, item_y + (puff % 2) * 5.0)
+					draw_circle(cloud_center + Vector2(0.0, 3.0), 11.0, Color("#738ca4", 0.88))
+					draw_circle(cloud_center + Vector2(-2.0, -2.0), 7.0, Color("#f4f7ef", 0.78))
 	if is_instance_valid(player_sprite):
-		player_sprite.position.x = 190.0 + altitude * 145.0
-		player_sprite.position.y = 178.0 + sin(elapsed * 8.0) * 5.0
+		player_sprite.position.x = 180.0 + altitude * 120.0
+		player_sprite.position.y = 178.0 + sin(elapsed * 8.0) * 3.0
+		player_sprite.frame = _flight_frame(elapsed, 0, started)
 		player_sprite.modulate = Color("#fff0c5") if tuck_timer > 0.0 else Color.WHITE
 	if is_instance_valid(rival_sprite):
 		rival_sprite.position.y = clampf(166.0 - (rival_distance - player_distance) * 0.075, 95.0, 278.0)
+		rival_sprite.frame = _flight_frame(elapsed, 2, started)
 	for x in range(0, 640, 44):
 		draw_line(Vector2(float(x) - scroll, 355.0), Vector2(float(x + 14) - scroll, 350.0), Color("#e6e2ca", 0.44), 1.0)
 	if not started:
 		draw_string(ThemeDB.fallback_font, Vector2(212.0, 191.0), "SKYWING DERBY", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("#fff2d6"))
+
+
+func _set_flight_texture(sprite: Sprite2D, species_id: String) -> void:
+	var strip: Texture2D = FLIGHT_STRIPS.get(species_id, FLIGHT_STRIPS["ember_fox"])
+	sprite.texture = strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.frame = 0
+
+
+func _flight_frame(time_seconds: float, phase_offset: int = 0, animate: bool = true) -> int:
+	if not animate:
+		return posmod(phase_offset, 4)
+	var frame := int(floor(time_seconds / FLIGHT_FRAME_SECONDS))
+	# Flapping advances the articulated wing/paw phase without changing simulation state.
+	if flight_flapping:
+		frame += 1
+	return posmod(frame + phase_offset, 4)
 
 
 func _creature_name(id: String) -> String:

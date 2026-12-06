@@ -127,7 +127,16 @@ def main() -> None:
     assert aquatic_background_image.mode == "RGB" and list(aquatic_background_image.size) == aquatic_background["dimensions"]
     assert len(aquatic_background_image.getcolors(maxcolors=385) or []) <= aquatic_background["palette_colors"]
     assert sha256(aquatic_background_path) == aquatic_background["output_sha256"]
-    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race, aquatic-race and Rootstone backgrounds, provenance hashes)")
+    aerial_background = json.loads((ROOT / "assets/backgrounds/aerial-circuit.provenance.json").read_text())
+    assert sha256(ROOT / aerial_background["source_file"]) == aerial_background["source_sha256"]
+    assert sha256(ROOT / aerial_background["generator_file"]) == aerial_background["generator_sha256"]
+    aerial_path = ROOT / aerial_background["output_file"]
+    aerial_image = Image.open(aerial_path)
+    assert aerial_image.mode == "RGB" and list(aerial_image.size) == aerial_background["dimensions"] == [640, 360]
+    assert len(aerial_image.getcolors(maxcolors=230401) or []) == aerial_background["palette_colors"]
+    assert aerial_background["palette_colors"] > 10000, "aerial background should retain rich texture"
+    assert sha256(aerial_path) == aerial_background["output_sha256"]
+    print(f"validate_assets: PASS ({len(data['derivatives'])} base, {len(evolution['assets'])} evolved, {len(animation['assets'])} creature animation strips ({integrated_animation_assets} runtime-integrated), {len(bosses['assets'])} original bosses, {len(audio['assets'])} audio assets including loop-duration validation, Mosslight exploration, ground-race, aquatic-race, aerial-circuit and Rootstone backgrounds, provenance hashes)")
 
 
 if __name__ == "__main__":

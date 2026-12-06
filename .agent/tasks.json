@@ -4955,6 +4955,40 @@
         ".agent/checkpoints/0226-android-alpha20-release.md"
       ],
       "verification": "PASS: Godot 4.6.1 aquatic swim/gameplay/background smokes and 57-strip asset/provenance validation. Four reviewed OpenGL 800x360 captures show clearer Moss Badger paw/body poses. GitHub Actions push run 47633256418 and release workflow 47633409497 passed (export job 146030939771, publish job 146031353331). Release v0.1.0-alpha.20 APK downloaded; SHA-256 e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2, size 93,879,714 bytes, checksum and ZIP passed, v2 texture included, source sheets excluded."
+    },
+    {
+      "id": "android.aerial_flight_frames_texture_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.moss_badger_swim_pose_v2"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        ".github/workflows/build-linux-debug.yml",
+        "scripts/minigames/aerial_circuit.gd",
+        "tests/aerial_circuit_smoke.gd",
+        "tools/capture_android_aerial_flight_frames.gd",
+        "tools/process_aerial_flight_art.py",
+        "tools/validate_assets.py",
+        "assets/art/animation-provenance.json",
+        "assets/backgrounds/aerial-circuit.provenance.json",
+        "assets/art/source_sheets/ember-fox-flight-source-v1.png",
+        "assets/art/source_sheets/moss-badger-flight-source-v1.png",
+        "assets/art/source_sheets/river-otter-flight-source-v1.png",
+        "assets/art/source_sheets/amber-beetle-flight-source-v1.png",
+        "assets/backgrounds/aerial-circuit-source-v1.png",
+        ".agent/evidence/android-aerial-flight-animation-alpha21.md",
+        ".agent/checkpoints/0227-android-aerial-flight-frames.md"
+      ],
+      "acceptance": "Replace static aerial-circuit animal sprites and geometric sky with four anatomically specific, genuinely distinct flight/glide poses for every base species and richly textured, provenance-tracked Android landscape background. Keep flight frame selection presentation-only and preserve deterministic physics, course, collisions, rewards, hitboxes and performance. Review four 800x360 runtime captures, run gameplay/animation/background checks and asset provenance validation, then deliver a GitHub Actions Android APK in a new GitHub Release. Keep full PROJECT_SPEC.md art/animation audit active.",
+      "evidence": [
+        ".agent/evidence/android-aerial-flight-animation-alpha21.md",
+        ".agent/checkpoints/0227-android-aerial-flight-frames.md",
+        ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png",
+        ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png",
+        ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png",
+        ".agent/evidence/android-aerial-amber_beetle-flight-frames-alpha21-800x360.png"
+      ]
     }
   ]
 }
