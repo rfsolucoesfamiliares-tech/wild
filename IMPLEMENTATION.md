@@ -1178,3 +1178,7 @@ Cindercrest recebeu quatro poses do estouro de fogo; Bramblefort, quatro poses d
 ## Alpha26 publicada — Android
 
 GitHub Actions `47646347892` passou nos smokes Android, export arm64 e publicação de `v0.1.0-alpha.26`. O APK baixado tem 106.313.321 bytes e SHA-256 `85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65`; checksum/ZIP conferidos. As duas strips especiais evoluídas estão empacotadas e as folhas fonte foram excluídas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.26.md`. A auditoria §12 continua em andamento.
+
+## 2026-12-06 — Defesa e reação a dano evoluídas Android (alpha27 em preparação)
+
+Cindercrest recebeu quatro poses de guarda com proteção da cauda flamejante e quatro reações de impacto/recuo/recuperação. Bramblefort recebeu quadros próprios com bloqueio pela armadura pétrea e perda/retomada de equilíbrio. As capturas 640×360 foram revisadas em runtime. Smoke preserva hash de combate; validator confirma 73 tiras com proveniência. Evidência `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`. A validação em handset e restante da matriz §12 continuam pendentes.

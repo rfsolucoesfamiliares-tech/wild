@@ -934,3 +934,7 @@ Cindercrest e Bramblefort receberam quatro quadros próprios para os ataques esp
 ## Android alpha26 publicada
 
 `v0.1.0-alpha.26` compilada e publicada pelo GitHub Actions (`47646347892`; export `146072085166`, publicação `146072608783`). APK arm64 106.313.321 bytes, SHA-256 `85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65`; checksum/ZIP e package/assinatura CI conferidos. Bundle inclui os dois strips especiais evoluídos e exclui folhas PNG fonte. `build/` guarda somente APK/checksum/manifesto. Evidência `.agent/evidence/android-release-v0.1.0-alpha.26.md`. A auditoria visual completa §12 permanece aberta.
+
+## Android alpha27 — defesa e dano evoluídos
+
+Cindercrest/Bramblefort receberam quadros próprios para guarda e reação a dano. O smoke temporal verifica os oito ciclos e a simulação determinística; o validador confirma 73 tiras/72 runtime e proveniência. Capturas runtime Mesa/OpenGL a 640×360 foram revisadas. Evidência `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`, checkpoint `.agent/checkpoints/0234-android-evolved-defense-hit-reaction.md`. Build/Release Actions e APK estão pendentes; teste em handset e auditoria completa da §12 continuam abertos.

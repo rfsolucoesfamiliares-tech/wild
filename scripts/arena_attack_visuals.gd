@@ -30,6 +30,14 @@ const EVOLVED_SPECIAL_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-special-attack-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-special-attack-strip-v1.png"),
 }
+const EVOLVED_GUARD_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-guard-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-guard-strip-v1.png"),
+}
+const EVOLVED_HIT_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-hit-reaction-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-hit-reaction-strip-v1.png"),
+}
 const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
@@ -139,6 +147,8 @@ func _process(_delta: float) -> void:
 	var evolved_attack_strip: Texture2D
 	var evolved_heavy_attack_strip: Texture2D
 	var evolved_special_strip: Texture2D
+	var evolved_guard_strip: Texture2D
+	var evolved_hit_strip: Texture2D
 	if bool(arena.player_is_evolved):
 		var evolution: Dictionary = arena.evolution_catalog.get(str(player_fighter.get("evolution_id", "")), {})
 		evolved_texture_path = str(evolution.get("texture", ""))
@@ -146,6 +156,8 @@ func _process(_delta: float) -> void:
 		evolved_attack_strip = EVOLVED_ATTACK_STRIPS.get(evolution_id)
 		evolved_heavy_attack_strip = EVOLVED_HEAVY_ATTACK_STRIPS.get(evolution_id)
 		evolved_special_strip = EVOLVED_SPECIAL_STRIPS.get(evolution_id)
+		evolved_guard_strip = EVOLVED_GUARD_STRIPS.get(evolution_id)
+		evolved_hit_strip = EVOLVED_HIT_STRIPS.get(evolution_id)
 	_apply_combat_strip(
 		arena.player_sprite,
 		player_fighter,
@@ -164,7 +176,8 @@ func _process(_delta: float) -> void:
 		evolved_attack_strip,
 		bool(arena.player_attack_heavy),
 		evolved_heavy_attack_strip,
-		evolved_special_strip
+		evolved_special_strip,
+		evolved_hit_strip
 	)
 	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time), evolved_texture_path)
 	_apply_airborne_strip(
@@ -174,7 +187,9 @@ func _process(_delta: float) -> void:
 	_apply_defense_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
 		bool(arena.player_guarding), float(arena.player_dash_animation_timer), float(arena.player_dash_animation_elapsed),
-		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0
+		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0,
+		evolved_texture_path,
+		evolved_guard_strip
 	)
 	_apply_guard_dodge_pose(
 		arena.player_sprite,
@@ -471,14 +486,15 @@ func _apply_combat_strip(
 	evolved_attack_strip: Texture2D = null,
 	evolved_heavy_attack: bool = false,
 	evolved_heavy_attack_strip: Texture2D = null,
-	evolved_special_strip: Texture2D = null
+	evolved_special_strip: Texture2D = null,
+	evolved_hit_strip: Texture2D = null
 ) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
 	var is_evolved := not evolved_texture_path.is_empty()
-	var hit_strip: Texture2D = null if is_evolved else SPECIES_HIT_STRIPS.get(species_id)
+	var hit_strip: Texture2D = evolved_hit_strip if is_evolved else SPECIES_HIT_STRIPS.get(species_id)
 	var special_strip: Texture2D = evolved_special_strip if is_evolved else SPECIES_SPECIAL_STRIPS.get(species_id)
 	var attack_strip: Texture2D = evolved_attack_strip if is_evolved else SPECIES_ATTACK_STRIPS.get(species_id)
 	var heavy_attack_strip: Texture2D = evolved_heavy_attack_strip if is_evolved else SPECIES_HEAVY_ATTACK_STRIPS.get(species_id)
@@ -614,13 +630,15 @@ func _apply_defense_strip(
 	guarding: bool,
 	dash_remaining: float,
 	dash_elapsed: float,
-	higher_priority_action: bool
+	higher_priority_action: bool,
+	evolved_texture_path: String = "",
+	evolved_guard_strip: Texture2D = null
 ) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
-	var guard_strip: Texture2D = SPECIES_GUARD_STRIPS.get(species_id)
+	var guard_strip: Texture2D = evolved_guard_strip if not evolved_texture_path.is_empty() else SPECIES_GUARD_STRIPS.get(species_id)
 	var dodge_strip: Texture2D = SPECIES_DODGE_STRIPS.get(species_id)
 	var selected_strip: Texture2D
 	var selected_frame := 0
@@ -635,8 +653,9 @@ func _apply_defense_strip(
 		if _defense_overridden_sprite_strips.has(sprite_id):
 			var previous_strip: Texture2D = _defense_overridden_sprite_strips[sprite_id]
 			if sprite.texture == previous_strip:
-				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
-				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				var restore_path := evolved_texture_path if not evolved_texture_path.is_empty() else str(fighter.get("idle_animation", fighter.get("texture", "")))
+				sprite.texture = load(restore_path)
+				sprite.hframes = 1 if not evolved_texture_path.is_empty() else (4 if fighter.has("idle_animation") else 1)
 				sprite.vframes = 1
 				sprite.frame = 0
 			_defense_overridden_sprite_strips.erase(sprite_id)

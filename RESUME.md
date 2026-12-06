@@ -838,3 +838,9 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 - Release `v0.1.0-alpha.26` publicada pelo Actions `47646347892`; export `146072085166`, publish `146072608783` passaram. APK arm64: 106.313.321 bytes, SHA `85799d23382126850b7553a4a19080f2d51ea33c98e7fe70c675314298c09a65`; download, checksum/ZIP, package/assinatura e inclusão dos strips especiais confirmados. Só APK, SHA e manifesto ficam em `build/`.
 - Evidências: `.agent/evidence/android-evolved-special-attacks-alpha26.md`, `.agent/evidence/android-release-v0.1.0-alpha.26.md`, checkpoint 0233.
 - Continue a auditoria `PROJECT_SPEC.md` §12: defesa/dano/recuperação/resultados evoluídos, demais espécies/estados/modos/texturas e validação física Android. O Goal continua ativo.
+
+## Retomada — checkpoint 0234 / Android alpha27
+
+- Guarda e reação a dano em quadros próprios estão integrados para Cindercrest e Bramblefort; smoke e validator passam, com simulação preservada. Quatro capturas runtime viewport landscape 640×360 revisadas: `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`.
+- Próximo: commit/push, Actions export/release `v0.1.0-alpha.27`, corrigir/repetir falhas, baixar/verificar APK e manter somente APK/checksum/manifesto local; remover caches.
+- §12 segue aberta para queda/aterrissagem, recuperação/resultados evoluídos, demais espécies/estados/modos/texturas e revisão em Android físico.

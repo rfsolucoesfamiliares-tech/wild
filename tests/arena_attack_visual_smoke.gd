@@ -538,14 +538,51 @@ func _run() -> void:
 			assert(sprite.texture.resource_path.ends_with(evolved_special_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s special should show evolved frame %d" % [evolution_id, frame_index])
 			assert(str(arena._simulation_state_hash()) == evolved_special_state_hash, "%s evolved special frame selection must preserve combat determinism" % evolution_id)
 		arena.player_special_pending = false
+		var evolved_guard_asset := "%s-guard-strip-v1.png" % str(evolution_id.trim_suffix("_evolved")).replace("ember_fox", "cindercrest").replace("moss_badger", "bramblefort")
+		var evolved_hit_asset := "%s-hit-reaction-strip-v1.png" % str(evolution_id.trim_suffix("_evolved")).replace("ember_fox", "cindercrest").replace("moss_badger", "bramblefort")
+		for reaction_asset in [evolved_guard_asset, evolved_hit_asset]:
+			var reaction_strip: Texture2D = load("res://assets/art/animation_sources/%s" % str(reaction_asset))
+			var reaction_image := reaction_strip.get_image()
+			assert(reaction_image.get_width() == 2172 and reaction_image.get_height() == 724, "%s should contain four 543x724 frames" % reaction_asset)
+			var reaction_hashes: Array[String] = []
+			for frame_index in range(4):
+				var frame_image := reaction_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+				var digest := HashingContext.new()
+				digest.start(HashingContext.HASH_SHA256)
+				digest.update(frame_image.get_data())
+				reaction_hashes.append(digest.finish().hex_encode())
+			for left in range(4):
+				for right in range(left + 1, 4):
+					assert(reaction_hashes[left] != reaction_hashes[right], "%s frames must be genuinely different drawings" % reaction_asset)
+		arena.player_animation_state = 6 # FighterAnim.GUARD.
+		arena.player_animation_time = 0.0
+		arena.player_guarding = true
+		arena.player_hit_flash = 0.0
+		for frame_index in range(4):
+			arena.player_animation_time = float(frame_index) * 0.12 + 0.001
+			var evolved_guard_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_guard_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved guard should show frame %d" % [evolution_id, frame_index])
+			assert(str(arena._simulation_state_hash()) == evolved_guard_state_hash, "%s evolved guard frame selection must preserve combat determinism" % evolution_id)
+		arena.player_guarding = false
+		arena.player_hit_flash = 0.18
+		arena.player_animation_state = 4 # FighterAnim.HIT.
+		for frame_index in range(4):
+			arena.player_hit_elapsed = [0.001, 0.046, 0.091, 0.136][frame_index]
+			var evolved_hit_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_hit_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved hit reaction should show frame %d" % [evolution_id, frame_index])
+			assert(str(arena._simulation_state_hash()) == evolved_hit_state_hash, "%s evolved hit frame selection must preserve combat determinism" % evolution_id)
+		arena.player_hit_flash = 0.0
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
+		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s evolved guard/reaction should restore its illustration" % evolution_id)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 		adapter._process(0.0)
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special attacks and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit-reaction attacks and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

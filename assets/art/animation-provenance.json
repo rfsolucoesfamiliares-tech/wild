@@ -1870,6 +1870,134 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_guard",
+      "asset": "assets/art/animation_sources/cindercrest-guard-strip-v1.png",
+      "asset_sha256": "d93bebcc745f98977c08688160ad8450e4f2ff2c3dec8f7bbd7b1071a8d8c285",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-guard-source-v1.png",
+      "source_sheet_sha256": "da61d4c79277974a78500a646b4df4eb6c29ba08cef7d493c31be471682953a4",
+      "prompt": "Four distinct evolved Cindercrest guard drawings: low wide brace, flaming-tail shield curl, mane-flare ward and guarded reset. Preserve fox anatomy, silver chest fur, fiery mane/tail and identity; each pose alters limb placement, body bend, expression and flame silhouette. Transparent 2x2 sheet normalized to aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved guard with four anatomy-specific distinct poses",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_guard",
+      "asset": "assets/art/animation_sources/bramblefort-guard-strip-v1.png",
+      "asset_sha256": "e90dbe63cab9430d282a16968b28ad63e0a77314a9847d4122693055bddf419d",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-guard-source-v1.png",
+      "source_sheet_sha256": "2db929d5b406890afcc4850c73746e14b5bd6e19c04fc7edff65e2566a573d13",
+      "prompt": "Four distinct evolved Bramblefort guard drawings: forepaws planted, armored forelegs protecting head/ribs, stone shoulder brace and stable reset. Preserve badger anatomy, moss leaves and tan stone plates; vary limbs, torso, head and armor silhouettes. Transparent 2x2 sheet normalized to aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved guard with four anatomy-specific distinct poses",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_hit_reaction",
+      "asset": "assets/art/animation_sources/cindercrest-hit-reaction-strip-v1.png",
+      "asset_sha256": "95ea72702d510231a542d38970420bdb6c4de2acce19dd5ce66cfd0e9e8e0b2f",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png",
+      "source_sheet_sha256": "7d84d0e0496457a0e1ed8b5421b877cd966e030fbae44f7432eb04d79c7e81d5",
+      "prompt": "Four distinct evolved Cindercrest damage reactions: impact flinch, curled recoil, low three-paw stagger and breathing recovery. Preserve fox anatomy, silver chest fur, fiery mane/tail and identity; vary spine, limbs, head and tail. Transparent 2x2 sheet normalized to aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved hit-reaction with four anatomy-specific distinct poses",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_hit_reaction",
+      "asset": "assets/art/animation_sources/bramblefort-hit-reaction-strip-v1.png",
+      "asset_sha256": "8b6d36ba69a28404d6e1077f53fbb89f1c820bbec90ff12604a7f8567ec09cb3",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png",
+      "source_sheet_sha256": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
+      "prompt": "Four distinct evolved Bramblefort damage reactions: lifted forefeet at impact, twisting recoil, low three-leg stagger and hunkered balance recovery. Preserve badger anatomy, moss leaves and tan stone armor; vary posture, head and limbs. Transparent 2x2 sheet normalized to aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved hit-reaction with four anatomy-specific distinct poses",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

@@ -252,8 +252,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0233-android-evolved-special-attacks.md",
-  "next_action": "Continuar a auditoria Android prioritária de PROJECT_SPEC.md §12: ampliar animações realmente quadro a quadro para defesa, dano, aterrissagem/queda, recuperação e resultados das formas evoluídas, estender a outras espécies e modos, revisar texturas procedurais em escala de telefone e validar em Android físico. Preservar determinismo, hitboxes e desempenho; publicar cada versão compilável via GitHub Actions e manter o armazenamento local enxuto.",
+  "last_checkpoint": ".agent/checkpoints/0234-android-evolved-defense-hit-reaction.md",
+  "next_action": "Compilar e publicar alpha27 via GitHub Actions; depois continuar a auditoria Android de PROJECT_SPEC.md §12 cobrindo queda/aterrissagem, knockdown/recuperação e resultados evoluídos, outras espécies/estados/modos e texturas. Revisar evidências em escala de celular, validar em Android físico, preservar determinismo/hitboxes/desempenho e remover caches locais.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -719,7 +719,10 @@
     "arena_attack_visual_smoke: evolved Cindercrest/Bramblefort special frame timing and deterministic hashes",
     "tools/validate_assets.py: 69 creature strips, 68 integrated and provenance",
     "GitHub Actions 47646347892: Android small-screen, viewport, touch, pause, creature/minigame visual smokes, arm64 export, package/signature and release",
-    "alpha26 downloaded SHA-256, ZIP integrity and sparse PCK resource check"
+    "alpha26 downloaded SHA-256, ZIP integrity and sparse PCK resource check",
+    "arena_attack_visual_smoke: evolved Cindercrest/Bramblefort guard and hit-reaction frames, restoration and unchanged deterministic hashes",
+    "tools/validate_assets.py: 73 creature strips (72 runtime-integrated), RGBA/provenance/distinct-frame checks",
+    "capture_android_evolved_defense_reaction_cycles.gd: Mesa OpenGL landscape 640x360 four-state runtime captures"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1254,7 +1257,10 @@
     "arena_attack_visual_smoke: evolved Cindercrest/Bramblefort special frame timing and deterministic hashes",
     "tools/validate_assets.py: 69 creature strips, 68 integrated and provenance",
     "GitHub Actions 47646347892: Android small-screen, viewport, touch, pause, creature/minigame visual smokes, arm64 export, package/signature and release",
-    "alpha26 downloaded SHA-256, ZIP integrity and sparse PCK resource check"
+    "alpha26 downloaded SHA-256, ZIP integrity and sparse PCK resource check",
+    "arena_attack_visual_smoke: evolved Cindercrest/Bramblefort guard and hit-reaction frames, restoration and unchanged deterministic hashes",
+    "tools/validate_assets.py: 73 creature strips (72 runtime-integrated), RGBA/provenance/distinct-frame checks",
+    "capture_android_evolved_defense_reaction_cycles.gd: Mesa OpenGL landscape 640x360 four-state runtime captures"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1884,7 +1890,13 @@
     ".agent/evidence/android-cindercrest-special-attack-640x360.png",
     ".agent/evidence/android-bramblefort-special-attack-640x360.png",
     ".agent/evidence/android-release-v0.1.0-alpha.26.md",
-    ".agent/checkpoints/0233-android-evolved-special-attacks.md"
+    ".agent/checkpoints/0233-android-evolved-special-attacks.md",
+    ".agent/evidence/android-evolved-defense-hit-reaction-alpha27.md",
+    ".agent/checkpoints/0234-android-evolved-defense-hit-reaction.md",
+    ".agent/evidence/android-cindercrest-guard-640x360.png",
+    ".agent/evidence/android-cindercrest-hit-reaction-640x360.png",
+    ".agent/evidence/android-bramblefort-guard-640x360.png",
+    ".agent/evidence/android-bramblefort-hit-reaction-640x360.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3202,11 +3214,11 @@
     "artifact_validation": "PASS: CI package ID and APK signature; downloaded SHA-256 and ZIP; both special strips included in sparse PCK, raw sheets excluded."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0233-android-evolved-special-attacks.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0234-android-evolved-defense-hit-reaction.md",
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "Alpha26 publicada e verificada: ataques especiais evoluídos Cindercrest/Bramblefort com quatro quadros; runtime 640x360 revisado; smoke de determinismo e validator passam. Actions 47646347892, export 146072085166 e publish 146072608783 passaram. APK SHA/ZIP/package/assinatura confirmados; §12 segue aberta."
+    "verification": "Alpha27 pre-release: Cindercrest/Bramblefort receberam quatro quadros próprios de guarda e reação a dano. Capturas runtime OpenGL/Mesa 640x360 revisadas; arena_attack_visual_smoke preserva hashes determinísticos; validate_assets passa com 73 tiras/72 runtime. Actions build/release e verificação do APK pendentes. Auditoria ampla PROJECT_SPEC.md §12 segue aberta."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
