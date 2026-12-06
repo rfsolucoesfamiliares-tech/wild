@@ -46,8 +46,8 @@ func _run() -> void:
 			var core_bounds := pose.get_used_rect()
 			assert(not core_bounds.size.y == 0, "%s frame %d lacks a central body core" % [form.evolution, frame])
 			core_heights.append(core_bounds.size.y)
-		var min_core := core_heights.min()
-		var max_core := core_heights.max()
+		var min_core: int = int(core_heights.min())
+		var max_core: int = int(core_heights.max())
 		assert(float(max_core - min_core) / max(1.0, float(core_heights.reduce(func(sum: int, value: int) -> int: return sum + value, 0)) / 4.0) <= 0.12, "%s central body scale varies too much across transition poses" % form.evolution)
 		var base_texture: Texture2D = load("res://assets/art/animation_sources/%s-idle-strip.png" % str(fighter.id).replace("_", "-"))
 		var phases := [{"delta":0.02,"source":true,"frame":0}]
