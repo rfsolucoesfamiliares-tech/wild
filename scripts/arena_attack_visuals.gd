@@ -80,6 +80,12 @@ const EVOLVED_MATCH_OUTCOME_STRIPS: Dictionary = {
 	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-match-outcome-strip-v1.png"),
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-match-outcome-strip-v1.png"),
 }
+const EVOLVED_KNOCKOUT_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-knockout-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-knockout-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-knockout-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-knockout-strip-v1.png"),
+}
 const EVOLVED_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-airborne-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-airborne-strip-v1.png"),
@@ -230,6 +236,7 @@ func _process(_delta: float) -> void:
 	var evolved_hit_strip: Texture2D
 	var evolved_recovery_strip: Texture2D
 	var evolved_outcome_strip: Texture2D
+	var evolved_knockout_strip: Texture2D
 	var evolved_airborne_strip: Texture2D
 	var evolved_landing_strip: Texture2D
 	var evolved_idle_strip: Texture2D
@@ -245,6 +252,7 @@ func _process(_delta: float) -> void:
 		evolved_hit_strip = EVOLVED_HIT_STRIPS.get(evolution_id)
 		evolved_recovery_strip = EVOLVED_KNOCKDOWN_RECOVERY_STRIPS.get(evolution_id)
 		evolved_outcome_strip = EVOLVED_MATCH_OUTCOME_STRIPS.get(evolution_id)
+		evolved_knockout_strip = EVOLVED_KNOCKOUT_STRIPS.get(evolution_id)
 		evolved_airborne_strip = EVOLVED_AIRBORNE_STRIPS.get(evolution_id)
 		evolved_landing_strip = EVOLVED_LANDING_STRIPS.get(evolution_id)
 		evolved_idle_strip = EVOLVED_IDLE_STRIPS.get(evolution_id)
@@ -388,7 +396,7 @@ func _process(_delta: float) -> void:
 		float(arena.rival_knockdown_timer), arena._recovery_invulnerability_duration(rival_fighter),
 		float(arena.rival_hit_flash) > 0.0 or float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending)
 	)
-	_apply_match_outcome_strip(arena, arena.player_sprite, player_fighter, true, evolved_texture_path, evolved_outcome_strip)
+	_apply_match_outcome_strip(arena, arena.player_sprite, player_fighter, true, evolved_texture_path, evolved_outcome_strip, evolved_knockout_strip)
 	_apply_match_outcome_strip(arena, arena.rival_sprite, rival_fighter, false)
 	_apply_idle_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
@@ -447,7 +455,7 @@ func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: i
 	sprite.frame = posmod(floori(animation_time / 0.22), 4)
 
 
-func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictionary, blue_side: bool, evolved_texture_path: String = "", evolved_outcome_strip: Texture2D = null) -> void:
+func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictionary, blue_side: bool, evolved_texture_path: String = "", evolved_outcome_strip: Texture2D = null, evolved_knockout_strip: Texture2D = null) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
@@ -456,13 +464,17 @@ func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictiona
 	if bool(arena.ended):
 		var won := bool(arena.match_won_for_blue) == blue_side
 		if evolved_outcome_strip != null:
-			selected_strip = evolved_outcome_strip
 			var elapsed := float(arena.match_end_visual_elapsed)
+			if not won and elapsed < 0.68 and evolved_knockout_strip != null:
+				selected_strip = evolved_knockout_strip
+				selected_frame = mini(3, floori(elapsed / 0.17))
+			else:
+				selected_strip = evolved_outcome_strip
 			if won:
 				selected_frame = 2 + posmod(floori(elapsed / 0.32), 2)
-			elif elapsed < 0.68:
+			elif elapsed < 0.68 and evolved_knockout_strip == null:
 				selected_frame = posmod(floori(elapsed / 0.17), 2)
-			else:
+			elif elapsed >= 0.68:
 				selected_frame = 1
 		elif not won and float(arena.match_end_visual_elapsed) < 0.68:
 			selected_strip = SPECIES_KNOCKOUT_STRIPS.get(str(fighter.get("id", "")))

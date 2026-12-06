@@ -173,6 +173,7 @@ jobs:
             echo "game=Anima Wilds"
             echo "godot=4.6.1.stable"
             echo "platform=Android arm64-v8a"
+            echo "orientation=landscape"
             echo "build=debug-signed test APK"
             echo "version=${ANDROID_BUILD_VERSION}"
             echo "commit=${GITHUB_SHA}"

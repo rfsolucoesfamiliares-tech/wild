@@ -598,10 +598,11 @@ func _run() -> void:
 			assert(sprite.texture.resource_path.ends_with(evolved_hit_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved hit reaction should show frame %d" % [evolution_id, frame_index])
 			assert(str(arena._simulation_state_hash()) == evolved_hit_state_hash, "%s evolved hit frame selection must preserve combat determinism" % evolution_id)
 		arena.player_hit_flash = 0.0
-		var evolved_prefix := "%s" % str(evolution_id.trim_suffix("_evolved")).replace("ember_fox", "cindercrest").replace("moss_badger", "bramblefort")
+		var evolved_prefix := _evolved_idle_prefix(evolution_id)
 		var evolved_recovery_asset := "%s-knockdown-recovery-strip-v1.png" % evolved_prefix
+		var evolved_knockout_asset := "%s-knockout-strip-v1.png" % evolved_prefix
 		var evolved_outcome_asset := "%s-match-outcome-strip-v1.png" % evolved_prefix
-		for evolved_state_asset in [evolved_recovery_asset, evolved_outcome_asset]:
+		for evolved_state_asset in [evolved_recovery_asset, evolved_knockout_asset, evolved_outcome_asset]:
 			var evolved_state_image: Image = load("res://assets/art/animation_sources/%s" % evolved_state_asset).get_image()
 			assert(evolved_state_image.get_width() == 2172 and evolved_state_image.get_height() == 724, "%s should contain four 543x724 frames" % evolved_state_asset)
 			var evolved_state_hashes: Array[String] = []
@@ -630,13 +631,22 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		arena.ended = true
-		for result_case in [{"won":false,"elapsed":0.0,"frame":0},{"won":false,"elapsed":0.2,"frame":1},{"won":false,"elapsed":0.9,"frame":1},{"won":true,"elapsed":0.7,"frame":2},{"won":true,"elapsed":1.05,"frame":3}]:
+		for result_case in [
+			{"won":false,"elapsed":0.0,"asset":evolved_knockout_asset,"frame":0},
+			{"won":false,"elapsed":0.2,"asset":evolved_knockout_asset,"frame":1},
+			{"won":false,"elapsed":0.4,"asset":evolved_knockout_asset,"frame":2},
+			{"won":false,"elapsed":0.56,"asset":evolved_knockout_asset,"frame":3},
+			{"won":false,"elapsed":0.68,"asset":evolved_outcome_asset,"frame":1},
+			{"won":false,"elapsed":0.9,"asset":evolved_outcome_asset,"frame":1},
+			{"won":true,"elapsed":0.7,"asset":evolved_outcome_asset,"frame":2},
+			{"won":true,"elapsed":1.05,"asset":evolved_outcome_asset,"frame":3},
+		]:
 			arena.match_won_for_blue = bool(result_case.won)
 			arena.match_end_visual_elapsed = float(result_case.elapsed)
 			var evolved_outcome_hash := str(arena._simulation_state_hash())
 			adapter._process(0.0)
-			assert(sprite.texture.resource_path.ends_with(evolved_outcome_asset) and sprite.hframes == 4 and sprite.frame == int(result_case.frame), "%s should display evolved result frame %d" % [evolution_id, result_case.frame])
-			assert(str(arena._simulation_state_hash()) == evolved_outcome_hash, "%s evolved outcome selection must preserve determinism" % evolution_id)
+			assert(sprite.texture.resource_path.ends_with(str(result_case.asset)) and sprite.hframes == 4 and sprite.frame == int(result_case.frame), "%s should display evolved %s frame %d" % [evolution_id, result_case.asset, result_case.frame])
+			assert(str(arena._simulation_state_hash()) == evolved_outcome_hash, "%s evolved knockout/result selection must preserve determinism" % evolution_id)
 		arena.ended = false
 		var evolved_airborne_asset := "%s-airborne-strip-v1.png" % evolved_prefix
 		var evolved_landing_asset := "%s-landing-strip-v1.png" % evolved_prefix
@@ -706,10 +716,33 @@ func _run() -> void:
 		for left in range(4):
 			for right in range(left + 1, 4):
 				assert(evolved_outcome_hashes[left] != evolved_outcome_hashes[right], "%s outcome poses must be distinct drawings" % evolved_outcome_asset)
+		var evolved_knockout_asset := "%s-knockout-strip-v1.png" % str(evolved_form.prefix)
+		var evolved_knockout_image: Image = load("res://assets/art/animation_sources/%s" % evolved_knockout_asset).get_image()
+		assert(evolved_knockout_image.get_width() == 2172 and evolved_knockout_image.get_height() == 724 and evolved_knockout_image.get_format() == Image.FORMAT_RGBA8, "%s knockout strip should contain four transparent 543x724 frames" % evolved_knockout_asset)
+		var evolved_knockout_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_knockout_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			evolved_knockout_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(evolved_knockout_hashes[left] != evolved_knockout_hashes[right], "%s knockout poses must be distinct drawings" % evolved_knockout_asset)
 		arena.ended = true
+		arena.match_won_for_blue = false
+		for knockout_case in [
+			{"elapsed":0.0,"frame":0},
+			{"elapsed":0.2,"frame":1},
+			{"elapsed":0.4,"frame":2},
+			{"elapsed":0.56,"frame":3},
+		]:
+			arena.match_end_visual_elapsed = float(knockout_case.elapsed)
+			var knockout_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_knockout_asset) and sprite.hframes == 4 and sprite.frame == int(knockout_case.frame), "%s should present evolved knockout frame %d" % [recovery_evolution_id, knockout_case.frame])
+			assert(str(arena._simulation_state_hash()) == knockout_hash, "%s knockout frames must preserve deterministic simulation" % recovery_evolution_id)
 		for outcome_case in [
-			{"won":false,"elapsed":0.0,"frame":0},
-			{"won":false,"elapsed":0.2,"frame":1},
 			{"won":false,"elapsed":0.9,"frame":1},
 			{"won":true,"elapsed":0.7,"frame":2},
 			{"won":true,"elapsed":1.05,"frame":3},
@@ -953,7 +986,7 @@ func _run() -> void:
 	arena._update_hud()
 	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should return after the result state")
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/dodge/hit/knockdown/recovery/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/dodge/hit/knockdown/recovery/knockout/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

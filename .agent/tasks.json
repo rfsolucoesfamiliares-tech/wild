@@ -5275,6 +5275,43 @@
         ".agent/evidence/android-release-v0.1.0-alpha.47.md"
       ],
       "verification": "PASS: four 800x360 Godot 4.7.2/Mesa runtime sheets reviewed after 30% visual scale increase; Godot 4.6.1 Actions smoke verified all four player species and phase-offset rival frames, Android HUD/touch/navigation and asset provenance. Actions 47698961138 and release 47699274662 passed APK export and compiled landscape manifest gate. Release alpha47 APK downloaded; checksum/ZIP passed."
+    },
+    {
+      "id": "android.landscape_regression_alpha48",
+      "status": "in_progress",
+      "depends_on": [
+        "android.animation_texture_audit_v2"
+      ],
+      "files": [
+        "project.godot",
+        "tests/android_mobile_screen_coverage_smoke.gd",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "acceptance": "Keep the Android project in SCREEN_LANDSCAPE, make every exported APK explicitly declare landscape, and preserve an artifact manifest entry stating landscape only after the compiled manifest gate passes.",
+      "evidence": [
+        ".agent/evidence/android-landscape-regression-alpha48.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.48.md"
+      ],
+      "verification": "Alpha47 Actions log confirms the viewport smoke and APK manifest orientation gate passed. Alpha48 Actions/APK verification is pending."
+    },
+    {
+      "id": "android.evolved_knockout_frames_alpha48",
+      "status": "in_progress",
+      "depends_on": [
+        "android.animation_texture_audit_v2"
+      ],
+      "files": [
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_attack_visual_smoke.gd",
+        "tools/process_evolved_reaction_art.py",
+        "tools/capture_android_evolved_knockout_cycles.gd",
+        "assets/art/animation-provenance.json"
+      ],
+      "acceptance": "Provide four distinct, anatomy-specific authored knockout frames and runtime selection for all four evolved forms; preserve determinism and hitboxes; validate in Android Actions and review 640x360 runtime captures.",
+      "evidence": [
+        ".agent/evidence/android-evolved-knockout-frames-alpha48.md"
+      ],
+      "verification": "Generated four transparent source sheets and four runtime strips; action smoke and Android export pending. Desktop clone did not complete runtime capture, so visual review remains open."
     }
   ]
 }

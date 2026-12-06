@@ -3456,6 +3456,142 @@
       "runtime_modes": [
         "minigame_aquatic_race"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_knockout_v1",
+      "asset": "assets/art/animation_sources/cindercrest-knockout-strip-v1.png",
+      "asset_sha256": "c668991b5abc74bcb93f5305d1d943f56ffa4d22260f7cbd58c549edf6dd2c00",
+      "source_reference": "assets/art/animation_sources/cindercrest-idle-strip-v1.png",
+      "source_reference_sha256": "204693604cc903443f093bb0f0b8cb53d093994c909b9b5767ae3d4ba09df42d",
+      "source_sheet": "assets/art/source_sheets/cindercrest-knockout-source-v1.png",
+      "source_sheet_sha256": "cd99299e548215c9bfe6b54424b7d6698d53b6933cf31baf8faa28271861de33",
+      "prompt": "Original Cindercrest, the evolved ember fox with a flowing fire mane and bright crest, falls through four distinct anatomical knockout poses: braced stagger, forelegs buckling, chest lowered to the ground, then fully prone with the large tail settling. Right-facing side view, detailed painted fur, consistent character identity and scale. Generated as a true transparent RGBA 2x2 sheet with four separate poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four distinct collapse poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_knockout_v1",
+      "asset": "assets/art/animation_sources/bramblefort-knockout-strip-v1.png",
+      "asset_sha256": "d3a49b9938f006dfd08880b94dbd459015da5d129e09a9c9d2d5cb4fb31c5e6e",
+      "source_reference": "assets/art/animation_sources/bramblefort-idle-strip-v1.png",
+      "source_reference_sha256": "f2183432eda2a6030ab020c19b63bac0f223e6d184fb8569abc93072a919fb20",
+      "source_sheet": "assets/art/source_sheets/bramblefort-knockout-source-v1.png",
+      "source_sheet_sha256": "f4bdb60b28561130ef281effac3bc4f58404f5969db4ad300eb9dc6989dc2467",
+      "prompt": "Original Bramblefort, the evolved moss badger with a layered leaf-and-stone mantle, falls through four distinct anatomical knockout poses: stagger, forelegs buckle, heavy body sinks, then rests prone with the mantle settling. Right-facing side view, detailed bark, leaves, stone and fur, consistent character identity and scale. Generated as a true transparent RGBA 2x2 sheet with four separate poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four distinct collapse poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_knockout_v1",
+      "asset": "assets/art/animation_sources/tidecrest-knockout-strip-v1.png",
+      "asset_sha256": "b5fa8d780d5be9913ea8561fae0bd089423efa5acf756414c8004855f3828981",
+      "source_reference": "assets/art/animation_sources/tidecrest-idle-strip-v1.png",
+      "source_reference_sha256": "daae35a32d25dce035b23e442065b5f9cfdb9e08177f7bea6d4551aebd512414",
+      "source_sheet": "assets/art/source_sheets/tidecrest-knockout-source-v1.png",
+      "source_sheet_sha256": "bad40736ac4a3e2f47116b0b2854a2169e37d0e8a67693cf7c90018fcf1a24b7",
+      "prompt": "Original Tidecrest, the evolved river otter with a swept crystal crest, webbed limbs and broad segmented tail, falls through four distinct anatomical knockout poses: braces, legs fold, torso rolls lower, then rests prone as tail and crest settle. Right-facing side view, detailed fur, fins and crystals, consistent character identity and scale. Generated as a true transparent RGBA 2x2 sheet with four separate poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four distinct collapse poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_knockout_v1",
+      "asset": "assets/art/animation_sources/auricrystal-knockout-strip-v1.png",
+      "asset_sha256": "8df8e2718f5bc907c8d398bd9f3deabeca8961d6cd693742d61bbd0b46c669d0",
+      "source_reference": "assets/art/animation_sources/auricrystal-idle-strip-v1.png",
+      "source_reference_sha256": "f62b137a7a4ed9e9fcf3d761bc8bb2482995ff0f9bd13119d5a0273196e37c7c",
+      "source_sheet": "assets/art/source_sheets/auricrystal-knockout-source-v1.png",
+      "source_sheet_sha256": "4c4014b15f0b23a1d2441e3be77db22d80a0a1e9da7446eddd69fff9f54ae300",
+      "prompt": "Original Auricrystal, the evolved amber beetle with a faceted luminous shell, six articulated legs and crystal horns, falls through four distinct anatomical knockout poses: stance loses support, legs fold, shell tips sideways, then rests low with legs tucked. Right-facing side view, detailed segmented shell and limbs, consistent character identity and scale. Generated as a true transparent RGBA 2x2 sheet with four separate poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved anatomy-specific knockout sequence with four distinct collapse poses",
+        "source_sheet_layout": "generated transparent RGBA 2x2 pose sheet; each pose cropped and aligned to a shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific transparent 2x2 pose sheet",
+        "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
+        "visual_review": "Reviewed as four distinct anatomy-led poses; runtime phone-scale evidence pending in alpha48 capture."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }
