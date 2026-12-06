@@ -1182,3 +1182,7 @@ GitHub Actions `47646347892` passou nos smokes Android, export arm64 e publicaç
 ## 2026-12-06 — Defesa e reação a dano evoluídas Android (alpha27 em preparação)
 
 Cindercrest recebeu quatro poses de guarda com proteção da cauda flamejante e quatro reações de impacto/recuo/recuperação. Bramblefort recebeu quadros próprios com bloqueio pela armadura pétrea e perda/retomada de equilíbrio. As capturas 640×360 foram revisadas em runtime. Smoke preserva hash de combate; validator confirma 73 tiras com proveniência. Evidência `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`. A validação em handset e restante da matriz §12 continuam pendentes.
+
+## Alpha27 publicada — Android
+
+Actions `47648515364` passou nos smokes, export arm64 e publicação de `v0.1.0-alpha.27`. APK baixado: 110.541.670 bytes, SHA-256 `39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa`; checksum/ZIP passaram. CI verificou package/assinatura, e o bundle inclui as quatro tiras de guarda/dano sem folhas brutas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.27.md`. §12 permanece em andamento.

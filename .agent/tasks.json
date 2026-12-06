@@ -4883,9 +4883,10 @@
         ".agent/evidence/android-cindercrest-guard-640x360.png",
         ".agent/evidence/android-cindercrest-hit-reaction-640x360.png",
         ".agent/evidence/android-bramblefort-guard-640x360.png",
-        ".agent/evidence/android-bramblefort-hit-reaction-640x360.png"
+        ".agent/evidence/android-bramblefort-hit-reaction-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.27.md"
       ],
-      "verification": "PASS pre-release alpha27 slice: evolved Cindercrest/Bramblefort have four distinct defense and hit-reaction frames each; 640x360 Mesa OpenGL runtime captures reviewed. arena_attack_visual_smoke preserves simulation hashes; tools/validate_assets.py validates 73 strips (72 integrated) and provenance. GitHub Actions Android build/release pending; full PROJECT_SPEC.md §12 audit remains in progress."
+      "verification": "PASS alpha27 published: Cindercrest/Bramblefort evolved guard and hit reactions use four distinct frames each; runtime Mesa OpenGL captures reviewed at 640x360. arena_attack_visual_smoke preserves simulation hashes; asset validator confirms 73 strips (72 integrated) and provenance. GitHub Actions 47648515364 passed (export 146078984265, publish 146079491211). Android arm64 APK 110,541,670 bytes, SHA-256 39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa; downloaded checksum/ZIP, package/signature CI, included strips and excluded raw sheets confirmed. Full PROJECT_SPEC.md §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

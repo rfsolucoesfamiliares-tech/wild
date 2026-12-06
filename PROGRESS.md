@@ -938,3 +938,7 @@ Cindercrest e Bramblefort receberam quatro quadros próprios para os ataques esp
 ## Android alpha27 — defesa e dano evoluídos
 
 Cindercrest/Bramblefort receberam quadros próprios para guarda e reação a dano. O smoke temporal verifica os oito ciclos e a simulação determinística; o validador confirma 73 tiras/72 runtime e proveniência. Capturas runtime Mesa/OpenGL a 640×360 foram revisadas. Evidência `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`, checkpoint `.agent/checkpoints/0234-android-evolved-defense-hit-reaction.md`. Build/Release Actions e APK estão pendentes; teste em handset e auditoria completa da §12 continuam abertos.
+
+## Android alpha27 publicada
+
+`v0.1.0-alpha.27` compilada e publicada pelo Actions (`47648515364`; export `146078984265`, publish `146079491211`). APK arm64 110.541.670 bytes, SHA-256 `39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa`; download, checksum/ZIP e package/assinatura CI confirmados. Bundle inclui as quatro strips evoluídas de defesa/dano e exclui folhas fonte. `build/` guarda só APK/checksum/manifesto. Evidência `.agent/evidence/android-release-v0.1.0-alpha.27.md`. A §12 continua aberta.

@@ -92,3 +92,5 @@ Release alpha26 validada: workflow `47646347892` exportou e publicou o APK arm64
 ## Atualização de auditoria visual — checkpoint 0234
 
 Cindercrest e Bramblefort agora usam quatro poses desenhadas específicas para defesa e reação a dano. Smoke e provenance confirmam frames diferentes e simulação preservada; quatro capturas em runtime landscape 640×360 foram revisadas. Evidência `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`. Esta não é validação em aparelho físico. Demais ações, formas, espécies/modos, textura e §12 permanecem abertos.
+
+Release alpha27 validada: Actions `47648515364` exportou e publicou APK arm64 de 110.541.670 bytes; SHA/ZIP e package/assinatura foram conferidos, e as quatro tiras novas estão no pacote sem fontes brutas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.27.md`. Auditoria ampla continua aberta.

@@ -844,3 +844,9 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 - Guarda e reação a dano em quadros próprios estão integrados para Cindercrest e Bramblefort; smoke e validator passam, com simulação preservada. Quatro capturas runtime viewport landscape 640×360 revisadas: `.agent/evidence/android-evolved-defense-hit-reaction-alpha27.md`.
 - Próximo: commit/push, Actions export/release `v0.1.0-alpha.27`, corrigir/repetir falhas, baixar/verificar APK e manter somente APK/checksum/manifesto local; remover caches.
 - §12 segue aberta para queda/aterrissagem, recuperação/resultados evoluídos, demais espécies/estados/modos/texturas e revisão em Android físico.
+
+## Retomada — Android alpha27 publicada
+
+- `v0.1.0-alpha.27` publicada por Actions `47648515364`, export `146078984265`, publish `146079491211`. APK arm64 110.541.670 bytes; SHA `39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa`; download, ZIP/checksum, package/assinatura e quatro strips de defesa/dano confirmados. `build/` mantém apenas APK/SHA/manifesto.
+- Evidências de arte, release e checkpoint 0234 registram guarda/dano Cindercrest/Bramblefort e limites; Goal ativo.
+- Próximo: continuar §12 com queda/aterrissagem, knockdown/recuperação e resultados evoluídos; demais espécies/estados/modos/texturas e validação em Android físico permanecem pendentes.
