@@ -1124,3 +1124,8 @@ GitHub Actions push `47624757746` e release `47624924137`/publish job `146004529
 ## 2026-12-06 — Corrida do Bosque com quadros e cenário Android (alpha17 em validação)
 
 A corrida deixou os sprites estáticos e passou a usar quatro quadros de corrida e idle das quatro espécies-base no jogador e no texugo rival. Um cenário original de pista Mosslight substitui as formas geométricas por detalhe de terra, rochas e vegetação, com três faixas legíveis e preenchimento landscape completo. O jogador e o rival agora aparecem separados na largada. Smoke de corrida, validador de assets/proveniência e capturas OpenGL em 800×360 passaram. A leitura das figuras pequenas continua em revisão; ataque/dano/queda/resultados, formas evoluídas, outros modos e aparelho real permanecem pendentes. Evidência: `.agent/evidence/android-ground-race-visual-alpha17.md`; próximo: publicar APK alpha17 pelo Actions.
+
+
+## 2026-12-06 — Android alpha17 publicado
+
+`v0.1.0-alpha.17` foi compilado e publicado pelo GitHub Actions (run `47627440420`; jobs de export `146012011868` e release `146012446561`). O APK arm64 tem 97.519.372 bytes, SHA-256 `10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7`; checksum e integridade ZIP foram verificados. UI Android, viewport, toque, pausa/navegação, animações de exploração/corrida/criatura e arena passaram em CI. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.17.md`. A auditoria visual geral continua aberta para estados, espécies evoluídas, outros modos, texturas e leitura em tela física.

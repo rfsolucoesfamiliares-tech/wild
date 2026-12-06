@@ -866,4 +866,8 @@ A arena trocou o fundo de polígonos/linhas planas por arte original em pixel ar
 - Corrida agora anima idle/corrida por quadros reais para as quatro espécies-base; rival e jogador ficam separados na largada.
 - Fundo processual de linhas/retângulos foi substituído por arte texturizada original e validada: 640×360 RGB, 128 cores, aproximadamente 0,66 MiB em memória bruta.
 - Smoke, validator e capturas 800×360 revisadas passaram. Variação existe nos strips, mas as figuras ainda são pequenas no frame completo.
-- Ações e estados restantes, formas evoluídas, outros modos, texturas adicionais e aparelho físico seguem pendentes. APK alpha17 ainda aguarda Actions.
+- Ações e estados restantes, formas evoluídas, outros modos, texturas adicionais e aparelho físico seguem pendentes.
+
+## 2026-12-06 — Android alpha17 publicado
+
+`v0.1.0-alpha.17` publicado por GitHub Actions (`47627440420`); export arm64 e publicação passaram. APK baixado, SHA-256 `10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7` e integridade ZIP verificados. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.17.md`. O goal continua ativo para cumprir a matriz visual completa de `PROJECT_SPEC.md`.

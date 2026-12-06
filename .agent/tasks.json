@@ -4818,7 +4818,7 @@
     },
     {
       "id": "android.ground_race_visual_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "minigames.ground_race_v1"
       ],
@@ -4840,9 +4840,22 @@
       ],
       "acceptance": "Replace the flat Android Mosslight ground-race background with a provenance-recorded rich 640x360 texture, integrate distinct four-frame idle/run sprite strips for the selected racer and rival across all four base species, keep simulation/rewards unchanged, ensure racers remain visually separated and background fills an 800x360 landscape viewport, and verify smoke, assets, reviewed runtime captures and Actions APK release. This increment does not complete §12 visual acceptance.",
       "evidence": [
-        ".agent/evidence/android-ground-race-visual-alpha17.md"
+        ".agent/evidence/android-ground-race-visual-alpha17.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.17.md",
+        ".agent/checkpoints/0220-android-alpha17-release.md"
       ],
-      "verification": "PASS locally: Godot 4.6.1 ground_race_smoke covers four-species run/idle frame selection plus the existing win/loss, reward and replay routes. Asset validator confirms source/generator/output hashes and 640x360 RGB/128-color output. OpenGL 800x360 runtime contact sheets reviewed; four-frame run cycles visible and player/rival separated. GitHub Actions alpha17 APK delivery pending."
+      "verification": "PASS: Godot smoke, 640x360 art provenance/palette validation and reviewed OpenGL 800x360 captures; GitHub Actions run 47627440420 exported and published v0.1.0-alpha.17. Downloaded arm64 APK checksum and ZIP integrity passed. This increment does not complete the global PROJECT_SPEC.md visual gate."
+    },
+    {
+      "id": "android.animation_texture_audit_v2",
+      "status": "in_progress",
+      "depends_on": [
+        "android.ground_race_visual_v1"
+      ],
+      "acceptance": "Audit PROJECT_SPEC.md for all creature species, animation states, modes and procedural textures; collect Android phone-scale evidence and implement the next uncovered high-impact art gap with distinct anatomy-specific frames and documented texture quality. Preserve deterministic gameplay, hitboxes and Android performance.",
+      "evidence": [
+        ".agent/evidence/android-ground-race-visual-alpha17.md"
+      ]
     }
   ]
 }

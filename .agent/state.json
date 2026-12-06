@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.ground_race_visual_v1",
+  "current_task": "android.animation_texture_audit_v2",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -224,7 +224,8 @@
     "android.mobile_screen_coverage_v1",
     "android.in_game_pause_navigation_v1",
     "android.creature_sprite_frame_art_v1",
-    "android.creature_sprite_frame_roster_v1"
+    "android.creature_sprite_frame_roster_v1",
+    "android.ground_race_visual_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -236,7 +237,8 @@
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
     "android.creature_sprite_frame_art_v1",
-    "android.creature_sprite_frame_roster_v1"
+    "android.creature_sprite_frame_roster_v1",
+    "android.animation_texture_audit_v2"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -244,8 +246,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0219-android-ground-race-visuals.md",
-  "next_action": "Push alpha17, let GitHub Actions compile and publish its Android APK, verify checksum/ZIP, then continue remaining PROJECT_SPEC.md frame and texture gaps.",
+  "last_checkpoint": ".agent/checkpoints/0220-android-alpha17-release.md",
+  "next_action": "Audit PROJECT_SPEC.md §12 by species, state and Android gameplay screen; prioritize the next uncovered state with the greatest visual impact, build a verifiable increment, then use Actions for each APK release.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -699,7 +701,8 @@
     "GitHub Actions release build 47624924137 / publish job 146004529460: PASS; downloaded v0.1.0-alpha.16 APK sha256sum and unzip integrity: PASS",
     "Godot 4.6.1 ground_race_smoke after idle/run integration and authored track background: PASS",
     "tools/validate_assets.py validates Mosslight ground-race background source/generator/output hashes, 640x360 RGB and 128-color palette: PASS",
-    "OpenGL runtime capture for all four ground-race species, four 800x360 frames each; visual review: PASS"
+    "OpenGL runtime capture for all four ground-race species, four 800x360 frames each; visual review: PASS",
+    "GitHub Actions run 47627440420: Android small-screen UI, viewport coverage, touch controls, pause navigation, exploration, ground race, creature animation and arena visual smokes; export and release publication"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1217,7 +1220,8 @@
     "OpenGL exploration run captures reviewed at 800x360 per species frame; character scale is a documented readability gap",
     "GitHub Actions published Android alpha16; downloaded release SHA-256 addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03 and ZIP integrity passed",
     "ground_race_smoke: four species select drawn idle/run frames, player/rival separation, win/loss, daily rewards and replay",
-    "Mosslight ground-race background provenance validation and four 800x360 runtime contact sheets: PASS"
+    "Mosslight ground-race background provenance validation and four 800x360 runtime contact sheets: PASS",
+    "Android alpha17 release: Actions arm64 APK export and package/signature validation; downloaded release SHA-256 and ZIP integrity"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1825,7 +1829,9 @@
     ".agent/evidence/android-ground-race-ember_fox-run-frames-800x360.png",
     ".agent/evidence/android-ground-race-moss_badger-run-frames-800x360.png",
     ".agent/evidence/android-ground-race-river_otter-run-frames-800x360.png",
-    ".agent/evidence/android-ground-race-amber_beetle-run-frames-800x360.png"
+    ".agent/evidence/android-ground-race-amber_beetle-run-frames-800x360.png",
+    ".agent/evidence/android-release-v0.1.0-alpha.17.md",
+    ".agent/checkpoints/0220-android-alpha17-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3033,7 +3039,7 @@
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
     ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a",
-    "build/anima-wilds-android-debug.apk": "52a1f835dba4d99d3dfbf79027ae4cfc43248eea59be5521db349b53d72ea357",
+    "build/anima-wilds-android-debug.apk": "10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7",
     "assets/art/animation_sources/amber-beetle-run-strip-v1.png": "e079db6a9981f5febadb53b86ae4e8dade5f8f103c1f778d9bd4598286555758",
     "assets/art/animation_sources/ember-fox-run-strip-v1.png": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9",
     "assets/art/animation_sources/moss-badger-run-strip-v1.png": "466282b36a332e669e7e54a40f1a28b43037272330cddf94bf0b33bdc806d717",
@@ -3079,40 +3085,44 @@
     ".agent/logs/android-touch-controls-smoke.log": "0831973ce10eade090c9ea2879f6fb46eef2ee220d49933c1c6c924cfa75b1a4",
     ".agent/logs/android-pause-navigation-smoke.log": "d868821b5906ad0c589c1074f31fb826e80e50bafad4163e85ffe00994573743",
     ".agent/checkpoints/0200-android-alpha7-release.md": "0cb29faf8b5b17dff184b680618606aee7fb7ceb0f01d4968850ade65c061e93",
-    ".agent/evidence/android-release-v0.1.0-alpha.7.md": "e767d47114b95a3a971b05160e11891ee680f7d465b98b5b1557df2e6242b9a3"
+    ".agent/evidence/android-release-v0.1.0-alpha.7.md": "e767d47114b95a3a971b05160e11891ee680f7d465b98b5b1557df2e6242b9a3",
+    ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
+    ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f"
   },
   "active_execution": {
     "task_id": "distribution.android_debug_prerelease_v1",
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03",
-    "artifact_bytes": 94622672,
-    "actions_push_run": 47624757746,
-    "actions_build_run": 47624924137,
-    "actions_release_run": 47624924137,
-    "release_tag": "v0.1.0-alpha.16",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.16",
-    "smoke": "PASS: Android small-screen UI, viewport, touch, pause/navigation, exploration animation, creature animation and background visual smokes on push/release Actions runs.",
-    "artifact_validation": "PASS: Actions arm64 export, package/signature checks, downloaded release SHA-256 and ZIP integrity."
+    "artifact_sha256": "10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7",
+    "artifact_bytes": 97519372,
+    "actions_push_run": 47627163006,
+    "actions_build_run": 47627440420,
+    "actions_release_run": 47627440420,
+    "release_tag": "v0.1.0-alpha.17",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.17",
+    "smoke": "PASS: Android UI, viewport, touch, pause/navigation, exploration animation, ground-race animation, creature animation and arena visual smokes on push/release Actions runs.",
+    "artifact_validation": "PASS: arm64 export and package/signature checks in CI; downloaded release SHA-256 and ZIP integrity."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0219-android-ground-race-visuals.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0220-android-alpha17-release.md",
   "operational_task": {
-    "id": "android.ground_race_visual_v1",
+    "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "PASS locally: ground_race_smoke covers all four base species idle/run strips plus gameplay win/loss/rewards/replay; authored Mosslight 640x360 background provenance and palette validator pass; 800x360 OpenGL captures reviewed. GitHub Actions alpha17 APK pending."
+    "verification": "Alpha17 ground-race animation and background increment released and verified; continue project-wide species/state/texture audit per PROJECT_SPEC.md."
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03"
+    "build/anima-wilds-android-debug.apk": "10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7",
+    ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
+    ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.16",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.16",
-    "source_commit": "21bef570f56bb35286e84a390525104762fba432",
-    "actions_build_run": "47624924137",
-    "actions_release_run": "47624924137",
-    "apk_sha256": "addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03",
-    "apk_size_bytes": 94622672
+    "tag": "v0.1.0-alpha.17",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.17",
+    "source_commit": "42ecedf5583461ba39528e47d57ae7bd2fa568ec",
+    "actions_build_run": "47627440420",
+    "actions_release_run": "47627440420",
+    "apk_sha256": "10dc04a6a57a17df3ba270986704592b1b817507cd7cd9fb232a720a71bac8e7",
+    "apk_size_bytes": 97519372
   }
 }
