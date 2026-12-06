@@ -234,7 +234,9 @@
     "android.evolved_transformation_frames_v2",
     "android.arena_phone_hud_alpha43",
     "android.landscape_android_build_gate_v1",
-    "android.aquatic_race_phone_sprite_scale_v1"
+    "android.aquatic_race_phone_sprite_scale_v1",
+    "android.arena_low_pose_loadout_hud_alpha49",
+    "android.evolved_knockout_frames_alpha48"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -256,7 +258,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0253-android-landscape-alpha48-release.md",
+  "last_checkpoint": ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md",
   "next_action": "Continue the highest-impact remaining PROJECT_SPEC.md §12 animation and texture gap: audit base/evolved species and action states for genuine anatomy-specific sprite frame variation; retain Android phone-scale capture evidence, deterministic simulation/hitboxes, landscape APK manifest and Actions release gates.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -768,7 +770,10 @@
     "GitHub Actions 47691116239: Android small-screen UI and viewport coverage smokes passed, including 44 px touch targets and 12 px fonts in 800x360/720x320 viewports.",
     "GitHub Actions 47691116239: Android touch/pause/animation/content/provenance smokes and arm64 export, package ID, signature passed. Release v0.1.0-alpha.43 published; APK SHA-256 b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306, downloaded checksum and ZIP passed.",
     "GitHub Actions 47692224568: Android landscape setting smoke and compiled APK manifest screenOrientation check passed; manifest gate printed PASS.",
-    "GitHub Actions 47692224568: Android UI/touch/navigation/animation/provenance smokes, arm64 export, package ID, signature; release v0.1.0-alpha.44. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815, checksum and ZIP passed."
+    "GitHub Actions 47692224568: Android UI/touch/navigation/animation/provenance smokes, arm64 export, package ID, signature; release v0.1.0-alpha.44. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815, checksum and ZIP passed.",
+    "Local Godot 4.7.2 arena_attack_visual_smoke after alpha49 HUD fix",
+    "GitHub Actions 47706528431 push validation, Android export and landscape manifest gate",
+    "GitHub Actions 47706866780 Android release export and publish"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1344,7 +1349,10 @@
     "GitHub Actions 47691116239: Android small-screen UI and viewport coverage smokes passed, including 44 px touch targets and 12 px fonts in 800x360/720x320 viewports.",
     "GitHub Actions 47691116239: Android touch/pause/animation/content/provenance smokes and arm64 export, package ID, signature passed. Release v0.1.0-alpha.43 published; APK SHA-256 b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306, downloaded checksum and ZIP passed.",
     "GitHub Actions 47692224568: Android landscape setting smoke and compiled APK manifest screenOrientation check passed; manifest gate printed PASS.",
-    "GitHub Actions 47692224568: Android UI/touch/navigation/animation/provenance smokes, arm64 export, package ID, signature; release v0.1.0-alpha.44. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815, checksum and ZIP passed."
+    "GitHub Actions 47692224568: Android UI/touch/navigation/animation/provenance smokes, arm64 export, package ID, signature; release v0.1.0-alpha.44. Downloaded APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815, checksum and ZIP passed.",
+    "Local Godot 4.7.2 arena_attack_visual_smoke after alpha49 HUD fix",
+    "GitHub Actions 47706528431 push validation, Android export and landscape manifest gate",
+    "GitHub Actions 47706866780 Android release export and publish"
   ],
   "tests_failed": [
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
@@ -2025,7 +2033,11 @@
     ".agent/evidence/android-release-v0.1.0-alpha.43.md",
     ".agent/evidence/android-landscape-orientation-alpha44.md",
     ".agent/checkpoints/0251-android-landscape-orientation.md",
-    ".agent/evidence/android-release-v0.1.0-alpha.44.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.44.md",
+    "android.arena_low_pose_loadout_hud_alpha49",
+    ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
+    ".agent/evidence/android-arena-loadout-hud-alpha49.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.49.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3617,13 +3629,13 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "active_execution": "Alpha47 is published. Aquatic swim sprites are 30% larger and four 800x360 runtime sheets have been reviewed; Godot 4.6.1 Actions swim/UI/touch/gameplay smokes, APK export and landscape manifest gate passed. Continue the Android-only comprehensive animation/texture audit; physical handset validation remains open.",
-  "updated_at": "2026-12-06T21:40:00+00:00",
-  "latest_operational_checkpoint": ".agent/checkpoints/0253-android-landscape-alpha48-release.md",
+  "updated_at": "2026-12-06T22:02:27.926531+00:00",
+  "latest_operational_checkpoint": ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md",
   "operational_task": {
-    "id": "android.landscape_regression_alpha48",
+    "id": "android.arena_low_pose_loadout_hud_alpha49",
     "status": "complete",
-    "release_target": "v0.1.0-alpha.48",
-    "summary": "Actions verified project and compiled APK landscape orientation; alpha48 release APK checksum and ZIP integrity passed."
+    "release_target": "v0.1.0-alpha.49",
+    "summary": "Removed the class/element loadout text overlap during low poses and defeat; local smoke and Actions Android release passed."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3916,16 +3928,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.48",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.48",
-    "source_commit": "5b338abd106b4880f0b42aafba3b762cd29c3554",
-    "actions_build_run": "47703773678",
-    "actions_release_run": "47703773678",
-    "export_job": "146253505817",
-    "publish_job": "146254346991",
+    "tag": "v0.1.0-alpha.49",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.49",
+    "source_commit": "42e07ca25a5139270655f69aa289e2fe1cefdc8b",
+    "actions_build_run": "47706866780",
+    "actions_release_run": "47706866780",
+    "export_job": "146263293651",
+    "publish_job": "146264155993",
     "apk_size_bytes": 152725556,
-    "apk_sha256": "b3850763bd74c215506264d7092b67e66cac641397285741d8414262fd77976b"
+    "apk_sha256": "3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be"
   },
-  "current_release_target": "v0.1.0-alpha.48",
-  "artifact_validation": "PASS alpha48 Android arm64-v8a: Actions 47703773678 passed all Android smokes and exported APK manifest landscape gate, then published release 146254346991. APK downloaded; SHA-256 b3850763bd74c215506264d7092b67e66cac641397285741d8414262fd77976b; checksum and ZIP integrity passed. Build manifest states orientation=landscape. Landscape regression is closed; physical handset and full §12 visual/gameplay audit remain open."
+  "current_release_target": "v0.1.0-alpha.49",
+  "artifact_validation": "PASS alpha49 Android arm64-v8a: Actions 47706866780 passed all Android smokes, arena HUD animation state checks, and compiled APK landscape manifest gate; publish job 146264155993 released it. Downloaded APK SHA-256 3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be; checksum and ZIP integrity passed. build/ keeps only alpha49 APK/checksum/manifest; local .godot and generated import sidecars removed."
 }

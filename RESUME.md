@@ -977,3 +977,8 @@ Alpha47 candidata aumenta em 30% os sprites de nado. Capturas revisadas em 800×
 ## Android alpha47
 
 Release alpha47 publicada e APK/manifesto/checksum/ZIP conferidos. Os quatro nadadores agora estão 30% maiores em tela; captura runtime 800×360 revisada para cada espécie. Próximo: continuar auditoria dos quadros específicos por espécie, forma e estado. Sem teste físico Android ainda.
+
+
+## Retomada Android — pós alpha49
+
+Release alpha49 validada com manifesto landscape e APK/checksum/ZIP conferidos. O rótulo de classe/elemento da arena se oculta em queda, recuperação e derrota; smoke confirma retorno em jogo normal/vitória e permanência no HUD superior denso. A auditoria visual segue na maior lacuna: finais de knockdown com poses próximas em Bramblefort, Tidecrest e Auricrystal, além da cobertura restante por estado/modo/textura procedural. Capturas runtime alpha48 foram revistas em 640×360, mas não foram persistidas devido à separação de filesystem do desktop. Não alegar revisão pós-fix ou teste físico.

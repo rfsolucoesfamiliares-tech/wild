@@ -4823,7 +4823,10 @@
         ".agent/evidence/android-amber_beetle-heavy-attack-frames-800x360.png",
         "tools/capture_android_heavy_attack_visuals.gd",
         ".agent/checkpoints/0212-android-alpha13-release.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.13.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.13.md",
+        ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
+        ".agent/evidence/android-arena-loadout-hud-alpha49.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.49.md"
       ],
       "verification": "PASS incremental Android delivery: Godot 4.6.1 exploration_smoke verifies four base species, four authored run frames each and idle restore. Four OpenGL contact sheets were reviewed at 800x360 per tile; full-scene scale still makes the character small. Actions push build 47624757746 and release workflow 47624924137/publish job 146004529460 passed; the arm64 APK was downloaded, checksum verified (SHA-256 addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03), ZIP integrity verified, and package/signature validated in CI. Release v0.1.0-alpha.16. Remaining: evolved forms, other states/families/modes, sprite legibility tuning, broad procedural texture audit and physical-device verification; task and global visual gate remain open."
     },
@@ -4998,7 +5001,10 @@
         ".agent/evidence/android-aquatic-race-ember_fox-swim-frames-alpha47-800x360.png",
         ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha47-800x360.png",
         ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha47-800x360.png",
-        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha47-800x360.png"
+        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha47-800x360.png",
+        ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
+        ".agent/evidence/android-arena-loadout-hud-alpha49.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.49.md"
       ],
       "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open. Alpha47 candidate: reviewed four 800x360 4.7.2/Mesa runtime sheets after 30% swimmer scale increase; official Actions 4.6.1 release validation pending. Alpha47: 30% aquatic swimmer scale increase captured/reviewed for all four base species at 800x360; Actions 47699274662 passed all Android checks, animation scale smoke and compiled landscape APK release. Broader species/form/state/mode quality audit remains open.",
       "files": [
@@ -5296,7 +5302,7 @@
     },
     {
       "id": "android.evolved_knockout_frames_alpha48",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.animation_texture_audit_v2"
       ],
@@ -5309,9 +5315,30 @@
       ],
       "acceptance": "Provide four distinct, anatomy-specific authored knockout frames and runtime selection for all four evolved forms; preserve determinism and hitboxes; validate in Android Actions and review 640x360 runtime captures.",
       "evidence": [
-        ".agent/evidence/android-evolved-knockout-frames-alpha48.md"
+        ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.48.md"
       ],
-      "verification": "PASS in Actions 47703773678: all four evolved forms have distinct authored knockout frames; timing, asset provenance and deterministic simulation checks passed. Android alpha48 APK was published and verified. Desktop clone could not complete a 640x360 graphical runtime capture, so phone-scale visual review remains open and this task stays in_progress."
+      "verification": "PASS: Godot 4.7.2/Mesa runtime capture script produced four 2x2 sheets with four 640x360 frames each. All four species were visually reviewed; species-specific collapse poses are legible, while final poses on Bramblefort/Tidecrest/Auricrystal are too similar and remain a global quality gap. Capture PNGs lived in a separate temporary desktop filesystem and were not retained; report explicitly records this evidence limit. Alpha49 addressed the observed overlapping loadout label."
+    },
+    {
+      "id": "android.arena_low_pose_loadout_hud_alpha49",
+      "status": "complete",
+      "depends_on": [
+        "android.evolved_knockout_frames_alpha48"
+      ],
+      "acceptance": "Keep class/element loadout text from overlapping evolved players during knockdown, recovery and defeat; preserve its dense-team upper-row presentation; assert normal/loss/victory/dense states and ship a validated landscape Android APK through Actions.",
+      "files": [
+        "scripts/arena.gd",
+        "tests/arena_attack_visual_smoke.gd",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "evidence": [
+        ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
+        ".agent/evidence/android-arena-loadout-hud-alpha49.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.49.md",
+        ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md"
+      ],
+      "verification": "PASS: local Godot 4.7.2 arena animation smoke and Actions 47706528431 / 47706866780 passed; APK alpha49 published, downloaded, checksum and ZIP verified, and compiled Android manifest confirms landscape. Post-fix runtime screenshot and physical handset test remain open."
     }
   ]
 }

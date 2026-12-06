@@ -1113,3 +1113,12 @@ Aumentei em 30% a escala visual dos nadadores aquáticos. Actions `47698961138` 
 A regressão de orientação foi fechada para a alpha48. GitHub Actions `47703773678` passou a smoke de menu Android em paisagem a 800×360 e inspecionou o `AndroidManifest.xml` exportado: `PASS: exported APK manifest forces Android landscape orientation`. A manifestação do build registra `orientation=landscape` após esse gate. A release `v0.1.0-alpha.48` foi publicada; APK arm64 de 152.725.556 bytes, SHA-256 `b3850763bd74c215506264d7092b67e66cac641397285741d8414262fd77976b`; checksum e integridade ZIP conferidos. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.48.md` e checkpoint 0253.
 
 As quatro formas evoluídas agora selecionam quadros de nocaute próprios; smoke, determinismo e proveniência passaram em Actions. A revisão de captura runtime 640×360 não foi concluída, portanto essa tarefa continua aberta para inspeção em escala de telefone. Não houve teste em handset físico. A auditoria completa de `PROJECT_SPEC.md` §12 continua como tarefa prioritária e mantém o goal ativo.
+
+
+## Android alpha49 — HUD livre para poses baixas
+
+A revisão runtime da alpha48 produziu quatro folhas 2×2, cada uma com quatro quadros em viewport paisagem 640×360, usando Godot 4.7.2/Mesa. A sequência das quatro formas evoluídas está integrada e é selecionada sem alterar determinismo. A inspeção encontrou a linha de classe/elemento passando sobre o sprite durante queda, recuperação e derrota. Corrigi isso na alpha49: o rótulo inferior se oculta nesses estados, reaparece durante a luta e permanece no topo em equipes densas. O smoke local e os smokes Actions passaram.
+
+`v0.1.0-alpha.49` foi publicada por Actions `47706866780` (export `146263293651`, publicação `146264155993`). APK arm64 de 152.725.556 bytes, SHA-256 `3e989488fb24313a559f29240a7f567bf47a792c29d53575b4cf30ea75eb67be`; checksum e ZIP conferidos, manifesto compilado confirmou landscape. Evidência `.agent/evidence/android-arena-loadout-hud-alpha49.md` e `.agent/evidence/android-release-v0.1.0-alpha.49.md`.
+
+As poses finais de Bramblefort, Tidecrest e Auricrystal ainda se parecem demais entre si. As imagens alpha48 foram revisadas na sessão gráfica temporária, mas não ficaram no checkout porque o desktop tem filesystem separado. Não há captura pós-fix nem teste físico em handset. A auditoria abrangente de espécies, estados, modos e texturas procedurais da seção 12 segue aberta.

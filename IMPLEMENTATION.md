@@ -1341,3 +1341,8 @@ Aquatic swim sprites now render 30% larger. Four 800×360 runtime sheets were ca
 ## Android alpha47 — aquatic swimmer scale
 
 The four aquatic swim sprite cycles render 30% larger and passed the Godot 4.6.1 Actions frame-selection/scale smoke. Four 800×360 Godot 4.7.2/Mesa runtime sheets were reviewed. Release alpha47 APK and compiled landscape manifest were verified. See `.agent/evidence/android-aquatic-phone-swimmer-scale-alpha47.md` and `.agent/evidence/android-release-v0.1.0-alpha.47.md`. The full §12 art audit remains open.
+
+
+## Android alpha49 — clear low-pose HUD
+
+The Android-landscape runtime sheets for alpha48 exposed the class/element loadout line crossing a losing fighter in low poses. `scripts/arena.gd` now hides the bottom-row label during knockdown/recovery and defeat; dense team layouts retain the label in the upper HUD row. `tests/arena_attack_visual_smoke.gd` checks normal, low-pose, loss, victory and dense-team visibility. Local smoke and both Actions validation/release runs passed. Release evidence is `.agent/evidence/android-release-v0.1.0-alpha.49.md`. The generated alpha48 sheets were reviewed in the isolated graphical desktop but not transferred into the repository; Bramblefort/Tidecrest/Auricrystal final-pose similarity remains open.
