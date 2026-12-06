@@ -514,6 +514,30 @@ func _run() -> void:
 			assert(str(arena._simulation_state_hash()) == evolved_heavy_state_hash, "%s evolved heavy frame selection must preserve combat determinism" % evolution_id)
 		arena.player_attack_flash = 0.0
 		arena.player_attack_heavy = false
+		var evolved_special_asset := "%s-special-attack-strip-v1.png" % str(evolution_id.trim_suffix("_evolved")).replace("ember_fox", "cindercrest").replace("moss_badger", "bramblefort")
+		var evolved_special_strip: Texture2D = load("res://assets/art/animation_sources/%s" % evolved_special_asset)
+		var evolved_special_image := evolved_special_strip.get_image()
+		assert(evolved_special_image.get_width() == 2172 and evolved_special_image.get_height() == 724, "%s special strip should contain four 543x724 frames" % evolution_id)
+		var evolved_special_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_special_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			evolved_special_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(evolved_special_hashes[left] != evolved_special_hashes[right], "%s special frames must be genuinely different drawings" % evolution_id)
+		arena.player_special_windup = 0.2
+		arena.player_special_impact = 0.12
+		arena.player_special_pending = true
+		for frame_index in range(4):
+			arena.player_special_elapsed = [0.0, 0.18, 0.27, 0.4][frame_index]
+			var evolved_special_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_special_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s special should show evolved frame %d" % [evolution_id, frame_index])
+			assert(str(arena._simulation_state_hash()) == evolved_special_state_hash, "%s evolved special frame selection must preserve combat determinism" % evolution_id)
+		arena.player_special_pending = false
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
@@ -521,7 +545,7 @@ func _run() -> void:
 		arena._update_player_appearance()
 		adapter._process(0.0)
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy attacks and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special attacks and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

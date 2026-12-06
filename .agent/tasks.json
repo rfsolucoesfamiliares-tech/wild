@@ -4852,7 +4852,7 @@
       "depends_on": [
         "android.ground_race_visual_v1"
       ],
-      "acceptance": "Audit PROJECT_SPEC.md for all creature species, animation states, modes and procedural textures; collect Android phone-scale evidence and implement the next uncovered high-impact art gap with distinct anatomy-specific frames and documented texture quality. Preserve deterministic gameplay, hitboxes and Android performance.",
+      "acceptance": "Audit PROJECT_SPEC.md §12 for every creature species, form, animation state, mode and procedural texture. For every state, require genuinely varied, legible, anatomy-specific drawn/generated frames; position, rotation, or scale changes alone do not count. Review Android phone-scale evidence, record gaps, and implement successive highest-impact missing slices. Preserve deterministic gameplay, hitboxes and Android performance; keep this task open until the full §12 criteria are met.",
       "evidence": [
         ".agent/evidence/android-ground-race-visual-alpha17.md",
         ".agent/evidence/android-aquatic-race-texture-alpha18.md",
@@ -4872,9 +4872,13 @@
         ".agent/evidence/android-evolved-heavy-attacks-alpha25.md",
         ".agent/evidence/android-cindercrest-heavy-attack-640x360.png",
         ".agent/evidence/android-bramblefort-heavy-attack-640x360.png",
-        ".agent/evidence/android-release-v0.1.0-alpha.25.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.25.md",
+        ".agent/evidence/android-evolved-special-attacks-alpha26.md",
+        ".agent/checkpoints/0233-android-evolved-special-attacks.md",
+        ".agent/evidence/android-cindercrest-special-attack-640x360.png",
+        ".agent/evidence/android-bramblefort-special-attack-640x360.png"
       ],
-      "verification": "PASS: evolved Cindercrest/Bramblefort heavy attacks have four distinct frames selected at all action timings; 640x360 Mesa OpenGL captures reviewed. arena_attack_visual_smoke and tools/validate_assets.py pass; simulation hashes preserved. Push CI 47645060560 and build/release 47645229945 succeeded. Alpha25 Android arm64 APK 104,039,272 bytes; SHA-256 9208f08e7aa084ec412e6c50f92a0335783324d7e94d3552f3d69777b185fe28 and ZIP passed; CI package/signature checks passed, strips included, raw sheets excluded. Comprehensive PROJECT_SPEC.md §12 audit remains in progress."
+      "verification": "PASS pre-release alpha26 slice: four distinct evolved Cindercrest/Bramblefort special-attack frames selected at action timings; runtime Mesa OpenGL captures reviewed at 640x360 landscape. arena_attack_visual_smoke preserves simulation hashes; tools/validate_assets.py validates 69 strips (68 integrated) and provenance. GitHub Actions build/release and downloaded APK verification pending. Full PROJECT_SPEC.md §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

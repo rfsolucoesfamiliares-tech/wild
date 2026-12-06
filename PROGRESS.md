@@ -926,3 +926,7 @@ Novas tiras de quatro poses para os ataques pesados de Cindercrest e Bramblefort
 ## Android alpha25 publicada
 
 Release `v0.1.0-alpha.25` publicada e validada: APK arm64 104.039.272 bytes, SHA `9208f08e7aa084ec412e6c50f92a0335783324d7e94d3552f3d69777b185fe28`; SHA/ZIP baixados e package/signature Actions passaram. Evidência `.agent/evidence/android-release-v0.1.0-alpha.25.md`. Prioridade visual global §12 continua aberta.
+
+## Android alpha26 — ataques especiais evoluídos
+
+Cindercrest e Bramblefort receberam quatro quadros próprios para os ataques especiais. Smoke temporal/determinismo, validador de assets/proveniência e capturas runtime 640×360 passam. Registros: `.agent/evidence/android-evolved-special-attacks-alpha26.md` e `.agent/checkpoints/0233-android-evolved-special-attacks.md`. Publicação Actions e verificação do APK estão pendentes; a auditoria global da §12 continua aberta.

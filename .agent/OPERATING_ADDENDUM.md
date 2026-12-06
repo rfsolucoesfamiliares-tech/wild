@@ -82,3 +82,7 @@ A prioridade visual máxima inclui inspeção explícita das espécies, formas e
 ## Atualização de auditoria visual — checkpoint 0232
 
 Cindercrest e Bramblefort também passaram a ter quatro quadros realmente distintos para ataques pesados, verificados em captura runtime landscape 640×360 e smoke sem mutação de determinismo. Registro `.agent/evidence/android-evolved-heavy-attacks-alpha25.md`. Especial, defesa, dano, recuperação/resultado das formas evoluídas e cobertura global de `PROJECT_SPEC.md` §12 continuam sem aprovação.
+
+## Atualização de auditoria visual — checkpoint 0233
+
+Cindercrest e Bramblefort agora têm quatro quadros desenhados e específicos para ataque especial, capturados e revisados em runtime 640×360; o smoke confirma quadros distintos e determinismo intacto. Evidência `.agent/evidence/android-evolved-special-attacks-alpha26.md`. Isso atende somente o estado especial dessas duas formas. Defesa, dano, queda/aterrissagem, recuperação e resultados, demais espécies/formas/modos, texturas e handset seguem abertos conforme `PROJECT_SPEC.md` §12.
