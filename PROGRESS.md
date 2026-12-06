@@ -848,3 +848,9 @@ A arena trocou o fundo de polígonos/linhas planas por arte original em pixel ar
 ## 2026-12-06 — Android alpha15 publicado
 
 `v0.1.0-alpha.15` publicado: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.15. Actions push `47623194780`, release `47623343627` e publish job `145999570401` passaram. APK arm64 baixado, SHA-256/ZIP conferidos e mantido em `build/`. A arena ganhou cenário texturizado; captura 800×360 revisada. Evidência `.agent/evidence/android-arena-texture-alpha15.md` e release `.agent/evidence/android-release-v0.1.0-alpha.15.md`. O Goal segue ativo para texturas/telas/famílias adicionais e validação em aparelho real.
+
+## 2026-12-06 — Exploração com quadros de corrida (alpha16 em validação)
+
+- Idle/corrida em strips desenhados foi integrado à exploração para as quatro espécies-base; o smoke seleciona e restaura os quatro quadros reais de cada uma.
+- Capturas OpenGL 800×360 por quadro foram revisadas. As poses variam; a figura ocupa poucos pixels na cena completa, então a percepção em tela pequena ainda precisa melhorar.
+- Estados de ação restantes, formas evoluídas, minigames, famílias adicionais, texturas de outros modos e validação física Android seguem pendentes. O Goal visual continua aberto.

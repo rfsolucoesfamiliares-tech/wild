@@ -1110,3 +1110,7 @@ A composição processual do cenário de combate foi substituída por textura de
 ## 2026-12-06 — Android alpha15 publicado
 
 GitHub Actions compilou e publicou `v0.1.0-alpha.15`; verificação pós-download de checksum e ZIP passou. O APK arm64 de 94.618.367 bytes foi mantido em `build/` local ignorado. Fundo Rootstone e capturas LAND foram revisados na dimensão real 800×360. Registro: `.agent/evidence/android-release-v0.1.0-alpha.15.md`. A prioridade visual permanece pendente em cenários/telas e famílias adicionais.
+
+## 2026-12-06 — Quadros de corrida na exploração Android (alpha16 em validação)
+
+O personagem da exploração agora percorre strips de idle e corrida específicos das quatro espécies-base. O movimento seleciona quatro desenhos reais por strip; ao parar, restaura o idle. Espécies evoluídas mantêm sua própria arte estática em vez de usar incorretamente o strip da forma-base. `exploration_smoke` passou em Godot 4.6.1 e cobre seleção das quatro espécies, ciclo e retorno ao repouso. Capturas OpenGL com quatro quadros por espécie foram revisadas a 800×360 por quadro. Elas confirmam poses desenhadas variadas, mas a figura ainda ocupa poucos pixels no frame completo, limitando a percepção das diferenças; melhorar a leitura em tela pequena segue pendente. Formas evoluídas, minigames, estados restantes, outras famílias e auditoria ampla de texturas permanecem abertos. Evidência: `.agent/evidence/android-exploration-run-frames-alpha16.md`.

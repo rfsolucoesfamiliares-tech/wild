@@ -776,3 +776,5 @@ Alpha15: cenário Rootstone texturizado, captura Android exata de 800×360, proc
 
 
 Alpha15 publicado e verificado: `.agent/evidence/android-release-v0.1.0-alpha.15.md`; APK local em `build/`. Próximo objetivo de maior prioridade: continuar auditoria de texturas procedurais e cenários/modes Android além da arena; depois ampliar quadros nos estados/famílias em aberto da §12. As capturas LAND agora são realmente 800×360. Goal continua ativo.
+
+Alpha16 em andamento: corrida e idle quadro a quadro integrados à exploração para quatro espécies-base. `exploration_smoke` passa e as capturas OpenGL em 800×360 foram revisadas: `.agent/evidence/android-exploration-run-frames-alpha16.md`. Próximo: revisar a evidência, atualizar checkpoint, enviar código e deixar o Actions compilar/publicar `v0.1.0-alpha.16`; conferir APK/SHA/ZIP. Goal permanece ativo: frames são pouco perceptíveis em enquadramento completo e ainda faltam formas evoluídas, ações/famílias/modos, texturas adicionais e validação física.

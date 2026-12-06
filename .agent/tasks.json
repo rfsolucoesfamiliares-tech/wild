@@ -4729,7 +4729,13 @@
         ".agent/evidence/android-arena-texture-alpha15.md",
         ".agent/checkpoints/0215-android-arena-texture.md",
         ".agent/evidence/android-release-v0.1.0-alpha.15.md",
-        ".agent/checkpoints/0216-android-alpha15-release.md"
+        ".agent/checkpoints/0216-android-alpha15-release.md",
+        "tools/capture_android_exploration_move_frames.gd",
+        ".agent/evidence/android-ember_fox-exploration-run-frames-800x360.png",
+        ".agent/evidence/android-moss_badger-exploration-run-frames-800x360.png",
+        ".agent/evidence/android-river_otter-exploration-run-frames-800x360.png",
+        ".agent/evidence/android-amber_beetle-exploration-run-frames-800x360.png",
+        ".agent/evidence/android-exploration-run-frames-alpha16.md"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4806,7 +4812,7 @@
         ".agent/checkpoints/0212-android-alpha13-release.md",
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "PASS: Rootstone art pipeline/validator, focused background and creature animation smokes; runtime screenshot and all 16 corrected landing captures verified at 800x360. Actions push run 47623194780 and release run 47623343627/publish job 145999570401 passed, including UI/viewport/touch/pause/animation/background checks, arm64 APK package/signature validation. Downloaded release APK SHA-256 and ZIP integrity verified; retained locally in ignored build/. Remaining: additional texture/screen/mode/family/species animation coverage and physical Android validation."
+      "verification": "PASS incremental evidence: Godot 4.6.1 exploration_smoke verifies each of four base species selects four authored run-strip frames during movement and restores its species idle strip. OpenGL runtime captures contain four 800x360 frames per species in 1600x720 contact sheets and were visually reviewed. Runtime integration currently covers base-species exploration locomotion only. Evolved variants, action states outside documented slices, other species/families/modes, scale/readability tuning, broad procedural-texture review and physical Android verification remain open; this task and the global visual gate are not complete."
     }
   ]
 }

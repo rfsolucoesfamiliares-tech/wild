@@ -14,7 +14,23 @@ func _run() -> void:
 	await process_frame
 	assert(scene.player != null and scene.npc != null and scene.camera.is_current(), "exploration should create player, autonomous animal and camera")
 	assert(scene.roster.size() == 4 and scene.player_index == 1, "exploration should share the four-creature roster and current selection")
-	assert(scene.player_sprite.texture.resource_path.ends_with("moss_badger.png"), "selected creature should keep the same visual across scenes")
+	assert(scene.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and scene.player_sprite.hframes == 4, "exploration should show the selected species-specific idle frames")
+	var animation_test_position: Vector2 = scene.player.position
+	for species_index in range(scene.roster.size()):
+		scene.player_index = species_index
+		scene._update_creature()
+		var fighter: Dictionary = scene.roster[species_index]
+		var species_id := str(fighter.id)
+		var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % species_id.replace("_", "-")
+		assert(scene.player_sprite.texture.resource_path == str(fighter.idle_animation) and scene.player_sprite.hframes == 4, "%s should restore its species-specific idle strip" % species_id)
+		for frame_index in range(4):
+			scene._move_player(Vector2.RIGHT, 0.12 if frame_index > 0 else 0.001)
+			assert(scene.player_sprite.texture.resource_path == run_path and scene.player_sprite.hframes == 4 and scene.player_sprite.frame == frame_index, "%s exploration movement should select drawn run frame %d" % [species_id, frame_index])
+		scene._move_player(Vector2.ZERO, 0.001)
+		assert(scene.player_sprite.texture.resource_path == str(fighter.idle_animation) and scene.player_sprite.hframes == 4, "%s should return to its idle frames after movement" % species_id)
+	scene.player_index = 1
+	scene._update_creature()
+	scene.player.position = animation_test_position
 	var audio_settings: Node = root.get_node("AudioSettings")
 	assert(audio_settings._current_ambience_path == "res://assets/audio/ambience_mosslight.wav", "Mosslight should select its forest ambience on the independent Ambience bus")
 	if DisplayServer.get_name() == "headless":
@@ -42,7 +58,7 @@ func _run() -> void:
 	var npc_start: Vector2 = scene.npc.position
 	scene._update_npc(2.5)
 	assert(scene.npc.position.distance_to(npc_start) > 0.0, "the grove animal should wander autonomously")
-	print("exploration_smoke: PASS (deterministic grove, movement, shared roster, arena gate, autonomous animal)")
+	print("exploration_smoke: PASS (deterministic grove, four-species idle/run frames, movement, shared roster, arena gate, autonomous animal)")
 	scene.queue_free()
 	await process_frame
 	assert(audio_settings._current_ambience_path.is_empty(), "leaving Mosslight should stop and clear its forest ambience")

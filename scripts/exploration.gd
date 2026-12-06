@@ -3,6 +3,7 @@ extends Node2D
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const TILE_SIZE := 32.0
+const EXPLORATION_RUN_FRAME_SECONDS := 0.12
 const FALLBACK_WORLD_SEED := 48317
 const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.png"
 const BACKGROUND_HALF_SIZE := Vector2(320.0, 180.0)
@@ -15,6 +16,10 @@ var evolutions: Dictionary = {}
 var player_index := 0
 var player: Node2D
 var player_sprite: Sprite2D
+var player_idle_texture: Texture2D
+var player_run_texture: Texture2D
+var player_idle_hframes := 1
+var player_run_elapsed := 0.0
 var camera: Camera2D
 var npc: Node2D
 var npc_sprite: Sprite2D
@@ -241,8 +246,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	world_clock += delta
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if not shop_open:
-		_move_player(direction, delta)
+	_move_player(direction if not shop_open else Vector2.ZERO, delta)
 	_update_npc(delta)
 	if shop_open:
 		hint_label.text = "B close  |  Q creature  |  1–6 buy  |  [ ] choose charm  |  E equip"
@@ -266,7 +270,23 @@ func _move_player(direction: Vector2, delta: float) -> void:
 		if absf(direction.x) > 0.05:
 			player_sprite.flip_h = direction.x < 0.0
 		player_sprite.position.y = -14.0 + sin(world_clock * 12.0) * 1.5
+		if player_run_texture != null:
+			if player_sprite.texture != player_run_texture or player_sprite.hframes != 4:
+				player_sprite.texture = player_run_texture
+				player_sprite.hframes = 4
+				player_sprite.vframes = 1
+				player_sprite.frame = 0
+			player_run_elapsed += delta
+			player_sprite.frame = posmod(floori(player_run_elapsed / EXPLORATION_RUN_FRAME_SECONDS), 4)
 	else:
+		player_run_elapsed = 0.0
+		if player_idle_texture != null:
+			if player_sprite.texture != player_idle_texture:
+				player_sprite.texture = player_idle_texture
+				player_sprite.hframes = player_idle_hframes
+				player_sprite.vframes = 1
+			if player_sprite.hframes == 4:
+				player_sprite.frame = posmod(floori(world_clock / 0.42), 4)
 		player_sprite.position.y = -14.0 + sin(world_clock * 3.2) * 1.0
 
 
@@ -306,11 +326,30 @@ func _update_creature() -> void:
 	var fighter: Dictionary = roster[player_index]
 	get_node("/root/GameState").selected_creature_id = str(fighter.id)
 	var texture_path := str(fighter.texture)
+	var is_evolved := false
 	var progress: Dictionary = profile_store.get_progress(str(fighter.id))
 	var evolution: Dictionary = evolutions.get(str(fighter.evolution_id), {})
 	if not evolution.is_empty() and int(progress.level) >= int(evolution.get("level", 100)) and ResourceLoader.exists(str(evolution.get("texture", ""))):
 		texture_path = str(evolution.texture)
-	player_sprite.texture = load(texture_path)
+		is_evolved = true
+	player_idle_texture = load(texture_path)
+	player_run_texture = null
+	if not is_evolved and fighter.has("idle_animation"):
+		player_idle_texture = load(str(fighter.idle_animation))
+		var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % str(fighter.id).replace("_", "-")
+		if ResourceLoader.exists(run_path):
+			player_run_texture = load(run_path)
+	player_sprite.texture = player_idle_texture
+	player_idle_hframes = 4 if not is_evolved and fighter.has("idle_animation") else 1
+	player_sprite.hframes = player_idle_hframes
+	player_sprite.vframes = 1
+	player_sprite.frame = 0
+	player_run_elapsed = 0.0
+	var sprite_scale := 0.19
+	if player_idle_hframes == 4:
+		var base_texture: Texture2D = load(str(fighter.texture))
+		sprite_scale *= float(base_texture.get_height()) / float(player_idle_texture.get_height())
+	player_sprite.scale = Vector2.ONE * sprite_scale
 	creature_label.text = "%s  ·  LV %02d  ·  SEED %d" % [str(fighter.title), int(progress.level), world_seed]
 
 
