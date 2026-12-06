@@ -1029,3 +1029,7 @@ O `main_menu_smoke` percorre os destinos funcionais do menu e passa na suíte in
 ## 2026-12-06 — Exportação Android e pre-release solicitados
 
 Foi adicionado um preset de exportação Android arm64 para APK de teste `0.1.0-alpha.1`, com job Actions que instala SDK/JDK e template Android, assina com chave debug efêmera, valida pacote/assinatura, calcula checksum e carrega artefato de curta retenção. A etapa seguinte, ainda pendente, é validar o APK gerado e publicá-lo como `v0.1.0-alpha.1` pre-release. A versão 1.0 distribuível não foi declarada.
+
+### Diagnóstico do primeiro Android Actions run
+
+Linux export passou; Android parou com keystore debug incompleto. O log mostrou que Godot 4.6.1 lê `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`; corrigido o nome que o job gravava no ambiente. Checkpoint 0186; executar novo Actions antes de publicar qualquer APK.

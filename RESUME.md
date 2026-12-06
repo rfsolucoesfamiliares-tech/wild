@@ -681,3 +681,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - Pedido ativo: build Android no GitHub Actions e novo Release com APK. Preset arm64, script de template e job de export/validação já preparados; shell/YAML passaram validação local.
 - Criar `v0.1.0-alpha.1` como pre-release após APK Actions passar e seu package, assinatura e checksum serem verificados. Build debug usa chave efêmera, não é pacote Play Store.
 - Coleta de combate v5 também segue ativa em `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`; seus 11 hashes congelados permanecem sem alteração.
+
+## Retomada — checkpoint 0186 Android
+
+- Run `47589062558`: Linux passou; Android export falhou na validação inicial do keystore. Log indicou o nome de variável incompatível com Godot; alterado para `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`.
+- Repetir no Actions. Publicar Release apenas depois de validar APK, assinatura, identificador do pacote e checksum.

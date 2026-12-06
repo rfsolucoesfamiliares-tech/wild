@@ -4493,9 +4493,10 @@
       ],
       "acceptance": "Build a Godot 4.6.1 arm64 Android debug APK on GitHub Actions; validate package ID, APK integrity and signature; attach checksum/manifest; publish the validated APK as a clearly marked alpha pre-release without representing it as final 1.0 or Play Store production.",
       "evidence": [
-        ".agent/checkpoints/0185-android-actions-release.md"
+        ".agent/checkpoints/0185-android-actions-release.md",
+        ".agent/checkpoints/0186-android-debug-keystore-variable.md"
       ],
-      "verification": "IN PROGRESS: Android preset, bounded export-template setup, Actions job and local YAML/shell syntax checks are ready. Actions build, artifact inspection and v0.1.0-alpha.1 Release publication remain."
+      "verification": "IN PROGRESS: first run 47589062558 passed Linux but Android export identified incomplete debug keystore caused by an environment variable name mismatch. Corrected to GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD; retry pending."
     }
   ]
 }

@@ -747,3 +747,7 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Preparada exportação Android arm64 por GitHub Actions, com template fixado em Godot 4.6.1, SDK 35, assinatura debug efêmera e validação de package ID/APK. Artefato temporário do Actions retido por 7 dias.
 - Próxima etapa: executar Action, corrigir qualquer falha e criar pre-release `v0.1.0-alpha.1` com o APK validado. A build não representa uma release final 1.0.
 - Benchmark v5 de combate segue rodando em paralelo, agora com mais de 30k partidas persistidas, sem timeout.
+
+### Correção Android após primeira tentativa
+
+O run Actions `47589062558` passou na build Linux, mas reprovou a exportação Android: o Godot não encontrou a senha do keystore porque o workflow escrevia `GODOT_ANDROID_KEYSTORE_DEBUG_PASS`. Corrigido para o nome exigido `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`; nova execução pendente. Nenhum APK foi publicado nessa tentativa.
