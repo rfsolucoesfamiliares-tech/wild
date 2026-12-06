@@ -686,3 +686,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - Run `47589062558`: Linux passou; Android export falhou na validação inicial do keystore. Log indicou o nome de variável incompatível com Godot; alterado para `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`.
 - Repetir no Actions. Publicar Release apenas depois de validar APK, assinatura, identificador do pacote e checksum.
+
+## Retomada — checkpoint 0187 Android
+
+- Run `47589258485`: keystore passou, export ainda bloqueado pelo import de ETC2/ASTC desabilitado. Essa condição está documentada pelo código Godot 4.6.1.
+- Habilitado `rendering/textures/vram_compression/import_etc2_astc=true` para produzir variantes móveis de textura. Nova execução Actions pendente; APK ainda não publicado.

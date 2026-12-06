@@ -751,3 +751,7 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 ### Correção Android após primeira tentativa
 
 O run Actions `47589062558` passou na build Linux, mas reprovou a exportação Android: o Godot não encontrou a senha do keystore porque o workflow escrevia `GODOT_ANDROID_KEYSTORE_DEBUG_PASS`. Corrigido para o nome exigido `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`; nova execução pendente. Nenhum APK foi publicado nessa tentativa.
+
+### Android — habilitada textura mobile
+
+A segunda tentativa (`47589258485`) avançou além do keystore, mas o Godot recusou o preset porque o projeto não importava ETC2/ASTC. Confirmado no código de exportação do Godot 4.6.1; ativada a opção de importação de textura Android. Nova execução pendente.

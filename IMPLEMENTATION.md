@@ -1033,3 +1033,7 @@ Foi adicionado um preset de exportação Android arm64 para APK de teste `0.1.0-
 ### Diagnóstico do primeiro Android Actions run
 
 Linux export passou; Android parou com keystore debug incompleto. O log mostrou que Godot 4.6.1 lê `GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD`; corrigido o nome que o job gravava no ambiente. Checkpoint 0186; executar novo Actions antes de publicar qualquer APK.
+
+### Diagnóstico Android — variante ETC2/ASTC
+
+Na segunda tentativa (`47589258485`), o keystore deixou de falhar; o export do Godot 4.6.1 ainda marcava o projeto como não exportável sem explicar o motivo. A leitura de `platform/android/export/export_plugin.cpp` e `ResourceImporterTextureSettings` mostrou a condição: Android requer assets importados em ETC2/ASTC. Ativado `rendering/textures/vram_compression/import_etc2_astc=true`; nova execução do Actions em andamento.

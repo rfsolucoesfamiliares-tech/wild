@@ -236,7 +236,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0186-android-debug-keystore-variable.md",
+  "last_checkpoint": ".agent/checkpoints/0187-android-etc2-import.md",
   "next_action": "Push Android arm64 Actions workflow/preset, wait for export and inspect its diagnostics; correct/retry failures; download and validate APK/checksum; publish v0.1.0-alpha.1 as a prerelease, then return to the running v5 combat benchmark manifest.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -674,7 +674,8 @@
     "2026-12-06: python3 tests/ai_combat_benchmark_unit.py PASS; complete seeded smoke benchmark 864/864, zero timeouts, resumable aggregate verified",
     "GitHub Actions run 47585556118 PASS for db5f113c788693e3fad5b3696a7f98942eaf7b8b: packaged Linux/X11 smoke, checksum and artifact upload; downloaded executable SHA-256 eb77741404253fd9748ba23b3cd0b540b5ff314573d08f5b260e66262872c7ae",
     "Android export workflow YAML parsed successfully; tools/setup_godot_android_4_6_1.sh passed bash -n",
-    "GitHub Actions run 47589062558: Linux export and smoke PASS; Android export FAIL before APK creation because Godot required GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD; workflow corrected to expected variable"
+    "GitHub Actions run 47589062558: Linux export and smoke PASS; Android export FAIL before APK creation because Godot required GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD; workflow corrected to expected variable",
+    "GitHub Actions run 47589258485: Android signing config passed; export config invalid because ETC2/ASTC mobile texture imports were disabled. Enabled rendering/textures/vram_compression/import_etc2_astc=true for retry."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1219,7 +1220,8 @@
     "First matchmaking scene smoke compared the clients’ latest snapshots while they were on different ticks; the harness now waits for same-tick convergence and passed. No simulation change was needed.",
     "First team replay test diverged because test directly mutated initial fighter HP/positions, which are not part of replay input; isolated replay from canonical initial state and retained KO as separate focused fixture, rerun PASS",
     "Initial special-animation smoke compared hashes across intentional special-elapsed advances; corrected it to compare immediately before/after each presentation call. Rerun passed without teardown warning.",
-    "GitHub Actions run 47589062558 Android export: missing debug keystore password due workflow env name mismatch; corrected for retry"
+    "GitHub Actions run 47589062558 Android export: missing debug keystore password due workflow env name mismatch; corrected for retry",
+    "GitHub Actions run 47589258485 Android: export disabled when the project lacks ETC2/ASTC imported textures; project setting enabled for retry."
   ],
   "evidence": [
     ".agent/evidence/arena-smoke-test.md",
@@ -1734,7 +1736,8 @@
     ".agent/evidence/main-menu-section34-access-v1.md",
     ".agent/checkpoints/0184-main-menu-section34-routes.md",
     ".agent/checkpoints/0185-android-actions-release.md",
-    ".agent/checkpoints/0186-android-debug-keystore-variable.md"
+    ".agent/checkpoints/0186-android-debug-keystore-variable.md",
+    ".agent/checkpoints/0187-android-etc2-import.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1901,10 +1904,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "566018a1d7e182b7cbd74ff00d5ffa1ff9d0541d7de1f9717a5446e7ba3b3340",
-    "PROGRESS.md": "864961bde203900d43b4a8e78c0885f5e0c91a388b644c6ce60bec4624cf9248",
-    "RESUME.md": "d7d93292accb45e679ece4c76e9a77e6799494dd82f6ef5af7b7c0e077a61a79",
-    ".agent/tasks.json": "fa82cd7fb722a9a194694a64dd1ca0526e51cd8b948bd60cab18612f4730983c",
+    "IMPLEMENTATION.md": "df145686633f46c9533de8af167dfbb01eca1ad61a9c303c389ab0fb1b2e3106",
+    "PROGRESS.md": "feafb77badf5f86b0222bda83400695d66104924eb6e674c10641a3ec5a61267",
+    "RESUME.md": "46504d2765fac7570b3f336e61c741501cad67ca3aae692d4228fa5ce895462b",
+    ".agent/tasks.json": "4ffd919bdf5b19800fc3001c2f0bff8464071a6cbd58560949f9d7fb60c66e00",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -2026,7 +2029,7 @@
     ".agent/checkpoints/0078-audio-defense-dodge-variants.md": "3df90306f7e36b6c5eb078096450468743d753cae7dc0ecc1bb87901e7fbd9a7",
     ".agent/evidence/main-menu-entry-v1.md": "40375675743944446f1df7b6f5861e5f6ddc0d4e029bbd6747073b020cd715c0",
     ".agent/evidence/main-menu-1280x720.png": "832aa9fb6d9449c859ac6a947810f5f6dc11bd95fe03549bedfdd2f9b5b7a783",
-    "project.godot": "4481f06fff1bee8b21177960dd134ff75c756d7c1437edd0d7ecbaea6a3e016b",
+    "project.godot": "b278e47eb40b2c57023533ee6dc5733358bec948dc2e451ce6c72ec7b3381fee",
     "scripts/main_menu.gd": "3eb9693f3d6513ba31434d4b70e50bd6a9f7313898120e89f6b8c71ac7b250c0",
     "scripts/exploration.gd": "a9396b2934a3ed7bddd2ee6bd04e08938c51efbeb544e12831a8f1ceabcfaefd",
     "tests/main_menu_smoke.gd": "2d588ec7a91a23a8ef37c5384dd606ace5db257dc8213b4509cf38f189e93312",
@@ -2266,7 +2269,8 @@
     "export_presets.cfg": "399c7110366888d65d4214f22891405f0db7486165ff31df2819d8fd7fa7c38c",
     "tools/setup_godot_android_4_6_1.sh": "f441fb0771565ef3a929406c667eb6d8aa0de4c11e6afe9749313f167cfe19a4",
     ".github/workflows/build-linux-debug.yml": "e1a3cf23fd8f962187c28f3a0a2e5872054718c176d1e44bb93ff710f467a43d",
-    ".agent/checkpoints/0186-android-debug-keystore-variable.md": "702e91152df70a7c4bcee32011127abfe9f17583b1e73f5e9b14eec075dc9eec"
+    ".agent/checkpoints/0186-android-debug-keystore-variable.md": "702e91152df70a7c4bcee32011127abfe9f17583b1e73f5e9b14eec075dc9eec",
+    ".agent/checkpoints/0187-android-etc2-import.md": "10259353ed80aa8c6c579881cdc713bc0fa36dea5d4f8a75fd89a193db27b121"
   },
   "last_implementation_commit": "2872b1c",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2936,7 +2940,7 @@
     "updated_at_epoch_seconds": 1796492539
   },
   "updated_at": 1796513446,
-  "latest_operational_checkpoint": ".agent/checkpoints/0186-android-debug-keystore-variable.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0187-android-etc2-import.md",
   "operational_task": {
     "id": "distribution.github_actions_build_0180",
     "status": "complete",
