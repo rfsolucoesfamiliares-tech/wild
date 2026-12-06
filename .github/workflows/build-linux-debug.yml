@@ -38,6 +38,9 @@ jobs:
           bash tools/setup_godot_4_6_1.sh
           bash tools/setup_godot_android_4_6_1.sh
 
+      - name: Import project resources
+        run: tools/run-godot-check.sh .agent/logs/editor-import.log --headless --editor --path . --quit
+
       - name: Run Android small-screen UI smoke
         run: |
           tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
