@@ -909,3 +909,9 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 ## Android alpha28 publicada
 
 `v0.1.0-alpha.28` foi publicada pelo Actions `47650335373`, export `146084693130`, publish `146085336851`. APK arm64 113.963.163 bytes; SHA-256 `58624d9292a9bbe74c78478884dfb3f6fbc9f7d2a91f6a354ebd1d0b0e1d7135`; checksum/ZIP, package e assinatura da CI confirmados. Novas tiras de recuperação/resultado estão no bundle e folhas brutas foram excluídas. Registro `.agent/evidence/android-release-v0.1.0-alpha.28.md`. Goal segue aberto para a auditoria completa §12.
+
+## Retomada — checkpoint 0248 / alpha41
+
+- O goal único foi atualizado com as prioridades Android exclusivas, paisagem, menus/controles táteis, publicação via Actions, qualidade visual e critérios de conclusão. Continua ativo.
+- Transições evolutivas por espécie mostram a forma de origem, quatro quadros anatômicos e reversão em ordem inversa. Smokes, provenance/conteúdo e capturas OpenGL/Mesa 640×360 passam. Evidência `.agent/evidence/android-evolution-transitions-alpha41.md`; checkpoint 0248.
+- Próximo: publicar o APK arm64 `v0.1.0-alpha.41` via GitHub Actions e verificar SHA/ZIP. Depois, refinar a variação sutil de Bramblefort e a escala variável de Tidecrest/Auricrystal; auditoria §12, handset e legibilidade dos menus continuam abertas.

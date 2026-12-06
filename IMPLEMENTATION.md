@@ -1276,3 +1276,7 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 ### Release Android alpha38
 
 O GitHub Actions `47674439738` importou e validou o projeto, passou pelos smokes Android e publicou `v0.1.0-alpha.38` (jobs `146160844872` e `146161634191`). APK arm64 debug 135.855.542 bytes, SHA-256 `32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9`, checksum e ZIP conferidos localmente. Registro: `.agent/evidence/android-release-v0.1.0-alpha.38.md`. Escopo visual e testes em aparelho seguem abertos.
+
+## Android alpha41 — transição da forma evoluída
+
+A alternância de evolução agora mostra a arte da forma de origem, quatro quadros anatômicos por espécie e a sequência inversa ao reverter. O adaptador visual é apresentação apenas; o smoke confirma hash de simulação estável. Fontes, folhas e capturas OpenGL 640×360 estão registradas em `.agent/evidence/android-evolution-transitions-alpha41.md`. Bramblefort ainda tem fases intermediárias sutis e as escalas de Tidecrest/Auricrystal variam, então essa revisão não fecha a qualidade visual §12. APK Actions alpha41 pendente.

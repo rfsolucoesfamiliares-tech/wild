@@ -5238,14 +5238,24 @@ func _cycle_player_creature() -> void:
 func _toggle_evolution_form() -> void:
 	if tournament_active or competitive_trial_active or ended or player_attack_flash > 0.0 or player_dash_animation_timer > 0.0 or special_flash > 0.0 or player_guarding:
 		return
+	var active_visuals: Node = get_node_or_null("AttackAnimationVisuals")
+	if active_visuals != null and active_visuals.is_evolution_transition_active():
+		return
 	var fighter := _current_fighter()
 	var evolution: Dictionary = evolution_catalog.get(str(fighter.evolution_id), {})
 	if evolution.is_empty() or not ResourceLoader.exists(str(evolution.get("texture", ""))):
 		return
 	if profile_store.level_for(str(fighter.id)) < int(evolution.get("level", 100)):
 		return
+	var transition_source: Texture2D = player_sprite.texture
+	var transition_scale := player_sprite.scale
+	var transition_hframes := player_sprite.hframes
+	var transition_frame := player_sprite.frame
 	player_is_evolved = not player_is_evolved
 	_update_player_appearance()
+	var visuals: Node = get_node_or_null("AttackAnimationVisuals")
+	if visuals != null:
+		visuals.play_evolution_transition(str(fighter.get("evolution_id", "")), player_is_evolved, transition_source, transition_scale, transition_hframes, transition_frame)
 	_play_cue("evolution_call.wav", -9.0)
 
 

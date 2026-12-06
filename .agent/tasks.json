@@ -4920,7 +4920,6 @@
         ".agent/evidence/android-tidecrest-basic-attack-640x360.png",
         ".agent/evidence/android-auricrystal-basic-attack-640x360.png",
         ".agent/evidence/android-release-v0.1.0-alpha.31.md",
-        ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md",
         ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md",
         ".agent/checkpoints/0239-android-evolved-tidecrest-auricrystal-heavy-attacks.md",
         ".agent/evidence/android-tidecrest-heavy-attack-640x360.png",
@@ -4974,9 +4973,15 @@
         ".agent/evidence/android-release-v0.1.0-alpha.40.md",
         "IMPLEMENTATION.md",
         "PROGRESS.md",
-        "RESUME.md"
+        "RESUME.md",
+        ".agent/evidence/android-evolution-transitions-alpha41.md",
+        ".agent/checkpoints/0248-android-evolution-transition.md",
+        ".agent/evidence/android-evolution-transition-cindercrest-640x360.png",
+        ".agent/evidence/android-evolution-transition-bramblefort-640x360.png",
+        ".agent/evidence/android-evolution-transition-tidecrest-640x360.png",
+        ".agent/evidence/android-evolution-transition-auricrystal-640x360.png"
       ],
-      "verification": "PASS alpha40: four anatomy-specific evolved dodge strips integrated and selected by dash phase. Smoke verifies unique frames, transparent RGBA, runtime selection and unchanged deterministic combat hash. Four OpenGL runtime captures reviewed at 640x360; arena_attack_visual_smoke, validate_assets (109 strips/108 runtime-integrated), validate_content and full GitHub Actions Android export/release all passed. Release v0.1.0-alpha.40: run 47680741874, APK 142653214 bytes, SHA-256 650eda39cfcb92ee3f890cb7293aac03b2c8a88bdfbccff050c065e1521bb3d0, checksum and ZIP verified. PROJECT_SPEC.md §12 remains in progress, including states/modes/procedural texture audit, physical Android and small-screen menu review."
+      "verification": "Alpha40 released. Alpha41 adds progressive evolved-form transitions; remaining §12 species/state/mode visual coverage, Bramblefort pose contrast, evolved scale consistency, procedural textures, small-phone menu and physical Android review remain open."
     },
     {
       "id": "android.aquatic_race_texture_v1",
@@ -5109,6 +5114,41 @@
         "build/anima-wilds-android-debug.apk"
       ],
       "verification": "PASS: Godot 4.6.1 aerial gameplay/animation smoke, full Actions Android UI/gameplay/animation suite, 61-strip provenance/background validation and four reviewed 800x360 OpenGL contact sheets. Push run 47635386671 and export/release run 47635577443 succeeded (export job 146037838542; publish job 146038303281). Release v0.1.0-alpha.21 APK 97,694,675 bytes, SHA-256 66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49; checksum, ZIP and CI package/signature validation passed. Flight textures included and raw sheets excluded."
+    },
+    {
+      "id": "android.evolved_transformation_frames_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.animation_texture_audit_v2"
+      ],
+      "acceptance": "Replace instant base/evolved texture switching with a visibly progressive species-specific transition that begins on the source form, uses four substantively distinct drawn poses, reverses when unevolving, and remains outside deterministic combat state. Review at Android phone scale and ship every compilable revision through Actions APK release. Keep global PROJECT_SPEC.md §12 open until species/state/mode coverage and visual quality are complete.",
+      "files": [
+        "PROJECT_SPEC.md",
+        "scripts/arena.gd",
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_evolution_transition_smoke.gd",
+        "tools/capture_android_evolution_transition.gd",
+        "tools/process_evolution_transition_art.py",
+        "assets/art/animation-provenance.json",
+        "assets/art/source_sheets/cindercrest-evolution-source-v1.png",
+        "assets/art/source_sheets/bramblefort-evolution-source-v1.png",
+        "assets/art/source_sheets/tidecrest-evolution-source-v1.png",
+        "assets/art/source_sheets/auricrystal-evolution-source-v1.png",
+        "assets/art/animation_sources/cindercrest-evolution-transition-strip-v1.png",
+        "assets/art/animation_sources/bramblefort-evolution-transition-strip-v1.png",
+        "assets/art/animation_sources/tidecrest-evolution-transition-strip-v1.png",
+        "assets/art/animation_sources/auricrystal-evolution-transition-strip-v1.png",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "evidence": [
+        ".agent/evidence/android-evolution-transitions-alpha41.md",
+        ".agent/checkpoints/0248-android-evolution-transition.md",
+        ".agent/evidence/android-evolution-transition-cindercrest-640x360.png",
+        ".agent/evidence/android-evolution-transition-bramblefort-640x360.png",
+        ".agent/evidence/android-evolution-transition-tidecrest-640x360.png",
+        ".agent/evidence/android-evolution-transition-auricrystal-640x360.png"
+      ],
+      "verification": "Smokes and validators pass; 640x360 runtime captures reviewed. Actions/APK release v0.1.0-alpha.41 pending. Review recorded residual visual quality issues for iterative refinement."
     }
   ]
 }

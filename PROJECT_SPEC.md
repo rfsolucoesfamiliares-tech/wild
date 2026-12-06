@@ -656,6 +656,8 @@ O sistema deverá adaptar movimentos a diferentes anatomias.
 
 Uma ave, um felino e uma serpente não poderão compartilhar indiscriminadamente a mesma animação corporal.
 
+Transformações e evoluções deverão preservar a pose e a arte da forma de origem, mostrar uma transição progressiva com quadros anatômicos distintos e terminar na forma de destino. A reversão deverá reproduzir essa sequência ao contrário; uma troca instantânea de textura não atende ao requisito.
+
 As hitboxes e hurtboxes deverão ser independentes da simples dimensão da textura.
 
 ### Critérios verificáveis de quadros de animação

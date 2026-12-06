@@ -3158,6 +3158,138 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_transformation_v1",
+      "asset": "assets/art/animation_sources/cindercrest-evolution-transition-strip-v1.png",
+      "asset_sha256": "a487f53c778cab76abd3e7bd3274e0b68e878c7f5e7f4badd3d554ad423a2181",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-evolution-source-v1.png",
+      "source_sheet_sha256": "2942b402330726f9fa53a01fdc5cbd92bfe685c414cf5e6a37563527bb85ec1b",
+      "prompt": "A raposa desenvolve a juba e o brasão flamejante, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated RGBA 2x2 pose sheet; dominant creature component cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-cindercrest-640x360.png. Fases reconhecíveis e forma específica; auditoria global de qualidade continua aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_transformation_v1",
+      "asset": "assets/art/animation_sources/bramblefort-evolution-transition-strip-v1.png",
+      "asset_sha256": "f8c3d8f04ed9a302185ebdc1d37287eac52fdbb71bbea7d7c184baddf0fc9080",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-evolution-source-v1.png",
+      "source_sheet_sha256": "f2d14815278ccc5ab7483df3a578b5eafb6d5e8026a459e3c001fef57f6b1654",
+      "prompt": "O texugo ganha manto de folhas e placas de pedra, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated RGBA 2x2 pose sheet; dominant creature component cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-bramblefort-640x360.png. Fases intermediárias pouco contrastantes e escala das poses variável ficaram registradas como lacunas; revisar com variação mais forte."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_transformation_v1",
+      "asset": "assets/art/animation_sources/tidecrest-evolution-transition-strip-v1.png",
+      "asset_sha256": "f51ff3c2e5d05b93b9025129977a1782c4b6bc7f8d0961a588dfeff3af282498",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-evolution-source-v1.png",
+      "source_sheet_sha256": "841a935b3e2fb174b55aa2cc3a21118537a10f0ceacb01f726b7c4d8d8c6a020",
+      "prompt": "A lontra abre crista, nadadeiras e cauda segmentada, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated RGBA 2x2 pose sheet; dominant creature component cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-tidecrest-640x360.png. Escala das poses varia e requer refinamento adicional para consistência em tela pequena."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_transformation_v1",
+      "asset": "assets/art/animation_sources/auricrystal-evolution-transition-strip-v1.png",
+      "asset_sha256": "7929292ae7ab40fe9911f17014c472db95d93bdefa4f6d84dd59a2309b47f418",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-evolution-source-v1.png",
+      "source_sheet_sha256": "b31f682eeb4ed107120e0352743d7a61fc0ae7e81d3ea648027c769fd990c2ed",
+      "prompt": "O besouro forma casco facetado e chifres de cristal, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated RGBA 2x2 pose sheet; dominant creature component cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-auricrystal-640x360.png. Escala das poses varia e requer refinamento adicional para consistência em tela pequena."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

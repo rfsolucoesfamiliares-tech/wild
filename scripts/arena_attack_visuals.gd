@@ -26,6 +26,12 @@ const EVOLVED_IDLE_STRIPS: Dictionary = {
 	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-idle-strip-v1.png"),
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-idle-strip-v1.png"),
 }
+const EVOLVED_TRANSITION_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-evolution-transition-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-evolution-transition-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-evolution-transition-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-evolution-transition-strip-v1.png"),
+}
 const EVOLVED_ATTACK_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-basic-attack-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-basic-attack-strip-v2.png"),
@@ -183,12 +189,36 @@ var _airborne_overridden_sprite_ids: Dictionary = {}
 var _defense_overridden_sprite_strips: Dictionary = {}
 var _recovery_overridden_sprite_strips: Dictionary = {}
 var _outcome_overridden_sprite_strips: Dictionary = {}
+var _evolution_transition_time := 0.0
+var _evolution_transition_direction := 1
+var _evolution_transition_strip: Texture2D
+var _evolution_transition_source: Texture2D
+var _evolution_transition_source_scale := Vector2.ONE
+var _evolution_transition_source_hframes := 1
+var _evolution_transition_source_frame := 0
+
+
+func play_evolution_transition(evolution_id: String, toward_evolved: bool, source_texture: Texture2D, source_scale: Vector2, source_hframes: int, source_frame: int) -> void:
+	_evolution_transition_strip = EVOLVED_TRANSITION_STRIPS.get(evolution_id)
+	if _evolution_transition_strip == null:
+		return
+	_evolution_transition_direction = 1 if toward_evolved else -1
+	_evolution_transition_source = source_texture
+	_evolution_transition_source_scale = source_scale
+	_evolution_transition_source_hframes = source_hframes
+	_evolution_transition_source_frame = source_frame
+	_evolution_transition_time = 0.68
+
+
+func is_evolution_transition_active() -> bool:
+	return _evolution_transition_time > 0.0
 
 
 func _process(_delta: float) -> void:
 	var arena := get_parent()
 	if arena == null or arena.arena_roster.is_empty():
 		return
+	_evolution_transition_time = maxf(0.0, _evolution_transition_time - _delta)
 	var player_fighter: Dictionary = arena._current_fighter()
 	var rival_fighter: Dictionary = arena.arena_roster[int(arena.rival_team[0].get("fighter_index", 1))]
 	var evolved_texture_path := ""
@@ -370,6 +400,27 @@ func _process(_delta: float) -> void:
 		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
 		bool(arena.ended) or float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending) or float(arena.rival_hit_flash) > 0.0 or bool(arena.rival_guarding) or rival_dash_remaining > 0.0
 	)
+	_apply_evolution_transition(arena)
+
+
+func _apply_evolution_transition(arena: Node) -> void:
+	if _evolution_transition_time <= 0.0 or _evolution_transition_strip == null:
+		return
+	if float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0 or bool(arena.player_guarding) or float(arena.player_dash_animation_timer) > 0.0 or bool(arena.ended):
+		return
+	if _evolution_transition_time > 0.56 and _evolution_transition_source != null:
+		arena.player_sprite.texture = _evolution_transition_source
+		arena.player_sprite.scale = _evolution_transition_source_scale
+		arena.player_sprite.hframes = _evolution_transition_source_hframes
+		arena.player_sprite.frame = _evolution_transition_source_frame
+		return
+	var progress := 1.0 - (_evolution_transition_time / 0.56)
+	var frame := mini(3, int(progress * 4.0))
+	if _evolution_transition_direction < 0:
+		frame = 3 - frame
+	arena.player_sprite.texture = _evolution_transition_strip
+	arena.player_sprite.hframes = 4
+	arena.player_sprite.frame = frame
 
 
 func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool, evolved_texture_path: String = "", evolved_idle_strip: Texture2D = null) -> void:
