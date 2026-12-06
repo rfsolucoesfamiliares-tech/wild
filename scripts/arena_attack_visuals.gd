@@ -4,6 +4,9 @@ extends Node
 const EMBER_FOX_BITE_STRIP: Texture2D = preload("res://assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png")
 const SPECIES_RUN_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-run-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-run-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-run-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-run-strip-v1.png"),
 }
 const SPECIES_ATTACK_STRIPS: Dictionary = {
 	"ember_fox": EMBER_FOX_BITE_STRIP,

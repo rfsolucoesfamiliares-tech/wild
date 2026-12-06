@@ -802,3 +802,10 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 - O ciclo de corrida Ember Fox de quatro poses foi integrado no runtime. Actions `47601199952` e `47601325165` passaram; release Android `v0.1.0-alpha.5` publicado. APK arm64 baixado, checksum SHA-256 `5e55cf12754505a9fa52c223fd26d97853c3490ca5c346dc02e1a2dab056c70d` e integridade ZIP verificados.
 - Fechada a vertical slice de animação por quadros: somente Ember Fox em MOVE/RUN. Outros estados/espécies e texturas procedurais pobres continuam pendentes. Próxima tarefa: `android.creature_sprite_frame_roster_v1`; Goal Android-only segue ativo.
 - Goal atualizado para explicitar paisagem, controles táteis e as prioridades visuais: quadros de sprites distintos e texturas legíveis durante o gameplay.
+
+## 2026-12-06 — Locomoção quadro a quadro nas quatro espécies
+
+- A arena seleciona agora ciclos transparentes de quatro poses distintas para Ember Fox, Moss Badger, River Otter e Amber Beetle. `MOVE` percorre um ciclo a 0,12 s por quadro e `RUN` a 0,085 s; a seleção restaura a folha de idle ao parar. Referências e hashes estão em `assets/art/animation-provenance.json`.
+- `arena_attack_visual_smoke` e `arena_smoke` passaram em Godot 4.6.1. A suíte verifica as quatro poses de cada animal em ambos os estados, transparência, idle restore e hash determinístico imutável. Capturas de runtime a 800×360 e contato de sprites foram revisados.
+- A fonte dos quatro strips pesa 5.331.883 bytes e corresponde a 25.160.448 bytes RGBA sem compressão. Alpha6 ainda aguarda Actions para medir APK publicado.
+- A seção 12 ainda tem lacunas em ações aéreas, defesa, esquiva, estados de recuperação, vitória/derrota, canalização, transformação, evolução, interação, outras telas e famílias. O objetivo visual não está concluído.

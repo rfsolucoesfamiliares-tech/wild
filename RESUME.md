@@ -41,6 +41,13 @@
 - As taxas de espécie mudam com política/oponente; não calibrar atributos a partir desta matriz determinística pequena. Evidência `.agent/evidence/rpg-ai-policy-balance-v1.md`, relatório `.agent/evidence/rpg-battle-balance-v4.json`.
 - `rpg_battle_balance_smoke`, `rpg_battle_smoke` e `make test` passaram. GATE-10 continua parcial; progresso do RPG não aprova balanceamento global.
 
+## Retomada prioritária — Android visual (2026-12-06)
+
+- Goal único nativo está ativo e focado exclusivamente em Android. Tarefa atual: `android.creature_sprite_frame_roster_v1`; checkpoint 0197. Alpha5 permanece o último release publicado até sair Alpha6.
+- Ciclos quadro a quadro de MOVE/RUN para as quatro espécies foram integrados na arena; smokes de sprites e arena passaram; capturas 800×360 foram revisadas. Conferir `.agent/evidence/android-creature-run-cycle-roster-v1.md`.
+- Próxima ação: sincronizar as alterações no checkout canônico, enviar o código ao Actions, publicar `v0.1.0-alpha.6`, baixar/verificar APK e registrar tamanho/checksum. O teste local deve usar `XDG_DATA_HOME`, `XDG_CONFIG_HOME` e `XDG_CACHE_HOME` graváveis sob `/tmp` neste ambiente.
+- Restam estados visuais da seção 12, cobertura de exploração/minigames, auditoria de texturas além das novas folhas de locomoção e os 12 grupos/120 arquétipos. Não marcar o Goal completo.
+
 ## Continuidade do menu
 
 - Checkpoint 0092 (`phase1.credits_support_routes_v1`) adicionou créditos verificáveis e formulário que salva feedback localmente. Smoke e suíte completa passaram; captura `.agent/evidence/main-menu-credits-support-1280x720.png` revisada.

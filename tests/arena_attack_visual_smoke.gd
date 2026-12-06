@@ -48,6 +48,11 @@ func _run() -> void:
 		adapter._process(0.0)
 		assert(str(sprite.texture.resource_path) == idle_path and sprite.hframes == 4, "%s attack end should restore its own idle strip" % species_id)
 
+	arena.rival_team[0].fighter_index = 1
+	arena.rival_team[0].id = str(arena.arena_roster[1].id)
+	arena.rival_hit_flash = 0.0
+	arena.rival_special_pending = false
+	arena.rival_animation_state = 0
 	arena.rival_attack_flash = 0.4
 	arena.rival_attack_elapsed = 0.09
 	adapter._process(0.0)
@@ -55,34 +60,48 @@ func _run() -> void:
 	arena.rival_attack_flash = 0.0
 	adapter._process(0.0)
 
-	arena.player_species_index = 0
-	var fox: Dictionary = arena._current_fighter()
 	arena.player_attack_flash = 0.0
 	arena.player_special_pending = false
 	arena.player_hit_flash = 0.0
-	arena.player_animation_state = 1 # FighterAnim.MOVE
-	arena.player_animation_time = 0.0
-	var run_state_hash := str(arena._simulation_state_hash())
-	var run_strip: Texture2D = load("res://assets/art/animation_sources/ember-fox-run-strip-v1.png")
-	for frame_index in range(4):
-		arena.player_animation_time = float(frame_index) * 0.12
+	var run_asset_names := {
+		"ember_fox": "ember-fox-run-strip-v1.png",
+		"moss_badger": "moss-badger-run-strip-v1.png",
+		"river_otter": "river-otter-run-strip-v1.png",
+		"amber_beetle": "amber-beetle-run-strip-v1.png",
+	}
+	for species_index in range(arena.arena_roster.size()):
+		arena.player_species_index = species_index
+		var fighter: Dictionary = arena._current_fighter()
+		var species_id := str(fighter.id)
+		var run_strip: Texture2D = load("res://assets/art/animation_sources/%s" % run_asset_names[species_id])
+		var run_image := run_strip.get_image()
+		assert(run_image.get_width() == 2172 and run_image.get_height() == 724, "%s run strip should use four 543x724 cells" % species_id)
+		assert(run_image.get_pixel(0, 0).a == 0.0, "%s run strip must preserve transparent canvas" % species_id)
+		var frame_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := run_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			frame_hashes.append(digest.finish().hex_encode())
+		for left in range(frame_hashes.size()):
+			for right in range(left + 1, frame_hashes.size()):
+				assert(frame_hashes[left] != frame_hashes[right], "%s frames %d and %d must be genuinely different images" % [species_id, left, right])
+		for movement_state in [1, 8]: # FighterAnim.MOVE and RUN.
+			arena.player_animation_state = movement_state
+			arena.player_animation_time = 0.0
+			var run_state_hash := str(arena._simulation_state_hash())
+			var frame_duration := 0.12 if movement_state == 1 else 0.085
+			for frame_index in range(4):
+				arena.player_animation_time = float(frame_index) * frame_duration
+				adapter._process(0.0)
+				assert(sprite.texture.resource_path.ends_with(str(run_asset_names[species_id])) and sprite.hframes == 4 and sprite.frame == frame_index, "%s state %d should display run frame %d" % [species_id, movement_state, frame_index])
+				assert(str(arena._simulation_state_hash()) == run_state_hash, "%s run frame selection must not mutate deterministic combat state" % species_id)
+		arena.player_animation_state = 0 # FighterAnim.IDLE.
+		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path.ends_with("ember-fox-run-strip-v1.png") and sprite.hframes == 4 and sprite.frame == frame_index, "Ember Fox movement should display its distinct %d-frame run pose" % frame_index)
-		assert(str(arena._simulation_state_hash()) == run_state_hash, "run sprite frame selection must not mutate deterministic combat state")
-	var run_image := run_strip.get_image()
-	var frame_hashes: Array[String] = []
-	for frame_index in range(4):
-		var frame_image := run_image.get_region(Rect2i(frame_index * (run_image.get_width() / 4), 0, run_image.get_width() / 4, run_image.get_height()))
-		var digest := HashingContext.new()
-		digest.start(HashingContext.HASH_SHA256)
-		digest.update(frame_image.get_data())
-		frame_hashes.append(digest.finish().hex_encode())
-	assert(frame_hashes.size() == 4 and frame_hashes[0] != frame_hashes[1] and frame_hashes[1] != frame_hashes[2] and frame_hashes[2] != frame_hashes[3], "run strip should contain genuinely different authored frame images")
-	arena.player_animation_state = 0 # FighterAnim.IDLE
-	arena.player_animation_time = 0.0
-	adapter._process(0.0)
-	assert(str(sprite.texture.resource_path) == str(fox.idle_animation) and sprite.hframes == 4, "movement should restore the species idle strip on stopping")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack strips, four genuinely distinct Ember Fox run frames, idle restore, rival selection, unchanged simulation hashes)")
+		assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s movement should restore its idle strip on stopping" % species_id)
+	print("arena_attack_visual_smoke: PASS (four species-specific attack strips and four distinct MOVE/RUN frames per playable species, transparent cells, idle restore, rival selection, unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

@@ -244,7 +244,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0194-android-alpha4-release.md",
-  "next_action": "Completar Actions build e release alpha5 para a vertical slice Ember Fox. Depois escalar quadros de locomoção e qualidade da arte a todas as quatro espécies jogáveis e demais estados Android, mantendo abertos os requisitos integrais de 12 famílias/120 arquétipos.",
+  "next_action": "Enviar os ciclos MOVE/RUN das quatro espécies ao Actions, corrigir falhas, publicar alpha6, baixar e validar APK/checksum; depois ampliar animações de outros estados e telas.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2952,7 +2952,16 @@
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
     ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a",
-    "build/anima-wilds-android-debug.apk": "5e55cf12754505a9fa52c223fd26d97853c3490ca5c346dc02e1a2dab056c70d"
+    "build/anima-wilds-android-debug.apk": "5e55cf12754505a9fa52c223fd26d97853c3490ca5c346dc02e1a2dab056c70d",
+    "assets/art/animation_sources/amber-beetle-run-strip-v1.png": "e079db6a9981f5febadb53b86ae4e8dade5f8f103c1f778d9bd4598286555758",
+    "assets/art/animation_sources/ember-fox-run-strip-v1.png": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9",
+    "assets/art/animation_sources/moss-badger-run-strip-v1.png": "466282b36a332e669e7e54a40f1a28b43037272330cddf94bf0b33bdc806d717",
+    "assets/art/animation_sources/river-otter-run-strip-v1.png": "be3bb42915fb5c1ad63a8c097cf5c591e541ad9645201e7d08457f72fab7b047",
+    ".agent/evidence/android-creature-run-cycle-roster-v1.md": "7aaed11de390154c61554aa0b1cf3c76bad164f89c444c1c70b51f898ad8c88e",
+    ".agent/evidence/android-run-strip-roster-contact.png": "b7d54dd9fdf5f22385648f09105ff7171eb82f0f7fdf4e5a7a23be2a2951e148",
+    ".agent/checkpoints/0197-android-run-cycle-roster.md": "dbee548dc8db3e2cb567aa964a5343a453cea9908641ced24c0a43a5c4056e23",
+    ".agent/logs/android-run-sprite-roster-smoke.log": "d34926e4d3b55f044c7606d4971ee7ec11e58a02fd48c4d47057e33a71c3bf3f",
+    ".agent/logs/android-run-sprite-arena-smoke.log": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9"
   },
   "active_execution": {
     "task_id": "distribution.android_debug_prerelease_v1",
@@ -2969,11 +2978,11 @@
     "artifact_validation": "PASS: downloaded-release SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0196-android-alpha5-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0197-android-run-cycle-roster.md",
   "operational_task": {
     "id": "android.creature_sprite_frame_roster_v1",
     "status": "in_progress",
-    "verification": "Alpha5 publishes the four-pose Ember Fox MOVE/RUN slice. Scale distinct frame animation across remaining playable species and states and improve player-visible procedural textures; maintain Android phone-scale and performance validation."
+    "verification": "Local PASS: four transparent species-specific locomotion sheets with four distinct frames selected in MOVE/RUN, idle restore and deterministic hash isolation; arena smoke passes; 800x360 runtime captures reviewed. GitHub Actions alpha6 build/release pending."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

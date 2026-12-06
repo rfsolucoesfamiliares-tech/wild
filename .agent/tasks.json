@@ -4662,7 +4662,39 @@
       "acceptance": "Scale the audited frame-based art slice across all four playable species, avoiding position/scale-only substitute cycles. Create anatomy-consistent and visually distinct frame sequences for baseline walk/run and identify the required animation states and screens still lacking frame art. Audit procedural textures at Android phone scale; replace low-quality/player-visible texture elements incrementally using provenance-tracked artwork, keep combat hitboxes independent from sprite dimensions, and validate representative routes, imported APK memory/runtime cost and contact sheets. Build each new compilable Android version through Actions and keep the comprehensive 12-family/120-archetype visual spec open until covered.",
       "evidence": [
         ".agent/evidence/android-release-v0.1.0-alpha.5.md",
-        ".agent/checkpoints/0196-android-alpha5-release.md"
+        ".agent/checkpoints/0196-android-alpha5-release.md",
+        "assets/art/animation-provenance.json",
+        ".agent/evidence/android-creature-run-cycle-roster-v1.md",
+        ".agent/evidence/android-run-strip-roster-contact.png",
+        ".agent/checkpoints/0197-android-run-cycle-roster.md",
+        ".agent/logs/android-run-sprite-roster-smoke.log",
+        ".agent/logs/android-run-sprite-arena-smoke.log",
+        "tools/capture_android_species_run_cycles.gd"
+      ],
+      "verification": "PASS local: each of four playable species has a transparent 4x543x724 MOVE/RUN strip with four distinct cell images; smoke verifies MOVE/RUN frame selection, idle restore and unchanged combat hash. Arena smoke passed; all four 800x360 runtime captures and roster contact were visually inspected. Build/release alpha6 pending."
+    },
+    {
+      "id": "android.creature_animation_action_states_v1",
+      "status": "pending",
+      "depends_on": [
+        "android.creature_sprite_frame_roster_v1"
+      ],
+      "files": [
+        "PROJECT_SPEC.md",
+        "scripts/arena_attack_visuals.gd",
+        "scripts/arena.gd",
+        "scripts/exploration.gd",
+        "scripts/minigames/",
+        "assets/art/animation_sources/",
+        "assets/art/animation-provenance.json",
+        "tests/",
+        "tools/",
+        ".agent/evidence/"
+      ],
+      "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent distinct frame animation for additional priority arena action states identified by the current gap matrix (starting with airborne and recovery/defense), then audit integration in exploration/minigames. Preserve deterministic combat and hitbox independence; inspect every delivered frame cycle and runtime at Android phone scale. Keep unimplemented states, screens, 12 families and 120 archetypes explicitly open; publish each new compilable APK through Actions.",
+      "evidence": [
+        ".agent/evidence/android-creature-run-cycle-roster-v1.md",
+        ".agent/checkpoints/0197-android-run-cycle-roster.md"
       ]
     }
   ]

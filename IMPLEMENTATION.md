@@ -1080,3 +1080,7 @@ O Goal único ativo passou a priorizar exclusivamente Android. O jogo já config
 ## Android visual priority update (2026-12-06)
 
 Goal addendum explicitly prioritizes Android landscape, readable compact menus, lower-right virtual direction, lower-left commands and touch haptics. Visual acceptance now requires distinct sprite frames for actual gameplay animation and stronger player-visible procedural textures. The Ember Fox MOVE/RUN four-pose cycle is a reviewed vertical slice in alpha5, not full visual acceptance. Continue with `android.creature_sprite_frame_roster_v1` across remaining species/states and phone-scale texture review; keep the overall Goal active.
+
+## 2026-12-06 — Locomoção por quadros para as quatro espécies Android
+
+Os quatro animais jogáveis agora têm spritesheets de corrida com poses anatômicas distintas, integradas à apresentação da arena. `MOVE` e `RUN` escolhem os mesmos quatro quadros em cadências diferentes; a tarefa entrega base de locomoção para o roster e não implica cobertura das demais ações nem de exploração/minigames. A auditoria a 800×360 e a matriz de lacunas estão em `.agent/evidence/android-creature-run-cycle-roster-v1.md`. Os smokes de animação e arena passam. APK alpha6 depende de Actions.
