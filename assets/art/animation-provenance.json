@@ -1324,6 +1324,134 @@
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_swim_cycle_v1",
+      "asset": "assets/art/animation_sources/ember-fox-swim-strip-v1.png",
+      "asset_sha256": "7e385ea657938b6dce9aeba6100c19e35e82a1b1039bfba13f0e404f639daf48",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "source_sheet": "assets/art/source_sheets/ember-fox-swim-source-v1.png",
+      "source_sheet_sha256": "e6694851cff6722f116c0f5614212475533e31b925b051fd38ba0a3eb8baea15",
+      "prompt": "four-frame swim cycle for Ember Fox, the compact bright orange ember fox in the supplied reference. Preserve its exact fox face, amber eye, russet fur, cream muzzle and chest, large ears, flame-like orange crest and long plume tail. Low streamlined quadruped profile swimming to the right, paws paddle in species-true alternating strokes, hind legs extend and tuck, tail floats and steers. Four consecutive distinct poses: glide, forepaw reach and hind kick, strong paw sweep with body flex, recovery glide. Each frame must redraw limb angles, body flex, tail curve and small bubbles; not duplicates or transform-only. Polished richly shaded pixel-art matching supplied creature, crisp anatomy, consistent scale and center, shared baseline, four equal cells in a transparent 2x2 sprite sheet, full creature inside each cell, true transparent background, no water background, shadows, labels, borders, text or UI.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific swimming cycle",
+        "source_sheet_layout": "2x2 row-major; transparent cleanup and aligned swim frame normalization"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "source_reference_match": "visual review against supplied species artwork",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ]
+    },
+    {
+      "asset_id": "moss_badger_swim_cycle_v1",
+      "asset": "assets/art/animation_sources/moss-badger-swim-strip-v1.png",
+      "asset_sha256": "56ef38614b25b174687adbc10935aa43606e4b7f963d55642b5ab642af4e2f5d",
+      "source_reference": "assets/creatures/moss_badger.png",
+      "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
+      "source_sheet": "assets/art/source_sheets/moss-badger-swim-source-v1.png",
+      "source_sheet_sha256": "7ad5af8647d82140ffeb2d9775fbd1e9a1168bb7dcdb6e2d1c4461a6ea1034a0",
+      "prompt": "four-frame swim cycle for the exact Moss Badger in the supplied reference. Preserve its broad low badger anatomy, dark-and-cream facial bands, amber eyes, short strong legs, dense layered moss mantle and leaves; do not turn upright or add human arms. Right-facing three-quarter low quadruped swimming profile: broad torso stays buoyant, short forelegs and hind legs paddle in a believable alternating dog-paddle, moss mantle and leaf fronds trail and lift slightly with the stroke. Four distinct poses: glide, foreleg reach/hind kick, compressed paddle sweep, recovery glide; redraw leg placements, shoulder/hip flex and trailing foliage in every frame. Rich finely textured pixel art matching reference, crisp dark outline, same identity/palette/scale, four equal cells in transparent 2x2 sprite sheet, shared body baseline and consistent framing, full anatomy within each cell, true transparent background, no water scene, shadow, labels, borders, text or UI.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific swimming cycle",
+        "source_sheet_layout": "2x2 row-major; transparent cleanup and aligned swim frame normalization"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "source_reference_match": "visual review against supplied species artwork",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ]
+    },
+    {
+      "asset_id": "river_otter_swim_cycle_v1",
+      "asset": "assets/art/animation_sources/river-otter-swim-strip-v1.png",
+      "asset_sha256": "a7202f9ffeb3227897e247be2a8acd75350c79c20bf668943799188a3fdc0522",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "source_sheet": "assets/art/source_sheets/river-otter-swim-source-v1.png",
+      "source_sheet_sha256": "c88dac27bf75e9d9e6e16d89cebcdb9bb0885fcd268ef09099cc4a3bd802604e",
+      "prompt": "four-frame swim cycle for the exact River Otter in the supplied reference. Preserve sleek slate-blue fur, cream muzzle/chest, expressive blue eyes, whiskers, webbed paws and long tapering otter tail. Natural low streamlined right-facing swim, body flexes gently, front webbed paws reach and sweep, rear webbed feet kick, tail undulates with a readable anatomical bend. Four consecutive distinct poses: glide, reach with hind kick, paw sweep and tail flex, recovery glide; change paws, spine curve, rear-leg extension and tail silhouette in every frame. Polished detailed pixel-art consistent with reference, rich fur highlights and clearly webbed paws, same otter identity, palette, scale and shared baseline. Four equal cells in a transparent 2x2 sheet, full body visible in each cell, true transparent background, no water scene, shadow, labels, borders, text or UI.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific swimming cycle",
+        "source_sheet_layout": "2x2 row-major; transparent cleanup and aligned swim frame normalization"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "source_reference_match": "visual review against supplied species artwork",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ]
+    },
+    {
+      "asset_id": "amber_beetle_swim_cycle_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-swim-strip-v1.png",
+      "asset_sha256": "5a51cae97f6a9443a32fd0b74493201479608dd1fd88f8121f15b8ffc7798e1f",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "source_sheet": "assets/art/source_sheets/amber-beetle-swim-source-v1.png",
+      "source_sheet_sha256": "1e26d067523966d1d380a5fe574ef35757c10049cb2e4ca25f09ee1004aa2f30",
+      "prompt": "four-frame swim cycle for the exact Amber Beetle in the supplied reference. Preserve its compact amber-gold chitin shell, dark segmented underside, compound eyes, six articulated legs and short antennae; never add mammal paws or a tail. Side three-quarter view, beetle swims to the right, shell buoyant, all six legs paddle in coordinated alternating strokes, antennae angle back, tiny bubbles. Four distinct readable poses: glide with legs tucked, front pair reach while middle/rear pairs kick, six-leg power paddle with abdomen flex, recovery glide; each frame changes actual leg segment angles and silhouette. Rich crisp pixel art matching the supplied beetle design, selective bright chitin facets, same identity and scale, shared baseline, four equal cells in transparent 2x2 sprite sheet, full six-legged anatomy inside every cell, true transparent background, no water scene, shadow, labels, borders, text or UI.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific swimming cycle",
+        "source_sheet_layout": "2x2 row-major; transparent cleanup and aligned swim frame normalization"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "source_reference_match": "visual review against supplied species artwork",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ]
     }
   ]
 }

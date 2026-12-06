@@ -13,7 +13,7 @@ func _run() -> void:
 	root.get_node("GameState").selected_creature_id = "river_otter"
 	root.add_child(game)
 	await process_frame
-	assert(game.player_sprite.texture.resource_path.ends_with("river_otter.png"), "selected aquatic animal should appear in the race")
+	assert(game.player_sprite.texture.resource_path.ends_with("river-otter-swim-strip-v1.png") and game.player_sprite.hframes == 4, "selected aquatic animal should use its authored swim cycle")
 	assert(game.swim_multiplier > 1.0 and game.oxygen_multiplier < 1.0, "river otter should have a natural swimming and oxygen-efficiency advantage")
 	var track_copy: Array = game.track_items.duplicate(true)
 	game._build_track()

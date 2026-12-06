@@ -80,10 +80,20 @@ def main() -> None:
         assert alpha.getextrema()[0] == 0, f"{entry['asset']} must contain genuinely transparent pixels"
         for row in range(rows):
             for column in range(columns):
-                frame = alpha.crop((column * frame_width, row * frame_height, (column + 1) * frame_width, (row + 1) * frame_height))
+                frame_box = (column * frame_width, row * frame_height, (column + 1) * frame_width, (row + 1) * frame_height)
+                frame = alpha.crop(frame_box)
                 assert frame.getbbox(), f"{entry['asset']} frame {row * columns + column} is empty"
+                required_distinct = int(entry.get("validation", {}).get("distinct_frames", 0))
+                if required_distinct:
+                    digest = hashlib.sha256(animation_image.crop(frame_box).tobytes()).hexdigest()
+                    entry.setdefault("_verified_frame_hashes", []).append(digest)
+        required_distinct = int(entry.get("validation", {}).get("distinct_frames", 0))
+        if required_distinct:
+            assert len(set(entry.pop("_verified_frame_hashes", []))) == required_distinct, f"{entry['asset']} must contain {required_distinct} genuinely distinct frames"
         assert (ROOT / entry["source_reference"]).is_file()
         assert sha256(ROOT / entry["source_reference"]) == entry["source_reference_sha256"]
+        if entry.get("source_sheet"):
+            assert sha256(ROOT / entry["source_sheet"]) == entry["source_sheet_sha256"], f"{entry['source_sheet']} differs from animation provenance"
         integrated_animation_assets += int(bool(entry.get("validation", {}).get("runtime_integrated", entry.get("validation", {}).get("integrated", False))))
     background = json.loads((ROOT / "assets/backgrounds/mosslight-grove.provenance.json").read_text())
     assert sha256(ROOT / background["source_file"]) == background["source_sha256"]

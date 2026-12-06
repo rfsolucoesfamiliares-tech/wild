@@ -3,7 +3,14 @@ extends Node2D
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const AQUATIC_RACE_BACKGROUND: Texture2D = preload("res://assets/backgrounds/aquatic-race-background-v1.png")
+const AQUATIC_SWIM_STRIPS := {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-swim-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-swim-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-swim-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-swim-strip-v1.png"),
+}
 const FINISH_DISTANCE := 3200.0
+const SWIM_FRAME_SECONDS := 0.16
 const DEPTH_NAMES := ["superfície", "recife", "fundo"]
 const DIFFICULTIES := ["Lago", "Corrente", "Maré"]
 const RIVAL_SPEEDS := [145.0, 158.0, 171.0]
@@ -268,9 +275,12 @@ func _build_racers() -> void:
 func _new_racer(creature_id: String, node_name: String, at: Vector2, scale_value: float) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.name = node_name
-	sprite.texture = load("res://assets/creatures/%s.png" % creature_id)
+	var base_texture: Texture2D = load("res://assets/creatures/%s.png" % creature_id)
+	var swim_texture: Texture2D = AQUATIC_SWIM_STRIPS.get(creature_id)
+	sprite.texture = swim_texture if swim_texture != null else base_texture
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.scale = Vector2.ONE * scale_value
+	sprite.hframes = 4 if swim_texture != null else 1
+	sprite.scale = Vector2.ONE * scale_value * (1.85 if swim_texture != null else 1.0)
 	sprite.position = at
 	add_child(sprite)
 	return sprite
@@ -324,6 +334,7 @@ func _pearl_count() -> int:
 
 func _draw() -> void:
 	var wave_offset := fposmod(player_distance, 22.0)
+	var swim_frame := posmod(floori(elapsed / SWIM_FRAME_SECONDS), 4)
 	var viewport_size := get_viewport_rect().size
 	var background_scale := maxf(viewport_size.x / 640.0, viewport_size.y / 360.0)
 	var background_size := Vector2(640.0, 360.0) * background_scale
@@ -356,10 +367,15 @@ func _draw() -> void:
 				for frond in 3:
 					draw_line(Vector2(item_x + float(frond - 1) * 7.0, item_y + 14.0), Vector2(item_x + float(frond - 1) * 13.0, item_y - 17.0), Color("#78bb78"), 4.0)
 	if is_instance_valid(player_sprite):
+		if player_sprite.hframes == 4:
+			player_sprite.frame = swim_frame
 		player_sprite.position.x = 190.0 + depth_lane * 145.0
 		player_sprite.position.y = 282.0 + sin(elapsed * 7.0) * 3.0
 		player_sprite.modulate = Color("#c2fff0") if dash_timer > 0.0 else Color.WHITE
 	if is_instance_valid(rival_sprite):
+		if rival_sprite.hframes == 4:
+			rival_sprite.frame = posmod(swim_frame + 2, 4)
+		rival_sprite.position.x = 190.0 + posmod(depth_lane + 1, 3) * 145.0
 		rival_sprite.position.y = clampf(250.0 - (rival_distance - player_distance) * 0.08, 150.0, 320.0)
 	if not race_started:
 		draw_string(ThemeDB.fallback_font, Vector2(190.0, 190.0), "BLUECURRENT DERBY", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, Color("#e0f5dc"))
