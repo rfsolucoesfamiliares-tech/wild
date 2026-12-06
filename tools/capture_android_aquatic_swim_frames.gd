@@ -40,7 +40,7 @@ func _capture() -> void:
 				return
 			var destination := Vector2i((frame_index % 2) * 800, int(frame_index / 2) * 360)
 			contact.blit_rect(rendered, Rect2i(0, 0, 800, 360), destination)
-		var output := ProjectSettings.globalize_path("res://.agent/evidence/android-aquatic-race-%s-swim-frames-alpha20-800x360.png" % species_id)
+		var output := ProjectSettings.globalize_path("res://.agent/evidence/android-aquatic-race-%s-swim-frames-alpha45-800x360.png" % species_id)
 		if contact.save_png(output) != OK:
 			push_error("Could not save aquatic swim frames for %s" % species_id)
 			quit(1)

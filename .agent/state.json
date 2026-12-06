@@ -256,7 +256,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
-  "next_action": "Continue Android-only implementation against PROJECT_SPEC.md; select highest-impact remaining phone-scale UI or §12 animation/texture gap, retain landscape project and APK-manifest CI gates, and validate on physical Android when available.",
+  "next_action": "Validate and publish the Moss Badger aquatic swim v3 Android APK via GitHub Actions; verify landscape in exported manifest and APK integrity, remove local import/cache files, then continue the highest-impact open Android §12 visual gap.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2104,7 +2104,7 @@
     "Unit 0131 diagnostic matrix found 62.7% red-side wins (948/1512), consistent with AI lab 100k; investigate orientation/runtime bias before balance tuning. Full regression remains deferred while preexisting PID 273373 is active.",
     "Alpha35 capture review: HUD/navigation labels remain small at the 640x360 phone viewport; revise/audit small-screen readability and confirm on physical Android device. Global PROJECT_SPEC.md §12 species/state/mode/procedural-texture audit remains incomplete.",
     "Alpha36 phone-scale capture: knockout/recovery sprites intersect the bottom energy label at 640x360 and navigation/HUD labels remain small; revise HUD positioning/sizing and review on a physical Android handset.",
-    "Alpha43 audit found project.godot used window/handheld/orientation=1 (SCREEN_PORTRAIT), while prior mobile smokes only resized test viewports. Alpha44 now sets SCREEN_LANDSCAPE=0 and adds an exported-manifest gate; APK verification pending."
+    "Alpha44 corrected the portrait project setting to SCREEN_LANDSCAPE=0; GitHub Actions verified the exported APK manifest explicitly forces landscape. Physical Android device verification remains open."
   ],
   "blockers": [
     "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed.",

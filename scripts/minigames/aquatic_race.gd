@@ -5,7 +5,7 @@ const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const AQUATIC_RACE_BACKGROUND: Texture2D = preload("res://assets/backgrounds/aquatic-race-background-v1.png")
 const AQUATIC_SWIM_STRIPS := {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-swim-strip-v1.png"),
-	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-swim-strip-v2.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-swim-strip-v3.png"),
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-swim-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-swim-strip-v1.png"),
 }

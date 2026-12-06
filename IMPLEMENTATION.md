@@ -1314,3 +1314,6 @@ Adicionei uma asserção da orientação ao smoke de cobertura móvel e um gate 
 A auditoria descobriu que `window/handheld/orientation=1` significa retrato no Godot; corrigi para `0` (`SCREEN_LANDSCAPE`). Actions `47692224568` passou no smoke do setting e no gate do `AndroidManifest.xml` compilado (`PASS: exported APK manifest forces Android landscape orientation`), além dos smokes, proveniência, export arm64, package e assinatura. Release [v0.1.0-alpha.44](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.44), APK 149.172.628 bytes, SHA-256 `f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815`; checksum e ZIP verificados após download. Evidência `.agent/evidence/android-landscape-orientation-alpha44.md`.
 
 Não houve teste em aparelho físico; a auditoria da seção 12, legibilidade dos menus e validação handset continuam abertas.
+## Android alpha45 candidate — Moss Badger swim strip
+
+Moss Badger aquatic swim runtime now uses the provenance-recorded v3 four-frame strip. Asset validation and the focused Godot 4.6.1 frame-selection/simulation-isolation smoke pass. Phone-scale runtime capture was unavailable under the local dummy renderer. Actions Android export, landscape manifest assertion and pre-release publication remain the required release gate. See `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.

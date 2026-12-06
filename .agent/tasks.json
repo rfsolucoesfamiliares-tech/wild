@@ -4986,9 +4986,17 @@
         ".agent/evidence/android-release-v0.1.0-alpha.43.md",
         ".agent/evidence/android-landscape-orientation-alpha44.md",
         ".agent/checkpoints/0251-android-landscape-orientation.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.44.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.44.md",
+        ".agent/evidence/android-moss-badger-swim-frames-alpha45.md",
+        ".agent/checkpoints/0252-android-moss-badger-swim-alpha45.md"
       ],
-      "verification": "Android arena HUD touch targets/type increased and mobile-screen smoke assertions added; `git diff --check` passes. GitHub Actions and alpha43 release pending. No refreshed visual capture or handset verification claimed. Global §12 audit remains open for all other species/forms/states/modes/textures. Alpha43 additionally raises arena HUD touch targets/type; the global animation/texture audit and physical-device review remain open."
+      "verification": "Pending GitHub Actions Android export, exported-manifest landscape assertion, release publication and APK verification for alpha45. Focused local Godot 4.6.1 smoke and asset provenance checks passed.",
+      "files": [
+        "assets/art/animation_sources/moss-badger-swim-strip-v3.png",
+        "assets/art/animation-provenance.json",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd"
+      ]
     },
     {
       "id": "android.aquatic_race_texture_v1",

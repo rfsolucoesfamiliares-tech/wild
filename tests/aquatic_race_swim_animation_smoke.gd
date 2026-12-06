@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	for species_id in SPECIES:
-		var strip_version := "v2" if species_id == "moss_badger" else "v1"
+		var strip_version := "v3" if species_id == "moss_badger" else "v1"
 		var resource_path := "res://assets/art/animation_sources/%s-swim-strip-%s.png" % [species_id.replace("_", "-"), strip_version]
 		var texture: Texture2D = load(resource_path)
 		assert(texture != null and texture.get_size() == Vector2(4.0 * FRAME_WIDTH, FRAME_HEIGHT), "%s must have a 4x1 swim strip" % species_id)
