@@ -4958,7 +4958,7 @@
     },
     {
       "id": "android.aerial_flight_frames_texture_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.moss_badger_swim_pose_v2"
       ],
@@ -4987,8 +4987,11 @@
         ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png",
         ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png",
         ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png",
-        ".agent/evidence/android-aerial-amber_beetle-flight-frames-alpha21-800x360.png"
-      ]
+        ".agent/evidence/android-aerial-amber_beetle-flight-frames-alpha21-800x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.21.md",
+        "build/anima-wilds-android-debug.apk"
+      ],
+      "verification": "PASS: Godot 4.6.1 aerial gameplay/animation smoke, full Actions Android UI/gameplay/animation suite, 61-strip provenance/background validation and four reviewed 800x360 OpenGL contact sheets. Push run 47635386671 and export/release run 47635577443 succeeded (export job 146037838542; publish job 146038303281). Release v0.1.0-alpha.21 APK 97,694,675 bytes, SHA-256 66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49; checksum, ZIP and CI package/signature validation passed. Flight textures included and raw sheets excluded."
     }
   ]
 }

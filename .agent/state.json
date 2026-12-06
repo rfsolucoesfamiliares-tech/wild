@@ -3156,10 +3156,10 @@
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "Android alpha20 release verified. Alpha21 adds four species-specific aerial flight cycles and detailed sky art; focused aerial smoke, provenance validator and four reviewed 800x360 captures pass. Actions Android build/release pending. Continue PROJECT_SPEC.md §12 animation/species/state/texture audit."
+    "verification": "Aerial flight frames/sky art released and verified in Android alpha21. Continue PROJECT_SPEC.md §12 audit for uncovered species/forms/states/modes and procedural textures; this focused aerial slice is complete."
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2",
+    "build/anima-wilds-android-debug.apk": "66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
     ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
     "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
@@ -3191,8 +3191,8 @@
     "assets/art/animation_sources/amber-beetle-swim-strip-v1.png": "5a51cae97f6a9443a32fd0b74493201479608dd1fd88f8121f15b8ffc7798e1f",
     ".agent/evidence/android-release-v0.1.0-alpha.19.md": "68a9ca8d8a49da542fdc177c8a91a19b179863197fb4bd718b32a712d515e585",
     ".agent/checkpoints/0224-android-alpha19-release.md": "55ca888cf9e6bddffde0ac07243d3934efebc95c7dd7dc48b7fc0f9641d6259a",
-    "build/ANDROID-SHA256SUMS": "40a0f93b86de45f40d7ec8d7cf06d841894aa607e26758cf34764d5b46b39bfb",
-    "build/ANDROID-BUILD-MANIFEST.txt": "0c471b270a8f5faada852aa0b87de7185eeee8b73e252bdfa4800ec2ac4fe140",
+    "build/ANDROID-SHA256SUMS": "c7e52ecdd9818fdead6855f391c503549ad9f1117e97765ec2f1ab5c223981f8",
+    "build/ANDROID-BUILD-MANIFEST.txt": "7e604cd0864d6bf72577a855de3640b347132fe4229172bca81ef3d7a74b92e6",
     ".agent/evidence/android-release-v0.1.0-alpha.20.md": "4105ea894cfb7be28b32559aa9091493369fae9c084be793067247ae452598ed",
     ".agent/checkpoints/0226-android-alpha20-release.md": "e22155cf26ef1c03d7e1fa2b26feeda6612a38a864b4ba40d1ce91450f60e544",
     ".github/workflows/build-linux-debug.yml": "0368a981920e0b97096edb734a667a4cbe755af47fe67bf27a27ca3f4a814e58",
@@ -3215,8 +3215,8 @@
     "assets/art/animation_sources/amber-beetle-flight-strip-v1.png": "18d9f7c733fa497ae9856a7b853f97a34aaadcdb8ffe570da32581d757aebc68",
     "assets/art/animation_sources/amber-beetle-flight-strip-v1.png.import": "7079dc844c5b0ac4383d831cd1e3b35ad9577e5b43ce51829940b0b4ee80935e",
     ".agent/evidence/android-aerial-flight-animation-alpha21.md": "084e336837957584d015ab515d01163612f66260f482c9de4f222729f78969cb",
-    ".agent/checkpoints/0227-android-aerial-flight-frames.md": "5a41aa0ada275eb29c1b38fcde995d17dcc033e93601a0e58ec216d153326868",
-    ".agent/tasks.json": "07ee631864c00cbc211cc48b7f87e2ff98900c69dabea5ebe7d2ffc29e0dc456",
+    ".agent/checkpoints/0227-android-aerial-flight-frames.md": "3fa4400dcfe0c07a8e7f93d619d45abef13a1d81dc29f24f86b8eedbb9c8bdb6",
+    ".agent/tasks.json": "c2756e3cc9a96b872d3da89891599d7525c5cd40fd8dd7272c41d67c328db8f4",
     ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png": "68a025e55b0a5d0bcac60e7fc2d5ae2b9b755f6f74338751e2be305785cd80e9",
     ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png": "888040090e8f02bad805d7edc2d3369796cb1a1692985af0648a3ea5a9eeeb1d",
     ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png": "4d800496290d304144e4716965bfb240bcd41bbfc83a770a6d794d437c70695b",
@@ -3228,15 +3228,22 @@
     "assets/art/source_sheets/river-otter-flight-source-v1.png": "75c2a8b312003f73b1460ba0d75d6afe73d7d27ac810445c2b9ab304469ed621",
     "assets/art/source_sheets/river-otter-flight-source-v1.png.import": "10c157334d0390541a539749cb29ac5d389961688077c67a3409a8bbcdb11ad7",
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png": "8e1d49e13055edd9c8bfb438dc0225ad00963439c39b72302f16794b06e7185d",
-    "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445"
+    "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445",
+    ".agent/evidence/android-release-v0.1.0-alpha.21.md": "8070002532edf5fbf8d3ca9de5be553c13d272de2c5fd72fb03ea6e857aab7f7",
+    "PROGRESS.md": "8b974608781e3661b27bb74203c9bd6fd9edc999b9a8b61e5a012ba6e8262b5f",
+    "IMPLEMENTATION.md": "29f4575da4a4dca67dd39874109fada8f257f1c1ce95edf4c1d177cb75d40db2",
+    "RESUME.md": "51333b8a9af079f2722001297a7cc0de3c008e5e081972aad1741564753b2dd1"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.20",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.20",
-    "source_commit": "4bbbb979c89450c1d818b747aa644f506918668a",
-    "actions_build_run": "47633409497",
-    "actions_release_run": "47633409497",
-    "apk_sha256": "e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2",
-    "apk_size_bytes": 93879714
+    "tag": "v0.1.0-alpha.21",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.21",
+    "source_commit": "e42cebe811d9c8ee6d03c86bdcf248b73d26d011",
+    "actions_push_run": "47635386671",
+    "actions_build_run": "47635577443",
+    "actions_release_run": "47635577443",
+    "export_job": "146037838542",
+    "publish_job": "146038303281",
+    "apk_sha256": "66ed0816a3907fc0a6bf2efb1d47b84ee7b14f896a38227a9d6a7af36ccadc49",
+    "apk_size_bytes": 97694675
   }
 }
