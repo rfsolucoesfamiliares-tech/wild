@@ -4742,9 +4742,11 @@
         ".agent/evidence/android-release-v0.1.0-alpha.10.md",
         ".agent/checkpoints/0206-android-alpha10-release.md",
         ".agent/evidence/android-small-screen-arena-hud-alpha11.md",
-        ".agent/checkpoints/0207-android-hud-spacing.md"
+        ".agent/checkpoints/0207-android-hud-spacing.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.11.md",
+        ".agent/checkpoints/0208-android-alpha11-release.md"
       ],
-      "verification": "Alpha10 published; alpha11 compact HUD and progression separation implemented, 800x360 capture evidence refreshed. Actions compile and Android viewport/touch UI checks are pending. Broader action-state species coverage, procedural texture audit and physical-device validation remain."
+      "verification": "PASS: alpha11 push and release Actions runs 47615233417 / 47615398898. Android UI, viewport, touch, pause, animation, arm64 package/signature checks passed. APK checksum and ZIP verified. Compact HUD and 800x360 evidence added. Remaining spec coverage, textures and physical-device validation remain open."
     }
   ]
 }

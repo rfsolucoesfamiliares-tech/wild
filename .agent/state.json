@@ -3044,36 +3044,35 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90",
+    "artifact_sha256": "5e5f838c0dbffc4ab9e2de36e39a96cd4d0f9bb3323ed97ad337c434c6c21c08",
     "artifact_bytes": 83989649,
-    "actions_push_run": 47612974517,
-    "actions_build_run": 47613110350,
-    "actions_release_run": 47613110350,
-    "release_tag": "v0.1.0-alpha.10",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and knockout/victory/defeat animation smoke across the four playable species",
-    "artifact_validation": "PASS: Actions Android export, package/signature checks, downloaded release SHA-256 and ZIP archive integrity"
+    "actions_push_run": 47615233417,
+    "actions_build_run": 47615398898,
+    "actions_release_run": 47615398898,
+    "release_tag": "v0.1.0-alpha.11",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.11",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and creature-animation checks on both Actions runs",
+    "artifact_validation": "PASS: arm64 Actions export, package/signature checks, downloaded release checksum and ZIP integrity"
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0206-android-alpha10-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0208-android-alpha11-release.md",
   "operational_task": {
     "id": "android.creature_animation_action_states_v1",
     "status": "in_progress",
-    "verification": "PASS: four-species authored knockout and victory/defeat frame strips, visual Android 800x360 evidence and deterministic animation smoke. Actions push run 47612974517 and release run 47613110350 succeeded, including Android UI/touch/pause/animation checks and arm64 APK package/signature checks. Release v0.1.0-alpha.10 APK downloaded; checksum and ZIP integrity passed. Remaining: HUD overlap, broader species/state coverage, procedural texture audit, physical device.",
-    "release_tag": "v0.1.0-alpha.10",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10"
+    "verification": "PASS: alpha11 Actions push build 47615233417 and Android release 47615398898; APK downloaded, checksum and ZIP validated. HUD spacing fix and 800x360 visual evidence recorded. Remaining: broader species/state coverage, procedural texture audit and physical-device checks.",
+    "release_tag": "v0.1.0-alpha.11",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.11"
   },
   "operational_hashes": {
-    "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355",
-    "build/anima-wilds-android-debug.apk": "640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90"
+    "build/anima-wilds-android-debug.apk": "5e5f838c0dbffc4ab9e2de36e39a96cd4d0f9bb3323ed97ad337c434c6c21c08"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.10",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10",
-    "source_commit": "36c7aaad559eb609b60f64e2924706551bd60d4d",
-    "actions_build_run": "47612974517",
-    "actions_release_run": "47613110350",
-    "apk_sha256": "640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90",
+    "tag": "v0.1.0-alpha.11",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.11",
+    "source_commit": "857a8d9e80d365627107af29135db71731aa4dba",
+    "actions_build_run": "47615233417",
+    "actions_release_run": "47615398898",
+    "apk_sha256": "5e5f838c0dbffc4ab9e2de36e39a96cd4d0f9bb3323ed97ad337c434c6c21c08",
     "apk_size_bytes": 83989649
   }
 }

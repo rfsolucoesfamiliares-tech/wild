@@ -14,7 +14,7 @@
 
 ## Review notes and open gaps
 
-At 800×360, the species poses remain distinguishable and match their anatomy. The arena mode labels at the top overlap/compress at this viewport in the capture; record this as an Android HUD readability defect, and keep the menu/HUD layout gate open. The contact sheet covers only the four playable roster species, not the broader species families/archetypes in the complete project spec. Idle, movement, combat and outcome strips do not complete unimplemented interaction/rest/transformation/evolution and applicable swim/flight coverage. Procedural environment textures still require their own quality audit and evidence. No physical Android device/haptic test is claimed.
+At 800×360, the species poses remain distinguishable and match their anatomy. The arena mode labels at the top overlap/compress at this viewport in the alpha10 capture; this historical Android HUD defect was fixed and re-captured for alpha11 (`android-small-screen-arena-hud-alpha11.md`). The contact sheet covers only the four playable roster species, not the broader species families/archetypes in the complete project spec. Idle, movement, combat and outcome strips do not complete unimplemented interaction/rest/transformation/evolution and applicable swim/flight coverage. Procedural environment textures still require their own quality audit and evidence. No physical Android device/haptic test is claimed.
 
 ## Local verification
 
@@ -23,4 +23,4 @@ At 800×360, the species poses remain distinguishable and match their anatomy. T
 - `validate_content.py`: PASS.
 - Contact sheet builder: PASS, 44 species/state strips, SHA-256 `77fda59cd220554135f93c779939dafada6e108285d782691753b588e3a9326f`.
 - Live 800×360 OpenGL runtime capture: PASS for all four species (see PNGs).
-- GitHub Actions Android export/release is pending for alpha10; this increment is not published until the release workflow validates it.
+- Alpha10 was later validated and published by Actions as v0.1.0-alpha.10; see `android-release-v0.1.0-alpha.10.md`.
