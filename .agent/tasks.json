@@ -4735,7 +4735,9 @@
         ".agent/evidence/android-moss_badger-exploration-run-frames-800x360.png",
         ".agent/evidence/android-river_otter-exploration-run-frames-800x360.png",
         ".agent/evidence/android-amber_beetle-exploration-run-frames-800x360.png",
-        ".agent/evidence/android-exploration-run-frames-alpha16.md"
+        ".agent/evidence/android-exploration-run-frames-alpha16.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.16.md",
+        ".agent/checkpoints/0218-android-alpha16-release.md"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4812,7 +4814,7 @@
         ".agent/checkpoints/0212-android-alpha13-release.md",
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "PASS incremental evidence: Godot 4.6.1 exploration_smoke verifies each of four base species selects four authored run-strip frames during movement and restores its species idle strip. OpenGL runtime captures contain four 800x360 frames per species in 1600x720 contact sheets and were visually reviewed. Runtime integration currently covers base-species exploration locomotion only. Evolved variants, action states outside documented slices, other species/families/modes, scale/readability tuning, broad procedural-texture review and physical Android verification remain open; this task and the global visual gate are not complete."
+      "verification": "PASS incremental Android delivery: Godot 4.6.1 exploration_smoke verifies four base species, four authored run frames each and idle restore. Four OpenGL contact sheets were reviewed at 800x360 per tile; full-scene scale still makes the character small. Actions push build 47624757746 and release workflow 47624924137/publish job 146004529460 passed; the arm64 APK was downloaded, checksum verified (SHA-256 addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03), ZIP integrity verified, and package/signature validated in CI. Release v0.1.0-alpha.16. Remaining: evolved forms, other states/families/modes, sprite legibility tuning, broad procedural texture audit and physical-device verification; task and global visual gate remain open."
     }
   ]
 }

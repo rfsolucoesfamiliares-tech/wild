@@ -1114,3 +1114,8 @@ GitHub Actions compilou e publicou `v0.1.0-alpha.15`; verificação pós-downloa
 ## 2026-12-06 — Quadros de corrida na exploração Android (alpha16 em validação)
 
 O personagem da exploração agora percorre strips de idle e corrida específicos das quatro espécies-base. O movimento seleciona quatro desenhos reais por strip; ao parar, restaura o idle. Espécies evoluídas mantêm sua própria arte estática em vez de usar incorretamente o strip da forma-base. `exploration_smoke` passou em Godot 4.6.1 e cobre seleção das quatro espécies, ciclo e retorno ao repouso. Capturas OpenGL com quatro quadros por espécie foram revisadas a 800×360 por quadro. Elas confirmam poses desenhadas variadas, mas a figura ainda ocupa poucos pixels no frame completo, limitando a percepção das diferenças; melhorar a leitura em tela pequena segue pendente. Formas evoluídas, minigames, estados restantes, outras famílias e auditoria ampla de texturas permanecem abertos. Evidência: `.agent/evidence/android-exploration-run-frames-alpha16.md`.
+
+
+## 2026-12-06 — Android alpha16 publicado
+
+GitHub Actions push `47624757746` e release `47624924137`/publish job `146004529460` passaram. `v0.1.0-alpha.16` foi publicado; APK baixado, SHA-256 e integridade ZIP conferidos e salvo em `build/`. Registro: `.agent/evidence/android-release-v0.1.0-alpha.16.md`. A integração de corrida da exploração é uma fatia; a prioridade de frames/texturas e validação física permanece aberta.

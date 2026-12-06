@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0206-android-alpha10-release.md",
-  "next_action": "Fix Android 800x360 arena HUD label compression; then continue per-species interaction/rest/channeling/transformation/evolution/swim/flight coverage and procedural texture quality review, with runtime evidence and an Actions APK release for the next compiling version.",
+  "last_checkpoint": ".agent/checkpoints/0218-android-alpha16-release.md",
+  "next_action": "Improve exploration sprite legibility at Android phone scale, then continue the PROJECT_SPEC.md species/state/frame and procedural-texture audit; keep Goal active.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -692,7 +692,11 @@
     "tests/android_pause_navigation_smoke.gd — PASS",
     "tools/validate_assets.py: 24 integrated animation strips — PASS; animation contact sheet: 24 species/state entries — PASS",
     "OpenGL visual capture: sixteen arena states (4 authored airborne frames × 4 species) at 800×360 — PASS; desktop render only, no physical Android device",
-    "GitHub Actions build run 47607313483 and Android release run 47607471244 passed; alpha7 APK downloaded and SHA-256/ZIP validated"
+    "GitHub Actions build run 47607313483 and Android release run 47607471244 passed; alpha7 APK downloaded and SHA-256/ZIP validated",
+    "Godot 4.6.1 exploration_smoke after four-species exploration idle/run frame integration: PASS",
+    "OpenGL capture_android_exploration_move_frames: four species × four run frames, exact 800x360 tiles in 1600x720 contact sheets: PASS; visually reviewed",
+    "GitHub Actions push build 47624757746: Android layout, touch, pause, exploration animation, creature animation, background visual smokes and arm64 APK export: PASS",
+    "GitHub Actions release build 47624924137 / publish job 146004529460: PASS; downloaded v0.1.0-alpha.16 APK sha256sum and unzip integrity: PASS"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1205,7 +1209,10 @@
     "v5 matrix sampler covers all 4,356 class-pair × element-pair cells and 2,145 fusion pairs in the full 232-seed plan; marginal base pair counts 253–254",
     "GitHub Actions run 47585556118: packaged Linux/X11 export and smoke passed; canonical owner-test build SHA-256 verified",
     "main_menu_smoke PASS: all section 34 destinations route to implemented flows; existing full make test log and packaged Actions run 47585556118 verified",
-    "Android Actions configuration syntax: PyYAML parse and helper shell syntax pass; APK build not yet run"
+    "Android Actions configuration syntax: PyYAML parse and helper shell syntax pass; APK build not yet run",
+    "exploration_smoke: four species select four authored run frames during movement and restore species idle strip",
+    "OpenGL exploration run captures reviewed at 800x360 per species frame; character scale is a documented readability gap",
+    "GitHub Actions published Android alpha16; downloaded release SHA-256 addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03 and ZIP integrity passed"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1800,7 +1807,15 @@
     ".agent/checkpoints/0204-android-alpha9-release.md",
     ".agent/evidence/android-knockout-outcome-frames-alpha10.md",
     ".agent/evidence/android-release-v0.1.0-alpha.10.md",
-    ".agent/checkpoints/0206-android-alpha10-release.md"
+    ".agent/checkpoints/0206-android-alpha10-release.md",
+    ".agent/evidence/android-exploration-run-frames-alpha16.md",
+    ".agent/evidence/android-ember_fox-exploration-run-frames-800x360.png",
+    ".agent/evidence/android-moss_badger-exploration-run-frames-800x360.png",
+    ".agent/evidence/android-river_otter-exploration-run-frames-800x360.png",
+    ".agent/evidence/android-amber_beetle-exploration-run-frames-800x360.png",
+    ".agent/evidence/android-release-v0.1.0-alpha.16.md",
+    ".agent/checkpoints/0217-android-exploration-run-frames.md",
+    ".agent/checkpoints/0218-android-alpha16-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1970,7 +1985,7 @@
     "IMPLEMENTATION.md": "501a46356c2c817030c61d1c581bfaa0489a9372ee62b0e5a0d6fb82743365a7",
     "PROGRESS.md": "4bc0d0623bc40d4354c2f87adc0060e080dc65c7c75a91bd6d696a751c846cfe",
     "RESUME.md": "0a7c73f3d5cd5162b1893e46cd0ee696847fe0df37cba46a7b53e452425d2c1c",
-    ".agent/tasks.json": "164eb24798132e7eca07f2878fb75a079764cd2ea26a38df26d15119a538d682",
+    ".agent/tasks.json": "b9ecbd21507470581a33aa599c49511ee8024e9210f7acb14115d9063d8a3b9d",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -2094,7 +2109,7 @@
     ".agent/evidence/main-menu-1280x720.png": "832aa9fb6d9449c859ac6a947810f5f6dc11bd95fe03549bedfdd2f9b5b7a783",
     "project.godot": "52494096aa522b3663bb25231beeb12007f34e77a99ae2d38db44ed04238fb71",
     "scripts/main_menu.gd": "3eb9693f3d6513ba31434d4b70e50bd6a9f7313898120e89f6b8c71ac7b250c0",
-    "scripts/exploration.gd": "a9396b2934a3ed7bddd2ee6bd04e08938c51efbeb544e12831a8f1ceabcfaefd",
+    "scripts/exploration.gd": "b04a232e2181238a2427cde900b7fd2b48b04921c9cb002497e16af812a30d5b",
     "tests/main_menu_smoke.gd": "2d588ec7a91a23a8ef37c5384dd606ace5db257dc8213b4509cf38f189e93312",
     "tools/capture_main_menu.gd": "48d7fba846b30e2956548e52d81484d7e361742a91e809ecdc5da1bb908c7c43",
     "README.md": "b6cb2d7fd71be0718d477fbacb09c8b0564569f928abd1e911ab0a1f3a87e834",
@@ -2283,7 +2298,7 @@
     "server/packaged/windows-amd64/anima-wilds-lobby.exe": "762a012bff10ebc0c635b0d4d7559f8af3ac6f9839ee4061fa55d6e9b74a0572",
     "tests/network_matchmaking_smoke.gd": "c7ad4f752b714d24ae18f64627bee4c2084255007931332c7aa830368ebe924a",
     "tools/run_network_lobby_smoke.sh": "d171ea0125013bd94e9a8748da08e9692ac5f1ab0000c4094a8ef8de9e1d8382",
-    ".agent/OPERATING_ADDENDUM.md": "5569687bbbc1e5a4f537d5e46e4054d0a52a3908508b46f71f881ae260512122",
+    ".agent/OPERATING_ADDENDUM.md": "6a7f243c2f5b96be8c55606d54501a1dc219ff95c0195ec2f83423398a4f3cee",
     ".agent/checkpoints/network-basic-fifo-matchmaking-v1.md": "e2005e770b464d38d3ed59c152b117b14f55e3acf096b76fb9a8d488bf042b3b",
     ".agent/evidence/network-basic-fifo-matchmaking-v1.txt": "8e7b6c0ed7a4dd061370d2fb3d91b71ff6c4e4c1df2b647565876c36f1f59479",
     ".agent/logs/network-matchmaking-go-protocol.log": "185fe3c1a29aed01587e709cd08d3d4b249d85f089c7c2dbd3a453ee7af75f74",
@@ -2331,12 +2346,21 @@
     ".agent/checkpoints/0185-android-actions-release.md": "be2800be4b49a0b8f626502d0cebd559680b8ce0effb1c13dd8fbdc321a0b54c",
     "export_presets.cfg": "399c7110366888d65d4214f22891405f0db7486165ff31df2819d8fd7fa7c38c",
     "tools/setup_godot_android_4_6_1.sh": "f441fb0771565ef3a929406c667eb6d8aa0de4c11e6afe9749313f167cfe19a4",
-    ".github/workflows/build-linux-debug.yml": "e1a3cf23fd8f962187c28f3a0a2e5872054718c176d1e44bb93ff710f467a43d",
+    ".github/workflows/build-linux-debug.yml": "851a07dedb2f6fd777ef57ee55fe2a6451d0702bcfc136994e548e206acd56c1",
     ".agent/checkpoints/0186-android-debug-keystore-variable.md": "702e91152df70a7c4bcee32011127abfe9f17583b1e73f5e9b14eec075dc9eec",
     ".agent/checkpoints/0187-android-etc2-import.md": "10259353ed80aa8c6c579881cdc713bc0fa36dea5d4f8a75fd89a193db27b121",
-    ".agent/checkpoints/0188-android-app-icon.md": "5e1f8e8e3ee7963ad9d3832f5ad73d256afb3d355c1621a91e16b7e839001c7f"
+    ".agent/checkpoints/0188-android-app-icon.md": "5e1f8e8e3ee7963ad9d3832f5ad73d256afb3d355c1621a91e16b7e839001c7f",
+    ".agent/evidence/android-exploration-run-frames-alpha16.md": "043abce9c1f6b8192f938e61f69b353d743343de44f800c8d4754bda20d91ec1",
+    ".agent/evidence/android-ember_fox-exploration-run-frames-800x360.png": "f0af0b6a974f2370eb2a1395ae78ad9b10663d7292eebe450d88f734fea21c5c",
+    ".agent/evidence/android-moss_badger-exploration-run-frames-800x360.png": "3af10272fdc1df279849bb19b68dffc2659d1ecd508d2458194f6edfaab99f47",
+    ".agent/evidence/android-river_otter-exploration-run-frames-800x360.png": "f1fd4069bff481884431f044fc1a2da07282acdf84ed110077a37c803274fa53",
+    ".agent/evidence/android-amber_beetle-exploration-run-frames-800x360.png": "264602e0e26b75fefb57d1c3fd7dd15516c149dece25083d876715dbca74389d",
+    ".agent/evidence/android-release-v0.1.0-alpha.16.md": "fcd6666189018dae8350ac3a14e3f30586ae7b157db1deeafc06c4c999a0a6a1",
+    ".agent/checkpoints/0217-android-exploration-run-frames.md": "0046634b3378dc1114e927d63e927a0122a4728da0b712d8262371ffb4e80946",
+    ".agent/checkpoints/0218-android-alpha16-release.md": "ea0adda9c14b6e7f7f8341ea12c14e0bdf0d04bbfda48154d6f9a97cc6994066",
+    "tests/exploration_smoke.gd": "7316ff0c39fba9dc765cb09e6ee2e6e9086103c5eebfcbe5eed1be4be6cef6ad"
   },
-  "last_implementation_commit": "62742fb",
+  "last_implementation_commit": "21bef570f56bb35286e84a390525104762fba432",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -3044,35 +3068,35 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "054c54d93e15040f1ff676ce56c8b3b5e68824e67feb715cc43ab9b48c3dabcf",
-    "artifact_bytes": 88226393,
-    "actions_push_run": 47619278411,
-    "actions_build_run": 47619437583,
-    "actions_release_run": 47619437583,
-    "release_tag": "v0.1.0-alpha.13",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause/navigation, animation frame coverage and determinism smokes on push/release Actions runs.",
+    "artifact_sha256": "addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03",
+    "artifact_bytes": 94622672,
+    "actions_push_run": 47624757746,
+    "actions_build_run": 47624924137,
+    "actions_release_run": 47624924137,
+    "release_tag": "v0.1.0-alpha.16",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.16",
+    "smoke": "PASS: Android small-screen UI, viewport, touch, pause/navigation, exploration animation, creature animation and background visual smokes on push/release Actions runs.",
     "artifact_validation": "PASS: Actions arm64 export, package/signature checks, downloaded release SHA-256 and ZIP integrity."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0212-android-alpha13-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0218-android-alpha16-release.md",
   "operational_task": {
     "id": "android.creature_animation_action_states_v1",
     "status": "in_progress",
-    "verification": "PASS: alpha13 push run 47619278411 and release run 47619437583. Four species now have four distinct heavy-attack drawings; runtime Android landscape captures reviewed at 800x360; player and rival phase-selection smokes pass without simulation hash changes. Assets/provenance validator passes for 48 runtime-integrated strips. APK checksum and ZIP verified. Remaining: other priority states/species, procedural texture quality, and physical-device validation.",
-    "release_tag": "v0.1.0-alpha.13",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13"
+    "verification": "Alpha16 published. Exploration now animates idle/run drawn frames for four base species; source/runtime captures reviewed at 800x360. Sprite scale remains a visible-cell legibility gap. Other species forms/states/modes, broad procedural texture review and physical-device validation remain open.",
+    "release_tag": "v0.1.0-alpha.16",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.16"
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "054c54d93e15040f1ff676ce56c8b3b5e68824e67feb715cc43ab9b48c3dabcf"
+    "build/anima-wilds-android-debug.apk": "addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.13",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.13",
-    "source_commit": "c81f418d5e154787503aba4692313058ea09d853",
-    "actions_build_run": "47619278411",
-    "actions_release_run": "47619437583",
-    "apk_sha256": "054c54d93e15040f1ff676ce56c8b3b5e68824e67feb715cc43ab9b48c3dabcf",
-    "apk_size_bytes": 88226393
+    "tag": "v0.1.0-alpha.16",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.16",
+    "source_commit": "21bef570f56bb35286e84a390525104762fba432",
+    "actions_build_run": "47624924137",
+    "actions_release_run": "47624924137",
+    "apk_sha256": "addc322f8ccf355c83163385fb1ab3ce78b752dcf60e2017544eeb9807bc2b03",
+    "apk_size_bytes": 94622672
   }
 }
