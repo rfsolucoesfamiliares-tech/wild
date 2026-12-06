@@ -6,7 +6,7 @@
   "spec_sha256": "343b404c01c569af455e49866fc57bacdd04ddd26ca7f497e65345c0dcdddb7a",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.animation_texture_audit_v2",
+  "current_task": "android.landscape_android_build_gate_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -246,7 +246,8 @@
     "android.creature_sprite_frame_art_v1",
     "android.creature_sprite_frame_roster_v1",
     "android.animation_texture_audit_v2",
-    "android.swim_animation_frames_v1"
+    "android.swim_animation_frames_v1",
+    "android.landscape_android_build_gate_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -254,8 +255,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0250-android-arena-phone-hud.md",
-  "next_action": "Continue the Android-only phone-scale audit by addressing the highest-impact remaining §12 species/form/state/mode animation or procedural-texture gap; capture/review graphical 640x360 runtime evidence when an OpenGL session is available. Keep menu readability and physical Android validation open.",
+  "last_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
+  "next_action": "Run GitHub Actions for alpha44, confirm the APK manifest explicitly forces landscape, fix/retry any failure, then verify and archive the released APK. Continue phone-scale evidence and the broader Android §12 audit afterward.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -2016,7 +2017,9 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md",
     ".agent/evidence/android-arena-phone-hud-alpha43.md",
     ".agent/checkpoints/0250-android-arena-phone-hud.md",
-    ".agent/evidence/android-release-v0.1.0-alpha.43.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.43.md",
+    ".agent/evidence/android-landscape-orientation-alpha44.md",
+    ".agent/checkpoints/0251-android-landscape-orientation.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2095,7 +2098,8 @@
     "Unit 0128 efficiency: bounded parallel agents completed separate visual, smoke/route and audio scopes; no prior time/token baseline exists, so no global percentage gain is claimed.",
     "Unit 0131 diagnostic matrix found 62.7% red-side wins (948/1512), consistent with AI lab 100k; investigate orientation/runtime bias before balance tuning. Full regression remains deferred while preexisting PID 273373 is active.",
     "Alpha35 capture review: HUD/navigation labels remain small at the 640x360 phone viewport; revise/audit small-screen readability and confirm on physical Android device. Global PROJECT_SPEC.md §12 species/state/mode/procedural-texture audit remains incomplete.",
-    "Alpha36 phone-scale capture: knockout/recovery sprites intersect the bottom energy label at 640x360 and navigation/HUD labels remain small; revise HUD positioning/sizing and review on a physical Android handset."
+    "Alpha36 phone-scale capture: knockout/recovery sprites intersect the bottom energy label at 640x360 and navigation/HUD labels remain small; revise HUD positioning/sizing and review on a physical Android handset.",
+    "Alpha43 audit found project.godot used window/handheld/orientation=1 (SCREEN_PORTRAIT), while prior mobile smokes only resized test viewports. Alpha44 now sets SCREEN_LANDSCAPE=0 and adds an exported-manifest gate; APK verification pending."
   ],
   "blockers": [
     "Unit 0129: make test integral deferred because preexisting PID 273373 continues RPG benchmark; preserve process. Focused checks passed.",
@@ -3604,14 +3608,14 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "active_execution": "Alpha43 published and verified; continue the comprehensive Android gameplay and §12 animation/texture audit, phone-scale runtime review and physical handset validation; goal active.",
+  "active_execution": "Alpha43 audit found the project orientation setting was portrait despite landscape viewport smokes. Alpha44 correction committed next; compiled APK orientation must be verified in Actions. Goal remains active.",
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0250-android-arena-phone-hud.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0251-android-landscape-orientation.md",
   "operational_task": {
-    "id": "android.arena_phone_hud_alpha43",
-    "status": "complete",
-    "release_target": "v0.1.0-alpha.43",
-    "summary": "44 px arena controls and 12 px labels; Android layout/actions smokes, arm64 export, release, downloaded checksum and ZIP verified."
+    "id": "android.landscape_android_build_gate_v1",
+    "status": "in_progress",
+    "release_target": "v0.1.0-alpha.44",
+    "summary": "Correct Godot orientation enum and add checks for project setting and compiled APK manifest; Actions pending."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",

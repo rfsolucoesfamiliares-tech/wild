@@ -1064,7 +1064,7 @@ O Goal único ativo passou a priorizar exclusivamente Android. O jogo já config
 
 ## 2026-12-06 — Android landscape e controles táteis alpha2
 
-- `window/handheld/orientation=1` mantém landscape; `window/stretch/aspect="expand"` permite adaptação do layout. Main menu, minigames hub e coleção centralizam conteúdo em landscape de 800×360 e usam alvos/fontes maiores. Capturas e smoke dedicado passam.
+- `window/handheld/orientation=0` corresponde a `DisplayServer.SCREEN_LANDSCAPE`; `window/stretch/aspect="expand"` permite adaptação do layout. A auditoria alpha43 encontrou e corrigiu uma afirmação anterior incorreta: o valor `1` mapeia para retrato. Main menu, minigames hub e coleção centralizam conteúdo em landscape de 800×360 e usam alvos/fontes maiores. Capturas e smoke dedicado passam.
 - Overlay reutilizável oferece direcional inferior direito, seis botões inferiores esquerdos, movimento diagonal, multitouch, limpeza de ações e vibração curta/sutil por toque em Android compatível. Preset pede permissão VIBRATE.
 - `make test`, UI smoke 800×360 e touch smoke passaram. Actions run `47595248898` publicou APK `v0.1.0-alpha.2`; Actions verificou pacote, ZIP, assinatura e SHA-256. Sem alegação de teste físico. Evidência `.agent/evidence/android-release-v0.1.0-alpha.2.md`, checkpoint 0191.
 
@@ -1302,3 +1302,9 @@ A validação por GitHub Actions e a publicação alpha43 ainda estão pendentes
 `v0.1.0-alpha.43` foi publicada por Actions `47691116239` (export `146213576112`, release `146214525528`). Os controles da arena agora medem 44 px e usam fonte 12; as smokes de 800×360/720×320 e toda a matriz Actions passaram. APK arm64 com 149,172,628 bytes; SHA-256 `b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306`; checksum/ZIP, package ID e assinatura verificados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.43.md`.
 
 Esta entrega cobre somente a faixa HUD da arena; não há nova captura gráfica nem verificação em aparelho físico para alpha43. Legibilidade do restante dos menus, validação em handset e a matriz de espécies/estados/modos/texturas da seção 12 permanecem abertas.
+
+## 2026-12-06 — Correção da orientação Android alpha44 candidata
+
+A auditoria da configuração identificou que `project.godot` usava `window/handheld/orientation=1`; o valor da enumeração do Godot é `SCREEN_PORTRAIT`. Os testes anteriores ajustavam viewports para dimensões horizontais e não conferiam nem a configuração exportada nem o manifesto do APK, por isso não detectavam o erro. A configuração agora usa `0` (`SCREEN_LANDSCAPE`).
+
+Adicionei uma asserção da orientação ao smoke de cobertura móvel e um gate de export que lê `AndroidManifest.xml` do APK com `aapt` e rejeita manifesto sem orientação landscape explícita. Validação Actions e release alpha44 ainda pendentes; manter goal ativo até a Action comprovar a orientação compilada. A verificação física em dispositivo continua aberta.

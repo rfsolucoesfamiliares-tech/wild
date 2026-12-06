@@ -153,6 +153,16 @@ jobs:
           unzip -t "$apk" > .agent/logs/android-apk-zip-check.log
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > .agent/logs/android-apk-badging.log
           grep -Fq "package: name='com.rfsolucoesfamiliares.animawilds'" .agent/logs/android-apk-badging.log
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump xmltree "$apk" AndroidManifest.xml > .agent/logs/android-apk-manifest-tree.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          manifest = Path(".agent/logs/android-apk-manifest-tree.log").read_text()
+          orientations = [line for line in manifest.splitlines() if "android:screenOrientation" in line]
+          assert orientations, "APK AndroidManifest.xml must explicitly declare screen orientation"
+          assert all(re.search(r"=landscape\b|\(type 0x10\)0x0\b", line) for line in orientations), f"APK must force landscape; found {orientations}"
+          print("PASS: exported APK manifest forces Android landscape orientation")
+          PY
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk" > .agent/logs/android-apk-signature.log
           cd build
           sha256sum anima-wilds-android-debug.apk > ANDROID-SHA256SUMS

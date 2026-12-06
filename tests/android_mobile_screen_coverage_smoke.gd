@@ -11,6 +11,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var original_size := root.size
 	_audio_settings = root.get_node("AudioSettings")
+	assert(ProjectSettings.get_setting("display/window/handheld/orientation") == DisplayServer.SCREEN_LANDSCAPE, "Android project orientation must be landscape, not only the test viewport")
 	assert(ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", false), "Android Control taps should route to GUI buttons")
 	for test_size in VIEWPORTS:
 		root.size = test_size
