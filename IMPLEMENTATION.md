@@ -1280,3 +1280,10 @@ O GitHub Actions `47674439738` importou e validou o projeto, passou pelos smokes
 ## Android alpha41 — transição da forma evoluída
 
 A alternância de evolução agora mostra a arte da forma de origem, quatro quadros anatômicos por espécie e a sequência inversa ao reverter. O adaptador visual é apresentação apenas; o smoke confirma hash de simulação estável. Fontes, folhas e capturas OpenGL 640×360 estão registradas em `.agent/evidence/android-evolution-transitions-alpha41.md`. Bramblefort ainda tem fases intermediárias sutis e as escalas de Tidecrest/Auricrystal variam, então essa revisão não fecha a qualidade visual §12. APK Actions alpha41 publicada e verificada em `.agent/evidence/android-release-v0.1.0-alpha.41.md`.
+
+
+## 2026-12-06 — Revisão alpha42 das transições evolutivas
+
+- Gerei e revisei novas poses para Bramblefort, Tidecrest e Auricrystal, além de reprocessar Cindercrest com a limpeza e normalização de escala atualizadas. Bramblefort mostra fases intermediárias mais distintas; Tidecrest e Auricrystal mantêm o núcleo corporal em escala consistente entre os quadros.
+- Integração das quatro tiras v2, verificação de escala central no smoke e registros de proveniência estão sendo preparados. A validação OpenGL 640×360 foi concluída e registrada; o APK via Actions e a revisão de menus/handset ainda estão pendentes.
+- Limites da evidência atual: as folhas de arte são revisadas isoladamente; só capturas runtime alpha42 podem comprovar o efeito no jogo. A auditoria global `PROJECT_SPEC.md` §12 continua aberta.

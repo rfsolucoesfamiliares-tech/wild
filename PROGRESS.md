@@ -1045,3 +1045,10 @@ As formas evoluídas Tidecrest e Auricrystal receberam tiras de quatro quadros p
 - Smoke cobre quatro espécies, quadros únicos, runtime, reversão e hash determinístico. Proveniência e validação de conteúdo/assets passam. Capturas OpenGL 640×360 em `.agent/evidence/android-evolution-transitions-alpha41.md`.
 - Bramblefort ainda precisa de mais contraste entre fases; Tidecrest/Auricrystal variam de escala. Menus pequenos e teste em handset continuam pendentes. Goal Android/§12 aberto.
 - Actions `47684715447` publicou `v0.1.0-alpha.41`; export `146193561774` e release `146194427330` passaram. APK arm64 146.021.664 bytes, SHA-256 `761f972c0cd43cc4b1a7ddd9c6f864a390e0a46f817e396391dde8e4814e5b47`; checksum e ZIP passaram. Evidência `.agent/evidence/android-release-v0.1.0-alpha.41.md`.
+
+
+## 2026-12-06 — Revisão alpha42 das transições evolutivas
+
+- Gerei e revisei novas poses para Bramblefort, Tidecrest e Auricrystal, além de reprocessar Cindercrest com a limpeza e normalização de escala atualizadas. Bramblefort mostra fases intermediárias mais distintas; Tidecrest e Auricrystal mantêm o núcleo corporal em escala consistente entre os quadros.
+- Integração das quatro tiras v2, verificação de escala central no smoke e registros de proveniência estão sendo preparados. A validação OpenGL 640×360 foi concluída e registrada; o APK via Actions e a revisão de menus/handset ainda estão pendentes.
+- Limites da evidência atual: as folhas de arte são revisadas isoladamente; só capturas runtime alpha42 podem comprovar o efeito no jogo. A auditoria global `PROJECT_SPEC.md` §12 continua aberta.

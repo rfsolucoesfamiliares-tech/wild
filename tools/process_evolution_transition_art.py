@@ -65,22 +65,72 @@ def clean_cell(cell: Image.Image) -> Image.Image:
     return frame.crop(bounds)
 
 
-def process(form: str) -> Path:
-    source = ROOT / "assets/art/source_sheets" / f"{form}-evolution-source-v1.png"
+def remove_white_background(cell: Image.Image) -> Image.Image:
+    frame = cell.convert("RGBA")
+    width, height = frame.size
+    pixels = frame.load()
+    seen = bytearray(width * height)
+    queue = deque()
+    def near_white(x: int, y: int) -> bool:
+        red, green, blue, _ = pixels[x, y]
+        return min(red, green, blue) >= 238 and max(red, green, blue) - min(red, green, blue) <= 30
+    for x in range(width):
+        for y in (0, height - 1):
+            if near_white(x, y):
+                at = y * width + x
+                if not seen[at]:
+                    seen[at] = 1
+                    queue.append(at)
+    for y in range(height):
+        for x in (0, width - 1):
+            if near_white(x, y):
+                at = y * width + x
+                if not seen[at]:
+                    seen[at] = 1
+                    queue.append(at)
+    while queue:
+        at = queue.popleft()
+        x, y = at % width, at // width
+        pixels[x, y] = (0, 0, 0, 0)
+        for ny in range(max(0, y - 1), min(height, y + 2)):
+            for nx in range(max(0, x - 1), min(width, x + 2)):
+                nxt = ny * width + nx
+                if not seen[nxt] and near_white(nx, ny):
+                    seen[nxt] = 1
+                    queue.append(nxt)
+    return frame
+
+
+def process(form: str, version: int = 2) -> Path:
+    source_version = 2 if (ROOT / "assets/art/source_sheets" / f"{form}-evolution-source-v2.png").is_file() else 1
+    source = ROOT / "assets/art/source_sheets" / f"{form}-evolution-source-v{source_version}.png"
     sheet = Image.open(source).convert("RGBA")
+    if sheet.getextrema()[-1] == (255, 255):
+        sheet = remove_white_background(sheet)
     w, h = sheet.size
     cells = [clean_cell(sheet.crop(box)) for box in ((0, 0, w // 2, h // 2), (w // 2, 0, w, h // 2), (0, h // 2, w // 2, h), (w // 2, h // 2, w, h))]
-    scale = min(SAFE[0] / max(i.width for i in cells), SAFE[1] / max(i.height for i in cells))
+    core_heights = []
+    for original in cells:
+        core = original.getchannel("A").crop((round(original.width * 0.25), 0, round(original.width * 0.75), original.height)).getbbox()
+        if core is None:
+            raise ValueError(f"{form} pose lacks central body pixels")
+        core_heights.append(core[3] - core[1])
+    target_core_height = min(
+        340.0,
+        *(SAFE[0] * core_heights[i] / cells[i].width for i in range(4)),
+        *(SAFE[1] * core_heights[i] / cells[i].height for i in range(4)),
+    )
     strip = Image.new("RGBA", (CELL[0] * 4, CELL[1]), (0, 0, 0, 0))
     for index, original in enumerate(cells):
+        scale = min(target_core_height / core_heights[index], SAFE[0] / original.width, SAFE[1] / original.height)
         size = (round(original.width * scale), round(original.height * scale))
         frame = original.resize(size, Image.Resampling.LANCZOS)
         strip.alpha_composite(frame, (index * CELL[0] + (CELL[0] - size[0]) // 2, BASELINE - size[1]))
-    out = ROOT / "assets/art/animation_sources" / f"{form}-evolution-transition-strip-v1.png"
+    out = ROOT / "assets/art/animation_sources" / f"{form}-evolution-transition-strip-v{version}.png"
     strip.save(out, optimize=True, compress_level=9)
     return out
 
 
 if __name__ == "__main__":
     for form in FORMS:
-        print(process(form).relative_to(ROOT))
+        print(process(form, 2).relative_to(ROOT))

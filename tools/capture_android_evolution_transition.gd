@@ -23,6 +23,7 @@ func _capture() -> void:
 	var adapter: Node = arena.get_node("AttackAnimationVisuals")
 	adapter.set_process(false)
 	arena.profile_store = ProfileStore.new("user://evolution-transition-capture.json")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://.agent/evidence"))
 	for form in FORMS:
 		arena.player_species_index = int(form.index)
 		var fighter: Dictionary = arena._current_fighter()
@@ -40,7 +41,7 @@ func _capture() -> void:
 				quit(1)
 				return
 			contact.blit_rect(rendered, Rect2i(0, 0, 640, 360), Vector2i((frame % 3) * 640, (frame / 3) * 360))
-		var path := ProjectSettings.globalize_path("res://.agent/evidence/android-evolution-transition-%s-640x360.png" % form.name)
+		var path := ProjectSettings.globalize_path("res://.agent/evidence/android-evolution-transition-v2-%s-alpha42-640x360.png" % form.name)
 		if contact.save_png(path) != OK:
 			push_error("Failed to save %s" % path)
 			quit(1)

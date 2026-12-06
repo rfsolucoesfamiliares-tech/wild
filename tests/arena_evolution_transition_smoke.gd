@@ -2,10 +2,10 @@ extends SceneTree
 
 const ProfileStore = preload("res://scripts/profile_store.gd")
 const FORMS := [
-	{"index":0,"evolution":"ember_fox_evolved","strip":"cindercrest-evolution-transition-strip-v1.png"},
-	{"index":1,"evolution":"moss_badger_evolved","strip":"bramblefort-evolution-transition-strip-v1.png"},
-	{"index":2,"evolution":"river_otter_evolved","strip":"tidecrest-evolution-transition-strip-v1.png"},
-	{"index":3,"evolution":"amber_beetle_evolved","strip":"auricrystal-evolution-transition-strip-v1.png"},
+	{"index":0,"evolution":"ember_fox_evolved","strip":"cindercrest-evolution-transition-strip-v2.png"},
+	{"index":1,"evolution":"moss_badger_evolved","strip":"bramblefort-evolution-transition-strip-v2.png"},
+	{"index":2,"evolution":"river_otter_evolved","strip":"tidecrest-evolution-transition-strip-v2.png"},
+	{"index":3,"evolution":"amber_beetle_evolved","strip":"auricrystal-evolution-transition-strip-v2.png"},
 ]
 
 func _initialize() -> void:
@@ -40,6 +40,15 @@ func _run() -> void:
 			digest.update(img.get_region(Rect2i(frame * 543, 0, 543, 724)).get_data())
 			hashes.append(digest.finish().hex_encode())
 		assert(hashes[0] != hashes[1] and hashes[1] != hashes[2] and hashes[2] != hashes[3], "%s transition poses need distinct drawn frames" % form.evolution)
+		var core_heights: Array[int] = []
+		for frame in range(4):
+			var pose := img.get_region(Rect2i(frame * 543 + 136, 0, 271, 724))
+			var core_bounds := pose.get_used_rect()
+			assert(not core_bounds.size.y == 0, "%s frame %d lacks a central body core" % [form.evolution, frame])
+			core_heights.append(core_bounds.size.y)
+		var min_core := core_heights.min()
+		var max_core := core_heights.max()
+		assert(float(max_core - min_core) / max(1.0, float(core_heights.reduce(func(sum: int, value: int) -> int: return sum + value, 0)) / 4.0) <= 0.12, "%s central body scale varies too much across transition poses" % form.evolution)
 		var base_texture: Texture2D = load("res://assets/art/animation_sources/%s-idle-strip.png" % str(fighter.id).replace("_", "-"))
 		var phases := [{"delta":0.02,"source":true,"frame":0}]
 		for frame in range(4):

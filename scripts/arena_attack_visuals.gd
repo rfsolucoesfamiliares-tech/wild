@@ -27,10 +27,10 @@ const EVOLVED_IDLE_STRIPS: Dictionary = {
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-idle-strip-v1.png"),
 }
 const EVOLVED_TRANSITION_STRIPS: Dictionary = {
-	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-evolution-transition-strip-v1.png"),
-	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-evolution-transition-strip-v1.png"),
-	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-evolution-transition-strip-v1.png"),
-	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-evolution-transition-strip-v1.png"),
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-evolution-transition-strip-v2.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-evolution-transition-strip-v2.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-evolution-transition-strip-v2.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-evolution-transition-strip-v2.png"),
 }
 const EVOLVED_ATTACK_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-basic-attack-strip-v1.png"),

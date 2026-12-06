@@ -5151,6 +5151,35 @@
         ".agent/evidence/android-release-v0.1.0-alpha.41.md"
       ],
       "verification": "PASS: four species transition smoke, deterministic hash preserved, provenance/content validators pass, four reviewed OpenGL/Mesa 640x360 runtime captures; Actions 47684715447 export 146193561774 and publish 146194427330 passed. APK 146021664 bytes, SHA-256 761f972c0cd43cc4b1a7ddd9c6f864a390e0a46f817e396391dde8e4814e5b47; checksum/ZIP/package/signature/assets verified. Residual quality gaps remain open and the global §12 audit continues."
+    },
+    {
+      "id": "android.evolved_transformation_frames_v2",
+      "status": "in_progress",
+      "depends_on": [
+        "android.evolved_transformation_frames_v1"
+      ],
+      "acceptance": "Replace superseded evolution transition strips with higher-contrast, species-specific poses for all four evolved forms; normalize central body scale across frames; preserve transparent runtime strips, reverse playback and deterministic combat state; review generated sheets and Android landscape runtime captures at 640x360; publish each compilable revision through Actions with verified APK/release and record remaining global PROJECT_SPEC.md §12 gaps.",
+      "files": [
+        "scripts/arena_attack_visuals.gd",
+        "tests/arena_evolution_transition_smoke.gd",
+        "tools/capture_android_evolution_transition.gd",
+        "tools/process_evolution_transition_art.py",
+        "assets/art/animation-provenance.json",
+        "assets/art/source_sheets/cindercrest-evolution-source-v1.png",
+        "assets/art/source_sheets/bramblefort-evolution-source-v2.png",
+        "assets/art/source_sheets/tidecrest-evolution-source-v2.png",
+        "assets/art/source_sheets/auricrystal-evolution-source-v2.png",
+        "assets/art/animation_sources/cindercrest-evolution-transition-strip-v2.png",
+        "assets/art/animation_sources/bramblefort-evolution-transition-strip-v2.png",
+        "assets/art/animation_sources/tidecrest-evolution-transition-strip-v2.png",
+        "assets/art/animation_sources/auricrystal-evolution-transition-strip-v2.png"
+      ],
+      "evidence": [
+        ".agent/evidence/android-evolution-transitions-alpha42.md",
+        ".agent/checkpoints/0249-android-evolution-transition-v2.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.42.md"
+      ],
+      "verification": "PASS: four species-specific transition strips v2 integrated, normalized central-body scale, 4 runtime 640x360 OpenGL/Mesa captures visually reviewed and provenance updated. Pending GitHub Actions Android validation/export/release and APK integrity checks."
     }
   ]
 }

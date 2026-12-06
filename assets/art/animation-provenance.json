@@ -3180,10 +3180,10 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
-        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-cindercrest-640x360.png. Fases reconhecíveis e forma específica; auditoria global de qualidade continua aberta."
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-cindercrest-640x360.png. Fases reconhecíveis e forma específica; auditoria global de qualidade continua aberta. Substituída pela tira v2 após revisão alpha42; mantida apenas como proveniência histórica."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3213,10 +3213,10 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
-        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-bramblefort-640x360.png. Fases intermediárias pouco contrastantes e escala das poses variável ficaram registradas como lacunas; revisar com variação mais forte."
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-bramblefort-640x360.png. Fases intermediárias pouco contrastantes e escala das poses variável ficaram registradas como lacunas; revisar com variação mais forte. Substituída pela tira v2 após revisão alpha42; mantida apenas como proveniência histórica."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3246,10 +3246,10 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
-        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-tidecrest-640x360.png. Escala das poses varia e requer refinamento adicional para consistência em tela pequena."
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-tidecrest-640x360.png. Escala das poses varia e requer refinamento adicional para consistência em tela pequena. Substituída pela tira v2 após revisão alpha42; mantida apenas como proveniência histórica."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3279,10 +3279,142 @@
         "mode": "RGBA",
         "transparent_background": true,
         "integrated": true,
-        "runtime_integrated": true,
+        "runtime_integrated": false,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific RGBA 2x2 transformation phases",
-        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-auricrystal-640x360.png. Escala das poses varia e requer refinamento adicional para consistência em tela pequena."
+        "visual_review": "Revisado no runtime OpenGL/Mesa a 640x360 em escala de celular; captura com a forma-base e quatro fases evolutivas está em .agent/evidence/android-evolution-transition-auricrystal-640x360.png. Escala das poses varia e requer refinamento adicional para consistência em tela pequena. Substituída pela tira v2 após revisão alpha42; mantida apenas como proveniência histórica."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_transformation_v2",
+      "asset": "assets/art/animation_sources/cindercrest-evolution-transition-strip-v2.png",
+      "asset_sha256": "24513aa8b371a176a5d58ac4170db445230f5aa86965fe01c18316fe9703bdde",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-evolution-source-v1.png",
+      "source_sheet_sha256": "2942b402330726f9fa53a01fdc5cbd92bfe685c414cf5e6a37563527bb85ec1b",
+      "prompt": "A raposa desenvolve a juba e o brasão flamejante, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724. Revisão v2: silhuetas e posturas intermediárias com contraste anatômico mais claro; tronco central dimensionado para manter escala visual comum entre quadros.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated four-pose source sheet v2; near-white connected background removed; dominant creature component cleanup; shared baseline and normalized central body height"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific four-pose transition sheet v2",
+        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_transformation_v2",
+      "asset": "assets/art/animation_sources/bramblefort-evolution-transition-strip-v2.png",
+      "asset_sha256": "35e8c2a90dbb8d635bf453af9b2061d763c44be8fa36acfd98014ec3910c0f96",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-evolution-source-v2.png",
+      "source_sheet_sha256": "e51d75d73948c7d239784ae17ec9c535295aa2396aa14a7ce638caadb5fd777e",
+      "prompt": "O texugo ganha manto de folhas e placas de pedra, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724. Revisão v2: silhuetas e posturas intermediárias com contraste anatômico mais claro; tronco central dimensionado para manter escala visual comum entre quadros.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated four-pose source sheet v2; near-white connected background removed; dominant creature component cleanup; shared baseline and normalized central body height"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific four-pose transition sheet v2",
+        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_transformation_v2",
+      "asset": "assets/art/animation_sources/tidecrest-evolution-transition-strip-v2.png",
+      "asset_sha256": "15c69a949afa6e8ac6f10a1515698112c666e32a334c3f2df5fb378648acda88",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-evolution-source-v2.png",
+      "source_sheet_sha256": "864bd789cce084da8b33ae65442700e971ee37b1b5555b32a09f585dd862ee30",
+      "prompt": "A lontra abre crista, nadadeiras e cauda segmentada, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724. Revisão v2: silhuetas e posturas intermediárias com contraste anatômico mais claro; tronco central dimensionado para manter escala visual comum entre quadros.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated four-pose source sheet v2; near-white connected background removed; dominant creature component cleanup; shared baseline and normalized central body height"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific four-pose transition sheet v2",
+        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_transformation_v2",
+      "asset": "assets/art/animation_sources/auricrystal-evolution-transition-strip-v2.png",
+      "asset_sha256": "f695cdd6590481ed97dd285ef40d5ca571165f5f93c9e3bc689e0778f1e4b8b4",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-evolution-source-v2.png",
+      "source_sheet_sha256": "4c2688ac83d72dc3ff0d492ca1431b7df57ab3f04c5875842c6b4e49c4df458c",
+      "prompt": "O besouro forma casco facetado e chifres de cristal, quatro fases de transformação progressiva com silhuetas e anatomia desenhadas, mantendo a identidade, orientação para a direita e proporção da criatura. Folha RGBA 2x2 com quatro poses distintas, recortadas e montadas em strip horizontal 4x1 de 543x724. Revisão v2: silhuetas e posturas intermediárias com contraste anatômico mais claro; tronco central dimensionado para manter escala visual comum entre quadros.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved form transformation, progressive anatomy change",
+        "source_sheet_layout": "generated four-pose source sheet v2; near-white connected background removed; dominant creature component cleanup; shared baseline and normalized central body height"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated species-specific four-pose transition sheet v2",
+        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
