@@ -231,7 +231,8 @@
     "android.moss_badger_swim_pose_v2",
     "android.obstacle_course_anatomy_animation_v1",
     "distribution.github_actions_build_0182",
-    "android.evolved_transformation_frames_v2"
+    "android.evolved_transformation_frames_v2",
+    "android.arena_phone_hud_alpha43"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -245,8 +246,7 @@
     "android.creature_sprite_frame_art_v1",
     "android.creature_sprite_frame_roster_v1",
     "android.animation_texture_audit_v2",
-    "android.swim_animation_frames_v1",
-    "android.arena_phone_hud_alpha43"
+    "android.swim_animation_frames_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -255,7 +255,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0250-android-arena-phone-hud.md",
-  "next_action": "Push the alpha43 phone-HUD candidate, let GitHub Actions validate it, fix/retry failures, then publish the Android APK release and verify its checksum/archive/package/signature. Continue small-phone visual and physical-device evidence afterward.",
+  "next_action": "Continue the Android-only phone-scale audit by addressing the highest-impact remaining §12 species/form/state/mode animation or procedural-texture gap; capture/review graphical 640x360 runtime evidence when an OpenGL session is available. Keep menu readability and physical Android validation open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -762,7 +762,9 @@
     "Godot 4.7.2 OpenGL/Mesa runtime capture, four evolution transitions at 640x360: PASS; 1920x720 contact sheets reviewed.",
     "Godot v2 PNG import pass generated .import metadata; temporary .godot/imported cache removed after capture.",
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated.",
-    "GitHub Actions 47688924749: full Android smoke/provenance suite, arm64 APK export, package ID and signing; release v0.1.0-alpha.42 published. Downloaded APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed."
+    "GitHub Actions 47688924749: full Android smoke/provenance suite, arm64 APK export, package ID and signing; release v0.1.0-alpha.42 published. Downloaded APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed.",
+    "GitHub Actions 47691116239: Android small-screen UI and viewport coverage smokes passed, including 44 px touch targets and 12 px fonts in 800x360/720x320 viewports.",
+    "GitHub Actions 47691116239: Android touch/pause/animation/content/provenance smokes and arm64 export, package ID, signature passed. Release v0.1.0-alpha.43 published; APK SHA-256 b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306, downloaded checksum and ZIP passed."
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1334,7 +1336,9 @@
     "tools/validate_content.py",
     "OpenGL/Mesa 640x360 runtime captures reviewed for all four evolved forms",
     "capture_android_evolution_transition.gd: PASS for cindercrest, bramblefort, tidecrest, auricrystal at 640x360.",
-    "GitHub Actions 47688924749: full Android smoke/provenance suite, arm64 APK export, package ID and signing; release v0.1.0-alpha.42 published. Downloaded APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed."
+    "GitHub Actions 47688924749: full Android smoke/provenance suite, arm64 APK export, package ID and signing; release v0.1.0-alpha.42 published. Downloaded APK SHA-256 088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29 and ZIP integrity passed.",
+    "GitHub Actions 47691116239: Android small-screen UI and viewport coverage smokes passed, including 44 px touch targets and 12 px fonts in 800x360/720x320 viewports.",
+    "GitHub Actions 47691116239: Android touch/pause/animation/content/provenance smokes and arm64 export, package ID, signature passed. Release v0.1.0-alpha.43 published; APK SHA-256 b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306, downloaded checksum and ZIP passed."
   ],
   "tests_failed": [
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
@@ -2011,7 +2015,8 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md",
     ".agent/evidence/android-arena-phone-hud-alpha43.md",
-    ".agent/checkpoints/0250-android-arena-phone-hud.md"
+    ".agent/checkpoints/0250-android-arena-phone-hud.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.43.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3599,14 +3604,14 @@
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
-  "active_execution": "Android arena phone HUD candidate implemented; Actions validation and alpha43 APK publication pending; comprehensive §12 audit and physical-device evidence remain open.",
+  "active_execution": "Alpha43 published and verified; continue the comprehensive Android gameplay and §12 animation/texture audit, phone-scale runtime review and physical handset validation; goal active.",
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0250-android-arena-phone-hud.md",
   "operational_task": {
     "id": "android.arena_phone_hud_alpha43",
-    "status": "in_progress",
+    "status": "complete",
     "release_target": "v0.1.0-alpha.43",
-    "summary": "Increase arena phone touch-target height and label size; CI/export/release verification pending."
+    "summary": "44 px arena controls and 12 px labels; Android layout/actions smokes, arm64 export, release, downloaded checksum and ZIP verified."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3899,16 +3904,16 @@
     ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.42",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.42",
-    "source_commit": "c46489d5acec3e93f72e4487ca7dcbfd1ef37c68",
-    "actions_build_run": "47688924749",
-    "actions_release_run": "47688924749",
-    "export_job": "146206706540",
-    "publish_job": "146207572578",
+    "tag": "v0.1.0-alpha.43",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.43",
+    "source_commit": "26d18da7fc277666a6a29dbd4a59fc59a2b6dd6e",
+    "actions_build_run": "47691116239",
+    "actions_release_run": "47691116239",
+    "export_job": "146213576112",
+    "publish_job": "146214525528",
     "apk_size_bytes": 149172628,
-    "apk_sha256": "088377fa66b6f86c96ee3afe9b5a9ef78e5443770fb6511dc33c8a6da610ee29"
+    "apk_sha256": "b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306"
   },
-  "current_release_target": "v0.1.0-alpha.43",
-  "artifact_validation": "PASS alpha42 Android arm64-v8a release: all Android workflow smokes, v2 transition smoke, asset provenance, export, package ID and signing passed; downloaded APK SHA-256 and ZIP integrity passed. Four v2 strips embedded; raw sources excluded; build/ holds only APK, checksum and manifest. Overall Android goal remains active for the rest of PROJECT_SPEC.md §12, small-screen menus/HUD and physical-device validation."
+  "current_release_target": "v0.1.0-alpha.44",
+  "artifact_validation": "PASS alpha43 Android arm64-v8a: Actions 47691116239 passed Android UI/touch/pause/animation/provenance/export/package/signature checks; arena 44 px touch targets and 12 px labels verified at 800x360 and 720x320. Downloaded APK SHA-256 b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306 and ZIP integrity passed. build/ holds only APK/checksum/manifest. No new graphical capture or physical handset test; global goal remains active."
 }

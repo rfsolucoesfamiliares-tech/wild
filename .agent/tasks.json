@@ -4982,9 +4982,10 @@
         ".agent/evidence/android-evolution-transition-auricrystal-640x360.png",
         ".agent/evidence/android-release-v0.1.0-alpha.41.md",
         ".agent/evidence/android-arena-phone-hud-alpha43.md",
-        ".agent/checkpoints/0250-android-arena-phone-hud.md"
+        ".agent/checkpoints/0250-android-arena-phone-hud.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.43.md"
       ],
-      "verification": "Android arena HUD touch targets/type increased and mobile-screen smoke assertions added; `git diff --check` passes. GitHub Actions and alpha43 release pending. No refreshed visual capture or handset verification claimed. Global §12 audit remains open for all other species/forms/states/modes/textures."
+      "verification": "Android arena HUD touch targets/type increased and mobile-screen smoke assertions added; `git diff --check` passes. GitHub Actions and alpha43 release pending. No refreshed visual capture or handset verification claimed. Global §12 audit remains open for all other species/forms/states/modes/textures. Alpha43 additionally raises arena HUD touch targets/type; the global animation/texture audit and physical-device review remain open."
     },
     {
       "id": "android.aquatic_race_texture_v1",
@@ -5185,7 +5186,7 @@
     },
     {
       "id": "android.arena_phone_hud_alpha43",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.in_game_pause_navigation_v1"
       ],
@@ -5194,9 +5195,10 @@
         ".agent/evidence/android-arena-phone-hud-alpha43.md",
         ".agent/checkpoints/0250-android-arena-phone-hud.md",
         "tests/android_mobile_screen_coverage_smoke.gd",
-        "scripts/arena.gd"
+        "scripts/arena.gd",
+        ".agent/evidence/android-release-v0.1.0-alpha.43.md"
       ],
-      "verification": "Implementation and geometry/font assertions are present; GitHub Actions validation and alpha43 APK release remain pending."
+      "verification": "PASS: GitHub Actions 47691116239 mobile UI/layout, touch, pause/navigation, animation and provenance checks; APK arm64 export, package ID/signature validation and release. APK size 149172628, SHA-256 b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306; downloaded checksum/ZIP passed. No new phone-scale runtime screenshot or physical handset check claimed."
     }
   ]
 }

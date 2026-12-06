@@ -932,3 +932,9 @@ Alpha25 publicada e verificada: `.agent/evidence/android-release-v0.1.0-alpha.25
 Ajustei a faixa superior da arena para telefone: sete controles agora têm 44 px de altura e fonte 12; o status desce para ficar separado da linha de toque. Controles de ajuda, energia e loadout tiveram texto ampliado. A smoke `android_mobile_screen_coverage_smoke.gd` exige esses alvos e fontes em 800×360 e 720×320, além de conferir colisões/clipping já existentes.
 
 A validação por GitHub Actions e a publicação alpha43 ainda estão pendentes. A captura gráfica local não pôde ser produzida: o Godot em modo headless usa renderizador dummy e não oferece a textura da janela; a sessão de desktop compartilhada não forneceu acesso funcional à janela do checkout. Não registro revisão visual desta alteração nem teste em aparelho físico. Manter legibilidade visual e validação física entre as lacunas abertas.
+
+## Android alpha43 publicada — HUD de telefone
+
+`v0.1.0-alpha.43` foi publicada por Actions `47691116239` (export `146213576112`, release `146214525528`). Os controles da arena agora medem 44 px e usam fonte 12; as smokes de 800×360/720×320 e toda a matriz Actions passaram. APK arm64 com 149,172,628 bytes; SHA-256 `b5ec5a69c2fbc33b871cf3a62392a13862e0df364f73eacb03e0d9b21fe0b306`; checksum/ZIP, package ID e assinatura verificados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.43.md`.
+
+Esta entrega cobre somente a faixa HUD da arena; não há nova captura gráfica nem verificação em aparelho físico para alpha43. Legibilidade do restante dos menus, validação em handset e a matriz de espécies/estados/modos/texturas da seção 12 permanecem abertas.

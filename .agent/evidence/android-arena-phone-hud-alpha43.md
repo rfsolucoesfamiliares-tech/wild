@@ -10,7 +10,8 @@
 ## Verification status
 
 - `git diff --check`: passed locally.
-- GitHub Actions mobile layout smoke, Android export, and release: pending.
+- GitHub Actions `47691116239`: mobile layout/touch/navigation and animation smokes, provenance, arm64 APK export, package-ID, signature, release: passed.
+- Downloaded APK checksum and ZIP integrity: passed; see `.agent/evidence/android-release-v0.1.0-alpha.43.md`.
 - No new runtime PNG is claimed. Local headless Godot uses the dummy renderer and returns no screenshot texture; the shared desktop did not provide a usable window for the checkout.
 - No physical Android handset validation is claimed.
 
