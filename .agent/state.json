@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0202-android-alpha8-release.md",
-  "next_action": "Continue PROJECT_SPEC animation-state coverage beyond guard/dodge: recovery, knockdown and outcomes; audit procedural textures and exploration/minigames at Android phone scale, refining poses with weak silhouettes.",
+  "last_checkpoint": ".agent/checkpoints/0203-android-knockdown-recovery-frames.md",
+  "next_action": "Publish the recovery-frame Android build as alpha9 through GitHub Actions. Continue section 12 coverage for knockout and outcomes, channeling/transformation/evolution, interactions/rest, applicable swimming/flying, and audit procedural textures across phone-scale routes.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1787,7 +1787,15 @@
     ".agent/logs/arena-attack-visual-smoke.log",
     ".agent/logs/arena-guard-dodge-visual-smoke.log",
     ".agent/evidence/android-release-v0.1.0-alpha.8.md",
-    ".agent/checkpoints/0202-android-alpha8-release.md"
+    ".agent/checkpoints/0202-android-alpha8-release.md",
+    ".agent/evidence/android-creature-knockdown-recovery-v1.md",
+    ".agent/checkpoints/0203-android-knockdown-recovery-frames.md",
+    ".agent/evidence/arena-ember_fox-knockdown-recovery-frames-800x360.png",
+    ".agent/evidence/arena-moss_badger-knockdown-recovery-frames-800x360.png",
+    ".agent/evidence/arena-river_otter-knockdown-recovery-frames-800x360.png",
+    ".agent/evidence/arena-amber_beetle-knockdown-recovery-frames-800x360.png",
+    ".agent/logs/arena-recovery-visual-smoke.log",
+    "tools/capture_knockdown_recovery_visuals.gd"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",

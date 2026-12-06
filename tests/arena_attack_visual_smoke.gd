@@ -111,6 +111,12 @@ func _run() -> void:
 		"river_otter": "river-otter-dodge-strip-v1.png",
 		"amber_beetle": "amber-beetle-dodge-strip-v1.png",
 	}
+	var recovery_asset_names := {
+		"ember_fox": "ember-fox-knockdown-recovery-strip-v1.png",
+		"moss_badger": "moss-badger-knockdown-recovery-strip-v1.png",
+		"river_otter": "river-otter-knockdown-recovery-strip-v1.png",
+		"amber_beetle": "amber-beetle-knockdown-recovery-strip-v1.png",
+	}
 	for species_index in range(arena.arena_roster.size()):
 		arena.player_species_index = species_index
 		var fighter: Dictionary = arena._current_fighter()
@@ -208,6 +214,45 @@ func _run() -> void:
 			arena.player_animation_time = 0.0
 			adapter._process(0.0)
 			assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s %s animation should restore idle when it ends" % [species_id, defense_action])
+		var recovery_asset := str(recovery_asset_names[species_id])
+		var recovery_strip: Texture2D = load("res://assets/art/animation_sources/%s" % recovery_asset)
+		var recovery_image := recovery_strip.get_image()
+		assert(recovery_image.get_width() == 2172 and recovery_image.get_height() == 724, "%s knockdown/recovery strip should use four 543x724 cells" % species_id)
+		assert(recovery_image.get_pixel(0, 0).a == 0.0, "%s knockdown/recovery strip must preserve transparency" % species_id)
+		var recovery_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := recovery_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			recovery_hashes.append(digest.finish().hex_encode())
+		for left in range(recovery_hashes.size()):
+			for right in range(left + 1, recovery_hashes.size()):
+				assert(recovery_hashes[left] != recovery_hashes[right], "%s knockdown/recovery frames %d and %d must be genuinely different images" % [species_id, left, right])
+		var recovery_duration: float = float(arena._recovery_invulnerability_duration(fighter))
+		var recovery_cases := [
+			{"state":13,"time":0.0,"knockdown":0.7,"recovery":0.0,"frame":0},
+			{"state":14,"time":0.001,"knockdown":0.0,"recovery":recovery_duration,"frame":1},
+			{"state":14,"time":recovery_duration * 0.4,"knockdown":0.0,"recovery":recovery_duration * 0.6,"frame":2},
+			{"state":14,"time":recovery_duration * 0.75,"knockdown":0.0,"recovery":recovery_duration * 0.25,"frame":3},
+		]
+		for recovery_case in recovery_cases:
+			arena.player_guarding = false
+			arena.player_dash_animation_timer = 0.0
+			arena.player_knockdown_timer = float(recovery_case.knockdown)
+			arena.player_recovery_invulnerability_timer = float(recovery_case.recovery)
+			arena.player_animation_state = int(recovery_case.state)
+			arena.player_animation_time = float(recovery_case.time)
+			var recovery_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(recovery_asset) and sprite.hframes == 4 and sprite.frame == int(recovery_case.frame), "%s knockdown/recovery state %d should show authored frame %d" % [species_id, recovery_case.state, recovery_case.frame])
+			assert(str(arena._simulation_state_hash()) == recovery_state_hash, "%s knockdown/recovery frame selection must not mutate deterministic combat state" % species_id)
+		arena.player_knockdown_timer = 0.0
+		arena.player_recovery_invulnerability_timer = 0.0
+		arena.player_animation_state = 0
+		arena.player_animation_time = 0.0
+		adapter._process(0.0)
+		assert(str(sprite.texture.resource_path) == str(fighter.idle_animation) and sprite.hframes == 4, "%s knockdown/recovery animation should restore idle when it ends" % species_id)
 		arena.player_animation_state = 9
 		arena.player_animation_time = 0.1
 		arena.player_attack_flash = 0.2
@@ -217,7 +262,25 @@ func _run() -> void:
 		arena.player_attack_flash = 0.0
 		arena.player_animation_state = 0
 		adapter._process(0.0)
-	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN, airborne, guard and dodge strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	arena.rival_knockdown_timer = 0.7
+	arena.rival_animation_state = 13 # FighterAnim.KNOCKED_DOWN.
+	var rival_knockdown_hash := str(arena._simulation_state_hash())
+	adapter._process(0.0)
+	assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-knockdown-recovery-strip-v1.png") and arena.rival_sprite.frame == 0, "rival knockdown should show the species-specific grounded frame")
+	assert(str(arena._simulation_state_hash()) == rival_knockdown_hash, "rival knockdown frame selection must not mutate deterministic combat state")
+	arena.rival_knockdown_timer = 0.0
+	arena.rival_recovery_invulnerability_timer = arena._recovery_invulnerability_duration(arena.arena_roster[1])
+	arena.rival_animation_state = 14 # FighterAnim.RECOVER.
+	arena.rival_animation_time = 0.15
+	var rival_recovery_hash := str(arena._simulation_state_hash())
+	adapter._process(0.0)
+	assert(arena.rival_sprite.texture.resource_path.ends_with("moss-badger-knockdown-recovery-strip-v1.png") and arena.rival_sprite.frame == 2, "rival recovery should show its anatomy-specific get-up frame")
+	assert(str(arena._simulation_state_hash()) == rival_recovery_hash, "rival recovery frame selection must not mutate deterministic combat state")
+	arena.rival_recovery_invulnerability_timer = 0.0
+	arena.rival_animation_state = 0
+	arena.rival_animation_time = 0.0
+	adapter._process(0.0)
+	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

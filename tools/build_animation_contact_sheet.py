@@ -14,15 +14,15 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 PROVENANCE = ROOT / "assets/art/animation-provenance.json"
 SPECIES = ["ember_fox", "moss_badger", "river_otter", "amber_beetle"]
-STATES = ["idle", "run", "airborne", "guard", "dodge", "attack", "special", "hit"]
-STATE_LABELS = {"idle": "IDLE", "run": "MOVE / RUN", "airborne": "JUMP / FALL / LAND", "guard": "DEFENSE", "dodge": "DODGE", "attack": "BASIC ATTACK", "special": "SPECIAL", "hit": "HIT REACTION"}
+STATES = ["idle", "run", "airborne", "guard", "dodge", "attack", "special", "hit", "recovery"]
+STATE_LABELS = {"idle": "IDLE", "run": "MOVE / RUN", "airborne": "JUMP / FALL / LAND", "guard": "DEFENSE", "dodge": "DODGE", "attack": "BASIC ATTACK", "special": "SPECIAL", "hit": "HIT REACTION", "recovery": "KNOCKDOWN / RECOVERY"}
 SPECIES_LABELS = {
     "ember_fox": "EMBER FOX",
     "moss_badger": "MOSS BADGER",
     "river_otter": "RIVER OTTER",
     "amber_beetle": "AMBER BEETLE",
 }
-CANVAS = (2808, 868)
+CANVAS = (3152, 868)
 CELL_SIZE = (336, 174)
 GRID_ORIGIN = (32, 124)
 GAP = 8
@@ -46,6 +46,8 @@ def state_for(asset_id: str) -> str:
         return "guard"
     if "_dodge_" in asset_id:
         return "dodge"
+    if "_knockdown_recovery_" in asset_id:
+        return "recovery"
     if "special" in asset_id:
         return "special"
     if "hit_reaction" in asset_id:

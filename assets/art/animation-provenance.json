@@ -780,6 +780,98 @@
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_knockdown_recovery_v1",
+      "asset": "assets/art/animation_sources/ember-fox-knockdown-recovery-strip-v1.png",
+      "asset_sha256": "7d0b33bedcc0fa84bc4f20120b3f3293521a9f266ac0286849823e004e46f1b0",
+      "source_reference": "assets/art/animation_sources/ember-fox-idle-strip.png",
+      "source_reference_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "prompt": "Create one polished 2D game-art sprite sheet based on the supplied Ember Fox idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a small agile fox-like quadruped with russet orange fur, cream muzzle and chest, large pointed ears, and fluffy ember-tipped tail. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "knockdown and get-up recovery sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "moss_badger_knockdown_recovery_v1",
+      "asset": "assets/art/animation_sources/moss-badger-knockdown-recovery-strip-v1.png",
+      "asset_sha256": "43ead69ee9ebdfa9575531d1d95611838c50e2b7922f1c52dbe0877c787adc52",
+      "source_reference": "assets/art/animation_sources/moss-badger-idle-strip.png",
+      "source_reference_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "prompt": "Create one polished 2D game-art sprite sheet based on the supplied Moss Badger idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a stocky badger-like quadruped with a cream face, dark eye stripes, brown body, and layered moss-green leafy mantle. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "knockdown and get-up recovery sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "river_otter_knockdown_recovery_v1",
+      "asset": "assets/art/animation_sources/river-otter-knockdown-recovery-strip-v1.png",
+      "asset_sha256": "44315dbd2277096fbd5c1e745e4c0eaeadaa4f3ad909a5eb94c55bc39594ff11",
+      "source_reference": "assets/art/animation_sources/river-otter-idle-strip.png",
+      "source_reference_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "prompt": "Create one polished 2D game-art sprite sheet based on the supplied River Otter idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a sleek blue-gray river otter with pale muzzle and belly, small rounded ears, and long paddle tail. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "knockdown and get-up recovery sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "amber_beetle_knockdown_recovery_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-knockdown-recovery-strip-v1.png",
+      "asset_sha256": "a1a3fce481b1b054a8d1ad519cf4e90444ceb249815bd91f5fdff61805985b7b",
+      "source_reference": "assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "source_reference_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "prompt": "Create one polished 2D game-art sprite sheet based on the supplied Amber Beetle idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a sturdy amber-gold beetle with domed segmented shell, short antennae, six jointed legs, and dark feet. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "knockdown and get-up recovery sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
     }
   ]
 }

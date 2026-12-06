@@ -26,6 +26,12 @@ const SPECIES_DODGE_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-dodge-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-dodge-strip-v1.png"),
 }
+const SPECIES_KNOCKDOWN_RECOVERY_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-knockdown-recovery-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-knockdown-recovery-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-knockdown-recovery-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-knockdown-recovery-strip-v1.png"),
+}
 const SPECIES_ATTACK_STRIPS: Dictionary = {
 	"ember_fox": EMBER_FOX_BITE_STRIP,
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png"),
@@ -73,6 +79,7 @@ var _overridden_sprite_ids: Dictionary = {}
 var _run_overridden_sprite_ids: Dictionary = {}
 var _airborne_overridden_sprite_ids: Dictionary = {}
 var _defense_overridden_sprite_strips: Dictionary = {}
+var _recovery_overridden_sprite_strips: Dictionary = {}
 
 
 func _process(_delta: float) -> void:
@@ -136,6 +143,11 @@ func _process(_delta: float) -> void:
 		float(arena.player_facing),
 		float(arena.player_hit_flash) > 0.0 or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending)
 	)
+	_apply_knockdown_recovery_strip(
+		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
+		float(arena.player_knockdown_timer), arena._recovery_invulnerability_duration(player_fighter),
+		float(arena.player_hit_flash) > 0.0 or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending)
+	)
 	_apply_combat_strip(
 		arena.rival_sprite,
 		rival_fighter,
@@ -189,6 +201,48 @@ func _process(_delta: float) -> void:
 		bool(arena.rival_guarding), rival_dash_remaining, rival_dash_elapsed,
 		float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending) or float(arena.rival_hit_flash) > 0.0
 	)
+	_apply_knockdown_recovery_strip(
+		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
+		float(arena.rival_knockdown_timer), arena._recovery_invulnerability_duration(rival_fighter),
+		float(arena.rival_hit_flash) > 0.0 or float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending)
+	)
+
+
+func _apply_knockdown_recovery_strip(
+	sprite: Sprite2D,
+	fighter: Dictionary,
+	animation_state: int,
+	animation_time: float,
+	knockdown_remaining: float,
+	recovery_duration: float,
+	higher_priority_action: bool
+) -> void:
+	if sprite == null:
+		return
+	var sprite_id := sprite.get_instance_id()
+	var species_id := str(fighter.get("id", ""))
+	var strip: Texture2D = SPECIES_KNOCKDOWN_RECOVERY_STRIPS.get(species_id)
+	var selected_frame := -1
+	if animation_state == 13 and knockdown_remaining > 0.0: # FighterAnim.KNOCKED_DOWN.
+		selected_frame = 0
+	elif animation_state == 14: # FighterAnim.RECOVER; animate the three get-up keys.
+		var progress := clampf(animation_time / maxf(recovery_duration, 0.001), 0.0, 0.999)
+		selected_frame = 1 + mini(2, floori(progress * 3.0))
+	if higher_priority_action or selected_frame < 0 or strip == null:
+		if _recovery_overridden_sprite_strips.has(sprite_id):
+			var previous_strip: Texture2D = _recovery_overridden_sprite_strips[sprite_id]
+			if sprite.texture == previous_strip:
+				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.vframes = 1
+				sprite.frame = 0
+			_recovery_overridden_sprite_strips.erase(sprite_id)
+		return
+	sprite.texture = strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.frame = selected_frame
+	_recovery_overridden_sprite_strips[sprite_id] = strip
 
 
 func _apply_guard_dodge_pose(sprite: Sprite2D, fighter: Dictionary, guarding: bool, dash_remaining: float, dash_elapsed: float, facing: float, higher_priority_action: bool) -> void:

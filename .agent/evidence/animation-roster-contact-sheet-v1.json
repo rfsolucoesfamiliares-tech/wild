@@ -2,7 +2,7 @@
   "schema_version": 1,
   "tool": "tools/build_animation_contact_sheet.py",
   "source_manifest": "assets/art/animation-provenance.json",
-  "source_manifest_sha256": "e42f4da76d2cd847680648e42b8f02658d593954d441919510a888ef1e61ec06",
+  "source_manifest_sha256": "3980d0d68ff523c439c35a590ae5ae602fcfcf1ca1cfd95ca70ad379d715908f",
   "matrix": {
     "species": [
       "ember_fox",
@@ -18,12 +18,13 @@
       "dodge",
       "attack",
       "special",
-      "hit"
+      "hit",
+      "recovery"
     ],
-    "entries": 32
+    "entries": 36
   },
   "canvas_size": [
-    2808,
+    3152,
     868
   ],
   "sources": [
@@ -68,6 +69,11 @@
       "sha256": "d23de97dea17c5ccdda5e6240655540c90363caca0e5bdd293537e65a4b8743f"
     },
     {
+      "asset_id": "ember_fox_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/ember-fox-knockdown-recovery-strip-v1.png",
+      "sha256": "7d0b33bedcc0fa84bc4f20120b3f3293521a9f266ac0286849823e004e46f1b0"
+    },
+    {
       "asset_id": "moss_badger_idle_breathing_v1",
       "path": "assets/art/animation_sources/moss-badger-idle-strip.png",
       "sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774"
@@ -106,6 +112,11 @@
       "asset_id": "moss_badger_hit_reaction_v1",
       "path": "assets/art/animation_sources/moss-badger-hit-reaction-strip-v1.png",
       "sha256": "dcf4bce4027ba7325060af0c239fad2104a274047ce4ed67b8d62bd19de54487"
+    },
+    {
+      "asset_id": "moss_badger_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/moss-badger-knockdown-recovery-strip-v1.png",
+      "sha256": "43ead69ee9ebdfa9575531d1d95611838c50e2b7922f1c52dbe0877c787adc52"
     },
     {
       "asset_id": "river_otter_idle_breathing_v1",
@@ -148,6 +159,11 @@
       "sha256": "58b7969a51749b67b6c8c563a25758c708343ef19ba2e301e841a5320e2ac1b5"
     },
     {
+      "asset_id": "river_otter_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/river-otter-knockdown-recovery-strip-v1.png",
+      "sha256": "44315dbd2277096fbd5c1e745e4c0eaeadaa4f3ad909a5eb94c55bc39594ff11"
+    },
+    {
       "asset_id": "amber_beetle_idle_breathing_v1",
       "path": "assets/art/animation_sources/amber-beetle-idle-strip.png",
       "sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d"
@@ -186,8 +202,13 @@
       "asset_id": "amber_beetle_hit_reaction_v1",
       "path": "assets/art/animation_sources/amber-beetle-hit-reaction-strip-v1.png",
       "sha256": "72dc6137b63c69add5570336a7c084b1f1f4cc65457d55b31fb1a764bc9eda2a"
+    },
+    {
+      "asset_id": "amber_beetle_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/amber-beetle-knockdown-recovery-strip-v1.png",
+      "sha256": "a1a3fce481b1b054a8d1ad519cf4e90444ceb249815bd91f5fdff61805985b7b"
     }
   ],
   "output": ".agent/evidence/animation-roster-contact-sheet-v1.png",
-  "output_sha256": "8cf3360624e9e38b6245bd289e51e87c2ca8fe70f9a07a0842c5c84b249b6c63"
+  "output_sha256": "acddb4ea6af7d4e61e239984047227463ad8e5e9acbcee38c5411c058dbc01f3"
 }

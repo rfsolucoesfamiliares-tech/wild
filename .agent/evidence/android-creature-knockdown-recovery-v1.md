@@ -1,0 +1,8 @@
+# Android creature knockdown and recovery v1
+
+- PROJECT_SPEC.md §12 explicitly requires knockdown and recovery, with species-specific anatomy and distinct movement phases. The previous arena presentation showed these states by stretching, shifting and tinting the idle sprite.
+- Added four transparent 4×1 recovery strips for Ember Fox, Moss Badger, River Otter, and Amber Beetle. Each has a ground pose followed by three rising poses. The player and rival use their own species strip; simulation timers remain the animation clock and the presentation adapter does not write combat state.
+- Replaced the old flattened idle presentation for KNOCKED_DOWN/RECOVER with authored frames at the base canvas scale. Invulnerability tint remains as a secondary cue.
+- Reviewed four 2×2 OpenGL arena captures at 800×360: `arena-<species>-knockdown-recovery-frames-800x360.png`. Each shows the authored strip in the live Android-landscape viewport; no physical Android device was used. The silhouettes now progress visibly from prone to ready, with anatomy-specific details. Broader state/family quality review remains open.
+- Verification: Godot editor import; `validate_assets.py` passes with 36 runtime-integrated creature strips; animation contact sheet regeneration passes; recovery-aware `arena_attack_visual_smoke.gd` passes for all player species and Moss Badger rival selection while checking unique transparent frames, idle restore and unchanged simulation hashes.
+- Remaining §12 coverage includes knockout, victory/defeat, interactions/rest, channeling/transformation/evolution, and swimming/flying as applicable, plus other families and procedural texture audit. Android quality goal remains active.

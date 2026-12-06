@@ -4694,15 +4694,20 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 			sprite.scale += Vector2(0.045, -0.025)
 			sprite.modulate = Color("#d5f2ff")
 		FighterAnim.KNOCKED_DOWN:
-			sprite.position = Vector2(-facing * 8.0, base_y + 28.0)
-			sprite.scale = Vector2(base_scale * 1.12, base_scale * 0.58)
-			sprite.rotation = facing * 0.16
-			sprite.modulate = Color("#c4c6c8")
+			# The authored strip draws the body on the ground. Keep the sprite canvas
+			# stable so the knockdown pose is not replaced by a flattened idle image.
+			sprite.position = Vector2(0.0, base_y)
+			sprite.scale = Vector2(base_scale, base_scale)
+			sprite.rotation = 0.0
+			sprite.modulate = Color.WHITE
 		FighterAnim.RECOVER:
 			var recovery_timer := player_recovery_invulnerability_timer if is_player else rival_recovery_invulnerability_timer
 			var recovery_strength := clampf(recovery_timer / float(combat_tuning.knockdown.recovery_invulnerability), 0.0, 1.0)
-			sprite.position = Vector2(-facing * 4.0 * recovery_strength, base_y + 5.0 * recovery_strength)
-			sprite.scale += Vector2(-0.01, 0.02) * recovery_strength
+			# Recovery art contains the get-up poses; only retain the timed
+			# invulnerability tint as a secondary feedback cue.
+			sprite.position = Vector2(0.0, base_y)
+			sprite.scale = Vector2(base_scale, base_scale)
+			sprite.rotation = 0.0
 			var recovery_glint := 0.5 + 0.5 * sin(state_time * 28.0)
 			sprite.modulate = Color.WHITE.lerp(Color("#9eeaff"), recovery_glint * recovery_strength)
 		FighterAnim.CHANNELING:
