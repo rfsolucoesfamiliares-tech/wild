@@ -4897,9 +4897,10 @@
         ".agent/evidence/android-cindercrest-airborne-640x360.png",
         ".agent/evidence/android-cindercrest-landing-640x360.png",
         ".agent/evidence/android-bramblefort-airborne-640x360.png",
-        ".agent/evidence/android-bramblefort-landing-640x360.png"
+        ".agent/evidence/android-bramblefort-landing-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.29.md"
       ],
-      "verification": "PASS alpha29 pré-publicação: Cindercrest/Bramblefort têm strips próprios de quatro quadros para salto/queda/aterrissagem; smoke confirma frames e hash de simulação preservado. validate_assets confirma 81 strips/80 integradas; capturas runtime landscape 640x360 revisadas. Publicação via Actions e APK pendentes; a auditoria integral PROJECT_SPEC.md §12 continua aberta."
+      "verification": "PASS alpha29 publicada: Cindercrest/Bramblefort têm strips próprios de quatro quadros para salto/queda/aterrissagem; smoke confirma frames e hash da simulação preservado. validate_assets confirma 81 strips/80 integradas; capturas runtime landscape 640x360 revisadas. Actions 47652320386 passou (export 146090977259, publish 146091610300). APK arm64 baixado, SHA-256 1f906ae55a1cbad17dcd0619181866882dff3f3a574526eac286ecf2fa7df5d9, ZIP/package/assinatura confirmados; novas tiras incluídas, folhas-fonte excluídas. PROJECT_SPEC.md §12 continua em andamento."
     },
     {
       "id": "android.aquatic_race_texture_v1",
