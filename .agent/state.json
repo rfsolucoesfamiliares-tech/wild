@@ -252,8 +252,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0234-android-evolved-defense-hit-reaction.md",
-  "next_action": "Continuar a auditoria Android de PROJECT_SPEC.md §12 com quadros específicos para queda/aterrissagem, knockdown/recuperação e resultados das formas evoluídas; depois expandir cobertura de outras formas/espécies/estados/modos e texturas. Revisar evidências em escala de celular, validar em Android físico, preservar determinismo/hitboxes/desempenho e publicar cada nova versão pelo GitHub Actions.",
+  "last_checkpoint": ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
+  "next_action": "Publicar Android v0.1.0-alpha.28 via GitHub Actions, verificar a integridade do APK baixado e continuar a auditoria visual aberta de PROJECT_SPEC.md §12.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -726,7 +726,8 @@
     "alpha27: arena_attack_visual_smoke confirms evolved guard/hit-reaction frames and unchanged deterministic hashes",
     "alpha27: tools/validate_assets.py confirms 73 creature strips (72 runtime-integrated) and provenance",
     "Actions 47648515364: Android UI, viewport, touch, pause, animation/background smokes and arm64 export/release",
-    "alpha27 downloaded SHA-256 and ZIP integrity; sparse PCK contains new strips and excludes raw sheets"
+    "alpha27 downloaded SHA-256 and ZIP integrity; sparse PCK contains new strips and excludes raw sheets",
+    "Godot 4.7.2 importação com XDG temporário; arena_attack_visual_smoke; tools/validate_assets.py; capturas runtime Cindercrest/Bramblefort 640x360"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1268,7 +1269,10 @@
     "alpha27: arena_attack_visual_smoke confirms evolved guard/hit-reaction frames and unchanged deterministic hashes",
     "alpha27: tools/validate_assets.py confirms 73 creature strips (72 runtime-integrated) and provenance",
     "Actions 47648515364: Android UI, viewport, touch, pause, animation/background smokes and arm64 export/release",
-    "alpha27 downloaded SHA-256 and ZIP integrity; sparse PCK contains new strips and excludes raw sheets"
+    "alpha27 downloaded SHA-256 and ZIP integrity; sparse PCK contains new strips and excludes raw sheets",
+    "arena_attack_visual_smoke PASS; recuperação/resultados evoluídos com hashes determinísticos inalterados",
+    "validate_assets PASS: 77 strips, 76 integradas, hashes de proveniência válidos",
+    "quatro capturas runtime de recuperação/resultado em 640x360 revisadas"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1905,7 +1909,13 @@
     ".agent/evidence/android-cindercrest-hit-reaction-640x360.png",
     ".agent/evidence/android-bramblefort-guard-640x360.png",
     ".agent/evidence/android-bramblefort-hit-reaction-640x360.png",
-    ".agent/evidence/android-release-v0.1.0-alpha.27.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.27.md",
+    ".agent/evidence/android-evolved-recovery-outcome-alpha28.md",
+    ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
+    ".agent/evidence/android-cindercrest-knockdown-recovery-640x360.png",
+    ".agent/evidence/android-cindercrest-match-outcome-640x360.png",
+    ".agent/evidence/android-bramblefort-knockdown-recovery-640x360.png",
+    ".agent/evidence/android-bramblefort-match-outcome-640x360.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3230,25 +3240,9 @@
     "build/ANDROID-SHA256SUMS": "68da980bbfb755c40d73b4489c6aeab3ff133511a10d4ec8d9edaaccd8413025",
     "build/ANDROID-BUILD-MANIFEST.txt": "3f788b14206d521366073b75891c12329da4ad5c3cd5ecb616980191bce294bd"
   },
-  "active_execution": {
-    "task_id": "android.animation_texture_audit_v2",
-    "status": "complete",
-    "platform": "Android arm64-v8a debug APK",
-    "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa",
-    "artifact_bytes": 110541670,
-    "actions_push_run": 47648504716,
-    "actions_build_run": 47648515364,
-    "actions_release_run": 47648515364,
-    "export_job": 146078984265,
-    "publish_job": 146079491211,
-    "release_tag": "v0.1.0-alpha.27",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.27",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause/navigation, exploration, race, creature/minigame/background smokes; evolved arena visual smoke and local asset provenance validation passed.",
-    "artifact_validation": "PASS: Android arm64; Actions package ID/signature; downloaded SHA-256 and ZIP; evolved guard/hit strips present, raw sheets excluded."
-  },
+  "active_execution": "alpha28 knockdown/recuperação e resultado evoluídos; publicação Actions pendente",
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0234-android-evolved-defense-hit-reaction.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
   "operational_task": {
     "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
@@ -3415,5 +3409,5 @@
     "apk_size_bytes": 110541670
   },
   "current_release_target": "v0.1.0-alpha.27",
-  "artifact_validation": "PASS: alpha27 Android arm64 debug APK; Actions Android smokes, package/signature validation; downloaded SHA-256/ZIP passed; evolved Cindercrest/Bramblefort guard and hit-reaction strips included, raw source sheets excluded. Local build/ contains only current APK, checksum and manifest."
+  "artifact_validation": "Pré-release alpha28: strips evoluídas de recuperação/resultado integradas; publicação Actions pendente. build/ ainda contém alpha27 validada."
 }

@@ -38,6 +38,14 @@ const EVOLVED_HIT_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-hit-reaction-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-hit-reaction-strip-v1.png"),
 }
+const EVOLVED_KNOCKDOWN_RECOVERY_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-knockdown-recovery-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-knockdown-recovery-strip-v1.png"),
+}
+const EVOLVED_MATCH_OUTCOME_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-match-outcome-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-match-outcome-strip-v1.png"),
+}
 const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
@@ -149,6 +157,8 @@ func _process(_delta: float) -> void:
 	var evolved_special_strip: Texture2D
 	var evolved_guard_strip: Texture2D
 	var evolved_hit_strip: Texture2D
+	var evolved_recovery_strip: Texture2D
+	var evolved_outcome_strip: Texture2D
 	if bool(arena.player_is_evolved):
 		var evolution: Dictionary = arena.evolution_catalog.get(str(player_fighter.get("evolution_id", "")), {})
 		evolved_texture_path = str(evolution.get("texture", ""))
@@ -158,6 +168,8 @@ func _process(_delta: float) -> void:
 		evolved_special_strip = EVOLVED_SPECIAL_STRIPS.get(evolution_id)
 		evolved_guard_strip = EVOLVED_GUARD_STRIPS.get(evolution_id)
 		evolved_hit_strip = EVOLVED_HIT_STRIPS.get(evolution_id)
+		evolved_recovery_strip = EVOLVED_KNOCKDOWN_RECOVERY_STRIPS.get(evolution_id)
+		evolved_outcome_strip = EVOLVED_MATCH_OUTCOME_STRIPS.get(evolution_id)
 	_apply_combat_strip(
 		arena.player_sprite,
 		player_fighter,
@@ -230,7 +242,8 @@ func _process(_delta: float) -> void:
 	_apply_knockdown_recovery_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
 		float(arena.player_knockdown_timer), arena._recovery_invulnerability_duration(player_fighter),
-		float(arena.player_hit_flash) > 0.0 or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending)
+		float(arena.player_hit_flash) > 0.0 or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending),
+		evolved_texture_path, evolved_recovery_strip
 	)
 	_apply_combat_strip(
 		arena.rival_sprite,
@@ -295,7 +308,7 @@ func _process(_delta: float) -> void:
 		float(arena.rival_knockdown_timer), arena._recovery_invulnerability_duration(rival_fighter),
 		float(arena.rival_hit_flash) > 0.0 or float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending)
 	)
-	_apply_match_outcome_strip(arena, arena.player_sprite, player_fighter, true)
+	_apply_match_outcome_strip(arena, arena.player_sprite, player_fighter, true, evolved_texture_path, evolved_outcome_strip)
 	_apply_match_outcome_strip(arena, arena.rival_sprite, rival_fighter, false)
 	_apply_idle_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
@@ -326,7 +339,7 @@ func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: i
 	sprite.frame = posmod(floori(animation_time / 0.22), 4)
 
 
-func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictionary, blue_side: bool) -> void:
+func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictionary, blue_side: bool, evolved_texture_path: String = "", evolved_outcome_strip: Texture2D = null) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
@@ -334,7 +347,16 @@ func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictiona
 	var selected_frame := 0
 	if bool(arena.ended):
 		var won := bool(arena.match_won_for_blue) == blue_side
-		if not won and float(arena.match_end_visual_elapsed) < 0.68:
+		if evolved_outcome_strip != null:
+			selected_strip = evolved_outcome_strip
+			var elapsed := float(arena.match_end_visual_elapsed)
+			if won:
+				selected_frame = 2 + posmod(floori(elapsed / 0.32), 2)
+			elif elapsed < 0.68:
+				selected_frame = posmod(floori(elapsed / 0.17), 2)
+			else:
+				selected_frame = posmod(floori((elapsed - 0.68) / 0.32), 2)
+		elif not won and float(arena.match_end_visual_elapsed) < 0.68:
 			selected_strip = SPECIES_KNOCKOUT_STRIPS.get(str(fighter.get("id", "")))
 			selected_frame = mini(3, floori(float(arena.match_end_visual_elapsed) / 0.17))
 		else:
@@ -344,8 +366,8 @@ func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictiona
 		if _outcome_overridden_sprite_strips.has(sprite_id):
 			var previous_strip: Texture2D = _outcome_overridden_sprite_strips[sprite_id]
 			if sprite.texture == previous_strip:
-				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
-				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.texture = load(evolved_texture_path if not evolved_texture_path.is_empty() else str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 1 if not evolved_texture_path.is_empty() else (4 if fighter.has("idle_animation") else 1)
 				sprite.vframes = 1
 				sprite.frame = 0
 			_outcome_overridden_sprite_strips.erase(sprite_id)
@@ -364,13 +386,17 @@ func _apply_knockdown_recovery_strip(
 	animation_time: float,
 	knockdown_remaining: float,
 	recovery_duration: float,
-	higher_priority_action: bool
+	higher_priority_action: bool,
+	evolved_texture_path: String = "",
+	evolved_strip: Texture2D = null
 ) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
 	var strip: Texture2D = SPECIES_KNOCKDOWN_RECOVERY_STRIPS.get(species_id)
+	if evolved_strip != null:
+		strip = evolved_strip
 	var selected_frame := -1
 	if animation_state == 13 and knockdown_remaining > 0.0: # FighterAnim.KNOCKED_DOWN.
 		selected_frame = 0
@@ -381,8 +407,8 @@ func _apply_knockdown_recovery_strip(
 		if _recovery_overridden_sprite_strips.has(sprite_id):
 			var previous_strip: Texture2D = _recovery_overridden_sprite_strips[sprite_id]
 			if sprite.texture == previous_strip:
-				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
-				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.texture = load(evolved_texture_path if not evolved_texture_path.is_empty() else str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 1 if not evolved_texture_path.is_empty() else (4 if fighter.has("idle_animation") else 1)
 				sprite.vframes = 1
 				sprite.frame = 0
 			_recovery_overridden_sprite_strips.erase(sprite_id)

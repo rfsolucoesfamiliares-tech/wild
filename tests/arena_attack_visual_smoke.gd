@@ -574,15 +574,55 @@ func _run() -> void:
 			assert(sprite.texture.resource_path.ends_with(evolved_hit_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved hit reaction should show frame %d" % [evolution_id, frame_index])
 			assert(str(arena._simulation_state_hash()) == evolved_hit_state_hash, "%s evolved hit frame selection must preserve combat determinism" % evolution_id)
 		arena.player_hit_flash = 0.0
+		var evolved_prefix := "%s" % str(evolution_id.trim_suffix("_evolved")).replace("ember_fox", "cindercrest").replace("moss_badger", "bramblefort")
+		var evolved_recovery_asset := "%s-knockdown-recovery-strip-v1.png" % evolved_prefix
+		var evolved_outcome_asset := "%s-match-outcome-strip-v1.png" % evolved_prefix
+		for evolved_state_asset in [evolved_recovery_asset, evolved_outcome_asset]:
+			var evolved_state_image: Image = load("res://assets/art/animation_sources/%s" % evolved_state_asset).get_image()
+			assert(evolved_state_image.get_width() == 2172 and evolved_state_image.get_height() == 724, "%s should contain four 543x724 frames" % evolved_state_asset)
+			var evolved_state_hashes: Array[String] = []
+			for frame_index in range(4):
+				var frame_image := evolved_state_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+				var digest := HashingContext.new()
+				digest.start(HashingContext.HASH_SHA256)
+				digest.update(frame_image.get_data())
+				evolved_state_hashes.append(digest.finish().hex_encode())
+			for left in range(4):
+				for right in range(left + 1, 4):
+					assert(evolved_state_hashes[left] != evolved_state_hashes[right], "%s frames must be genuinely different drawings" % evolved_state_asset)
+		arena.player_knockdown_timer = 0.7
+		arena.player_animation_state = 13
+		arena.player_animation_time = 0.0
+		var evolved_recovery_duration: float = float(arena._recovery_invulnerability_duration(fighter))
+		for recovery_case in [{"state":13,"time":0.0,"frame":0,"knockdown":0.7},{"state":14,"time":0.001,"frame":1,"knockdown":0.0},{"state":14,"time":evolved_recovery_duration * 0.4,"frame":2,"knockdown":0.0},{"state":14,"time":evolved_recovery_duration * 0.75,"frame":3,"knockdown":0.0}]:
+			arena.player_knockdown_timer = float(recovery_case.knockdown)
+			arena.player_animation_state = int(recovery_case.state)
+			arena.player_animation_time = float(recovery_case.time)
+			var evolved_recovery_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_recovery_asset) and sprite.hframes == 4 and sprite.frame == int(recovery_case.frame), "%s should display evolved recovery frame %d" % [evolution_id, recovery_case.frame])
+			assert(str(arena._simulation_state_hash()) == evolved_recovery_hash, "%s evolved recovery frame selection must preserve determinism" % evolution_id)
+		arena.player_knockdown_timer = 0.0
+		arena.player_animation_state = 0
+		arena.player_animation_time = 0.0
+		arena.ended = true
+		for result_case in [{"won":false,"elapsed":0.0,"frame":0},{"won":false,"elapsed":0.2,"frame":1},{"won":true,"elapsed":0.7,"frame":2},{"won":true,"elapsed":1.05,"frame":3}]:
+			arena.match_won_for_blue = bool(result_case.won)
+			arena.match_end_visual_elapsed = float(result_case.elapsed)
+			var evolved_outcome_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_outcome_asset) and sprite.hframes == 4 and sprite.frame == int(result_case.frame), "%s should display evolved result frame %d" % [evolution_id, result_case.frame])
+			assert(str(arena._simulation_state_hash()) == evolved_outcome_hash, "%s evolved outcome selection must preserve determinism" % evolution_id)
+		arena.ended = false
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s evolved guard/reaction should restore its illustration" % evolution_id)
+		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s evolved guard/reaction/recovery/outcome should restore its illustration" % evolution_id)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 		adapter._process(0.0)
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit-reaction attacks and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/recovery/outcome animations and locomotion; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

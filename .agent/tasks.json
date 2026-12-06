@@ -4884,9 +4884,15 @@
         ".agent/evidence/android-cindercrest-hit-reaction-640x360.png",
         ".agent/evidence/android-bramblefort-guard-640x360.png",
         ".agent/evidence/android-bramblefort-hit-reaction-640x360.png",
-        ".agent/evidence/android-release-v0.1.0-alpha.27.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.27.md",
+        ".agent/evidence/android-evolved-recovery-outcome-alpha28.md",
+        ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
+        ".agent/evidence/android-cindercrest-knockdown-recovery-640x360.png",
+        ".agent/evidence/android-cindercrest-match-outcome-640x360.png",
+        ".agent/evidence/android-bramblefort-knockdown-recovery-640x360.png",
+        ".agent/evidence/android-bramblefort-match-outcome-640x360.png"
       ],
-      "verification": "PASS alpha27 published: Cindercrest/Bramblefort evolved guard and hit reactions use four distinct frames each; runtime Mesa OpenGL captures reviewed at 640x360. arena_attack_visual_smoke preserves simulation hashes; asset validator confirms 73 strips (72 integrated) and provenance. GitHub Actions 47648515364 passed (export 146078984265, publish 146079491211). Android arm64 APK 110,541,670 bytes, SHA-256 39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa; downloaded checksum/ZIP, package/signature CI, included strips and excluded raw sheets confirmed. Full PROJECT_SPEC.md §12 audit remains in progress."
+      "verification": "PASS alpha28 pre-release: evolved Cindercrest/Bramblefort knockdown/recovery and win/loss frames are four distinct images per strip; arena_attack_visual_smoke passes while preserving simulation hashes, and tools/validate_assets.py confirms 77 strips (76 integrated) plus source provenance. Four runtime OpenGL captures at landscape 640x360 reviewed. Full PROJECT_SPEC.md §12 audit remains in progress; Actions build/Release verification pending."
     },
     {
       "id": "android.aquatic_race_texture_v1",

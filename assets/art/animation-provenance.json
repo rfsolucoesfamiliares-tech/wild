@@ -1998,6 +1998,134 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_knockdown_recovery_v1",
+      "asset": "assets/art/animation_sources/cindercrest-knockdown-recovery-strip-v1.png",
+      "asset_sha256": "aa5d55e9d779297afa523a4b236d0a534ab447c62c3f275c911d2fe8fbfca4b4",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-knockdown-recovery-source-v1.png",
+      "source_sheet_sha256": "cfe2738af66624db8772fe9b989cee781966e0115a217503413bc0ecae7ba158",
+      "prompt": "Four distinct Cindercrest knockdown and recovery poses: airborne collapse, grounded side fall, braced push-up, and fully recovered low stance. Keep the fiery fox anatomy, ivory chest ruff, limbs, head, and flame tail clearly readable with rich pixel-art texture. Transparent 2x2 RGBA pose sheet; aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved knockdown-recovery with four anatomically distinct frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_knockdown_recovery_v1",
+      "asset": "assets/art/animation_sources/bramblefort-knockdown-recovery-strip-v1.png",
+      "asset_sha256": "1774d1dcaa15ecfe547fdecf7a56ea7993444f9110644b7c44a3b1c3bec65e09",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-knockdown-recovery-source-v1.png",
+      "source_sheet_sha256": "b7d3fc6d200313b8ddde06585b3e3948f6c3da2196d01ce5ea6e25c37e89de91",
+      "prompt": "Four distinct Bramblefort knockdown and recovery poses: armored tumble, grounded side fall, claws bracing to rise, and fully recovered stance. Keep the badger anatomy, stone plates, moss leaves, paws, and head clearly readable with rich material texture. Transparent 2x2 RGBA pose sheet; aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved knockdown-recovery with four anatomically distinct frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_match_outcome_v1",
+      "asset": "assets/art/animation_sources/cindercrest-match-outcome-strip-v1.png",
+      "asset_sha256": "84cb02e8084820c514b1d812275a1aa9547f2bfb4bde2e5013d2071330aa36a6",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-match-outcome-source-v1.png",
+      "source_sheet_sha256": "46f2d6c7e22616dc014dabeaaadacef418d3cecf72b8f068fc3094cccab3e52e",
+      "prompt": "Four distinct Cindercrest match-result poses in two rows: defeat and slumped loss above, triumphant victory and standing celebration below. Preserve fiery fox anatomy, ivory ruff, flame tail, rich material texture, and clear silhouette. Transparent 2x2 RGBA pose sheet; aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved match-outcome with four anatomically distinct frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_match_outcome_v1",
+      "asset": "assets/art/animation_sources/bramblefort-match-outcome-strip-v1.png",
+      "asset_sha256": "c1ad386f668d20ebb626efb8be3793a02a7df7ff3c026da870c6ca67dee79d49",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-match-outcome-source-v1.png",
+      "source_sheet_sha256": "9292691f985adb040679411ec2dfbe5d2854d510b8e0ece66f522c1748ed0398",
+      "prompt": "Four distinct Bramblefort match-result poses in two rows: defeated low armored poses above, triumphant raised-paw win and composed victory below. Preserve badger anatomy, moss leaves and stone armor with rich material texture. Transparent 2x2 RGBA pose sheet; aligned four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved match-outcome with four anatomically distinct frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

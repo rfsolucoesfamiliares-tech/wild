@@ -1186,3 +1186,7 @@ Cindercrest recebeu quatro poses de guarda com proteção da cauda flamejante e 
 ## Alpha27 publicada — Android
 
 Actions `47648515364` passou nos smokes, export arm64 e publicação de `v0.1.0-alpha.27`. APK baixado: 110.541.670 bytes, SHA-256 `39cd3b8e35acda75fb615ab9291df6cc56e07b5740fe6d685f53dc22aa0f33aa`; checksum/ZIP passaram. CI verificou package/assinatura, e o bundle inclui as quatro tiras de guarda/dano sem folhas brutas. Evidência `.agent/evidence/android-release-v0.1.0-alpha.27.md`. §12 permanece em andamento.
+
+## Android alpha28 — recuperação e resultados de formas evoluídas
+
+O adaptador visual seleciona strips próprios de Cindercrest/Bramblefort para knockdown/recovery e resultado final; a derrota usa os dois primeiros quadros e a vitória os dois últimos, com KO/recuperação e celebração visivelmente distintos. Os quatro casos e seus hashes de simulação são verificados no smoke. Capturas viewport Android landscape 640×360 e lacunas estão em `.agent/evidence/android-evolved-recovery-outcome-alpha28.md`. Isso não fecha a seção 12: outras espécies/formas/modos, salto/queda/aterrissagem, famílias de textura procedural e teste físico continuam pendentes.

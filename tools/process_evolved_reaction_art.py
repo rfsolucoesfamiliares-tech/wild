@@ -9,6 +9,10 @@ SPECS = (
     ("bramblefort", "guard", "v1"),
     ("cindercrest", "hit-reaction", "v1"),
     ("bramblefort", "hit-reaction", "v1"),
+    ("cindercrest", "knockdown-recovery", "v1"),
+    ("bramblefort", "knockdown-recovery", "v1"),
+    ("cindercrest", "match-outcome", "v1"),
+    ("bramblefort", "match-outcome", "v1"),
 )
 CELL = (543, 724)
 SAFE = (520, 640)
