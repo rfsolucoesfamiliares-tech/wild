@@ -724,3 +724,9 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 
 - O caso de controles Casual/Free está compilado em Actions run `47582456560`; artefato baixado e SHA-256 verificado. Executável local canônico: 101593056 bytes, hash `43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355`.
 - Evidência `.agent/evidence/github-actions-build-0180.md`; GATE-08 e tarefas-pai seguem ativos.
+
+## 2026-12-06 — Plano amostral causal v5 em execução
+
+- Corrigido o plano do laboratório: a matriz anterior repetia só seis pares fixos, confundindo as taxas. O novo sampler cobre 4.356 células classe×elemento entre lutadores, 2.145 pares de fusões de classe e 2.145 pares de fusões elementais em 232 seeds.
+- Dois lotes smoke passaram: 864/864, zero timeouts; teste unitário valida cobertura modular, orientações, Wilson e retomada do agregado. As 144 combinações individuais classe×elemento são cobertas pelo plano completo; a contagem planejada varia 177–242, indicada como limitação analítica.
+- Coleta v5 de pelo menos 100k partidas ativa no manifesto `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`. Ainda sem relatório final ou ajuste de balanceamento; GATE-07 continua aberto.

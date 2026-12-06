@@ -119,10 +119,15 @@ def fresh_aggregate() -> dict[str, Any]:
         "by_loadout_kind": defaultdict(empty_counter),
         "by_class": defaultdict(lambda: {"exposures": 0, "wins": 0, "losses": 0}),
         "by_element": defaultdict(lambda: {"exposures": 0, "wins": 0, "losses": 0}),
+        "by_class_element_loadout": defaultdict(lambda: {"exposures": 0, "wins": 0, "losses": 0}),
         "by_class_fusion": defaultdict(lambda: {"exposures": 0, "wins": 0, "losses": 0}),
         "by_element_fusion": defaultdict(lambda: {"exposures": 0, "wins": 0, "losses": 0}),
         "by_equipment_stratum": defaultdict(empty_counter),
         "by_matchup": defaultdict(empty_counter),
+        "base_class_element_matchup_cells": set(),
+        "base_class_element_loadouts": set(),
+        "class_fusion_matchups": set(),
+        "element_fusion_matchups": set(),
         "final_state_hash_observations": 0,
         "unique_final_hashes_within_batch_sum": 0,
     }
@@ -135,7 +140,9 @@ def restore_aggregate(raw: dict[str, Any]) -> dict[str, Any]:
     aggregate["by_loadout_kind"] = defaultdict(empty_counter, raw.get("by_loadout_kind", {}))
     aggregate["by_equipment_stratum"] = defaultdict(empty_counter, raw.get("by_equipment_stratum", {}))
     aggregate["by_matchup"] = defaultdict(empty_counter, raw.get("by_matchup", {}))
-    for key in ("by_class", "by_element", "by_class_fusion", "by_element_fusion"):
+    for key in ("base_class_element_matchup_cells", "base_class_element_loadouts", "class_fusion_matchups", "element_fusion_matchups"):
+        aggregate[key] = set(raw.get(key, []))
+    for key in ("by_class", "by_element", "by_class_element_loadout", "by_class_fusion", "by_element_fusion"):
         aggregate[key] = defaultdict(lambda: {"exposures": 0, "wins": 0, "losses": 0}, raw.get(key, {}))
     return aggregate
 
@@ -161,6 +168,15 @@ def aggregate_report(agg: dict[str, Any], report: dict[str, Any]) -> None:
             matchup = f"{record.get('style_a', style)}|{record.get('style_b', style)}|{kind}|{record['creature_a']}|{record['creature_b']}"
             left = {"class": record["class_a"], "element": record["element_a"], "class_fusion": record.get("class_fusion_a", ""), "element_fusion": record.get("element_fusion_a", "")}
             right = {"class": record["class_b"], "element": record["element_b"], "class_fusion": record.get("class_fusion_b", ""), "element_fusion": record.get("element_fusion_b", "")}
+            if not team_mode and kind == "base":
+                class_pair = "|".join(sorted((left["class"], right["class"])))
+                element_pair = "|".join(sorted((left["element"], right["element"])))
+                agg["base_class_element_matchup_cells"].add(f"{class_pair}::{element_pair}")
+                agg["base_class_element_loadouts"].add(f"{left['class']}|{left['element']}")
+                agg["base_class_element_loadouts"].add(f"{right['class']}|{right['element']}")
+            elif not team_mode and kind == "fused_class_and_element":
+                agg["class_fusion_matchups"].add("|".join(sorted((left["class_fusion"], right["class_fusion"]))))
+                agg["element_fusion_matchups"].add("|".join(sorted((left["element_fusion"], right["element_fusion"]))))
             for field, blue_fighter, red_fighter in (("a_blue", left, right), ("b_blue", right, left)):
                 result = record[field]
                 winner_side = str(result.get("winner", "timeout"))
@@ -187,6 +203,8 @@ def aggregate_report(agg: dict[str, Any], report: dict[str, Any]) -> None:
                     add_exposure(agg["by_class"][red_fighter["class"]], winner_side == "red")
                     add_exposure(agg["by_element"][blue_fighter["element"]], winner_side == "blue")
                     add_exposure(agg["by_element"][red_fighter["element"]], winner_side == "red")
+                    add_exposure(agg["by_class_element_loadout"][f"{blue_fighter['class']}|{blue_fighter['element']}"], winner_side == "blue")
+                    add_exposure(agg["by_class_element_loadout"][f"{red_fighter['class']}|{red_fighter['element']}"], winner_side == "red")
                 if winner_side != "timeout" and not team_mode and kind == "fused_class_and_element":
                     add_exposure(agg["by_class_fusion"][blue_fighter["class_fusion"]], winner_side == "blue")
                     add_exposure(agg["by_class_fusion"][red_fighter["class_fusion"]], winner_side == "red")
@@ -226,9 +244,16 @@ def batch_digest(aggregate: dict[str, Any]) -> dict[str, Any]:
             counter["mean_metric_values_per_match"] = {key: total / max(1, completed) for key, total in counter["metric_sums"].items()}
     value["class_win_rates"] = with_intervals(value["by_class"])
     value["element_win_rates"] = with_intervals(value["by_element"])
+    value["class_element_loadout_win_rates"] = with_intervals(value["by_class_element_loadout"])
     value["class_fusion_win_rates"] = with_intervals(value["by_class_fusion"])
     value["element_fusion_win_rates"] = with_intervals(value["by_element_fusion"])
     value["style_win_rates"] = with_intervals(value["by_style"])
+    value["sampling_coverage"] = {
+        "base_class_element_individual_loadouts": {"covered": len(value["base_class_element_loadouts"]), "expected": 12 * 12},
+        "base_class_element_unordered_matchup_cells": {"covered": len(value["base_class_element_matchup_cells"]), "expected": 66 * 66},
+        "class_fusion_unordered_matchups": {"covered": len(value["class_fusion_matchups"]), "expected": 66 * 65 // 2},
+        "element_fusion_unordered_matchups": {"covered": len(value["element_fusion_matchups"]), "expected": 66 * 65 // 2},
+    }
     value["style_pair_blue_win_rates"] = {
         key: {"blue_wins": counts["blue_wins"], "matches": counts["completed"], "wilson_95": wilson(int(counts["blue_wins"]), int(counts["completed"]))}
         for key, counts in value["by_style_pair"].items()

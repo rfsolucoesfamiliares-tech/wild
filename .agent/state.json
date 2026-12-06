@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "arena.multifighter_modes",
+  "current_task": "arena.combat_lab.current_source_100k_v5",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -219,6 +219,7 @@
     "distribution.github_actions_build_0180"
   ],
   "pending_tasks": [
+    "arena.combat_lab.current_source_100k_v5",
     "arena.vertical_slice",
     "phase2.art_direction_validation",
     "phase3.progression_full",
@@ -234,8 +235,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0181-actions-build-casual-free-input.md",
-  "next_action": "Continue remaining Casual/Free acceptance and PROJECT_SPEC.md section 14. Keep arena.competitive_casual_free_modes, arena.multifighter_modes, GATE-08 and the Goal open; retain only the canonical owner-test build and clean temporary caches.",
+  "last_checkpoint": ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md",
+  "next_action": "Continue the v5 benchmark manifest through at least 100,000 complete matches. Verify full 4,356 base matchup cells and both 2,145 fusion-pair matrices, generate the v5 report, review class×element interaction estimates and determine justified balance experiments; then rebuild through GitHub Actions.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -667,7 +668,9 @@
     "GitHub Actions run 47581282535: Godot 4.6.1 Linux/X11 export, packaged smoke, checksum/manifest and artifact upload/download verification passed; SHA-256 0f4a7b25514a09cbb69111425ed176ba2bfb815bd1b606f2f1d323d0e25f2fa7.",
     "2026-12-05: arena_ruleset_smoke routed mapped move_right and light attack into real combat in Casual and Free; Casual reset cleared transient movement/attack state (log .agent/logs/arena-ruleset-input-routing-v1.log).",
     "2026-12-05: complete make test passed with Godot 4.6.1 and pinned Go SDK; summary .agent/logs/make-test-casual-free-player-input-v1-summary.log.",
-    "GitHub Actions run 47582456560: Godot 4.6.1 Linux/X11 export, packaged smoke, SHA-256/manifest and artifact upload/download passed; hash 43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355."
+    "GitHub Actions run 47582456560: Godot 4.6.1 Linux/X11 export, packaged smoke, SHA-256/manifest and artifact upload/download passed; hash 43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355.",
+    "2026-12-06: python3 -m py_compile tools/run_ai_combat_benchmark.py tools/analyze_ai_combat_benchmark_v5.py tests/ai_combat_benchmark_unit.py PASS",
+    "2026-12-06: python3 tests/ai_combat_benchmark_unit.py PASS; complete seeded smoke benchmark 864/864, zero timeouts, resumable aggregate verified"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1176,7 +1179,8 @@
     "team_arena_smoke PASS: bilateral support AI jumps and reset",
     "make test PASS after support jump reset fix",
     "git diff --check PASS after support jump reset fix",
-    "GitHub Actions run 47570439975 PASS for 48321be0fec55bd6f6e461d84cdc214de2e23ca5; artifact SHA-256 edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d verified"
+    "GitHub Actions run 47570439975 PASS for 48321be0fec55bd6f6e461d84cdc214de2e23ca5; artifact SHA-256 edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d verified",
+    "v5 matrix sampler covers all 4,356 class-pair × element-pair cells and 2,145 fusion pairs in the full 232-seed plan; marginal base pair counts 253–254"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1714,7 +1718,9 @@
     ".agent/checkpoints/0157-actions-build-local-support-ai.md",
     ".agent/evidence/local-support-ai-jump-reset-v1.md",
     ".agent/evidence/github-actions-build-0158.md",
-    ".agent/checkpoints/0159-actions-support-reset-build.md"
+    ".agent/checkpoints/0159-actions-support-reset-build.md",
+    ".agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md",
+    ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1877,7 +1883,7 @@
     ".agent/checkpoints/0022-ai-mirror-tick-snapshots.md": "0a5170d1c8bc546c066f9f21adabcaab3e684810e46a6e5208de935c22e140f9",
     ".agent/checkpoints/0023-ai-attack-event-trace.md": "2b16ab49fefab404c6ff0a0f148700ba978758dc889e1fff179ba308987f7ec8",
     "scripts/combat_agent.gd": "78b855be47ed258e60a11697a7fadadb7e0c3df44feebc8351c77b7176574c51",
-    "tools/run_ai_style_matrix.gd": "eb56721abcbeb71571ead078901dbdb47a7a2cd43cfd15bf389318abebd7fa97",
+    "tools/run_ai_style_matrix.gd": "849f0190eb3144b49765cadf8f6fdbd1c243c9a7a6177d6890f746b76d756ae7",
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
@@ -1900,7 +1906,7 @@
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
-    "Makefile": "eba5472b4a13f3eae8e777b1d4883b5f4ed4f147b8b0e78160b5818b4bd8dd32",
+    "Makefile": "0b86b1ba022bbab79c36ba07a79012e6ed99d0eda34fd7f4f19d537be2967b30",
     ".agent/evidence/progression-pvp-isolation-v1.json": "44c654182c4b208e1e519af5f6dbcfa1b73e60504be8d63b8882b65f11cdc5eb",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
     ".agent/logs/progression-pvp-isolation-smoke.log": "d77d89a9a78624ccde18ad786fb20df82213989d45bf3421244fcb8edcf6faf2",
@@ -2232,7 +2238,12 @@
     "scripts/arena.gd@0156": "24e73551e6c0a4b361187778203b33ae77b8d03e8e33a7f40fa423abf098065c",
     "tests/team_arena_smoke.gd@0156": "6e0c87b67ac95b6a6a602136928f28f897ed542acbfc413ef5b8505a34358723",
     "scripts/arena.gd@0158": "12a609f4a49f07d869d40a9d05ae7cbc9d3e1fdbf496f72474f16342a55a4f83",
-    "tests/team_arena_smoke.gd@0158": "4abe01be79a87c686faf3f8b005e6af0a2ff416cd57bfdf71cc357df22bdfef4"
+    "tests/team_arena_smoke.gd@0158": "4abe01be79a87c686faf3f8b005e6af0a2ff416cd57bfdf71cc357df22bdfef4",
+    "tools/run_ai_combat_benchmark.py": "afb0aca252be757b687e0d69bdacf50f02d4578df5bea6a1babcaf0359ac0ced",
+    "tools/analyze_ai_combat_benchmark_v5.py": "8a108e29b0b28ebf935f6183d48b06ad80c2f628378dee2a71b96f48c7b9e228",
+    "tests/ai_combat_benchmark_unit.py": "091040aa14196da8623e3bdc1b938795f0a18128476381f93b059c27e1cb3513",
+    ".agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md": "77960ac9b54e08e0ecb188b78ad30629e09df3898d440fb0d87510e658c7127f",
+    ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md": "a078a43c15a443293615779898b715e1709ff484702e1355b78984df0441282d"
   },
   "last_implementation_commit": "2872b1c",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2902,7 +2913,7 @@
     "updated_at_epoch_seconds": 1796492539
   },
   "updated_at": 1796513446,
-  "latest_operational_checkpoint": ".agent/checkpoints/0181-actions-build-casual-free-input.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md",
   "operational_task": {
     "id": "distribution.github_actions_build_0180",
     "status": "complete",

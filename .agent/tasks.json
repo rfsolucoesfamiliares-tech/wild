@@ -741,10 +741,14 @@
         ".agent/evidence/ai-combat-benchmark-smoke.md",
         ".agent/evidence/ai-combat-benchmark-smoke.json",
         ".agent/checkpoints/0051-combat-benchmark-runner.md",
-        "Makefile"
+        "Makefile",
+        "tools/run_ai_style_matrix.gd",
+        "tools/analyze_ai_combat_benchmark_v5.py",
+        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json",
+        ".agent/reports/ai-combat-benchmark-100k-v5.md"
       ],
       "acceptance": "Implement the specified headless combat engine with stratified, reproducible style-diverse agents; test classes, elements and fusions without exhaustive enumeration; detect stalls and property violations; produce match matrices, win rates, damage/duration/ability metrics, confidence intervals where appropriate and anomaly reports; execute at least 100,000 complete combats. Current AI-only mirror tooling is preliminary diagnostic evidence only.",
-      "evidence": "PARTIAL: 100,224-match AI-only diagnostic is documented in .agent/evidence/ai-combat-benchmark-100k-v1.md/json. Red-side imbalance and match-up outliers remain; causal analysis, calibration, independent reruns, and all broader arena acceptance criteria are pending."
+      "evidence": "PARTIAL: v4 100,224-match dataset had confounded fixed antipodal class/element pairs. v5 replaces the sampler, adds full matrix coverage validation and is collecting 100k matches; no causal balance sign-off or GATE-07 closure."
     },
     {
       "id": "arena.competitive_casual_free_modes",
@@ -4445,6 +4449,28 @@
       "acceptance": "Compile and smoke-test the Casual/Free player input routing regression with Actions; upload and verify the Linux/X11 artifact, checksum and manifest.",
       "evidence": ".agent/evidence/github-actions-build-0180.md",
       "verification": "PASS: Actions run 47582456560 for 2cf7bd065bb0c754837b8c8b92efaf6f9a3dba98; export, packaged smoke, checksum/manifest, artifact upload/download passed; SHA-256 43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355 (101593056 bytes)."
+    },
+    {
+      "id": "arena.combat_lab.current_source_100k_v5",
+      "status": "in_progress",
+      "depends_on": [
+        "arena.combat_lab",
+        "arena.combat_lab.current_source_100k_v4"
+      ],
+      "files": [
+        "tools/run_ai_style_matrix.gd",
+        "tools/run_ai_combat_benchmark.py",
+        "tools/analyze_ai_combat_benchmark_v5.py",
+        "tests/ai_combat_benchmark_unit.py",
+        "Makefile",
+        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json"
+      ],
+      "acceptance": "Collect at least 100,000 complete reproducible seeded AI-only matches with a non-confounded schedule covering all 4,356 unordered base class-pair × element-pair cells and all unordered fusion matchup pairs; preserve class×element rates, CIs, input hashes, timeout reporting and transparent limitations. Do not close GATE-07 based on self-play alone.",
+      "evidence": [
+        ".agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md",
+        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json"
+      ],
+      "verification": "IN PROGRESS: two seed smoke collection (864/864, zero timeouts) and sampler/aggregator unit tests pass; full 100k manifest is running."
     }
   ]
 }

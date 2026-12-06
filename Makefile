@@ -2,7 +2,7 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run run-network-coop-lab import test package-local-servers export-linux-debug smoke-linux-debug network-protocol-smoke network-endpoint-policy-smoke community-server-directory-smoke network-lobby-smoke network-matchmaking-smoke network-spectator-smoke network-replay-smoke network-arena-smoke network-team-arena-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke ai-adaptive-boundary-smoke arena-special-visual-smoke arena-airborne-visual-smoke capture-airborne-visuals arena-heavy-attack-visual-smoke capture-heavy-attack-visuals arena-guard-dodge-visual-smoke capture-guard-dodge-visuals capture-special-visuals arena-hit-reaction-visual-smoke capture-hit-reaction-visuals capture-main-menu-settings animation-contact-sheet capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-combat-100k-v4 benchmark-arena-pve-balance analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test package-local-servers export-linux-debug smoke-linux-debug network-protocol-smoke network-endpoint-policy-smoke community-server-directory-smoke network-lobby-smoke network-matchmaking-smoke network-spectator-smoke network-replay-smoke network-arena-smoke network-team-arena-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke ai-adaptive-boundary-smoke arena-special-visual-smoke arena-airborne-visual-smoke capture-airborne-visuals arena-heavy-attack-visual-smoke capture-heavy-attack-visuals arena-guard-dodge-visual-smoke capture-guard-dodge-visuals capture-special-visuals arena-hit-reaction-visual-smoke capture-hit-reaction-visuals capture-main-menu-settings animation-contact-sheet capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-combat-100k-v4 analyze-combat-100k-v5 benchmark-arena-pve-balance analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -203,10 +203,13 @@ benchmark-combat-smoke: import
 	$(PYTHON) tools/run_ai_combat_benchmark.py --target-matches 864 --batch-limit 1 --manifest .agent/evidence/ai-combat-benchmark-smoke.json
 
 benchmark-combat-100k: import
-	$(PYTHON) tools/run_ai_combat_benchmark.py --target-matches 100000
+	$(PYTHON) tools/run_ai_combat_benchmark.py --target-matches 100000 --manifest .agent/evidence/ai-combat-benchmark-100k-v5-progress.json
 
 analyze-combat-100k-v4:
 	$(PYTHON) tools/analyze_ai_combat_benchmark_v4.py
+
+analyze-combat-100k-v5:
+	$(PYTHON) tools/analyze_ai_combat_benchmark_v5.py
 
 benchmark-arena-pve-balance: import
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/arena-pve-balance-matrix.log --headless --path . --script res://tools/run_arena_pve_balance_matrix.gd

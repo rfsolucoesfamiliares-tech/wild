@@ -1011,3 +1011,9 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 
 - Actions run `47582456560` compilou `2cf7bd0` e aprovou export Linux/X11, runtime empacotado, checksum/manifesto e upload. Binário 101593056 bytes, SHA-256 `43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355`.
 - Evidência `.agent/evidence/github-actions-build-0180.md`, checkpoint 0181. GATE-08 e aceitação global continuam abertos.
+
+## 2026-12-06 — Amostragem v5 do laboratório de combate
+
+A análise dos confrontos v4 detectou que seis pares fixos de classe e seis de elemento eram usados repetidamente; as diferenças marginais não sustentavam análise causal. O script agora percorre 4.356 células de confronto entre pares não ordenados de classe e elemento, além dos 2.145 pares possíveis de cada catálogo de fusões. O runner agrega exposições por loadout classe×elemento e valida cobertura no relatório v5. A sequência cobre todos os 144 loadouts, com contagens desiguais (177–242); o relatório deve manter essas exposições visíveis.
+
+Smoke real de dois seeds: 864/864 completas, zero timeouts; testes do agregador/schedule passaram. A coleta de 100k em 232 seeds está ativa. Evidência `.agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md`; checkpoint 0182. GATE-07 e o Goal permanecem abertos.

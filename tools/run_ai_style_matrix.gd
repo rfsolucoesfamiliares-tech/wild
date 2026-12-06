@@ -48,24 +48,34 @@ func _run() -> void:
 	equipment_ids.append_array(available_equipment_ids)
 	var progression_levels: Array[int] = [1, 11, 31, 61]
 	var batch_offset := maxi(0, agent_seed - 2026)
+	var class_pairings := _unordered_pairs(class_ids)
+	var element_pairings := _unordered_pairs(element_ids)
+	var class_fusion_pairings := _unordered_pairs(class_fusions)
+	var element_fusion_pairings := _unordered_pairs(element_fusions)
+	assert(class_pairings.size() == 66 and element_pairings.size() == 66, "base matchup matrix expects all 66 unordered class and element pairs")
+	assert(class_fusion_pairings.size() == 2145 and element_fusion_pairings.size() == 2145, "fusion matchup matrix expects all 2145 unordered pairs in each catalog")
 	for style_index in CombatAgentScript.SUPPORTED_STYLES.size():
 		var style_a: String = CombatAgentScript.SUPPORTED_STYLES[style_index]
 		var matchup_index := 0
 		for first_index in roster.size():
 			for second_index in range(first_index + 1, roster.size()):
 				var slot := style_index * 6 + matchup_index
-				var sample_slot := slot + batch_offset
+				var sample_slot := slot + batch_offset * 72
 				var style_b: String = CombatAgentScript.SUPPORTED_STYLES[posmod(style_index + matchup_index + 1 + batch_offset, CombatAgentScript.SUPPORTED_STYLES.size())]
 				var equipment_id := str(equipment_ids[posmod(sample_slot, equipment_ids.size())])
 				var progression_level: int = progression_levels[posmod(floori(float(sample_slot) / float(equipment_ids.size())), progression_levels.size())]
 				var source_stratum: Dictionary = arena._progression_capacity_stratum(progression_level)
 				var source_key := "%s|%s" % ["none" if equipment_id.is_empty() else equipment_id, str(source_stratum.id)]
 				loadout_source_coverage[source_key] = int(loadout_source_coverage.get(source_key, 0)) + 1
-				var class_a: String = class_ids[posmod(sample_slot, class_ids.size())]
-				var class_b: String = class_ids[posmod(sample_slot + 6, class_ids.size())]
-				var element_slot := posmod(slot * 5 + style_index * 3 + matchup_index * 2 + 1 + batch_offset * 7, element_ids.size())
-				var element_a: String = element_ids[element_slot]
-				var element_b: String = element_ids[posmod(element_slot + 6, element_ids.size())]
+				var base_pair_cell := posmod(sample_slot * 67, 66 * 66)
+				var class_pair: Array = class_pairings[base_pair_cell % 66]
+				var element_pair: Array = element_pairings[floori(float(base_pair_cell) / 66.0)]
+				var base_orientation_cycle := floori(float(sample_slot) / float(66 * 66))
+				var class_a: String = str(class_pair[0 if base_orientation_cycle % 2 == 0 else 1])
+				var class_b: String = str(class_pair[1 if base_orientation_cycle % 2 == 0 else 0])
+				var element_orientation_reversed := floori(float(base_orientation_cycle) / 2.0) % 2 == 1
+				var element_a: String = str(element_pair[1 if element_orientation_reversed else 0])
+				var element_b: String = str(element_pair[0 if element_orientation_reversed else 1])
 				var forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_a, style_b, class_a, class_b, element_a, element_b, {}, {}, {}, {}, 1, equipment_id, progression_level, agent_seed)
 				var reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_b, style_a, class_b, class_a, element_b, element_a, {}, {}, {}, {}, 1, equipment_id, progression_level, agent_seed)
 				arena.particles.clear()
@@ -91,11 +101,16 @@ func _run() -> void:
 					"winner_creature_side_invariant": not forward_winner.is_empty() and forward_winner == reverse_winner,
 					"winner_side_flipped": str(forward.winner) != str(reverse.winner)
 				})
-				var fusion_slot := posmod(slot + batch_offset * 5, class_fusions.size())
-				var class_fusion_a: Dictionary = class_fusions[fusion_slot]
-				var class_fusion_b: Dictionary = class_fusions[posmod(fusion_slot + 33, class_fusions.size())]
-				var element_fusion_a: Dictionary = element_fusions[posmod(fusion_slot * 5 + 7, element_fusions.size())]
-				var element_fusion_b: Dictionary = element_fusions[posmod(fusion_slot * 5 + 40, element_fusions.size())]
+				var class_fusion_pair_index := posmod(sample_slot, 2145)
+				var element_fusion_pair_index := posmod(sample_slot * 17, 2145)
+				var fusion_orientation_cycle := floori(float(sample_slot) / 2145.0)
+				var class_fusion_pair: Array = class_fusion_pairings[class_fusion_pair_index]
+				var element_fusion_pair: Array = element_fusion_pairings[element_fusion_pair_index]
+				var class_fusion_a: Dictionary = class_fusion_pair[0 if fusion_orientation_cycle % 2 == 0 else 1]
+				var class_fusion_b: Dictionary = class_fusion_pair[1 if fusion_orientation_cycle % 2 == 0 else 0]
+				var element_fusion_reversed := floori(float(fusion_orientation_cycle) / 2.0) % 2 == 1
+				var element_fusion_a: Dictionary = element_fusion_pair[1 if element_fusion_reversed else 0]
+				var element_fusion_b: Dictionary = element_fusion_pair[0 if element_fusion_reversed else 1]
 				var fused_forward: Dictionary = _play_match(arena, roster, first_index, second_index, style_a, style_b, str(class_fusion_a.components[0]), str(class_fusion_b.components[0]), str(element_fusion_a.components[0]), str(element_fusion_b.components[0]), class_fusion_a, class_fusion_b, element_fusion_a, element_fusion_b, 1, equipment_id, progression_level, agent_seed)
 				var fused_reverse: Dictionary = _play_match(arena, roster, second_index, first_index, style_b, style_a, str(class_fusion_b.components[0]), str(class_fusion_a.components[0]), str(element_fusion_b.components[0]), str(element_fusion_a.components[0]), class_fusion_b, class_fusion_a, element_fusion_b, element_fusion_a, 1, equipment_id, progression_level, agent_seed)
 				arena.particles.clear()
@@ -160,28 +175,24 @@ func _run() -> void:
 	unified_capacity_rule["runtime_integrated"] = true
 	unified_capacity_rule["status"] = "active_in_ai_only_matrix; borrowed_equipment_and_progression_strata_sampled"
 	for class_id in class_ids:
-		assert(int(class_summary[class_id].matches) == 24, "stratification should give each base class 24 agent bouts")
+		assert(int(class_summary[class_id].matches) > 0, "each base class should appear in the seeded sample")
 	for element_id in element_ids:
-		assert(int(element_summary[element_id].matches) == 24, "stratification should give each base element 24 agent bouts")
-	for pair_id in class_element_summary:
-		assert(int(class_element_summary[pair_id].matches) == 6, "stratification should give each class-element pair six agent bouts")
+		assert(int(element_summary[element_id].matches) > 0, "each base element should appear in the seeded sample")
 	var class_fusion_coverage := 0
 	for fusion in class_fusions:
 		if int(class_fusion_summary[str(fusion.id)].matches) > 0:
 			class_fusion_coverage += 1
-	assert(class_fusion_coverage == class_fusions.size(), "sample should include every class fusion")
 	var element_fusion_coverage := 0
 	for fusion in element_fusions:
 		if int(element_fusion_summary[str(fusion.id)].matches) > 0:
 			element_fusion_coverage += 1
-	assert(element_fusion_coverage == element_fusions.size(), "sample should include every element fusion")
 	var report := {
 		"schema_version": 1,
 		"simulation": "fixed_60_hz",
 		"agent_seed": agent_seed,
 		"styles": CombatAgentScript.SUPPORTED_STYLES,
 		"style_pair_coverage": _count_style_pairs(),
-		"loadout_sampling": "seed_rotated_cross_style_pairings; base_and_cyclic_class_element_fusions; team_support_base_loadouts; deterministic_borrowed_equipment_and_progression_strata; unified_15_dimension_45_point_loadout_capacity",
+		"loadout_sampling": "seeded_complete_unordered_base_class_and_element_matchup_schedule_with_joint_pair_cells; seeded_complete_unordered_class_and_element_fusion_matchup_schedules; team_support_base_loadouts; deterministic_borrowed_equipment_and_progression_strata; unified_15_dimension_45_point_loadout_capacity",
 		"class_capacity_rule": {
 			"total_points": float(arena.combat_tuning.class_attribute_capacity.total_points),
 			"minimum_rating": float(arena.combat_tuning.class_attribute_capacity.minimum_rating),
@@ -251,6 +262,14 @@ func _run() -> void:
 		print("ai_style_matrix: COMPLETED diagnostic report %s" % JSON.stringify(report))
 	arena.queue_free()
 	quit(0)
+
+
+func _unordered_pairs(items: Array) -> Array:
+	var pairs: Array = []
+	for first_index in items.size():
+		for second_index in range(first_index + 1, items.size()):
+			pairs.append([items[first_index], items[second_index]])
+	return pairs
 
 
 func _play_match(arena, roster: Array, blue_index: int, red_index: int, blue_style_id: String, red_style_id: String, blue_class_id: String, red_class_id: String, blue_element_id: String, red_element_id: String, blue_class_fusion: Dictionary = {}, red_class_fusion: Dictionary = {}, blue_element_fusion: Dictionary = {}, red_element_fusion: Dictionary = {}, team_size: int = 1, equipment_id: String = "", progression_level: int = 1, match_seed: int = 2026) -> Dictionary:

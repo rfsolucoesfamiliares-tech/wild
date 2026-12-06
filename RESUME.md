@@ -659,3 +659,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - Run `47582456560` compilou e smoke-testou o commit `2cf7bd0`. Artefato baixado: 101593056 bytes, SHA-256 `43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355`.
 - Uma build canônica local em `build/anima-wilds-linux-debug.x86_64`; evidência `.agent/evidence/github-actions-build-0180.md`.
 - Continuar os critérios restantes Casual/Free e seção 14; Goal e GATE-08 seguem abertos.
+
+## Retomada — unidade 0182
+
+- O laboratório v5 substituiu seis confrontos fixos por amostragem reprodutível de toda a matriz de pares classe×elemento e todos os pares de fusões. O agregador agora registra taxas por loadout classe×elemento e o analisador exige cobertura total com hashes válidos.
+- Dois batches smoke: 864/864 completos, zero timeouts; `tests/ai_combat_benchmark_unit.py` passou. Evidência `.agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md`.
+- A coleta de 100k está ativa em `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`; continuar monitorando/retomando o manifesto, então gerar e revisar o relatório v5. Não fechar GATE-07, combat_lab ou Goal 1.0 sem análise causal e outros critérios.
