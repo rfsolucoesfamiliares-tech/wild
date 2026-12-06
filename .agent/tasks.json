@@ -4704,7 +4704,9 @@
         ".agent/evidence/animation-roster-contact-sheet-v1.json",
         ".agent/checkpoints/0199-android-airborne-sprite-frames.md",
         "tests/arena_attack_visual_smoke.gd",
-        "tools/capture_airborne_visuals.gd"
+        "tools/capture_airborne_visuals.gd",
+        ".agent/evidence/android-release-v0.1.0-alpha.7.md",
+        ".agent/checkpoints/0200-android-alpha7-release.md"
       ]
     }
   ]

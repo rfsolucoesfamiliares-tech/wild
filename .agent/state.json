@@ -244,7 +244,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0199-android-airborne-sprite-frames.md",
+  "last_checkpoint": ".agent/checkpoints/0200-android-alpha7-release.md",
   "next_action": "Continue anatomy-specific frame animation for defense/dodge, recovery and outcomes, audit exploration/minigame integration and procedural textures at Android phone scale, then publish each compiling Android APK through GitHub Actions.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -691,7 +691,8 @@
     "tests/android_touch_controls_smoke.gd (multi-touch right-side directional and left-side command controls, command log, releases and haptic trigger) — PASS after awaiting physics frame",
     "tests/android_pause_navigation_smoke.gd — PASS",
     "tools/validate_assets.py: 24 integrated animation strips — PASS; animation contact sheet: 24 species/state entries — PASS",
-    "OpenGL visual capture: sixteen arena states (4 authored airborne frames × 4 species) at 800×360 — PASS; desktop render only, no physical Android device"
+    "OpenGL visual capture: sixteen arena states (4 authored airborne frames × 4 species) at 800×360 — PASS; desktop render only, no physical Android device",
+    "GitHub Actions build run 47607313483 and Android release run 47607471244 passed; alpha7 APK downloaded and SHA-256/ZIP validated"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -2959,7 +2960,7 @@
     "build/actions-47570439975/anima-wilds-linux-debug.x86_64": "edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d",
     ".agent/evidence/casual-matchmaking-order-matrix-v1.json": "f7d6348c4e1476651d48dceab5a73e806d49a4e6fc45adaff7f7eee105b90cff",
     ".agent/evidence/arena-rulesets-equipment-v1.json": "3599c40867f60cacfbaaee2cd60fb513822f4c82fb7aff84aa2f30b913fe737a",
-    "build/anima-wilds-android-debug.apk": "e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea",
+    "build/anima-wilds-android-debug.apk": "52a1f835dba4d99d3dfbf79027ae4cfc43248eea59be5521db349b53d72ea357",
     "assets/art/animation_sources/amber-beetle-run-strip-v1.png": "e079db6a9981f5febadb53b86ae4e8dade5f8f103c1f778d9bd4598286555758",
     "assets/art/animation_sources/ember-fox-run-strip-v1.png": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9",
     "assets/art/animation_sources/moss-badger-run-strip-v1.png": "466282b36a332e669e7e54a40f1a28b43037272330cddf94bf0b33bdc806d717",
@@ -2969,8 +2970,8 @@
     ".agent/checkpoints/0197-android-run-cycle-roster.md": "dbee548dc8db3e2cb567aa964a5343a453cea9908641ced24c0a43a5c4056e23",
     ".agent/logs/android-run-sprite-roster-smoke.log": "d34926e4d3b55f044c7606d4971ee7ec11e58a02fd48c4d47057e33a71c3bf3f",
     ".agent/logs/android-run-sprite-arena-smoke.log": "e11b9987f9f80eb27525a250a76cf6ebf4ca3d424a3d78c080c55d3331f0bdf9",
-    "build/ANDROID-SHA256SUMS": "ac23d7241473c4d621927bc1d52469b2ee142381b689b034e371c8b885a51904",
-    "build/ANDROID-BUILD-MANIFEST.txt": "bad0cb4491371ad019dcc686b6b108f37b31f1511fd8e1e2792e4699f7919dbe",
+    "build/ANDROID-SHA256SUMS": "a8ad1cc4353eaa2f0007f15efe322fb3804b0ebd565914407e9852c505286f63",
+    "build/ANDROID-BUILD-MANIFEST.txt": "f0da39ee3ec2932c57b52703bcb5d1c39bbdb0c54df1bd67e1c033ad7c80e8dc",
     ".agent/evidence/android-release-v0.1.0-alpha.6.md": "60a33844cdae93f721292d3d80a8d8455544234608d6d8e6062d2d68ed098aa8",
     ".agent/checkpoints/0198-android-alpha6-release.md": "1664c2493e038e1e830bbd64d877dd9f2fa1031a6af383d6c997a1776e007018",
     ".agent/evidence/android-creature-airborne-animation-v1.md": "6c19edfffec83575c062b77b290b6c1f3158c47d591976e1e07a6097645875e2",
@@ -3003,30 +3004,31 @@
     ".agent/logs/android-small-screen-ui-smoke.log": "9d036bf8cd9ace76f3bb17972786e3007553c85416750e65c48c93be71747c75",
     ".agent/logs/android-mobile-screen-coverage-smoke.log": "4dd30b68515b5292dc9b7bdf17eb7535fd70e5ba2582ed173e02b6e95203264d",
     ".agent/logs/android-touch-controls-smoke.log": "0831973ce10eade090c9ea2879f6fb46eef2ee220d49933c1c6c924cfa75b1a4",
-    ".agent/logs/android-pause-navigation-smoke.log": "d868821b5906ad0c589c1074f31fb826e80e50bafad4163e85ffe00994573743"
+    ".agent/logs/android-pause-navigation-smoke.log": "d868821b5906ad0c589c1074f31fb826e80e50bafad4163e85ffe00994573743",
+    ".agent/checkpoints/0200-android-alpha7-release.md": "0cb29faf8b5b17dff184b680618606aee7fb7ceb0f01d4968850ade65c061e93",
+    ".agent/evidence/android-release-v0.1.0-alpha.7.md": "e767d47114b95a3a971b05160e11891ee680f7d465b98b5b1557df2e6242b9a3"
   },
   "active_execution": {
     "task_id": "distribution.android_debug_prerelease_v1",
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea",
-    "artifact_bytes": 61737515,
-    "actions_push_run": 47604907678,
-    "actions_build_run": 47605041678,
-    "actions_release_run": 47605041678,
-    "initial_stalled_run_cancelled": 47603714783,
-    "release_tag": "v0.1.0-alpha.6",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.6",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species frame animation; local arena regression and provenance/contact-sheet validation passed",
-    "artifact_validation": "PASS: Actions package ID/signature checks, downloaded-release SHA-256 and ZIP archive integrity"
+    "artifact_sha256": "52a1f835dba4d99d3dfbf79027ae4cfc43248eea59be5521db349b53d72ea357",
+    "artifact_bytes": 65662529,
+    "actions_push_run": 47607313483,
+    "actions_build_run": 47607471244,
+    "actions_release_run": 47607471244,
+    "release_tag": "v0.1.0-alpha.7",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.7",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species attack, MOVE/RUN and airborne frame animation",
+    "artifact_validation": "PASS: Actions Android export, package/signature checks, release downloaded SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0199-android-airborne-sprite-frames.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0200-android-alpha7-release.md",
   "operational_task": {
     "id": "android.creature_animation_action_states_v1",
     "status": "in_progress",
-    "verification": "Alpha6 provides baseline MOVE/RUN frames for four species. This work adds four genuinely distinct airborne frames per species to player and rival arena presentation; attack/special/hit priority and deterministic simulation hash were verified. Sixteen OpenGL arena captures and a 24-entry contact sheet inspected at 800×360; assets/provenance, animation smoke and Android UI/touch/pause smokes pass. Airborne slice is in progress pending Actions APK/release; defense/dodge/recovery/outcomes, other screens, procedural textures and device validation remain open."
+    "verification": "Alpha7 is published with four authored airborne frames per playable species, selected in arena for player and rival. Actions push run 47607313483 and release run 47607471244 passed Android small-screen UI, viewport, touch, pause/navigation, animation smokes, arm64 export, package/signature checks and release. APK SHA-256 52a1f835dba4d99d3dfbf79027ae4cfc43248eea59be5521db349b53d72ea357; downloaded checksum and ZIP passed. Four-state capture/contact sheet and deterministic hash-isolation smoke passed at 800×360. Remaining action states, other screens, procedural texture review and physical Android device validation are still open."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"
