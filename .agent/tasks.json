@@ -4744,9 +4744,18 @@
         ".agent/evidence/android-small-screen-arena-hud-alpha11.md",
         ".agent/checkpoints/0207-android-hud-spacing.md",
         ".agent/evidence/android-release-v0.1.0-alpha.11.md",
-        ".agent/checkpoints/0208-android-alpha11-release.md"
+        ".agent/checkpoints/0208-android-alpha11-release.md",
+        ".agent/evidence/android-idle-animation-quality-alpha12.md",
+        ".agent/evidence/android-animation-review-alpha12.png",
+        ".agent/evidence/android-animation-review-alpha12.json",
+        ".agent/evidence/android-ember_fox-idle-frames-800x360.png",
+        ".agent/evidence/android-moss_badger-idle-frames-800x360.png",
+        ".agent/evidence/android-river_otter-idle-frames-800x360.png",
+        ".agent/evidence/android-amber_beetle-idle-frames-800x360.png",
+        ".agent/checkpoints/0209-android-idle-frames.md",
+        "tools/capture_android_idle_frame_visuals.gd"
       ],
-      "verification": "PASS: alpha11 push and release Actions runs 47615233417 / 47615398898. Android UI, viewport, touch, pause, animation, arm64 package/signature checks passed. APK checksum and ZIP verified. Compact HUD and 800x360 evidence added. Remaining spec coverage, textures and physical-device validation remain open."
+      "verification": "PASS: Idle runtime capture reviewed at 800x360 for all four base species; all four frame indices change the rendered anatomy-specific pose and leave simulation hash unchanged. Asset/provenance validator passes for 44 runtime-integrated strips. Actions alpha12 build/release pending. Goal remains open for other priority states/families, texture quality and physical Android device verification."
     }
   ]
 }

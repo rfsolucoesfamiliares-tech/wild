@@ -742,3 +742,8 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 
 - O review da arena encontrou MOVE/RUN em um único frame, com movimento expresso por transforms. Foi adicionado um strip Ember Fox com quatro poses/contornos distintos e adapter de frame. `arena_attack_visual_smoke`, `arena_smoke`, smokes Android de controles, tela pequena, pause e áudio passaram; screenshot gameplay 800×360 está em `.agent/evidence/android-ember-fox-run-cycle-800x360.png`.
 - A tarefa `android.creature_sprite_frame_art_v1` está em progresso. Esta fatia não resolve os outros 3 animais e estados exigidos; comparar a captura no celular não foi possível porque não há handset físico. A próxima compilação APK deve sair pelo GitHub Actions como alpha5.
+
+
+## 2026-12-06 — Estado atual Android
+
+Alpha11 é o último release público (v0.1.0-alpha.11). O trabalho alpha12 adiciona ciclos idle reais para quatro espécies, com capturas revisadas em `.agent/evidence/android-idle-animation-quality-alpha12.md`; assets passam validação e o smoke de captura assegura isolamento do hash de simulação. Próximo passo: enviar a alteração e publicar alpha12 via GitHub Actions. A prioridade visual total continua em aberto para demais estados/famílias e melhoria de texturas; manter a task e o Goal ativos.

@@ -24,6 +24,27 @@ func _run() -> void:
 		var fighter: Dictionary = arena._current_fighter()
 		var species_id := str(fighter.id)
 		var idle_path := str(fighter.idle_animation)
+		var idle_strip: Texture2D = load(idle_path)
+		var idle_image := idle_strip.get_image()
+		assert(idle_image.get_width() == 2172 and idle_image.get_height() == 724, "%s idle strip should contain four 543x724 frames" % species_id)
+		assert(idle_image.get_pixel(0, 0).a == 0.0, "%s idle strip must preserve transparent background" % species_id)
+		var idle_frame_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := idle_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			idle_frame_hashes.append(digest.finish().hex_encode())
+		for left in range(idle_frame_hashes.size()):
+			for right in range(left + 1, idle_frame_hashes.size()):
+				assert(idle_frame_hashes[left] != idle_frame_hashes[right], "%s idle frames %d and %d must be distinct drawings" % [species_id, left, right])
+		arena.player_animation_state = 0 # FighterAnim.IDLE.
+		for frame_index in range(4):
+			arena.player_animation_time = float(frame_index) * 0.22
+			var idle_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(str(sprite.texture.resource_path) == idle_path and sprite.hframes == 4 and sprite.frame == frame_index, "%s idle loop should present authored frame %d" % [species_id, frame_index])
+			assert(str(arena._simulation_state_hash()) == idle_state_hash, "%s idle frame selection must not mutate deterministic combat state" % species_id)
 		arena.player_attack_duration = 0.4
 		arena.player_attack_windup = 0.1
 		arena.player_attack_impact = 0.1

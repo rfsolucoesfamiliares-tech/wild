@@ -816,3 +816,8 @@ A coleta de combate não Android foi pausada por orientação do proprietário e
 - Actions push `47604907678` passou smokes Android em 1m07; build/release `47605041678` publicou `v0.1.0-alpha.6`. A tentativa `47603714783` ficou parada na etapa combinada; checks foram separados e limitados a 120s e a execução seguinte passou.
 - APK arm64 baixado e verificado; SHA-256 `e5bdd93459a0a2f72f8a59ab0808aefe7eed6071f9ad5b43a87bdb704b6f00ea`, tamanho 61.737.515 bytes (+2.868.157 em relação à alpha5). A Action confirmou pacote/assinatura e o ZIP/manifesto foram verificados após download.
 - Cobertura de corrida MOVE/RUN das quatro espécies fechada como unidade; próxima tarefa de quadros é `android.creature_animation_action_states_v1`. Goal permanece ativo e Android-only; sem teste em aparelho físico.
+
+
+## 2026-12-06 — Ciclos idle desenhados no runtime Android
+
+Auditoria do runtime encontrou os quatro quadros nos strips, mas a animação mantinha sempre o frame 0 ao repousar. A apresentação agora percorre os quatro desenhos anatômicos de Ember Fox, Moss Badger, River Otter e Amber Beetle. As quatro folhas de captura 800×360 mostram as poses reais e a verificação de hash confirma que o relógio visual não altera a simulação. `tools/validate_assets.py` validou os 44 strips e proveniência. Lacunas de estados, texturas procedurais e validação física Android seguem abertas; alpha12 está pendente no Actions.

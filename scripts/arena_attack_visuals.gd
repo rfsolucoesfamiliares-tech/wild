@@ -2,6 +2,12 @@ extends Node
 """Presentation-only attack frame adapter; it never writes combat state."""
 
 const EMBER_FOX_BITE_STRIP: Texture2D = preload("res://assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png")
+const SPECIES_IDLE_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-idle-strip.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-idle-strip.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-idle-strip.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-idle-strip.png"),
+}
 const SPECIES_RUN_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-run-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-run-strip-v1.png"),
@@ -221,6 +227,26 @@ func _process(_delta: float) -> void:
 	)
 	_apply_match_outcome_strip(arena, arena.player_sprite, player_fighter, true)
 	_apply_match_outcome_strip(arena, arena.rival_sprite, rival_fighter, false)
+	_apply_idle_strip(
+		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
+		bool(arena.ended) or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0 or bool(arena.player_guarding) or float(arena.player_dash_animation_timer) > 0.0
+	)
+	_apply_idle_strip(
+		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
+		bool(arena.ended) or float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending) or float(arena.rival_hit_flash) > 0.0 or bool(arena.rival_guarding) or rival_dash_remaining > 0.0
+	)
+
+
+func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool) -> void:
+	if sprite == null or animation_state != 0 or higher_priority_action: # FighterAnim.IDLE.
+		return
+	var strip: Texture2D = SPECIES_IDLE_STRIPS.get(str(fighter.get("id", "")))
+	if strip == null:
+		return
+	sprite.texture = strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.frame = posmod(floori(animation_time / 0.22), 4)
 
 
 func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictionary, blue_side: bool) -> void:

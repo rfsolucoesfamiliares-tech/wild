@@ -2,95 +2,111 @@
   "schema_version": 1,
   "assets": [
     {
-      "asset_id": "ember_fox_idle_breathing_v1",
+      "asset_id": "ember_fox_idle_breathing_v2",
       "asset": "assets/art/animation_sources/ember-fox-idle-strip.png",
-      "asset_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "asset_sha256": "84351357e4d5968789ca95565b5fa8c28c80484d93c8be5497b37571530b1e2a",
       "source_reference": "assets/creatures/ember_fox.png",
       "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
-      "prompt": "Create a production sprite strip for the exact same orange ember fox character shown in the reference image. The reference is a style and character-identity guide. One single horizontal row of exactly 4 equal square frames, transparent background, no border, no captions, no grid lines. Each frame contains the complete fox in the same right-facing three-quarter side view and the same grounded scale, with paws aligned to the same baseline and centered consistently. Preserve its large flame-shaped tail, cream chest ruff, pointed ears, orange coat, dark paws and expressive amber eyes. Four-frame idle breathing loop: (1) neutral stance, (2) gentle inhale with chest and shoulders lifting slightly, (3) relaxed peak with tail flame swaying a little, (4) gentle exhale returning close to neutral. Only subtle body motion, preserve anatomy and identity across all frames; no movement between cells, no cropping. High-definition pixel art with hand-crafted pixel clusters, crisp selective outlines, warm coherent palette, detailed but readable at small game scale; match the reference's polished pixel-art finish. Full alpha transparency outside the character.",
+      "prompt": "Generate four distinct anatomy-specific idle poses for the exact ember fox from its existing character reference, with clear breathing and secondary movement. Preserve identity, palette, grounded direction, transparent RGBA and consistent size; each frame has visible anatomy-specific changes rather than position/scale-only motion. Generated as a transparent 2x2 sheet, then cleaned and composed into four 543x724 horizontal runtime frames with aligned baseline.",
       "layout": {
         "columns": 4,
         "rows": 1,
         "frame_width": 543,
         "frame_height": 724,
-        "animation": "idle breathing loop"
+        "animation": "idle breathing with four visibly distinct poses",
+        "source_sheet_layout": "2x2; transparent connected-character cleanup and baseline alignment"
       },
       "validation": {
         "mode": "RGBA",
         "transparent_background": true,
-        "integrated": true
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 idle pose sheet"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-03"
+      "created_at": "2026-12-06"
     },
     {
-      "asset_id": "moss_badger_idle_breathing_v1",
+      "asset_id": "moss_badger_idle_breathing_v2",
       "asset": "assets/art/animation_sources/moss-badger-idle-strip.png",
-      "asset_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "asset_sha256": "5b02f5c9d2ea17c0052beb76fc8382ac742ba0b9cbb30f9e375900711e694011",
       "source_reference": "assets/creatures/moss_badger.png",
       "source_reference_sha256": "e96a20c2b9b9e59ca89005f85d6e10692421bb341a7386d6a2d01a74c4984623",
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-03",
-      "prompt": "Create a production sprite strip for the exact moss badger creature shown in the reference image. Use the reference for character identity and art style. One single horizontal row of exactly 4 equal square frames with a genuinely transparent background, no frame borders, no captions, no panel dividers. In every cell show the whole same badger in the same right-facing three-quarter side view, grounded and centered consistently with all paws on the same baseline. Preserve the broad low badger anatomy, cream-and-dark facial bands, amber eye, thick legs, moss green leaf mantle and earthy brown fur; do not add a tail or upright humanoid pose. Four-frame subtle idle breathing loop: neutral stance, slow inhale with shoulders and mantle lifting slightly, soft breathing peak with a few leaves shifting gently, exhale returning near neutral. Maintain the exact silhouette and markings across the sequence; only small breathing and leaf-sway changes. High-definition polished pixel art with hand-crafted pixel clusters, crisp selective outlines, coherent moss/earth palette, clear at small game scale, matching the reference's detailed finish. Full alpha transparency outside the character.",
+      "created_at": "2026-12-06",
+      "prompt": "Generate four distinct anatomy-specific idle poses for the exact moss badger from its existing character reference, with clear breathing and secondary movement. Preserve identity, palette, grounded direction, transparent RGBA and consistent size; each frame has visible anatomy-specific changes rather than position/scale-only motion. Generated as a transparent 2x2 sheet, then cleaned and composed into four 543x724 horizontal runtime frames with aligned baseline.",
       "layout": {
         "columns": 4,
         "rows": 1,
         "frame_width": 543,
         "frame_height": 724,
-        "animation": "idle breathing loop"
+        "animation": "idle breathing with four visibly distinct poses",
+        "source_sheet_layout": "2x2; transparent connected-character cleanup and baseline alignment"
       },
       "validation": {
         "mode": "RGBA",
         "transparent_background": true,
-        "integrated": true
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 idle pose sheet"
       }
     },
     {
-      "asset_id": "river_otter_idle_breathing_v1",
+      "asset_id": "river_otter_idle_breathing_v2",
       "asset": "assets/art/animation_sources/river-otter-idle-strip.png",
-      "asset_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "asset_sha256": "2aef5c9965a5344c88799f45f9c6853218be21beb16b108f8522757cb4dcee09",
       "source_reference": "assets/creatures/river_otter.png",
       "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-03",
-      "prompt": "Create a production sprite strip for the exact river otter creature in the reference. Use the reference for character identity and polished pixel-art style. One horizontal row of exactly four equal square cells, transparent RGBA background, no borders, labels, panel dividers or ground/background. Show the complete same low quadruped otter in a right-facing three-quarter side view in every cell, centered consistently, with all paws on one shared baseline. Preserve the slate-blue and pale-cream fur, round blue eye, whiskers, broad webbed feet, sweeping finned tail, and swept-back translucent blue-lilac aquatic crest; keep animal anatomy, no upright humanoid pose, no extra limbs. Four-frame quiet idle breathing loop: neutral, gentle inhale in the ribcage, breath peak with subtle fin and tail drift, exhale close to neutral. Keep the body silhouette, markings and face consistent; only very small changes to chest, fin and tail. High-definition premium pixel art with crisp clusters, selective outlines, luminous cool highlights and coherent colors, readable as a small game sprite. Full transparent alpha outside the character.",
+      "created_at": "2026-12-06",
+      "prompt": "Generate four distinct anatomy-specific idle poses for the exact river otter from its existing character reference, with clear breathing and secondary movement. Preserve identity, palette, grounded direction, transparent RGBA and consistent size; each frame has visible anatomy-specific changes rather than position/scale-only motion. Generated as a transparent 2x2 sheet, then cleaned and composed into four 543x724 horizontal runtime frames with aligned baseline.",
       "layout": {
         "columns": 4,
         "rows": 1,
         "frame_width": 543,
         "frame_height": 724,
-        "animation": "idle breathing loop"
+        "animation": "idle breathing with four visibly distinct poses",
+        "source_sheet_layout": "2x2; transparent connected-character cleanup and baseline alignment"
       },
       "validation": {
         "mode": "RGBA",
         "transparent_background": true,
-        "integrated": true
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 idle pose sheet"
       }
     },
     {
-      "asset_id": "amber_beetle_idle_breathing_v1",
+      "asset_id": "amber_beetle_idle_breathing_v2",
       "asset": "assets/art/animation_sources/amber-beetle-idle-strip.png",
-      "asset_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "asset_sha256": "9f117e79035b35cc2d6900315c6efd1a234a8c0218d590fdeddbb30b5ddbea6c",
       "source_reference": "assets/creatures/amber_beetle.png",
       "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
-      "created_at": "2026-12-03",
-      "prompt": "Create a production sprite strip for the exact amber beetle creature shown in the reference image. Use the reference for its identity and polished pixel-art style. One horizontal row of exactly 4 equal square cells, genuinely transparent RGBA outside the beetle, no borders, labels, panel dividers or background. Show the complete same low six-legged animal in every cell, in the same right-facing three-quarter side view, consistently centered and grounded with all six feet on a shared baseline. Preserve the large faceted amber-gold carapace, dark brown underbody, broad low beetle anatomy, paired crystal horns and small pale highlights; no humanoid posture, no extra limbs, no new wings or mandibles. Four-frame subtle idle breathing loop: neutral stance, slight rise through the thorax, tiny relaxed peak with crystal horns catching a small glint, exhale returning near neutral. Keep silhouette and panel geometry consistent; no locomotion, only subtle breathing and specular changes. High-definition premium pixel art, hand-crafted clusters, clean selective outlines, rich amber palette, readable at small game scale, matching the reference's detailed finish. Full alpha transparency beyond the creature.",
+      "created_at": "2026-12-06",
+      "prompt": "Generate four distinct anatomy-specific idle poses for the exact amber beetle from its existing character reference, with clear breathing and secondary movement. Preserve identity, palette, grounded direction, transparent RGBA and consistent size; each frame has visible anatomy-specific changes rather than position/scale-only motion. Generated as a transparent 2x2 sheet, then cleaned and composed into four 543x724 horizontal runtime frames with aligned baseline.",
       "layout": {
         "columns": 4,
         "rows": 1,
         "frame_width": 543,
         "frame_height": 724,
-        "animation": "idle breathing loop"
+        "animation": "idle breathing with four visibly distinct poses",
+        "source_sheet_layout": "2x2; transparent connected-character cleanup and baseline alignment"
       },
       "validation": {
         "mode": "RGBA",
         "transparent_background": true,
-        "integrated": true
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 idle pose sheet"
       }
     },
     {
@@ -786,7 +802,7 @@
       "asset": "assets/art/animation_sources/ember-fox-knockdown-recovery-strip-v1.png",
       "asset_sha256": "7d0b33bedcc0fa84bc4f20120b3f3293521a9f266ac0286849823e004e46f1b0",
       "source_reference": "assets/art/animation_sources/ember-fox-idle-strip.png",
-      "source_reference_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "source_reference_sha256": "84351357e4d5968789ca95565b5fa8c28c80484d93c8be5497b37571530b1e2a",
       "prompt": "Create one polished 2D game-art sprite sheet based on the supplied Ember Fox idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a small agile fox-like quadruped with russet orange fur, cream muzzle and chest, large pointed ears, and fluffy ember-tipped tail. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
       "layout": {
         "columns": 4,
@@ -809,7 +825,7 @@
       "asset": "assets/art/animation_sources/moss-badger-knockdown-recovery-strip-v1.png",
       "asset_sha256": "43ead69ee9ebdfa9575531d1d95611838c50e2b7922f1c52dbe0877c787adc52",
       "source_reference": "assets/art/animation_sources/moss-badger-idle-strip.png",
-      "source_reference_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "source_reference_sha256": "5b02f5c9d2ea17c0052beb76fc8382ac742ba0b9cbb30f9e375900711e694011",
       "prompt": "Create one polished 2D game-art sprite sheet based on the supplied Moss Badger idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a stocky badger-like quadruped with a cream face, dark eye stripes, brown body, and layered moss-green leafy mantle. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
       "layout": {
         "columns": 4,
@@ -832,7 +848,7 @@
       "asset": "assets/art/animation_sources/river-otter-knockdown-recovery-strip-v1.png",
       "asset_sha256": "44315dbd2277096fbd5c1e745e4c0eaeadaa4f3ad909a5eb94c55bc39594ff11",
       "source_reference": "assets/art/animation_sources/river-otter-idle-strip.png",
-      "source_reference_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "source_reference_sha256": "2aef5c9965a5344c88799f45f9c6853218be21beb16b108f8522757cb4dcee09",
       "prompt": "Create one polished 2D game-art sprite sheet based on the supplied River Otter idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a sleek blue-gray river otter with pale muzzle and belly, small rounded ears, and long paddle tail. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
       "layout": {
         "columns": 4,
@@ -855,7 +871,7 @@
       "asset": "assets/art/animation_sources/amber-beetle-knockdown-recovery-strip-v1.png",
       "asset_sha256": "a1a3fce481b1b054a8d1ad519cf4e90444ceb249815bd91f5fdff61805985b7b",
       "source_reference": "assets/art/animation_sources/amber-beetle-idle-strip.png",
-      "source_reference_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "source_reference_sha256": "9f117e79035b35cc2d6900315c6efd1a234a8c0218d590fdeddbb30b5ddbea6c",
       "prompt": "Create one polished 2D game-art sprite sheet based on the supplied Amber Beetle idle sprite. Keep the exact same character identity, palette, proportions, and illustration style. It is a sturdy amber-gold beetle with domed segmented shell, short antennae, six jointed legs, and dark feet. Output a perfectly horizontal 4-frame strip, four equal 543x724 cells (overall 2172x724), transparent background. Center a full character separately inside each cell with generous clear gaps. No text, frame guides, ground, cast shadow, glows, trails, or scenery. The four frames show a readable get-up recovery sequence: (1) lying dazed after a knockdown in a species-appropriate posture; (2) raising head and chest and bracing with anatomically correct limbs; (3) gathering feet/legs beneath the body and rising; (4) stable, alert, grounded ready stance. Every frame is a clearly different full-body drawing with specific anatomy, changing facial expression, and tail/wing/antenna/leaf details. Maintain character scale and camera angle across cells. Crisp, finished game sprite artwork suitable for a small Android screen; avoid motion blur and long thin smears. Genuine alpha transparency outside the character.",
       "layout": {
         "columns": 4,
@@ -878,7 +894,7 @@
       "asset": "assets/art/animation_sources/ember-fox-knockout-strip-v1.png",
       "asset_sha256": "1ccaa4f1b11515ce0963bd4e64321184e496d949ee2b36059337d1c2a1d3fc70",
       "source_reference": "assets/art/animation_sources/ember-fox-idle-strip.png",
-      "source_reference_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "source_reference_sha256": "84351357e4d5968789ca95565b5fa8c28c80484d93c8be5497b37571530b1e2a",
       "prompt": "Create polished, species-specific 2D game-art animation for the established Ember Fox. A compact ember fox quadruped with russet fur, cream chest and muzzle, pointed ears and a large flame-shaped tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -901,7 +917,7 @@
       "asset": "assets/art/animation_sources/moss-badger-knockout-strip-v1.png",
       "asset_sha256": "1213e8736a156c7fb21e41a9972ed4b1fc9cbe34070d7593f69039088251251c",
       "source_reference": "assets/art/animation_sources/moss-badger-idle-strip.png",
-      "source_reference_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "source_reference_sha256": "5b02f5c9d2ea17c0052beb76fc8382ac742ba0b9cbb30f9e375900711e694011",
       "prompt": "Create polished, species-specific 2D game-art animation for the established Moss Badger. A broad low badger with dark eye stripes, cream face, thick limbs, brown coat and layered moss mantle. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -924,7 +940,7 @@
       "asset": "assets/art/animation_sources/river-otter-knockout-strip-v1.png",
       "asset_sha256": "0fc6dfa66c939616eb6917a4e07abbe6289f1a269b85d971b4f818d79bda55cb",
       "source_reference": "assets/art/animation_sources/river-otter-idle-strip.png",
-      "source_reference_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "source_reference_sha256": "2aef5c9965a5344c88799f45f9c6853218be21beb16b108f8522757cb4dcee09",
       "prompt": "Create polished, species-specific 2D game-art animation for the established River Otter. A sleek blue-gray otter quadruped with pale muzzle and belly, rounded ears, crest and long paddle tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -947,7 +963,7 @@
       "asset": "assets/art/animation_sources/amber-beetle-knockout-strip-v1.png",
       "asset_sha256": "30e5801136336cc26b97eb2159535f282c01791ed31d2e17ec84d05178a74ef3",
       "source_reference": "assets/art/animation_sources/amber-beetle-idle-strip.png",
-      "source_reference_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "source_reference_sha256": "9f117e79035b35cc2d6900315c6efd1a234a8c0218d590fdeddbb30b5ddbea6c",
       "prompt": "Create polished, species-specific 2D game-art animation for the established Amber Beetle. A low six-legged beetle with domed segmented amber carapace, short antennae and crystal horns. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -970,7 +986,7 @@
       "asset": "assets/art/animation_sources/ember-fox-match-outcome-strip-v1.png",
       "asset_sha256": "5d837b33083f88edf617f418be4fa2c692a7970fc0fb4f43668c233e714c6306",
       "source_reference": "assets/art/animation_sources/ember-fox-idle-strip.png",
-      "source_reference_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "source_reference_sha256": "84351357e4d5968789ca95565b5fa8c28c80484d93c8be5497b37571530b1e2a",
       "prompt": "Create polished, species-specific 2D game-art animation for the established Ember Fox. A compact ember fox quadruped with russet fur, cream chest and muzzle, pointed ears and a large flame-shaped tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -993,7 +1009,7 @@
       "asset": "assets/art/animation_sources/moss-badger-match-outcome-strip-v1.png",
       "asset_sha256": "ff6e9a6b09f1f9202aaa36c7e344803a9d57b0e562bc77421619da6d4d4e66d4",
       "source_reference": "assets/art/animation_sources/moss-badger-idle-strip.png",
-      "source_reference_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "source_reference_sha256": "5b02f5c9d2ea17c0052beb76fc8382ac742ba0b9cbb30f9e375900711e694011",
       "prompt": "Create polished, species-specific 2D game-art animation for the established Moss Badger. A broad low badger with dark eye stripes, cream face, thick limbs, brown coat and layered moss mantle. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -1016,7 +1032,7 @@
       "asset": "assets/art/animation_sources/river-otter-match-outcome-strip-v1.png",
       "asset_sha256": "a3fcd67c34ecd3791373437dfb547176845524cfcad960747b958a48ab5d367e",
       "source_reference": "assets/art/animation_sources/river-otter-idle-strip.png",
-      "source_reference_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "source_reference_sha256": "2aef5c9965a5344c88799f45f9c6853218be21beb16b108f8522757cb4dcee09",
       "prompt": "Create polished, species-specific 2D game-art animation for the established River Otter. A sleek blue-gray otter quadruped with pale muzzle and belly, rounded ears, crest and long paddle tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
@@ -1039,7 +1055,7 @@
       "asset": "assets/art/animation_sources/amber-beetle-match-outcome-strip-v1.png",
       "asset_sha256": "a803c73404f40036bf6091fd056f66a9a2800470b28fcd74af829e273a7a4c31",
       "source_reference": "assets/art/animation_sources/amber-beetle-idle-strip.png",
-      "source_reference_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "source_reference_sha256": "9f117e79035b35cc2d6900315c6efd1a234a8c0218d590fdeddbb30b5ddbea6c",
       "prompt": "Create polished, species-specific 2D game-art animation for the established Amber Beetle. A low six-legged beetle with domed segmented amber carapace, short antennae and crystal horns. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
       "layout": {
         "columns": 4,
