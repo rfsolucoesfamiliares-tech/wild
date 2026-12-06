@@ -4970,9 +4970,13 @@
         ".agent/evidence/android-evolved-dodge-cindercrest-640x360.png",
         ".agent/evidence/android-evolved-dodge-bramblefort-640x360.png",
         ".agent/evidence/android-evolved-dodge-tidecrest-640x360.png",
-        ".agent/evidence/android-evolved-dodge-auricrystal-640x360.png"
+        ".agent/evidence/android-evolved-dodge-auricrystal-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.40.md",
+        "IMPLEMENTATION.md",
+        "PROGRESS.md",
+        "RESUME.md"
       ],
-      "verification": "PASS local alpha40 slice: four evolved dodge strips imported, integrated, distinct, selected by dodge phase; combat simulation hash unchanged. OpenGL runtime captures for all four forms reviewed at 640x360. arena_attack_visual_smoke.gd, validate_assets.py (109 strips/108 runtime integrated), validate_content.py and git diff --check PASS. Actions release v0.1.0-alpha.40 pending. Full PROJECT_SPEC.md §12 scope remains in progress."
+      "verification": "PASS alpha40: four anatomy-specific evolved dodge strips integrated and selected by dash phase. Smoke verifies unique frames, transparent RGBA, runtime selection and unchanged deterministic combat hash. Four OpenGL runtime captures reviewed at 640x360; arena_attack_visual_smoke, validate_assets (109 strips/108 runtime-integrated), validate_content and full GitHub Actions Android export/release all passed. Release v0.1.0-alpha.40: run 47680741874, APK 142653214 bytes, SHA-256 650eda39cfcb92ee3f890cb7293aac03b2c8a88bdfbccff050c065e1521bb3d0, checksum and ZIP verified. PROJECT_SPEC.md §12 remains in progress, including states/modes/procedural texture audit, physical Android and small-screen menu review."
     },
     {
       "id": "android.aquatic_race_texture_v1",

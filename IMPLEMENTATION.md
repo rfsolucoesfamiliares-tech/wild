@@ -2,7 +2,7 @@
 
 - Cindercrest, Bramblefort, Tidecrest e Auricrystal agora têm quatro poses anatômicas distintas de esquiva; o runtime escolhe pelo tempo de dash e mantém o hash determinístico de combate.
 - Smoke de animação, captura OpenGL em escala de celular 640×360, validação de assets (109 tiras/108 integradas), conteúdo e diff passam. Evidência: `.agent/evidence/android-evolved-dodge-frames-alpha40.md`; checkpoint 0247.
-- O gate visual global de `PROJECT_SPEC.md` §12 continua aberto; esta fatia corrige somente esquiva evoluída. Build/release Android alpha40 pelo GitHub Actions pendente nesta etapa.
+- O gate visual global de `PROJECT_SPEC.md` §12 continua aberto; esta fatia corrige somente esquiva evoluída. GitHub Actions run 47680741874 compilou e publicou `v0.1.0-alpha.40`; APK 142.653.214 bytes, SHA-256 `650eda39cfcb92ee3f890cb7293aac03b2c8a88bdfbccff050c065e1521bb3d0`, ZIP e checksum verificados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.40.md`.
 
 ## Idle evoluído por quadros — Android alpha39
 

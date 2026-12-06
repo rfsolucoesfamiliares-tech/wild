@@ -1,7 +1,7 @@
-## Retomada atual — checkpoint 0247 / Android alpha40 em preparação
+## Retomada atual — checkpoint 0247 / Android alpha40 publicada
 
 - Quatro formas evoluídas receberam esquiva com quatro quadros anatômicos selecionáveis. Smoke, validadores e quatro capturas OpenGL 640×360 revisados passaram; evidência `.agent/evidence/android-evolved-dodge-frames-alpha40.md`.
-- Próximo passo obrigatório: Actions compilar e publicar `v0.1.0-alpha.40`, reparar qualquer falha, conferir APK/checksum/ZIP, limpar caches. A auditoria visual de `PROJECT_SPEC.md` §12 permanece ativa; também faltam validação física Android e menus pequenos.
+- `v0.1.0-alpha.40` publicada pelo Actions run 47680741874; APK SHA-256 `650eda39cfcb92ee3f890cb7293aac03b2c8a88bdfbccff050c065e1521bb3d0`, checksum e ZIP verificados. A auditoria visual de `PROJECT_SPEC.md` §12 permanece ativa; também faltam validação física Android e menus pequenos. Próximo: identificar e implementar a próxima lacuna prioritária.
 
 ## Retomada atual — checkpoint 0246 / Android alpha39 publicada
 
