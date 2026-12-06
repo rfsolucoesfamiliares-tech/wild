@@ -29,7 +29,7 @@ func _capture() -> void:
 		arena.player_species_index = int(evolution.index)
 		arena.player_is_evolved = true
 		arena._update_player_appearance()
-		for state in (["guard", "hit-reaction"] if int(evolution.index) < 2 else ["guard"]):
+		for state in ["guard", "hit-reaction"]:
 			var asset := "%s-%s-strip-v1.png" % [str(evolution.name), str(state)]
 			var expected_path := "res://assets/art/animation_sources/%s" % asset
 			var sheet := Image.create(1280, 720, false, Image.FORMAT_RGBA8)
@@ -71,7 +71,7 @@ func _capture() -> void:
 		arena.player_hit_flash = 0.0
 		arena.player_animation_state = 0
 		adapter._process(0.0)
-	print("capture_android_evolved_defense_reaction_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal guard and Cindercrest/Bramblefort hit reaction, native landscape 640x360)")
+	print("capture_android_evolved_defense_reaction_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal guard and hit-reaction, native landscape 640x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

@@ -694,6 +694,19 @@ func _run() -> void:
 		for left in range(4):
 			for right in range(left + 1, 4):
 				assert(guard_hashes[left] != guard_hashes[right], "%s guard frames must be genuinely different drawings" % str(attack_form.name))
+		var evolved_hit_asset := "%s-hit-reaction-strip-v1.png" % str(attack_form.name)
+		var evolved_hit_image: Image = load("res://assets/art/animation_sources/%s" % evolved_hit_asset).get_image()
+		assert(evolved_hit_image.get_width() == 2172 and evolved_hit_image.get_height() == 724 and evolved_hit_image.get_format() == Image.FORMAT_RGBA8, "%s hit reaction should contain four transparent 543x724 frames" % str(attack_form.name))
+		var evolved_hit_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_hit_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			evolved_hit_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(evolved_hit_hashes[left] != evolved_hit_hashes[right], "%s hit reaction frames must be genuinely different drawings" % str(attack_form.name))
 		arena.player_attack_flash = 0.0
 		arena.player_guarding = true
 		arena.player_animation_state = 6 # FighterAnim.GUARD.
@@ -704,6 +717,16 @@ func _run() -> void:
 			assert(sprite.texture.resource_path.ends_with(evolved_guard_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved guard should show frame %d" % [str(attack_form.name), frame_index])
 			assert(str(arena._simulation_state_hash()) == evolved_guard_hash, "%s evolved guard frame selection must preserve combat determinism" % str(attack_form.name))
 		arena.player_guarding = false
+		arena.player_hit_flash = 0.18
+		arena.player_animation_state = 4 # FighterAnim.HIT.
+		for frame_index in range(4):
+			arena.player_hit_elapsed = [0.001,0.046,0.091,0.136][frame_index]
+			var hit_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_hit_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s should display evolved hit reaction frame %d" % [str(attack_form.name), frame_index])
+			assert(str(arena._simulation_state_hash()) == hit_hash, "%s hit reaction frame selection must preserve deterministic simulation" % str(attack_form.name))
+		arena.player_hit_flash = 0.0
+		arena.player_animation_state = 0
 		arena.player_animation_state = 2 # FighterAnim.ATTACK.
 		arena.player_attack_heavy = false
 		arena.player_attack_duration = 0.4
@@ -767,7 +790,7 @@ func _run() -> void:
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy/special attacks and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy/special/guard/hit reaction and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame
