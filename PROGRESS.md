@@ -838,3 +838,8 @@ Quatro strips dedicados adicionam desenhos anatômicos de wind-up, lançamento, 
 ## 2026-12-06 — Android alpha14 publicado
 
 `v0.1.0-alpha.14` publicado: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.14. Actions push `47621245336`, release `47621436570` e publish job `145993616705` passaram. APK arm64 baixado, SHA-256/ZIP verificados; mantido localmente em `build/`. Quadros de aterrissagem de quatro espécies revisados em capturas 800×360. Evidência: `.agent/evidence/android-release-v0.1.0-alpha.14.md`. Goal visual continua aberto para texturas, telas/famílias adicionais e teste físico Android.
+
+
+## 2026-12-06 — Cenário texturizado de arena (alpha15 em validação)
+
+A arena trocou o fundo de polígonos/linhas planas por arte original em pixel art Rootstone. O fundo final é RGB 640×360 e 128 cores; estimativa de textura bruta 0,66 MiB. HUD, sprites, chão e efeitos foram revisados na captura OpenGL real 800×360. Processador/proveniência/validator e smokes focalizados passaram. Evidência: `.agent/evidence/android-arena-texture-alpha15.md`. Corrigi também as capturas LAND alpha14 para dimensões reais 800×360. Actions e APK alpha15 pendentes; auditoria visual continua para outros modos, famílias e texturas.

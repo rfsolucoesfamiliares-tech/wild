@@ -4,6 +4,7 @@ enum FighterAnim { IDLE, MOVE, ATTACK, DASH, HIT, KNOCKOUT, GUARD, CHANNELING, R
 
 const AMBIENCE_AUDIO: AudioStreamWAV = preload("res://assets/audio/arena_ambience.wav")
 const ARENA_MUSIC_AUDIO: AudioStreamWAV = preload("res://assets/audio/music_arena_verdant_ring.wav")
+const ARENA_BACKGROUND_TEXTURE: Texture2D = preload("res://assets/backgrounds/rootstone-arena-background-v1.png")
 const IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/creature_impact.wav")
 const ROOTBACK_WARNING_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_warning.wav")
 const ROOTBACK_IMPACT_AUDIO: AudioStreamWAV = preload("res://assets/audio/rootback_impact.wav")
@@ -5911,28 +5912,8 @@ func _draw() -> void:
 
 
 func _draw_arena() -> void:
-	draw_rect(Rect2(0.0, 0.0, 640.0, 360.0), Color("#152337"))
-	draw_rect(Rect2(0.0, 0.0, 640.0, 131.0), Color("#202a46"))
-	draw_circle(Vector2(516.0, 86.0), 53.0, Color("#d98d70"))
-	draw_circle(Vector2(516.0, 86.0), 43.0, Color("#f1bd83"))
-	# Layered, original ridge silhouettes establish scale without obscuring fighters.
-	draw_colored_polygon(PackedVector2Array([Vector2(0, 165), Vector2(55, 96), Vector2(103, 141), Vector2(165, 75), Vector2(226, 146), Vector2(296, 101), Vector2(369, 160), Vector2(443, 88), Vector2(520, 147), Vector2(585, 101), Vector2(640, 149), Vector2(640, 218), Vector2(0, 218)]), Color("#344159"))
-	draw_colored_polygon(PackedVector2Array([Vector2(0, 187), Vector2(76, 135), Vector2(137, 174), Vector2(214, 125), Vector2(297, 184), Vector2(389, 132), Vector2(470, 182), Vector2(555, 129), Vector2(640, 176), Vector2(640, 225), Vector2(0, 225)]), Color("#455368"))
-	# A weathered rootstone colonnade frames the bout.
-	for x in [31.0, 82.0, 558.0, 609.0]:
-		draw_rect(Rect2(x, 102.0, 14.0, 96.0), Color("#766d72"))
-		draw_rect(Rect2(x - 5.0, 99.0, 24.0, 7.0), Color("#a48a7c"))
-		draw_rect(Rect2(x - 3.0, 191.0, 20.0, 6.0), Color("#574f60"))
-	# Arena floor: layered stone, seams and moss accents.
-	draw_rect(Rect2(0.0, 198.0, 640.0, 162.0), Color("#35404d"))
-	draw_rect(Rect2(0.0, 211.0, 640.0, 149.0), Color("#4a5056"))
-	draw_rect(Rect2(0.0, 215.0, 640.0, 4.0), Color("#82917d"))
-	for i in range(9):
-		var x := float(i * 83 - 16)
-		draw_line(Vector2(x, 222.0), Vector2(x + 18.0, 360.0), Color("#3d454e"), 2.0)
-	for y in [258.0, 303.0, 345.0]:
-		draw_line(Vector2(0.0, y), Vector2(640.0, y + 1.0), Color("#3e454c"), 2.0)
-	# Small bioluminescent growths keep the scene alive while preserving contrast.
+	draw_texture_rect(ARENA_BACKGROUND_TEXTURE, Rect2(0.0, 0.0, 640.0, 360.0), false)
+	# Subtle motes animate over the authored stone and keep the arena alive.
 	for i in range(13):
 		var x := float((i * 71 + 29) % 640)
 		var y := float(226 + (i * 37) % 120)

@@ -26,3 +26,8 @@ O contato consolidado, em `.agent/evidence/android-animation-review-alpha14.png`
 ## Fontes e implementação
 
 Tiras em `assets/art/animation_sources/*-landing-strip-v1.png`; hashes, prompts e validações em `assets/art/animation-provenance.json`. O seletor fica em `scripts/arena_attack_visuals.gd`, e as regressões em `tests/arena_attack_visual_smoke.gd`. Capturas reproduzíveis: `tools/capture_android_landing_visuals.gd`.
+
+
+## Correção de escala das capturas
+
+A verificação posterior encontrou que a captura original salvava a área padrão de 1180×812, embora os nomes indicassem 800×360. `tools/capture_android_landing_visuals.gd` agora fixa o viewport para 800×360 e valida essas dimensões antes de gravar; as 16 imagens acima foram substituídas e conferidas nessa dimensão real. A arte/integração de gameplay da release alpha14 não mudou com esta correção documental.

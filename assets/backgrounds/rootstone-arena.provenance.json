@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "asset": "rootstone-arena-background-v1",
+  "generation": {
+    "tool": "built-in image_gen image generator available in Codex",
+    "generated_utc": "2026-12-06",
+    "prompt_summary": "Original detailed pixel-art 2D landscape Rootstone amphitheatre at blue-hour twilight. Amber-pink setting sun, forested ridges, weathered stone columns at extreme edges, unobstructed slate arena floor, subtle moss and teal bioluminescent seams; no creatures, HUD, text, logos or foreground occlusion.",
+    "exact_prompt_preserved": true,
+    "exact_prompt": "Create a polished original 2D pixel-art side-view background for a fantasy animal fighting game arena, landscape 16:9, intended as a 640x360 game background. No characters, no creatures, no UI, no words, no logos, no projectiles, no foreground objects that could obscure fighters. Composition: an ancient open-air rootstone amphitheatre at blue-hour twilight. Two ruined weathered stone columns frame the extreme left and right edges only. Behind the arena, layered dark indigo forested ridges and a large warm amber-pink setting sun near the upper-right. Middle horizon around 55% height. Lower 45% is a broad flat stone fighting floor, readable and unobstructed, with carefully defined large worn slate slabs, subtle seams, fine mineral texture, tiny soft patches of emerald moss and faint teal bioluminescent cracks near edges only. High quality handcrafted pixel art with crisp intentional pixels, nuanced clusters and material-specific texture; detailed weathered stone grain, subtle leaf canopy silhouettes, atmospheric depth, restrained highlights, rich but muted palette. Keep the central 70% visually calm behind combat sprites and separate the floor from the dark backdrop through value contrast. Elegant consistent pixel-art craft, not vector shapes, not a blurry painting, no gradients that erase texture. Single seamless full-frame scene.",
+    "rights_note": "No third-party source image was supplied. OpenAI Terms of Use accessed 2026-12-06 state that, as between user and OpenAI and to the extent permitted by applicable law, the user owns Output. No project redistribution license has yet been selected.",
+    "terms_url": "https://openai.com/policies/terms-of-use/",
+    "terms_reviewed_utc": "2026-12-06"
+  },
+  "source_file": "assets/backgrounds/rootstone-arena-source-v1.png",
+  "source_sha256": "306775fcaec4fb5c62291d2679fe09f2ae7ea43462bc4928b771ba09583013a6",
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "generator_file": "tools/process_rootstone_arena_background.py",
+  "generator_sha256": "cea6b4e7ed15727300135b396070c116375928439f57c9afdc965dcd4689eeb8",
+  "processing": "Deterministic Pillow Lanczos resize to 640x360 followed by MEDIANCUT palette reduction to at most 128 colors with Floyd-Steinberg dithering; opaque RGB PNG for Android.",
+  "output_file": "assets/backgrounds/rootstone-arena-background-v1.png",
+  "output_sha256": "5dc83360f7aa879bc9785aabb47f25f5f40eefd506d12c6f51c302a19aa5a26b",
+  "dimensions": [
+    640,
+    360
+  ],
+  "palette_colors": 128,
+  "actual_unique_colors": 128,
+  "license": "Project redistribution license not yet assigned; assess under project-wide open-source license when selected."
+}

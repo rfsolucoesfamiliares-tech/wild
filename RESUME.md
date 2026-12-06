@@ -770,3 +770,6 @@ O estado LAND agora usa quatro quadros desenhados e específicos para cada uma d
 
 
 Alpha14 publicado e validado: `.agent/evidence/android-release-v0.1.0-alpha.14.md`; APK arm64 mantido em `build/`, SHA/ZIP conferidos. Retomar com audit prioritário de texturas procedurais e próximo conjunto de estados/telas Android previsto pela §12, mantendo os requisitos landscape/touch/pause e o goal ativo.
+
+
+Alpha15: cenário Rootstone texturizado, captura Android exata de 800×360, processador/proveniência e smokes locais prontos. Próximo passo imediato: commit/push, Actions export, corrigir/repetir se necessário, release `v0.1.0-alpha.15`, validar APK/SHA/ZIP e manter build local. Depois seguir audit de texturas dos demais modos/telas e lacunas da §12; goal permanece ativo. Capturas LAND alpha14 foram corrigidas para dimensões reais; ver `.agent/evidence/android-landing-animation-alpha14.md`.

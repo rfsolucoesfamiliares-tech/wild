@@ -6,6 +6,8 @@ func _initialize() -> void:
 
 
 func _capture() -> void:
+	root.size = Vector2i(800, 360)
+	await process_frame
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	root.add_child(arena)
 	current_scene = arena
@@ -29,6 +31,10 @@ func _capture() -> void:
 			arena.player_animation_time = elapsed
 			adapter._process(0.0)
 			await process_frame
+			if root.get_texture().get_width() != 800 or root.get_texture().get_height() != 360:
+				push_error("Expected exact 800x360 Android landscape capture")
+				quit(1)
+				return
 			if arena.player_sprite.texture == null or not arena.player_sprite.texture.resource_path.ends_with("%s-landing-strip-v1.png" % str(fighter.id).replace("_", "-")) or arena.player_sprite.frame != frame_index:
 				push_error("landing frame %d was not selected for %s" % [frame_index, fighter.id])
 				arena.queue_free()

@@ -4718,7 +4718,16 @@
         "tools/capture_android_landing_visuals.gd",
         ".agent/checkpoints/0213-android-landing-frames.md",
         ".agent/evidence/android-release-v0.1.0-alpha.14.md",
-        ".agent/checkpoints/0214-android-alpha14-release.md"
+        ".agent/checkpoints/0214-android-alpha14-release.md",
+        "assets/backgrounds/rootstone-arena-background-v1.png",
+        "assets/backgrounds/rootstone-arena-source-v1.png",
+        "assets/backgrounds/rootstone-arena.provenance.json",
+        "tools/process_rootstone_arena_background.py",
+        "tests/arena_background_visual_smoke.gd",
+        "tools/capture_android_arena_background.gd",
+        ".agent/evidence/android-rootstone-arena-background-alpha15-800x360.png",
+        ".agent/evidence/android-arena-texture-alpha15.md",
+        ".agent/checkpoints/0215-android-arena-texture.md"
       ],
       "acceptance": "PRIORIDADE VISUAL MÁXIMA: auditar explicitamente PROJECT_SPEC.md, sobretudo §§7, 9 e 12, e assegurar durante o jogo quadros ilustrados genuinamente distintos, legíveis e anatômicos para cada espécie/estado previsto. Movimento, ataque, salto/queda/aterrissagem, defesa, esquiva, dano, recuperação e resultados não podem contar como animados apenas por posição/rotação/escala de um sprite; usar mais desenhos e variação substancial de quadros. Auditar texturas procedurais pobres e produzir arte definida, consistente e específica também fora da introdução. Revisar capturas em escala de celular Android e documentar lacunas. Preservar jogabilidade, hitboxes, determinismo e desempenho Android; manter abertas famílias/arquetipos e telas sem cobertura; compilar/publicar cada versão compilável em APK pelo GitHub Actions.",
       "evidence": [
@@ -4795,7 +4804,7 @@
         ".agent/checkpoints/0212-android-alpha13-release.md",
         ".agent/evidence/android-release-v0.1.0-alpha.13.md"
       ],
-      "verification": "PASS: landing-frame local validator, 13-state contact builder and focused arena animation smoke; 16 runtime captures reviewed at 800x360. Alpha14 Actions push run 47621245336 and release run 47621436570/publish job 145993616705 passed. Downloaded APK SHA-256 and ZIP integrity verified; APK retained in ignored build/. Four species landing state gains four genuinely distinct poses each. Remaining: other visual states/screens/families, procedural texture quality, and physical Android validation."
+      "verification": "After alpha14: arena background audit replaced flat procedural geometry with provenance-tracked Rootstone artwork, RGB 640x360/128-color palette; exact 800x360 OpenGL runtime screenshot reviewed with fighters/HUD visible. Asset processor/validator and focused background/animation smokes pass locally. The 16 alpha14 landing captures were corrected from accidental 1180x812 to exact 800x360. Alpha15 Actions build/release pending. Overall §12/family/mode coverage, additional procedural textures, and device validation remain open."
     }
   ]
 }

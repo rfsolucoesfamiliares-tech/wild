@@ -11,6 +11,8 @@ func _run() -> void:
 	current_scene = arena
 	await process_frame
 	await process_frame
+	var arena_background: Texture2D = load("res://assets/backgrounds/rootstone-arena-background-v1.png")
+	assert(arena_background != null and arena_background.get_width() == 640 and arena_background.get_height() == 360, "arena should render its authored 640x360 Android background texture")
 	var adapter: Node = arena.get_node("AttackAnimationVisuals")
 	var sprite: Sprite2D = arena.player_sprite
 	var expected_attacks := {

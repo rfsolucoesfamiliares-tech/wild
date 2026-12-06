@@ -1100,3 +1100,8 @@ Adicionados strips LAND de quatro frames transparentes para raposa, texugo, lont
 ## 2026-12-06 — Android alpha14 publicado
 
 GitHub Actions exportou e publicou `v0.1.0-alpha.14` após os smokes Android, verificações do pacote arm64 e assinatura. APK baixado do release e conferido por SHA-256/ZIP, preservado em `build/` local sem rastrear build/cache. Evidência completa: `.agent/evidence/android-release-v0.1.0-alpha.14.md`. A cobertura de aterrissagem é um incremento; a revisão abrangente de texturas, famílias/modos e aparelho real permanece pendente.
+
+
+## 2026-12-06 — Textura artística na arena Android
+
+A composição processual do cenário de combate foi substituída por textura de fundo original Rootstone, otimizada por pipeline reproduzível para 640×360 e 128 cores. Tela OpenGL de 800×360 demonstra visibilidade do HUD e criaturas sobre piso mais rico; orçamento RGB bruto ~0,66 MiB. Source, prompt, hash, processador e smoke estão documentados em `.agent/evidence/android-arena-texture-alpha15.md`. Revisão de texturas fora da arena e teste físico seguem abertos.
