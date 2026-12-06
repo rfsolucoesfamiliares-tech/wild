@@ -252,8 +252,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0222-android-alpha18-release.md",
-  "next_action": "Create and integrate anatomy-specific four-frame swim cycles for the Android aquatic race roster; capture and inspect the 800x360 gameplay viewport, validate simulation isolation, then publish the next APK through Actions.",
+  "last_checkpoint": ".agent/checkpoints/0231-android-evolved-basic-attacks.md",
+  "next_action": "Continuar a auditoria prioritária da PROJECT_SPEC.md §12: cobrir ações pesadas/especiais, defesa, dano, derrubada/recuperação/resultados para as formas evoluídas e ampliar para espécies restantes, texturas processuais e modos Android; manter evidências runtime em viewport pequeno e o Goal ativo.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -713,7 +713,8 @@
     "Godot 4.6.1 aquatic_race_smoke: deterministic daily track, difficulty, depth lanes, sprint, oxygen, pickups, rival, win/loss, record, idempotent rewards and replay",
     "Deterministic ImageMagick aquatic-race background regeneration; output SHA-256 reproduced",
     "OpenGL/Mesa runtime screenshot of aquatic race at 800x360 Android landscape, visually inspected",
-    "GitHub Actions run 47629084784: Android small-screen UI, viewport, touch, pause/navigation, exploration, ground race, creature, arena and aquatic background smokes; arm64 export and release validation"
+    "GitHub Actions run 47629084784: Android small-screen UI, viewport, touch, pause/navigation, exploration, ground race, creature, arena and aquatic background smokes; arm64 export and release validation",
+    "Godot 4.7.2 arena_attack_visual_smoke; runtime OpenGL Android-landscape captures at 640x360; tools/validate_assets.py; GitHub Actions Android CI and release export"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1234,7 +1235,12 @@
     "Mosslight ground-race background provenance validation and four 800x360 runtime contact sheets: PASS",
     "Android alpha17 release: Actions arm64 APK export and package/signature validation; downloaded release SHA-256 and ZIP integrity",
     "Aquatic race visual and gameplay smokes PASS on Godot 4.6.1; asset provenance validator PASS; output regeneration is deterministic; 800x360 runtime screenshot reviewed",
-    "Android alpha18 release: Actions export and package/signature validation, downloaded APK SHA-256 and ZIP integrity"
+    "Android alpha18 release: Actions export and package/signature validation, downloaded APK SHA-256 and ZIP integrity",
+    "Cindercrest/Bramblefort evolved attack smoke: four distinct anatomy-specific frames each; action selection and unchanged simulation hashes",
+    "Mesa OpenGL runtime attack captures for both evolved forms at 640x360 visually inspected",
+    "tools/validate_assets.py: 65 strips and provenance hashes pass",
+    "Actions 47643593969 and 47643785450: Android UI/touch/pause/animation/content/export/package/signature checks pass",
+    "Release APK downloaded: SHA-256 and ZIP integrity pass; attack textures included and source sheets excluded"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1849,7 +1855,12 @@
     ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
     ".agent/checkpoints/0221-android-aquatic-race-texture.md",
     ".agent/evidence/android-release-v0.1.0-alpha.18.md",
-    ".agent/checkpoints/0222-android-alpha18-release.md"
+    ".agent/checkpoints/0222-android-alpha18-release.md",
+    ".agent/evidence/android-evolved-basic-attacks-alpha24.md",
+    ".agent/evidence/android-cindercrest-basic-attack-640x360.png",
+    ".agent/evidence/android-bramblefort-basic-attack-640x360.png",
+    ".agent/evidence/android-release-v0.1.0-alpha.24.md",
+    ".agent/checkpoints/0231-android-evolved-basic-attacks.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3269,17 +3280,17 @@
     ".agent/checkpoints/0230-android-alpha23-release.md": "ed432ec24a1a067495fdceaf32e4616ca5558fda7a7b6ea635e969dc3bdc1dae"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.23",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.23",
-    "source_commit": "c4c7fe939a2ea5660f7e4075aba108e0bf15a3bc",
-    "actions_push_run": "47641019919",
-    "actions_build_run": "47641197603",
-    "actions_release_run": "47641197603",
-    "export_job": "146055763415",
-    "publish_job": "146056301424",
-    "apk_sha256": "6c0f7e53ffbfafba83ff79cc7720caa2f002ee04ae44b29a27cbdd2493c88837",
-    "apk_size_bytes": 100117699
+    "tag": "v0.1.0-alpha.24",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.24",
+    "source_commit": "126dcb0e7401aa358871750032464b4cc205c65f",
+    "actions_push_run": "47643593969",
+    "actions_build_run": "47643785450",
+    "actions_release_run": "47643785450",
+    "export_job": "146063933392",
+    "publish_job": "146064468083",
+    "apk_sha256": "203cf050dc5c61efe6242eb5e40c9e537596147891f6c0b0e83aa5e7c7fba228",
+    "apk_size_bytes": 101916787
   },
-  "current_release_target": "v0.1.0-alpha.23",
-  "artifact_validation": "PASS: alpha23 arm64 APK; Actions export/signature/package validation; downloaded SHA-256 and ZIP; evolved Cindercrest/Bramblefort run strips present, source sheets excluded."
+  "current_release_target": "v0.1.0-alpha.24",
+  "artifact_validation": "PASS: alpha24 Android arm64 debug APK; Actions package ID/signature validation; downloaded SHA-256 and ZIP passed; evolved Cindercrest/Bramblefort basic attack strips present in resource bundle, raw source sheets excluded. Local build/ contains only APK, SHA-256 and manifest."
 }

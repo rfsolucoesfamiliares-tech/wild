@@ -4866,9 +4866,10 @@
         ".agent/evidence/android-evolved-basic-attacks-alpha24.md",
         ".agent/checkpoints/0231-android-evolved-basic-attacks.md",
         ".agent/evidence/android-cindercrest-basic-attack-640x360.png",
-        ".agent/evidence/android-bramblefort-basic-attack-640x360.png"
+        ".agent/evidence/android-bramblefort-basic-attack-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.24.md"
       ],
-      "verification": "PASS: 640x360 Mesa OpenGL runtime captures for Cindercrest/Bramblefort attacks were inspected; arena_attack_visual_smoke and tools/validate_assets.py passed; simulation hashes preserved. Alpha24 Actions build/release and APK validation pending. Comprehensive PROJECT_SPEC.md §12 audit remains open."
+      "verification": "PASS: Cindercrest/Bramblefort basic attack runtime captures inspected at 640x360; arena_attack_visual_smoke and tools/validate_assets.py passed with unchanged simulation hashes. Push CI 47643593969 and build/release 47643785450 succeeded; Android arm64 APK 101,916,787 bytes; downloaded SHA-256 203cf050dc5c61efe6242eb5e40c9e537596147891f6c0b0e83aa5e7c7fba228 and ZIP passed; Actions package/signature checks passed; attack strips present and raw sheets excluded. Comprehensive PROJECT_SPEC.md §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

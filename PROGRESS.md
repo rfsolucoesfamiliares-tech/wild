@@ -914,3 +914,7 @@ Cindercrest e Bramblefort agora têm quatro quadros próprios de corrida integra
 ## Android alpha24 — ataques básicos evoluídos
 
 Capturas runtime 640×360 revisadas para quatro quadros de mordida Cindercrest e quatro quadros de investida Bramblefort; smoke e validador de assets/proveniência passam, com hash de simulação inalterado. Evidência `.agent/evidence/android-evolved-basic-attacks-alpha24.md`. Publicação Android alpha24 pelo Actions e validação do APK estão pendentes. Este slice não fecha a prioridade visual §12.
+
+## Android alpha24 publicada
+
+`v0.1.0-alpha.24` publicada após os dois workflows Actions aprovados. APK arm64: 101.916.787 bytes, SHA `203cf050dc5c61efe6242eb5e40c9e537596147891f6c0b0e83aa5e7c7fba228`; checksum/ZIP baixados e pacote/assinatura CI confirmados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.24.md`; gate visual global §12 segue aberto.

@@ -1158,3 +1158,7 @@ A corrida aérea agora seleciona quatro poses desenhadas de voo por espécie-bas
 ## 2026-12-06 — Ataques básicos evoluídos Android (alpha24 em publicação)
 
 Cindercrest recebeu quatro poses de mordida e Bramblefort quatro poses de investida, com tiras específicas por forma e sem reaproveitar sprites da espécie-base. A captura OpenGL a 640×360 foi gerada e revisada para ambas; poses, silhueta e HUD permanecem legíveis. O smoke confirma seleção dos quatro frames, restauração visual e hash de simulação intacto; `tools/validate_assets.py` confirma 65 tiras e hashes de proveniência. Evidência `.agent/evidence/android-evolved-basic-attacks-alpha24.md`. §12 continua aberta para ataques pesados/especiais, defesa, dano, recuperação/resultados evoluídos, demais famílias/estados, texturas em outros modos e teste físico.
+
+## Alpha24 publicada
+
+`v0.1.0-alpha.24` publicada e baixada para validação; Actions push `47643593969` e build/release `47643785450` passaram. APK arm64 de 101.916.787 bytes, SHA-256 `203cf050dc5c61efe6242eb5e40c9e537596147891f6c0b0e83aa5e7c7fba228`; checksum, ZIP, package/signature da CI, strips incluídas e folhas fonte excluídas confirmados. Evidência `.agent/evidence/android-release-v0.1.0-alpha.24.md`.
