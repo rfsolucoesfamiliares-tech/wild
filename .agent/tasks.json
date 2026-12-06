@@ -4857,7 +4857,8 @@
         ".agent/evidence/android-ground-race-visual-alpha17.md",
         ".agent/evidence/android-aquatic-race-texture-alpha18.md",
         ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
-        ".agent/evidence/android-moss-badger-swim-frames-alpha20.md"
+        ".agent/evidence/android-moss-badger-swim-frames-alpha20.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.20.md"
       ]
     },
     {
@@ -4931,7 +4932,7 @@
     },
     {
       "id": "android.moss_badger_swim_pose_v2",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.swim_animation_frames_v1"
       ],
@@ -4949,9 +4950,11 @@
       "acceptance": "Replace the subtle Moss Badger aquatic swim strip with four visually distinguishable anatomy-specific poses. Preserve v1 provenance/history, integrate v2 only for this species, keep other swim art and gameplay unchanged. Capture real Android landscape 800x360 views, verify unique frames/simulation isolation/assets and publish a new Actions APK release. Continue the global PROJECT_SPEC.md §12 audit.",
       "evidence": [
         ".agent/evidence/android-moss-badger-swim-frames-alpha20.md",
-        ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha20-800x360.png"
+        ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha20-800x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.20.md",
+        ".agent/checkpoints/0226-android-alpha20-release.md"
       ],
-      "verification": "Local Godot 4.6.1 swim/gameplay/background smokes and asset validation pass; four OpenGL 800x360 captures reviewed. Alpha20 Actions/release pending."
+      "verification": "PASS: Godot 4.6.1 aquatic swim/gameplay/background smokes and 57-strip asset/provenance validation. Four reviewed OpenGL 800x360 captures show clearer Moss Badger paw/body poses. GitHub Actions push run 47633256418 and release workflow 47633409497 passed (export job 146030939771, publish job 146031353331). Release v0.1.0-alpha.20 APK downloaded; SHA-256 e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2, size 93,879,714 bytes, checksum and ZIP passed, v2 texture included, source sheets excluded."
     }
   ]
 }

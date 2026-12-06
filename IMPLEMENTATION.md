@@ -1141,3 +1141,5 @@ Adicionei quatro quadros desenhados por espécie-base (Ember Fox, Moss Badger, R
 ## 2026-12-06 — Moss Badger nado v2 (alpha20 em preparação)
 
 As quatro poses do texugo agora separam melhor os movimentos das patas na escala de captura 800×360. O arquivo v1 continua arquivado com hash/proveniência, e o runtime aponta para um strip v2 de mesmas dimensões. Capturas reais, frame smoke, gameplay smoke e validator passam; total de 57 strips na provenance, sendo 56 ativos em runtime, pois o v1 texugo está supersedido. Evidência: `.agent/evidence/android-moss-badger-swim-frames-alpha20.md`. Export e pre-release `v0.1.0-alpha.20` estão pendentes pelo Actions.
+
+`v0.1.0-alpha.20` foi publicado e conferido: `.agent/evidence/android-release-v0.1.0-alpha.20.md`. O APK contém a textura do texugo v2 e exclui as folhas brutas de origem.

@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.moss_badger_swim_pose_v2",
+  "current_task": "android.animation_texture_audit_v2",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -227,7 +227,8 @@
     "android.creature_sprite_frame_roster_v1",
     "android.ground_race_visual_v1",
     "android.aquatic_race_texture_v1",
-    "android.swim_animation_frames_v1"
+    "android.swim_animation_frames_v1",
+    "android.moss_badger_swim_pose_v2"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -3140,25 +3141,25 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",
-    "artifact_bytes": 93232292,
-    "actions_push_run": 47631534227,
-    "actions_build_run": 47631712614,
-    "actions_release_run": 47631712614,
-    "release_tag": "v0.1.0-alpha.19",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.19",
-    "smoke": "PASS: Android small-screen UI, viewport, touch, pause/navigation, exploration, ground race, creature, arena background, aquatic background and aquatic swim animation smokes.",
-    "artifact_validation": "PASS: arm64 export, package/signature in Actions, downloaded APK SHA-256 and ZIP integrity, four swim textures packaged, raw source sheets/backgrounds excluded."
+    "artifact_sha256": "e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2",
+    "artifact_bytes": 93879714,
+    "actions_push_run": 47633256418,
+    "actions_build_run": 47633409497,
+    "actions_release_run": 47633409497,
+    "release_tag": "v0.1.0-alpha.20",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.20",
+    "smoke": "PASS: Android UI, viewport, touch, pause/navigation, exploration, ground race, creature, arena background and aquatic swim smokes.",
+    "artifact_validation": "PASS: arm64 export, package/signature in Actions, downloaded APK checksum/ZIP, Moss Badger swim v2 packaged and raw source sheets excluded."
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0224-android-alpha19-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0226-android-alpha20-release.md",
   "operational_task": {
-    "id": "android.moss_badger_swim_pose_v2",
+    "id": "android.animation_texture_audit_v2",
     "status": "in_progress",
-    "verification": "Replaced subtle Moss Badger aquatic cycle with reviewed v2 frame sheet; swim/gameplay/background smokes and provenance validator pass. Need push, GitHub Actions export and new Android Release v0.1.0-alpha.20."
+    "verification": "Moss Badger swim v2 released and verified as Android alpha20. Continue §12 audit for uncovered animation states/species/families/modes and procedural textures."
   },
   "operational_hashes": {
-    "build/anima-wilds-android-debug.apk": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",
+    "build/anima-wilds-android-debug.apk": "e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2",
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
     ".agent/checkpoints/0220-android-alpha17-release.md": "40f0db450e376616b5c07fe10016848a216219ae3904480dbbbf210de523a19f",
     "assets/backgrounds/aquatic-race-source-v1.png": "a0ecd53bf53586c0c9fa6ceeaa6472307f061d057e5fc43656dfe0ad842490ec",
@@ -3190,16 +3191,18 @@
     "assets/art/animation_sources/amber-beetle-swim-strip-v1.png": "5a51cae97f6a9443a32fd0b74493201479608dd1fd88f8121f15b8ffc7798e1f",
     ".agent/evidence/android-release-v0.1.0-alpha.19.md": "68a9ca8d8a49da542fdc177c8a91a19b179863197fb4bd718b32a712d515e585",
     ".agent/checkpoints/0224-android-alpha19-release.md": "55ca888cf9e6bddffde0ac07243d3934efebc95c7dd7dc48b7fc0f9641d6259a",
-    "build/ANDROID-SHA256SUMS": "a02f3b48780da4cd294e6bc947a9ffc92c0960e732baedb04b22ba4af217f4f9",
-    "build/ANDROID-BUILD-MANIFEST.txt": "d56cafbe7f5b06259c1d7665fa5ddb3dc7a713f72a6662548e126d93aedfa5f0"
+    "build/ANDROID-SHA256SUMS": "40a0f93b86de45f40d7ec8d7cf06d841894aa607e26758cf34764d5b46b39bfb",
+    "build/ANDROID-BUILD-MANIFEST.txt": "0c471b270a8f5faada852aa0b87de7185eeee8b73e252bdfa4800ec2ac4fe140",
+    ".agent/evidence/android-release-v0.1.0-alpha.20.md": "4105ea894cfb7be28b32559aa9091493369fae9c084be793067247ae452598ed",
+    ".agent/checkpoints/0226-android-alpha20-release.md": "e22155cf26ef1c03d7e1fa2b26feeda6612a38a864b4ba40d1ce91450f60e544"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.19",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.19",
-    "source_commit": "9e0d9a82d975fcab9a59eb140fa627b3ac9cd32b",
-    "actions_build_run": "47631712614",
-    "actions_release_run": "47631712614",
-    "apk_sha256": "b8a482479d89c0e5335cd02233dbf3adea8adc72414433f3cfb14651395bd7d0",
-    "apk_size_bytes": 93232292
+    "tag": "v0.1.0-alpha.20",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.20",
+    "source_commit": "4bbbb979c89450c1d818b747aa644f506918668a",
+    "actions_build_run": "47633409497",
+    "actions_release_run": "47633409497",
+    "apk_sha256": "e805d06a5a78ef5147e096ca738bb6a787766e61f47de60847a79ed89b0065b2",
+    "apk_size_bytes": 93879714
   }
 }

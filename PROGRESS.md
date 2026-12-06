@@ -886,3 +886,5 @@ Quatro strips de quatro poses específicas foram integrados ao jogador e ao riva
 ## 2026-12-06 — Contraste do nado do texugo (alpha20 em preparação)
 
 O ciclo anterior era genuinamente quadro a quadro, mas a mudança das patas do texugo era pouco legível no viewport completo. Criei uma folha v2 com remadas e extensão de patas mais diferentes, preservei v1 como histórico e troquei apenas o runtime do texugo. As quatro capturas foram revisadas; gameplay smoke, isolamento de simulação e validação de assets passam. Evidência `.agent/evidence/android-moss-badger-swim-frames-alpha20.md`. Próximo: Actions/export e release alpha20.
+
+Alpha20 publicada pelo GitHub Actions: `v0.1.0-alpha.20`; APK baixado, SHA-256 e ZIP verificados. Evidência do release: `.agent/evidence/android-release-v0.1.0-alpha.20.md`. O Goal visual global continua aberto.
