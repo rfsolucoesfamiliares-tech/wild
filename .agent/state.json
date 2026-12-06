@@ -3044,14 +3044,14 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "03ba1cd43f64e8076ffbe024c7931c56c94164d566433ead6509402b1b5f56e6",
-    "artifact_bytes": 76655466,
-    "actions_push_run": 47610970726,
-    "actions_build_run": 47611106889,
-    "actions_release_run": 47611106889,
-    "release_tag": "v0.1.0-alpha.9",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.9",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery frame animation",
+    "artifact_sha256": "640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90",
+    "artifact_bytes": 83989649,
+    "actions_push_run": 47612974517,
+    "actions_build_run": 47613110350,
+    "actions_release_run": 47613110350,
+    "release_tag": "v0.1.0-alpha.10",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and knockout/victory/defeat animation smoke across the four playable species",
     "artifact_validation": "PASS: Actions Android export, package/signature checks, downloaded release SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
@@ -3064,7 +3064,8 @@
     "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10"
   },
   "operational_hashes": {
-    "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"
+    "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355",
+    "build/anima-wilds-android-debug.apk": "640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90"
   },
   "latest_android_release": {
     "tag": "v0.1.0-alpha.10",
