@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Normalize evolved defense and damage reaction pose sheets into runtime strips."""
+"""Normalize evolved reaction and aerial pose sheets into runtime strips."""
 from pathlib import Path
 from PIL import Image
 
@@ -21,8 +21,12 @@ SPECS = (
     ("auricrystal", "match-outcome", "v1"),
     ("cindercrest", "airborne", "v1"),
     ("bramblefort", "airborne", "v1"),
+    ("tidecrest", "airborne", "v1"),
+    ("auricrystal", "airborne", "v1"),
     ("cindercrest", "landing", "v1"),
     ("bramblefort", "landing", "v1"),
+    ("tidecrest", "landing", "v1"),
+    ("auricrystal", "landing", "v1"),
 )
 CELL = (543, 724)
 SAFE = (520, 640)

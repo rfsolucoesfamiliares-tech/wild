@@ -1,9 +1,8 @@
-## Retomada atual — checkpoint 0244 / Android alpha37
+## Retomada atual — checkpoint 0245 / Android alpha38
 
-- Tidecrest/Auricrystal evoluídos receberam quadros próprios de resultado; smoke cobre quatro formas, pose final de derrota, HUD em queda/recuperação/derrota/restauração e hashes de simulação sem alteração. `validate_assets.py` passou com 97 tiras (96 integradas) e `validate_content.py` passou.
-- `v0.1.0-alpha.37` publicada por Actions `47669410301` (export `146144784003`, publish `146145582965`), source `c2b8abfe8ae57bc392a0e2e86e4bd5d9f6f7176b`; APK de 132.663.722 bytes, SHA-256 `31f750cf85ba5a1598bd8c4eb6290996fe86787b32eab81edc27d0d4051730cc`; SHA e ZIP conferidos. Release: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.37.
-- Capturas reais de knockdown/recovery e match outcome para quatro formas evoluídas em viewport 640×360 foram revisadas: `.agent/evidence/android-evolved-outcomes-tidecrest-auricrystal-alpha37.md`. HUD inferior já não cruza o personagem caído. Texto de navegação continua pequeno e o teste em aparelho Android físico falta.
-- Próximo: continuar a auditoria prioritária da matriz completa de `PROJECT_SPEC.md` §12 — espécies, estados, modos e texturas procedurais — com quadros visivelmente variados; registrar lacunas com capturas mobile-scale. Goal segue ativo.
+- Tidecrest/Auricrystal evoluídos têm tiras próprias de quatro quadros de voo/aterrissagem. Smoke de seleção, quadros realmente distintos e hashes de simulação; import Godot, `validate_assets.py` (101/100 strips/runtime) e `validate_content.py` passaram.
+- Capturas runtime OpenGL landscape 640×360 das quatro formas foram revisadas em `.agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md`. HUD/menu ainda pequenos em escala de telefone; nenhum handset físico foi testado.
+- Publicar `v0.1.0-alpha.38` via GitHub Actions, conferir APK e limpar caches temporários. Continuar a prioridade visual máxima e manter o goal ativo: espécies/estados/modos e texturas procedurais restantes da §13 ainda não satisfazem a matriz completa.
 
 ## Retomada atual — checkpoint 0242 / Android alpha35
 

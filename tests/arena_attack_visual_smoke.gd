@@ -740,6 +740,37 @@ func _run() -> void:
 			adapter._process(0.0)
 			assert(sprite.texture.resource_path.ends_with(evolved_recovery_asset) and sprite.hframes == 4 and sprite.frame == int(recovery_case.frame), "%s should select evolved recovery frame %d" % [recovery_evolution_id, recovery_case.frame])
 			assert(str(arena._simulation_state_hash()) == evolved_recovery_state_hash, "%s evolved recovery selection must preserve determinism" % recovery_evolution_id)
+		var evolved_airborne_asset := "%s-airborne-strip-v1.png" % str(evolved_form.prefix)
+		var evolved_landing_asset := "%s-landing-strip-v1.png" % str(evolved_form.prefix)
+		for flight_asset in [evolved_airborne_asset, evolved_landing_asset]:
+			var flight_image: Image = load("res://assets/art/animation_sources/%s" % flight_asset).get_image()
+			assert(flight_image.get_width() == 2172 and flight_image.get_height() == 724 and flight_image.get_format() == Image.FORMAT_RGBA8, "%s flight strip should contain four transparent 543x724 frames" % flight_asset)
+			var flight_hashes: Array[String] = []
+			for frame_index in range(4):
+				var frame_image := flight_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+				var digest := HashingContext.new()
+				digest.start(HashingContext.HASH_SHA256)
+				digest.update(frame_image.get_data())
+				flight_hashes.append(digest.finish().hex_encode())
+			for left in range(4):
+				for right in range(left + 1, 4):
+					assert(flight_hashes[left] != flight_hashes[right], "%s frames must be distinct drawings" % flight_asset)
+		for flight_case in [
+			{"state":9,"time":0.0,"asset":evolved_airborne_asset,"frame":0},
+			{"state":9,"time":0.081,"asset":evolved_airborne_asset,"frame":1},
+			{"state":10,"time":0.0,"asset":evolved_airborne_asset,"frame":2},
+			{"state":10,"time":0.131,"asset":evolved_airborne_asset,"frame":3},
+			{"state":11,"time":0.001,"asset":evolved_landing_asset,"frame":0},
+			{"state":11,"time":0.031,"asset":evolved_landing_asset,"frame":1},
+			{"state":11,"time":0.061,"asset":evolved_landing_asset,"frame":2},
+			{"state":11,"time":0.091,"asset":evolved_landing_asset,"frame":3},
+		]:
+			arena.player_animation_state = int(flight_case.state)
+			arena.player_animation_time = float(flight_case.time)
+			var flight_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(str(flight_case.asset)) and sprite.hframes == 4 and sprite.frame == int(flight_case.frame), "%s should select evolved flight frame %d" % [recovery_evolution_id, int(flight_case.frame)])
+			assert(str(arena._simulation_state_hash()) == flight_state_hash, "%s evolved flight frames must preserve deterministic simulation" % recovery_evolution_id)
 		arena.player_knockdown_timer = 0.0
 		arena.player_recovery_invulnerability_timer = 0.0
 		arena.player_animation_state = 0
@@ -886,7 +917,7 @@ func _run() -> void:
 	arena._update_hud()
 	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should return after the result state")
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have basic/heavy/special/guard/hit/knockdown/recovery/result, Cindercrest/Bramblefort also airborne/landing; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have basic/heavy/special/guard/hit/knockdown/recovery/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

@@ -1254,3 +1254,9 @@ Tidecrest/Auricrystal agora têm especiais de quatro quadros com anéis d’águ
 - Frames de resultado específicos para Tidecrest/Auricrystal evoluídos foram integrados. As quatro formas evoluídas foram revistas em capturas runtime landscape 640×360 nos ciclos de queda/recuperação e resultados. A HUD inferior fica oculta nas poses baixas/derrota e reaparece no estado ativo; smoke também verificou o estado de derrota fixo e hashes de simulação inalterados.
 - `validate_assets.py` passou (97 tiras, 96 integradas), assim como `validate_content.py`, os smokes Android e o workflow Actions. `v0.1.0-alpha.37` está publicada; APK arm64, SHA-256 e ZIP foram conferidos localmente.
 - A escala simulada registra melhora no cruzamento do HUD, mas menus e rótulos ainda são pequenos. Sem aparelho físico, a legibilidade tátil não está atestada. A auditoria `PROJECT_SPEC.md` §12 segue aberta para toda a matriz de espécies/estados e a qualidade das texturas procedurais.
+
+## Android alpha38 — quadros aéreos/aterrissagem evoluídos
+
+- Integradas tiras específicas de quatro quadros para voo e aterrissagem de Tidecrest/Auricrystal evoluídos, com articulação, inclinação e patas/cauda variadas. O estado visual não altera hitboxes, gameplay determinístico ou desempenho da simulação.
+- Godot 4.7.2 clean import, `arena_attack_visual_smoke`, `validate_assets.py` (101 strips/100 runtime) e `validate_content.py` passaram. Capturas runtime landscape em 640×360 revisadas; documentação e imagens em `.agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md`.
+- A entrega expande apenas dois tipos de animação para as duas formas evoluídas. A matriz restante de espécies/estados/modos, texturas procedurais, navegação em handset e qualidade Android continua sob auditoria de `PROJECT_SPEC.md`.

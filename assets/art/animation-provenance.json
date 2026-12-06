@@ -2766,6 +2766,134 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_airborne_v1",
+      "asset": "assets/art/animation_sources/tidecrest-airborne-strip-v1.png",
+      "asset_sha256": "0a5ff94db7465f3000660b60bbb6b75b19131f25dbcf6e3be1ebcddf1f928065",
+      "source_reference": "assets/art/evolution_sources/tidecrest-source.png",
+      "source_reference_sha256": "948260ecb2e2ad12a6b20dab37b90d96632eaa29d1aefdd1d8b404d5ead5492a",
+      "source_sheet": "assets/art/source_sheets/tidecrest-airborne-source-v1.png",
+      "source_sheet_sha256": "650cfcc999e081b178d70ec0c67ca6498afd4184f33979d1a5ef2f55faeab5f6",
+      "prompt": "Four distinct Tidecrest airborne action poses based on its evolved reference: forceful launch, compact apex with fins flared, descending reach, and first landing contact. Preserve semi-aquatic otter anatomy, webbed paws, blue pearl crown, luminous aqua markings and sweeping fin tail; redraw limbs, torso and tail into visibly different silhouettes in every frame. Detailed fur and iridescent water-fin textures. Generated as transparent 2x2 RGBA, normalized to a four-frame 543x724 runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved airborne with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_landing_v1",
+      "asset": "assets/art/animation_sources/tidecrest-landing-strip-v1.png",
+      "asset_sha256": "575dfc1e5c88a99ff1130f0879ebe184a160ff458bd2f8d277d2ea919e5755e0",
+      "source_reference": "assets/art/evolution_sources/tidecrest-source.png",
+      "source_reference_sha256": "948260ecb2e2ad12a6b20dab37b90d96632eaa29d1aefdd1d8b404d5ead5492a",
+      "source_sheet": "assets/art/source_sheets/tidecrest-landing-source-v1.png",
+      "source_sheet_sha256": "f2c4f7946084b2ed0703c59e85c3e76a54fd6095e47266f35c8711c89408622a",
+      "prompt": "Four distinct Tidecrest landing poses: forepaw contact, deep shoulder/chest compression, hind-paw impact and tail swing, stable recovering stance. Preserve the evolved otter anatomy and recognizable pearl crown, aqua markings, webbed paws and water-fin tail. Rich fur and wet iridescent texture; substantially redraw joints, spine, head and tail in every frame. Transparent 2x2 RGBA sheet assembled to a four-frame 543x724 strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved landing with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_airborne_v1",
+      "asset": "assets/art/animation_sources/auricrystal-airborne-strip-v1.png",
+      "asset_sha256": "c2d1ff964bc7d37c59cdec07203736d2cb81cb25bd909e09a771c2ca889fdc0c",
+      "source_reference": "assets/art/evolution_sources/auricrystal-source.png",
+      "source_reference_sha256": "535d3f70e97de1176558cb173e5eca1e35fe6f7292448dd7b42da2880dcb3d50",
+      "source_sheet": "assets/art/source_sheets/auricrystal-airborne-source-v1.png",
+      "source_sheet_sha256": "f8d1112551da10573a03edcf3ab3aab0ef7c70c669b4ea86a8b9f42aeeda795c",
+      "prompt": "Four distinct Auricrystal airborne poses: hind-leg spring and raised forelegs, compact apex with six separately tucked legs, descending with legs splayed, and pre-impact shell tilt. Preserve six-jointed-leg insect anatomy, twin amber horns, dark chitin and layered faceted crystal shell. Redraw leg articulation and shell/body angle substantially in each transparent 2x2 frame; detailed amber and copper material texture, normalized to four 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved airborne with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_landing_v1",
+      "asset": "assets/art/animation_sources/auricrystal-landing-strip-v1.png",
+      "asset_sha256": "bc7942b82dc0b817525e587a6c103d890221e2f284c66fb0c2690683d6223ef1",
+      "source_reference": "assets/art/evolution_sources/auricrystal-source.png",
+      "source_reference_sha256": "535d3f70e97de1176558cb173e5eca1e35fe6f7292448dd7b42da2880dcb3d50",
+      "source_sheet": "assets/art/source_sheets/auricrystal-landing-source-v1.png",
+      "source_sheet_sha256": "0582708f40d4fb417ca0b0a21c9b17faebd258749174837bad8cc439a5af5fee",
+      "prompt": "Four distinct Auricrystal landing poses: nose-down descent with six legs reaching, foreleg contact with sharply bent joints and nose lowered, broad low six-leg impact compression, then stable recovered stance with forelegs resetting. Preserve the beetle anatomy, six legs, twin horns and layered amber crystal shell. Distinct articulated silhouettes, detailed faceted chitin and amber texture; transparent 2x2 generated sheet normalized to a four-frame 543x724 strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved landing with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

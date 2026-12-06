@@ -4950,9 +4950,15 @@
         ".agent/evidence/android-evolved-outcomes-tidecrest-auricrystal-alpha37.md",
         ".agent/evidence/android-release-v0.1.0-alpha.37.md",
         ".agent/evidence/android-tidecrest-match-outcome-640x360.png",
-        ".agent/evidence/android-auricrystal-match-outcome-640x360.png"
+        ".agent/evidence/android-auricrystal-match-outcome-640x360.png",
+        ".agent/checkpoints/0245-android-evolved-airborne-landing.md",
+        ".agent/evidence/android-evolved-airborne-landing-tidecrest-auricrystal-alpha38.md",
+        ".agent/evidence/android-tidecrest-airborne-640x360.png",
+        ".agent/evidence/android-tidecrest-landing-640x360.png",
+        ".agent/evidence/android-auricrystal-airborne-640x360.png",
+        ".agent/evidence/android-auricrystal-landing-640x360.png"
       ],
-      "verification": "PASS alpha37: outcome sprites for evolved Tidecrest/Auricrystal; smoke covers four evolved forms, distinct result frames, held defeated pose, HUD hide/restore on low poses/loss, and unchanged simulation hashes. Godot/Actions Android import, viewport/touch/navigation/pause/gameplay/provenance checks passed; validate_assets reports 97 strips/96 runtime-integrated, validate_content passed. Actions 47669410301 exported/published v0.1.0-alpha.37 (export 146144784003, publish 146145582965); arm64 APK 132663722 bytes, SHA-256 31f750cf85ba5a1598bd8c4eb6290996fe86787b32eab81edc27d0d4051730cc, local checksum/ZIP passed. Four evolved forms reviewed in 640x360 OpenGL captures; bottom HUD no longer crosses low poses, small navigation text and no physical handset test remain. Full PROJECT_SPEC.md §12 scope remains incomplete."
+      "verification": "PASS pré-release alpha38: Tidecrest/Auricrystal evoluídos receberam tiras próprias de quatro quadros de voo e aterrissagem; smoke verifica frames distintos/seleção, strips transparentes e hashes determinísticos inalterados. Godot clean import, validate_assets (101 strips/100 runtime), validate_content e capturas 640x360 para quatro formas passaram/revisadas. GitHub Actions/APK alpha38 pendentes; matriz completa de PROJECT_SPEC.md, riqueza procedural, HUD pequeno e handset não resolvidos."
     },
     {
       "id": "android.aquatic_race_texture_v1",

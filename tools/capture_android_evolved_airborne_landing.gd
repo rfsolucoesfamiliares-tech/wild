@@ -3,6 +3,8 @@ extends SceneTree
 const EVOLUTIONS := [
 	{"index": 0, "id": "ember_fox_evolved", "name": "cindercrest"},
 	{"index": 1, "id": "moss_badger_evolved", "name": "bramblefort"},
+	{"index": 2, "id": "river_otter_evolved", "name": "tidecrest"},
+	{"index": 3, "id": "amber_beetle_evolved", "name": "auricrystal"},
 ]
 const FLIGHT_CASES := [
 	{"state": 9, "time": 0.0, "frame": 0},
@@ -72,7 +74,7 @@ func _capture() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-	print("capture_android_evolved_airborne_landing: PASS (Cindercrest/Bramblefort, landscape 640x360)")
+	print("capture_android_evolved_airborne_landing: PASS (all four evolved forms, landscape 640x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame
