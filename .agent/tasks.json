@@ -1848,7 +1848,7 @@
     },
     {
       "id": "phase1.main_menu_full_access",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "phase1.main_menu_entry_v1"
       ],
@@ -1858,9 +1858,11 @@
       ],
       "acceptance": "Satisfy every functional destination in PROJECT_SPEC.md section 34: continue, new world, quick/competitive arena, strategic RPG, minigames, collection, lab, multiplayer, community servers, settings, credits, support and quit. Do not expose inactive placeholder actions.",
       "evidence": [
-        "Entry menu, minigame hub, and current-roster collection are implemented; remaining section 34 gaps are recorded in .agent/evidence/main-menu-entry-v1.md.; visual layout/visibility verified in `.agent/evidence/main-menu-grid-smoke-v1.txt` and `.agent/evidence/main-menu-1280x720.png` (unit 0136); this does not close missing section 34 destinations.",
-        ".agent/checkpoints/community-server-directory-manual-v1.md"
-      ]
+        ".agent/evidence/main-menu-section34-access-v1.md",
+        ".agent/logs/main-menu-smoke.log",
+        ".agent/checkpoints/0184-main-menu-section34-routes.md"
+      ],
+      "verification": "PASS: full make test recorded main_menu_smoke: PASS; all required section 34 destinations have tested routes, including world creation/overwrite confirmation, arena/RPG/minigame/community/multiplayer flows, settings, credits and local support; packaged Actions run 47585556118 passed on the same menu revision."
     },
     {
       "id": "phase1.minigames_hub_v1",
@@ -4463,14 +4465,37 @@
         "tools/analyze_ai_combat_benchmark_v5.py",
         "tests/ai_combat_benchmark_unit.py",
         "Makefile",
-        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json"
+        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json",
+        ".agent/evidence/github-actions-build-0182.md",
+        ".agent/checkpoints/0183-actions-build-ai-combat-sampler.md"
       ],
       "acceptance": "Collect at least 100,000 complete reproducible seeded AI-only matches with a non-confounded schedule covering all 4,356 unordered base class-pair × element-pair cells and all unordered fusion matchup pairs; preserve class×element rates, CIs, input hashes, timeout reporting and transparent limitations. Do not close GATE-07 based on self-play alone.",
       "evidence": [
         ".agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md",
-        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json"
+        ".agent/evidence/ai-combat-benchmark-100k-v5-progress.json",
+        ".agent/evidence/github-actions-build-0182.md",
+        ".agent/checkpoints/0183-actions-build-ai-combat-sampler.md"
       ],
-      "verification": "IN PROGRESS: two seed smoke collection (864/864, zero timeouts) and sampler/aggregator unit tests pass; full 100k manifest is running."
+      "verification": "PASS: two-seed benchmark smoke (864/864, zero timeouts), sampler/aggregator unit tests and GitHub Actions run 47585556118. Full 100k v5 manifest remains in progress."
+    },
+    {
+      "id": "distribution.android_debug_prerelease_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "distribution.github_actions_build_0180"
+      ],
+      "files": [
+        "export_presets.cfg",
+        "tools/setup_godot_android_4_6_1.sh",
+        ".github/workflows/build-linux-debug.yml",
+        "Makefile",
+        "README.md"
+      ],
+      "acceptance": "Build a Godot 4.6.1 arm64 Android debug APK on GitHub Actions; validate package ID, APK integrity and signature; attach checksum/manifest; publish the validated APK as a clearly marked alpha pre-release without representing it as final 1.0 or Play Store production.",
+      "evidence": [
+        ".agent/checkpoints/0185-android-actions-release.md"
+      ],
+      "verification": "IN PROGRESS: Android preset, bounded export-template setup, Actions job and local YAML/shell syntax checks are ready. Actions build, artifact inspection and v0.1.0-alpha.1 Release publication remain."
     }
   ]
 }

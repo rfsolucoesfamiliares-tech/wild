@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "arena.combat_lab.current_source_100k_v5",
+  "current_task": "distribution.android_debug_prerelease_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -216,9 +216,11 @@
     "arena.casual_match_reward_persistence_v1",
     "distribution.github_actions_build_0178",
     "arena.casual_free_player_input_routing_v1",
-    "distribution.github_actions_build_0180"
+    "distribution.github_actions_build_0180",
+    "phase1.main_menu_full_access"
   ],
   "pending_tasks": [
+    "distribution.android_debug_prerelease_v1",
     "arena.combat_lab.current_source_100k_v5",
     "arena.vertical_slice",
     "phase2.art_direction_validation",
@@ -226,8 +228,7 @@
     "arena.combat_lab",
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
-    "audio.full_catalog_v1",
-    "phase1.main_menu_full_access"
+    "audio.full_catalog_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -235,8 +236,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md",
-  "next_action": "Continue the v5 benchmark manifest through at least 100,000 complete matches. Verify full 4,356 base matchup cells and both 2,145 fusion-pair matrices, generate the v5 report, review class×element interaction estimates and determine justified balance experiments; then rebuild through GitHub Actions.",
+  "last_checkpoint": ".agent/checkpoints/0185-android-actions-release.md",
+  "next_action": "Push Android arm64 Actions workflow/preset, wait for export and inspect its diagnostics; correct/retry failures; download and validate APK/checksum; publish v0.1.0-alpha.1 as a prerelease, then return to the running v5 combat benchmark manifest.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -670,7 +671,9 @@
     "2026-12-05: complete make test passed with Godot 4.6.1 and pinned Go SDK; summary .agent/logs/make-test-casual-free-player-input-v1-summary.log.",
     "GitHub Actions run 47582456560: Godot 4.6.1 Linux/X11 export, packaged smoke, SHA-256/manifest and artifact upload/download passed; hash 43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355.",
     "2026-12-06: python3 -m py_compile tools/run_ai_combat_benchmark.py tools/analyze_ai_combat_benchmark_v5.py tests/ai_combat_benchmark_unit.py PASS",
-    "2026-12-06: python3 tests/ai_combat_benchmark_unit.py PASS; complete seeded smoke benchmark 864/864, zero timeouts, resumable aggregate verified"
+    "2026-12-06: python3 tests/ai_combat_benchmark_unit.py PASS; complete seeded smoke benchmark 864/864, zero timeouts, resumable aggregate verified",
+    "GitHub Actions run 47585556118 PASS for db5f113c788693e3fad5b3696a7f98942eaf7b8b: packaged Linux/X11 smoke, checksum and artifact upload; downloaded executable SHA-256 eb77741404253fd9748ba23b3cd0b540b5ff314573d08f5b260e66262872c7ae",
+    "Android export workflow YAML parsed successfully; tools/setup_godot_android_4_6_1.sh passed bash -n"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1180,7 +1183,10 @@
     "make test PASS after support jump reset fix",
     "git diff --check PASS after support jump reset fix",
     "GitHub Actions run 47570439975 PASS for 48321be0fec55bd6f6e461d84cdc214de2e23ca5; artifact SHA-256 edd1301055dff79ee34d366f8708d2a8f4962049d8d59cbdeba72262aadeb30d verified",
-    "v5 matrix sampler covers all 4,356 class-pair × element-pair cells and 2,145 fusion pairs in the full 232-seed plan; marginal base pair counts 253–254"
+    "v5 matrix sampler covers all 4,356 class-pair × element-pair cells and 2,145 fusion pairs in the full 232-seed plan; marginal base pair counts 253–254",
+    "GitHub Actions run 47585556118: packaged Linux/X11 export and smoke passed; canonical owner-test build SHA-256 verified",
+    "main_menu_smoke PASS: all section 34 destinations route to implemented flows; existing full make test log and packaged Actions run 47585556118 verified",
+    "Android Actions configuration syntax: PyYAML parse and helper shell syntax pass; APK build not yet run"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1720,7 +1726,12 @@
     ".agent/evidence/github-actions-build-0158.md",
     ".agent/checkpoints/0159-actions-support-reset-build.md",
     ".agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md",
-    ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md"
+    ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md",
+    ".agent/evidence/github-actions-build-0182.md",
+    ".agent/checkpoints/0183-actions-build-ai-combat-sampler.md",
+    ".agent/evidence/main-menu-section34-access-v1.md",
+    ".agent/checkpoints/0184-main-menu-section34-routes.md",
+    ".agent/checkpoints/0185-android-actions-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -1887,10 +1898,10 @@
     ".agent/evidence/ai-style-matrix-v1.json": "fad1b408318c216155f487e1d6788102213225bcfe0ee7dbdaef55ed69b50859",
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
-    "IMPLEMENTATION.md": "65a56216d41e32e4cad248cc04d5628d8f77adaaf431472978e981dda3a055f0",
-    "PROGRESS.md": "dad7643da596249cab797e8368f7c0a4d7db05e449c34c20180eda8c64a4c6f6",
-    "RESUME.md": "06f3f65ce27ba86f581f1a7d9e7861515c41760f44f65a7fdb7d9616fe70092f",
-    ".agent/tasks.json": "d2ebf5ee27c99368dc9b8d478816f3b30013e680cc074116af7c1ec29baa26be",
+    "IMPLEMENTATION.md": "4387cc36ea0aca64224877317dfb21df70d0959e27d4e397c5855f04a5e609ea",
+    "PROGRESS.md": "cee6ec362679cd2cb45a27b39626ec1b0e210b781df8e41eb74e3dfe13a53377",
+    "RESUME.md": "ce5bfd1f2507b95804681a9e5c323b0c301c30434da79c0bbe5419e596a521ca",
+    ".agent/tasks.json": "7cb08496c6873ed19a9de0f4f0b2c31f67c45474659d4ddd8eb5e63ad0a02379",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -1906,7 +1917,7 @@
     "tools/trace_ai_team_target.gd": "df6db251f3ad65630fb80d8bfec90c916527be793a6d3a2b299f5ce548f1d770",
     ".agent/evidence/ai-team-nearest-target-trace-v1.json": "e2ca274c0b417af9ef7443eed999de4f5fd1e1b3249dabb0d18f5b36d00cc13a",
     "tests/progression_pvp_isolation_smoke.gd": "144b5cca94a3896ec3519d673e1777f8027f8481fe47f99b2b080abfcb8f85b1",
-    "Makefile": "0b86b1ba022bbab79c36ba07a79012e6ed99d0eda34fd7f4f19d537be2967b30",
+    "Makefile": "21e41772d522d6216acf6bdce2bcad33f0f5b70df1e4f05f327aed7e2f5795e8",
     ".agent/evidence/progression-pvp-isolation-v1.json": "44c654182c4b208e1e519af5f6dbcfa1b73e60504be8d63b8882b65f11cdc5eb",
     ".agent/evidence/progression-pvp-isolation-v1.md": "3ae274c3311ceef5e453915a30255fea4c52670b7326344cca971d871c55f832",
     ".agent/logs/progression-pvp-isolation-smoke.log": "d77d89a9a78624ccde18ad786fb20df82213989d45bf3421244fcb8edcf6faf2",
@@ -2017,7 +2028,7 @@
     "scripts/exploration.gd": "a9396b2934a3ed7bddd2ee6bd04e08938c51efbeb544e12831a8f1ceabcfaefd",
     "tests/main_menu_smoke.gd": "2d588ec7a91a23a8ef37c5384dd606ace5db257dc8213b4509cf38f189e93312",
     "tools/capture_main_menu.gd": "48d7fba846b30e2956548e52d81484d7e361742a91e809ecdc5da1bb908c7c43",
-    "README.md": "519d2539b573b568d55108e0ff8f8b0f5601f675863755655741a911a41191bb",
+    "README.md": "b6cb2d7fd71be0718d477fbacb09c8b0564569f928abd1e911ab0a1f3a87e834",
     ".agent/checkpoints/0079-main-menu-entry.md": "efa9467d56d34c27baa82ec35d8b766c7e7f4c2f97782c7a1c2d8417d916380b",
     "scripts/minigames_hub.gd": "dd1a75aacf5a449b997ddc1b3159ebb7421bfdbb707118e5ae41400289fed34d",
     "scenes/minigames_hub.tscn": "311ab583c634cc05f38457510f3997964c4b791958d61094923f3213257a130e",
@@ -2243,7 +2254,15 @@
     "tools/analyze_ai_combat_benchmark_v5.py": "8a108e29b0b28ebf935f6183d48b06ad80c2f628378dee2a71b96f48c7b9e228",
     "tests/ai_combat_benchmark_unit.py": "091040aa14196da8623e3bdc1b938795f0a18128476381f93b059c27e1cb3513",
     ".agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md": "77960ac9b54e08e0ecb188b78ad30629e09df3898d440fb0d87510e658c7127f",
-    ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md": "a078a43c15a443293615779898b715e1709ff484702e1355b78984df0441282d"
+    ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md": "a078a43c15a443293615779898b715e1709ff484702e1355b78984df0441282d",
+    ".agent/evidence/github-actions-build-0182.md": "a7772ed4ed3d69944ba40346c2fcda96bda29591d0e606454aa2067ba5e31ef5",
+    ".agent/checkpoints/0183-actions-build-ai-combat-sampler.md": "6f21cb8831fb4f03871b1c6db59ade8b6bad29157a5d5d1e626d578cdf26c39b",
+    ".agent/evidence/main-menu-section34-access-v1.md": "5a346f81bb356047028bd4ed29561fa358a129aae7dc3c3310f6b7d05551a8c5",
+    ".agent/checkpoints/0184-main-menu-section34-routes.md": "0e42a992eeef6ccd208e9295503442ac57c94b526860be012323555e9f8554d6",
+    ".agent/checkpoints/0185-android-actions-release.md": "be2800be4b49a0b8f626502d0cebd559680b8ce0effb1c13dd8fbdc321a0b54c",
+    "export_presets.cfg": "399c7110366888d65d4214f22891405f0db7486165ff31df2819d8fd7fa7c38c",
+    "tools/setup_godot_android_4_6_1.sh": "f441fb0771565ef3a929406c667eb6d8aa0de4c11e6afe9749313f167cfe19a4",
+    ".github/workflows/build-linux-debug.yml": "de8e54d481a8e1117573f6c77b54963bbf4e368526997e48f5b96e09b4402dc7"
   },
   "last_implementation_commit": "2872b1c",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -2913,7 +2932,7 @@
     "updated_at_epoch_seconds": 1796492539
   },
   "updated_at": 1796513446,
-  "latest_operational_checkpoint": ".agent/checkpoints/0182-ai-combat-benchmark-v5-sampler.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0185-android-actions-release.md",
   "operational_task": {
     "id": "distribution.github_actions_build_0180",
     "status": "complete",

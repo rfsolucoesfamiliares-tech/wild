@@ -1017,3 +1017,15 @@ A entrada `Settings · Sound + Controls` abre um hub no menu principal. Dali, o 
 A análise dos confrontos v4 detectou que seis pares fixos de classe e seis de elemento eram usados repetidamente; as diferenças marginais não sustentavam análise causal. O script agora percorre 4.356 células de confronto entre pares não ordenados de classe e elemento, além dos 2.145 pares possíveis de cada catálogo de fusões. O runner agrega exposições por loadout classe×elemento e valida cobertura no relatório v5. A sequência cobre todos os 144 loadouts, com contagens desiguais (177–242); o relatório deve manter essas exposições visíveis.
 
 Smoke real de dois seeds: 864/864 completas, zero timeouts; testes do agregador/schedule passaram. A coleta de 100k em 232 seeds está ativa. Evidência `.agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md`; checkpoint 0182. GATE-07 e o Goal permanecem abertos.
+
+### Build Actions do amostrador v5 — checkpoint 0183
+
+Run `47585556118`, commit `db5f113c788693e3fad5b3696a7f98942eaf7b8b`: export Linux/X11, smokes empacotados, checksum e upload passaram. Executável de 101593712 bytes baixado, SHA-256 `eb77741404253fd9748ba23b3cd0b540b5ff314573d08f5b260e66262872c7ae`. Evidência `.agent/evidence/github-actions-build-0182.md`; a coleta extensa permanece ativa.
+
+## 2026-12-06 — Acesso aos destinos da seção 34
+
+O `main_menu_smoke` percorre os destinos funcionais do menu e passa na suíte integral registrada em `.agent/logs/main-menu-smoke.log`. O estado salvo habilita Continue; substituir mundo pede confirmação. Todas as rotas obrigatórias foram testadas e a mesma revisão foi compilada pelo Actions run `47585556118`. Unidade `phase1.main_menu_full_access` fechada apenas quanto ao acesso; interfaces específicas continuam nos respectivos gates. Evidência `.agent/evidence/main-menu-section34-access-v1.md`; checkpoint 0184.
+
+## 2026-12-06 — Exportação Android e pre-release solicitados
+
+Foi adicionado um preset de exportação Android arm64 para APK de teste `0.1.0-alpha.1`, com job Actions que instala SDK/JDK e template Android, assina com chave debug efêmera, valida pacote/assinatura, calcula checksum e carrega artefato de curta retenção. A etapa seguinte, ainda pendente, é validar o APK gerado e publicá-lo como `v0.1.0-alpha.1` pre-release. A versão 1.0 distribuível não foi declarada.

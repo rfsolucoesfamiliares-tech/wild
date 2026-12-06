@@ -730,3 +730,20 @@ O matchmaking Casual considera, nessa ordem, distância de banda de experiência
 - Corrigido o plano do laboratório: a matriz anterior repetia só seis pares fixos, confundindo as taxas. O novo sampler cobre 4.356 células classe×elemento entre lutadores, 2.145 pares de fusões de classe e 2.145 pares de fusões elementais em 232 seeds.
 - Dois lotes smoke passaram: 864/864, zero timeouts; teste unitário valida cobertura modular, orientações, Wilson e retomada do agregado. As 144 combinações individuais classe×elemento são cobertas pelo plano completo; a contagem planejada varia 177–242, indicada como limitação analítica.
 - Coleta v5 de pelo menos 100k partidas ativa no manifesto `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`. Ainda sem relatório final ou ajuste de balanceamento; GATE-07 continua aberto.
+
+## 2026-12-06 — Build Actions do sampler v5
+
+- Run `47585556118` (commit `db5f113c788693e3fad5b3696a7f98942eaf7b8b`) exportou e smoke-testou o binário empacotado; checksum e upload passaram.
+- Executável canônico: 101593712 bytes, SHA-256 `eb77741404253fd9748ba23b3cd0b540b5ff314573d08f5b260e66262872c7ae`; `build/` tem apenas binário, checksum e manifesto.
+- Evidência `.agent/evidence/github-actions-build-0182.md`, checkpoint 0183. Coleta v5 e GATE-07 seguem abertos.
+
+## 2026-12-06 — Rotas da seção 34 verificadas
+
+- `main_menu_smoke` passou na suíte integral e percorreu Continue/Novo Mundo, arenas, RPG, minigames, coleção, Combat Lab, multiplayer, Community Servers, configurações, créditos, apoio e saída; confirmou criação/substituição protegida por confirmação.
+- Build empacotada Actions `47585556118` passou na mesma revisão. Fechada somente a unidade `phase1.main_menu_full_access`; interfaces detalhadas e gates gerais permanecem abertos.
+
+## 2026-12-06 — Android Actions / release em andamento
+
+- Preparada exportação Android arm64 por GitHub Actions, com template fixado em Godot 4.6.1, SDK 35, assinatura debug efêmera e validação de package ID/APK. Artefato temporário do Actions retido por 7 dias.
+- Próxima etapa: executar Action, corrigir qualquer falha e criar pre-release `v0.1.0-alpha.1` com o APK validado. A build não representa uma release final 1.0.
+- Benchmark v5 de combate segue rodando em paralelo, agora com mais de 30k partidas persistidas, sem timeout.

@@ -665,3 +665,19 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - O laboratório v5 substituiu seis confrontos fixos por amostragem reprodutível de toda a matriz de pares classe×elemento e todos os pares de fusões. O agregador agora registra taxas por loadout classe×elemento e o analisador exige cobertura total com hashes válidos.
 - Dois batches smoke: 864/864 completos, zero timeouts; `tests/ai_combat_benchmark_unit.py` passou. Evidência `.agent/evidence/ai-combat-benchmark-v5-sampler-smoke.md`.
 - A coleta de 100k está ativa em `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`; continuar monitorando/retomando o manifesto, então gerar e revisar o relatório v5. Não fechar GATE-07, combat_lab ou Goal 1.0 sem análise causal e outros critérios.
+
+## Retomada — build Actions 0183
+
+- Run `47585556118` passou para o sampler v5 e commit `db5f113`. Executável Linux/X11 baixado: 101593712 bytes, SHA-256 `eb77741404253fd9748ba23b3cd0b540b5ff314573d08f5b260e66262872c7ae`; build canônica única em `build/`.
+- Evidência `.agent/evidence/github-actions-build-0182.md`. Coleta 100k v5 segue no manifesto; aguardar completude, confirmar cobertura/hash e fazer análise causal sem fechar GATE-07 prematuramente.
+
+## Retomada — checkpoint 0184
+
+- `phase1.main_menu_full_access` foi fechado com o smoke da suíte completa e acesso testado a todas as rotas da seção 34. Evidência `.agent/evidence/main-menu-section34-access-v1.md`; checkpoint 0184.
+- Isso cobre navegação do menu, não interfaces internas de cada sistema. Continuar o benchmark v5 em `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`; GATE-07, GATE-08 e Goal 1.0 seguem ativos.
+
+## Retomada — checkpoint 0185 Android
+
+- Pedido ativo: build Android no GitHub Actions e novo Release com APK. Preset arm64, script de template e job de export/validação já preparados; shell/YAML passaram validação local.
+- Criar `v0.1.0-alpha.1` como pre-release após APK Actions passar e seu package, assinatura e checksum serem verificados. Build debug usa chave efêmera, não é pacote Play Store.
+- Coleta de combate v5 também segue ativa em `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json`; seus 11 hashes congelados permanecem sem alteração.

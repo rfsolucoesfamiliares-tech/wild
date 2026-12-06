@@ -2,7 +2,7 @@ GODOT ?= godot
 PYTHON ?= python3
 GO ?= go
 
-.PHONY: run run-network-coop-lab import test package-local-servers export-linux-debug smoke-linux-debug network-protocol-smoke network-endpoint-policy-smoke community-server-directory-smoke network-lobby-smoke network-matchmaking-smoke network-spectator-smoke network-replay-smoke network-arena-smoke network-team-arena-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke ai-adaptive-boundary-smoke arena-special-visual-smoke arena-airborne-visual-smoke capture-airborne-visuals arena-heavy-attack-visual-smoke capture-heavy-attack-visuals arena-guard-dodge-visual-smoke capture-guard-dodge-visuals capture-special-visuals arena-hit-reaction-visual-smoke capture-hit-reaction-visuals capture-main-menu-settings animation-contact-sheet capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-combat-100k-v4 analyze-combat-100k-v5 benchmark-arena-pve-balance analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
+.PHONY: run run-network-coop-lab import test package-local-servers export-linux-debug export-android-debug smoke-linux-debug network-protocol-smoke network-endpoint-policy-smoke community-server-directory-smoke network-lobby-smoke network-matchmaking-smoke network-spectator-smoke network-replay-smoke network-arena-smoke network-team-arena-smoke network-coop-lab-smoke network-resilience-smoke network-session-rate-limit-smoke local-lobby-server-smoke ai-adaptive-boundary-smoke arena-special-visual-smoke arena-airborne-visual-smoke capture-airborne-visuals arena-heavy-attack-visual-smoke capture-heavy-attack-visuals arena-guard-dodge-visual-smoke capture-guard-dodge-visuals capture-special-visuals arena-hit-reaction-visual-smoke capture-hit-reaction-visuals capture-main-menu-settings animation-contact-sheet capture-rpg-battle-ui benchmark-rpg-balance benchmark-mirror benchmark-mirror-v3 trace-ai-mirror-divergence benchmark-styles benchmark-combat-smoke benchmark-combat-100k analyze-combat-100k-v4 analyze-combat-100k-v5 benchmark-arena-pve-balance analyze-competitive-sources trace-team-target regenerate-art regenerate-audio regenerate-evolution-art regenerate-background regenerate-content verify-assets verify-audio-runtime
 
 run:
 	$(GODOT) --path .
@@ -10,6 +10,10 @@ run:
 export-linux-debug: import
 	mkdir -p build
 	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/export-linux-debug.log --headless --path . --export-debug "Linux/X11" build/anima-wilds-linux-debug.x86_64
+
+export-android-debug: import
+	mkdir -p build
+	GODOT_BIN="$(GODOT)" tools/run-godot-check.sh .agent/logs/export-android-debug.log --headless --path . --export-debug "Android" build/anima-wilds-android-debug.apk
 
 smoke-linux-debug: export-linux-debug
 	GODOT_BIN="$(CURDIR)/build/anima-wilds-linux-debug.x86_64" tools/run-godot-check.sh .agent/logs/local-linux-debug-headless-smoke.log --headless --quit-after 120
