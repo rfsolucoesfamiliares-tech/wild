@@ -1,3 +1,9 @@
+## Retomada atual — checkpoint 0236 / Android alpha29
+
+- Salto/queda/aterrissagem específicos de Cindercrest e Bramblefort concluídos e revisados; evidence `.agent/evidence/android-evolved-airborne-landing-alpha29.md`. Importação, smoke focado, validator (81 strips/80 runtime) e diff check passam.
+- Próximo: enviar ao `main`, compilar/publicar APK `v0.1.0-alpha.29` pelo GitHub Actions, conferir APK baixado e atualizar os três artefatos correntes; continuar §12 visual.
+- Limites: HUD é pequeno no contato composto 640×360; nenhuma validação em aparelho físico. Outras espécies/formas/estados/modos/texturas e cobertura integral da §12 continuam abertas.
+
 # Retomada — Goal único Anima Wilds 1.0
 
 ## Estado

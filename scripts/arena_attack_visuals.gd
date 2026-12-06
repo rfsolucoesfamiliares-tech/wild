@@ -46,6 +46,14 @@ const EVOLVED_MATCH_OUTCOME_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-match-outcome-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-match-outcome-strip-v1.png"),
 }
+const EVOLVED_AIRBORNE_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-airborne-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-airborne-strip-v1.png"),
+}
+const EVOLVED_LANDING_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-landing-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-landing-strip-v1.png"),
+}
 const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
@@ -159,6 +167,8 @@ func _process(_delta: float) -> void:
 	var evolved_hit_strip: Texture2D
 	var evolved_recovery_strip: Texture2D
 	var evolved_outcome_strip: Texture2D
+	var evolved_airborne_strip: Texture2D
+	var evolved_landing_strip: Texture2D
 	if bool(arena.player_is_evolved):
 		var evolution: Dictionary = arena.evolution_catalog.get(str(player_fighter.get("evolution_id", "")), {})
 		evolved_texture_path = str(evolution.get("texture", ""))
@@ -170,6 +180,8 @@ func _process(_delta: float) -> void:
 		evolved_hit_strip = EVOLVED_HIT_STRIPS.get(evolution_id)
 		evolved_recovery_strip = EVOLVED_KNOCKDOWN_RECOVERY_STRIPS.get(evolution_id)
 		evolved_outcome_strip = EVOLVED_MATCH_OUTCOME_STRIPS.get(evolution_id)
+		evolved_airborne_strip = EVOLVED_AIRBORNE_STRIPS.get(evolution_id)
+		evolved_landing_strip = EVOLVED_LANDING_STRIPS.get(evolution_id)
 	_apply_combat_strip(
 		arena.player_sprite,
 		player_fighter,
@@ -194,7 +206,8 @@ func _process(_delta: float) -> void:
 	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time), evolved_texture_path)
 	_apply_airborne_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
-		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0
+		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0,
+		evolved_texture_path, evolved_airborne_strip, evolved_landing_strip
 	)
 	_apply_defense_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
@@ -619,19 +632,29 @@ func _apply_run_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: in
 	_run_overridden_sprite_ids.erase(sprite_id)
 
 
-func _apply_airborne_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool) -> void:
+func _apply_airborne_strip(
+	sprite: Sprite2D,
+	fighter: Dictionary,
+	animation_state: int,
+	animation_time: float,
+	higher_priority_action: bool,
+	evolved_texture_path: String = "",
+	evolved_airborne_strip: Texture2D = null,
+	evolved_landing_strip: Texture2D = null
+) -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
-	var strip: Texture2D = SPECIES_LANDING_STRIPS.get(species_id) if animation_state == 11 else SPECIES_AIRBORNE_STRIPS.get(species_id)
+	var evolved_strip: Texture2D = evolved_landing_strip if animation_state == 11 else evolved_airborne_strip
+	var strip: Texture2D = evolved_strip if evolved_strip != null else (SPECIES_LANDING_STRIPS.get(species_id) if animation_state == 11 else SPECIES_AIRBORNE_STRIPS.get(species_id))
 	var active := animation_state in [9, 10, 11] # JUMP, FALL, LAND from Arena.FighterAnim.
 	if higher_priority_action or not active or strip == null:
 		if _airborne_overridden_sprite_ids.has(sprite_id):
 			var previous_strip: Texture2D = _airborne_overridden_sprite_ids[sprite_id]
 			if sprite.texture == previous_strip:
-				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
-				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.texture = load(evolved_texture_path if not evolved_texture_path.is_empty() else str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 1 if not evolved_texture_path.is_empty() else (4 if fighter.has("idle_animation") else 1)
 				sprite.vframes = 1
 				sprite.frame = 0
 			_airborne_overridden_sprite_ids.erase(sprite_id)

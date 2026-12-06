@@ -1190,3 +1190,8 @@ Actions `47648515364` passou nos smokes, export arm64 e publicação de `v0.1.0-
 ## Android alpha28 — recuperação e resultados de formas evoluídas
 
 O adaptador visual seleciona strips próprios de Cindercrest/Bramblefort para knockdown/recovery e resultado final; a derrota usa os dois primeiros quadros e a vitória os dois últimos, com KO/recuperação e celebração visivelmente distintos. Os quatro casos e seus hashes de simulação são verificados no smoke. Capturas viewport Android landscape 640×360 e lacunas estão em `.agent/evidence/android-evolved-recovery-outcome-alpha28.md`. Isso não fecha a seção 12: outras espécies/formas/modos, salto/queda/aterrissagem, famílias de textura procedural e teste físico continuam pendentes.
+
+
+## Sprites de salto/queda/aterrissagem evoluídos — alpha29
+
+`arena_attack_visuals.gd` resolve strips próprios para Cindercrest/Bramblefort nos estados airborne e landing, incluindo restauração da textura evoluída após recuperação do estado. Foram adicionadas quatro folhas-fonte e quatro tiras processadas com proveniência. Smoke comprova seleção dos 4 quadros por evolução e hash de simulação inalterado; validator relata 81 tiras e 80 integradas. Capturas de runtime OpenGL 640×360 inspecionadas e anotadas em `.agent/evidence/android-evolved-airborne-landing-alpha29.md`. Não aprova o gate visual completo: restantes espécies/formas/modos/texturas e testes físicos Android continuam pendentes.

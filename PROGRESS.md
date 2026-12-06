@@ -950,3 +950,8 @@ Cindercrest e Bramblefort receberam quadros realmente diferentes para knockdown/
 ## Android alpha28 publicada
 
 `v0.1.0-alpha.28` publicada via Actions `47650335373` (export `146084693130`, publish `146085336851`). APK arm64 de 113.963.163 bytes, SHA-256 `58624d9292a9bbe74c78478884dfb3f6fbc9f7d2a91f6a354ebd1d0b0e1d7135`; download, checksum, ZIP, package/signature da CI e inclusão das quatro tiras novas confirmados; folhas fonte ausentes do APK. `build/` mantém somente APK/SHA/manifesto. Release: `.agent/evidence/android-release-v0.1.0-alpha.28.md`. §12 segue aberta.
+
+
+## Android alpha29 — salto/queda/aterrissagem evoluídos
+
+Cindercrest e Bramblefort agora têm quadros próprios nos estados de salto, queda e aterrissagem; smoke confirma variação temporal e hashes da simulação preservados. Validator confirma 81 strips/80 runtime. Quatro capturas 640×360 foram revisadas, com a ressalva de que o HUD fica pequeno no contato e não houve aparelho físico: `.agent/evidence/android-evolved-airborne-landing-alpha29.md`. Publicação Actions pendente; demais espécies, formas, modos, texturas e auditoria global §12 seguem abertas.

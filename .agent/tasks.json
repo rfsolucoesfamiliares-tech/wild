@@ -4891,9 +4891,15 @@
         ".agent/evidence/android-cindercrest-match-outcome-640x360.png",
         ".agent/evidence/android-bramblefort-knockdown-recovery-640x360.png",
         ".agent/evidence/android-bramblefort-match-outcome-640x360.png",
-        ".agent/evidence/android-release-v0.1.0-alpha.28.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.28.md",
+        ".agent/evidence/android-evolved-airborne-landing-alpha29.md",
+        ".agent/checkpoints/0236-android-evolved-airborne-landing.md",
+        ".agent/evidence/android-cindercrest-airborne-640x360.png",
+        ".agent/evidence/android-cindercrest-landing-640x360.png",
+        ".agent/evidence/android-bramblefort-airborne-640x360.png",
+        ".agent/evidence/android-bramblefort-landing-640x360.png"
       ],
-      "verification": "PASS alpha28 publicada: Cindercrest/Bramblefort knockdown/recovery e resultados têm quatro quadros distintos por strip; arena_attack_visual_smoke preserva os hashes da simulação; validate_assets confirma 77 strips (76 runtime) e proveniência. Quatro capturas landscape 640x360 revisadas. Actions 47650335373 passou (export 146084693130, publish 146085336851). APK Android arm64 113,963,163 bytes, SHA-256 58624d9292a9bbe74c78478884dfb3f6fbc9f7d2a91f6a354ebd1d0b0e1d7135; download/checksum/ZIP, package/assinatura confirmados; tiras incluídas, folhas brutas excluídas. A auditoria completa PROJECT_SPEC.md §12 segue em andamento."
+      "verification": "PASS alpha29 pré-publicação: Cindercrest/Bramblefort têm strips próprios de quatro quadros para salto/queda/aterrissagem; smoke confirma frames e hash de simulação preservado. validate_assets confirma 81 strips/80 integradas; capturas runtime landscape 640x360 revisadas. Publicação via Actions e APK pendentes; a auditoria integral PROJECT_SPEC.md §12 continua aberta."
     },
     {
       "id": "android.aquatic_race_texture_v1",

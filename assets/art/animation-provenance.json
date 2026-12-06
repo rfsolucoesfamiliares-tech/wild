@@ -2126,6 +2126,134 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_airborne_v1",
+      "asset": "assets/art/animation_sources/cindercrest-airborne-strip-v1.png",
+      "asset_sha256": "7e395484b6c4813624ac970d17ba15ca1d4c27f1e565b6b8c5f5ab900ed980d7",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-airborne-source-v1.png",
+      "source_sheet_sha256": "a7ea0e27818255bb5ef2203bbf95073dfe52882c9b4d7771222eaf0149dabc1b",
+      "prompt": "Four full-body Cindercrest poses: crouched anticipation, explosive jump, extended airborne arc, and braced descent. Preserve evolved fiery fox anatomy, ivory ruff, red-orange fur and flame tail; every frame redraws limbs, spine, head and tail in a distinct pose. Transparent 2x2 generated sheet normalized to a four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved airborne with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_airborne_v1",
+      "asset": "assets/art/animation_sources/bramblefort-airborne-strip-v1.png",
+      "asset_sha256": "cb67270af2563f6145d273cee391794f36146382c747285a54bfe3dabdc47027",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-airborne-source-v1.png",
+      "source_sheet_sha256": "20836ff94226ef78156c5bab4fe4aec3eefdd33d6751d0497e9ce04128b629f3",
+      "prompt": "Four full-body Bramblefort poses: low armored crouch, powerful launch, tucked airborne arc and braced descent. Preserve evolved badger anatomy, ivory muzzle, stone armor and moss leaves; every frame redraws limbs, spine, head and armor/moss silhouette. Transparent 2x2 generated sheet normalized to a four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved airborne with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_landing_v1",
+      "asset": "assets/art/animation_sources/cindercrest-landing-strip-v1.png",
+      "asset_sha256": "a83e91e4ac7cf4f362486f676b817809081de623aaad7fd5d3a2be7aca09aeb7",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-landing-source-v1.png",
+      "source_sheet_sha256": "b61d5b5f7cacdde296348fd13d357eb0214e12c6a69ff0aa2ae6e512855eadce",
+      "prompt": "Four full-body Cindercrest landing poses: paw contact, impact compression, rebound and balanced settling stance. Preserve evolved fiery fox anatomy, ivory ruff and flame tail; redraw limbs, torso, head and tail substantially across frames. Transparent 2x2 generated sheet normalized to a four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved landing with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_landing_v1",
+      "asset": "assets/art/animation_sources/bramblefort-landing-strip-v1.png",
+      "asset_sha256": "c6d4eb2d808aec99dc627f27e43e266b91e80bccfeee7cec88366534bc3d3ca6",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-landing-source-v1.png",
+      "source_sheet_sha256": "e99d45e8f5eb28a9c3cdf35442830a4f3b6f8d32a4b21c21149242838f1fa9a7",
+      "prompt": "Four full-body Bramblefort landing poses: claw contact, armored compression, rebound and balanced settling stance. Preserve evolved badger anatomy, ivory muzzle, tan stone plates and moss leaves; redraw limbs, torso, head and armor/moss substantially across frames. Transparent 2x2 generated sheet normalized to a four-frame runtime strip.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved landing with four anatomy-specific frames",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

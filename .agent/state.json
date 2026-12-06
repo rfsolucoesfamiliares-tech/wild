@@ -252,8 +252,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
-  "next_action": "Publicar Android v0.1.0-alpha.28 via GitHub Actions, verificar a integridade do APK baixado e continuar a auditoria visual aberta de PROJECT_SPEC.md §12.",
+  "last_checkpoint": ".agent/checkpoints/0236-android-evolved-airborne-landing.md",
+  "next_action": "Publicar APK Android v0.1.0-alpha.29 pelo GitHub Actions; validar release/APK e seguir auditoria visual de PROJECT_SPEC.md §12.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -727,7 +727,12 @@
     "alpha27: tools/validate_assets.py confirms 73 creature strips (72 runtime-integrated) and provenance",
     "Actions 47648515364: Android UI, viewport, touch, pause, animation/background smokes and arm64 export/release",
     "alpha27 downloaded SHA-256 and ZIP integrity; sparse PCK contains new strips and excludes raw sheets",
-    "Godot 4.7.2 importação com XDG temporário; arena_attack_visual_smoke; tools/validate_assets.py; capturas runtime Cindercrest/Bramblefort 640x360"
+    "Godot 4.7.2 importação com XDG temporário; arena_attack_visual_smoke; tools/validate_assets.py; capturas runtime Cindercrest/Bramblefort 640x360",
+    "Godot editor resource import for alpha29 airborne/landing evolved strips",
+    "arena_attack_visual_smoke after alpha29 integration",
+    "tools/validate_assets.py after alpha29 integration",
+    "runtime Android landscape 640x360 evolved airborne/landing frame captures, visually inspected",
+    "git diff --check alpha29"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1272,7 +1277,10 @@
     "alpha27 downloaded SHA-256 and ZIP integrity; sparse PCK contains new strips and excludes raw sheets",
     "arena_attack_visual_smoke PASS; recuperação/resultados evoluídos com hashes determinísticos inalterados",
     "validate_assets PASS: 77 strips, 76 integradas, hashes de proveniência válidos",
-    "quatro capturas runtime de recuperação/resultado em 640x360 revisadas"
+    "quatro capturas runtime de recuperação/resultado em 640x360 revisadas",
+    "alpha29 Cindercrest/Bramblefort airborne/landing frame selection and preserved deterministic simulation hashes",
+    "alpha29 asset provenance: 81 creature strips, 80 runtime-integrated",
+    "alpha29 four runtime captures reviewed at 640x360; small HUD/physical handset limitations recorded"
   ],
   "tests_failed": [
     "One earlier make test attempt stopped at audio_effects_smoke because short-lived cue players remained active at process exit; test teardown was corrected, focused smoke passed, and subsequent complete make test passed.",
@@ -1916,7 +1924,13 @@
     ".agent/evidence/android-cindercrest-match-outcome-640x360.png",
     ".agent/evidence/android-bramblefort-knockdown-recovery-640x360.png",
     ".agent/evidence/android-bramblefort-match-outcome-640x360.png",
-    ".agent/evidence/android-release-v0.1.0-alpha.28.md"
+    ".agent/evidence/android-release-v0.1.0-alpha.28.md",
+    ".agent/evidence/android-evolved-airborne-landing-alpha29.md",
+    ".agent/checkpoints/0236-android-evolved-airborne-landing.md",
+    ".agent/evidence/android-cindercrest-airborne-640x360.png",
+    ".agent/evidence/android-cindercrest-landing-640x360.png",
+    ".agent/evidence/android-bramblefort-airborne-640x360.png",
+    ".agent/evidence/android-bramblefort-landing-640x360.png"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2485,7 +2499,7 @@
     ".agent/evidence/android-release-v0.1.0-alpha.18.md": "2f02b5acc1126d0f137c7779f7f7b5aed26c1cb273d07269885b164481368a26",
     ".agent/checkpoints/0222-android-alpha18-release.md": "41ff1a637194ef2dda9bc80f8b9319222351cbf98b84c11101eaadef8f6ee2e2"
   },
-  "last_implementation_commit": "9b43cbc5abc78315f3ef23329f59d117f4bb39e0",
+  "last_implementation_commit": "pending-alpha29",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -3241,7 +3255,7 @@
     "build/ANDROID-SHA256SUMS": "68da980bbfb755c40d73b4489c6aeab3ff133511a10d4ec8d9edaaccd8413025",
     "build/ANDROID-BUILD-MANIFEST.txt": "3f788b14206d521366073b75891c12329da4ad5c3cd5ecb616980191bce294bd"
   },
-  "active_execution": "alpha28 knockdown/recuperação e resultado evoluídos; publicação Actions pendente",
+  "active_execution": "alpha29: strips evoluídos de salto/queda/aterrissagem; publicação GitHub Actions pendente",
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0235-android-evolved-recovery-outcome.md",
   "operational_task": {
@@ -3413,5 +3427,5 @@
     "package": "com.rfsolucoesfamiliares.animawilds"
   },
   "current_release_target": "v0.1.0-alpha.28",
-  "artifact_validation": "PASS alpha28 Android arm64 debug APK; Actions Android smokes, package/signature validation; downloaded checksum/ZIP passed; evolved Cindercrest/Bramblefort recovery and outcome strips included, raw source sheets excluded. Local build/ contains only current APK, checksum and manifest."
+  "artifact_validation": "PASS local alpha29: Godot focused animation smoke, 81 strips/80 runtime provenance validation and reviewed 640x360 runtime captures. Actions release and APK validation pending; retain only current APK/checksum/manifest in build/."
 }

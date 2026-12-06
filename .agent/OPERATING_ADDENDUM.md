@@ -24,6 +24,10 @@ Ordem prioritária obrigatória:
 
 Implemente primeiro uma rota de jogo representativa, depois reutilize o componente/contrato Android nos demais modos e menus. Não substitua lógica de simulação por UI, não altere o balanceamento para acomodar toque e não considere o simples preset landscape já existente como prova de experiência móvel completa. Registre evidências, limitações reais de dispositivo/emulador e checkpoints.
 
+## PRIORIDADE VISUAL MÁXIMA — QUADROS DE ANIMAÇÃO E TEXTURAS
+
+Durante o jogo, audite explicitamente `PROJECT_SPEC.md` §12 por espécie, forma evoluída, modo e estado. Exija quadros realmente variados, legíveis e específicos da anatomia; alterar apenas posição, rotação, escala ou efeitos não satisfaz animação. Movimento, ataques, salto, queda, aterrissagem, defesa, dano, recuperação e resultados precisam de mais sprites/quadros desenhados ou gerados com variação visual substancial. Texturas procedurais devem ser ricas, definidas, consistentes e específicas por espécie. A introdução não é prova da qualidade do restante. Revise capturas em escala de celular Android, registre lacunas com evidências e continue até cobrir o gate visual. Preserve jogabilidade, hitboxes, determinismo e desempenho Android.
+
 ## Execução orientada a dependências
 
 - Use `.agent/tasks.json` como inventário incremental; represente dependências verdadeiras, mantenha em paralelo somente tarefas independentes e seguras, e atualize o caminho crítico/ação seguinte sem criar fases de planejamento prolongadas.
