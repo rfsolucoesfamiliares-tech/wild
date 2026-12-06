@@ -77,7 +77,7 @@ Audite explicitamente as espécies e estados de animação previstos na seção 
 
 ### Evoluções incluídas no critério visual
 
-As formas evoluídas fazem parte da auditoria de espécie/anatomia da §12. Uma forma evoluída não deve cair para o desenho da espécie-base durante movimento ou ação quando sua arte estiver habilitada. Cindercrest e Bramblefort agora têm ciclo MOVE/RUN próprio de quatro poses; isto não cobre ainda ataques/defesa/dano/recuperação/resultado dessas formas nem substitui a captura visual runtime em tela Android. Tidecrest e Auricrystal ainda não têm arte evoluída registrada. Manter todas essas lacunas explícitas e abertas.
+As formas evoluídas fazem parte da auditoria de espécie/anatomia da §12. Uma forma evoluída não deve cair para o desenho da espécie-base durante movimento ou ação quando sua arte estiver habilitada. As quatro formas evoluídas têm tiras próprias de MOVE/RUN/idle integradas à arena; exploração passou a reutilizar as tiras de idle/run das quatro formas. Isso não cobre ainda ataques/defesa/dano/recuperação/resultado de todas as formas nem substitui a captura visual runtime em tela Android. Manter todas essas lacunas explícitas e abertas.
 
 ## Atualização de auditoria visual — checkpoint 0231
 

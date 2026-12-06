@@ -28,6 +28,22 @@ func _run() -> void:
 			assert(scene.player_sprite.texture.resource_path == run_path and scene.player_sprite.hframes == 4 and scene.player_sprite.frame == frame_index, "%s exploration movement should select drawn run frame %d" % [species_id, frame_index])
 		scene._move_player(Vector2.ZERO, 0.001)
 		assert(scene.player_sprite.texture.resource_path == str(fighter.idle_animation) and scene.player_sprite.hframes == 4, "%s should return to its idle frames after movement" % species_id)
+	var original_progress: Dictionary = scene.profile_store.creatures.duplicate(true)
+	for fighter in scene.roster:
+		var evolution_id := str(fighter.evolution_id)
+		var evolution: Dictionary = scene.evolutions[evolution_id]
+		scene.profile_store.creatures[str(fighter.id)] = {"level": int(evolution.level)}
+		scene.player_index = scene.roster.find(fighter)
+		scene._update_creature()
+		var idle_path := "res://assets/art/animation_sources/%s-idle-strip-v1.png" % str(evolution.name).to_lower()
+		var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % str(evolution.name).to_lower()
+		assert(scene.player_idle_texture.resource_path == idle_path and scene.player_sprite.hframes == 4, "%s exploration should select its evolved idle strip" % evolution.name)
+		for frame_index in range(4):
+			scene._move_player(Vector2.RIGHT, 0.12 if frame_index > 0 else 0.001)
+			assert(scene.player_sprite.texture.resource_path == run_path and scene.player_sprite.hframes == 4 and scene.player_sprite.frame == frame_index, "%s exploration should select evolved run frame %d" % [evolution.name, frame_index])
+		scene._move_player(Vector2.ZERO, 0.001)
+		assert(scene.player_sprite.texture.resource_path == idle_path and scene.player_sprite.hframes == 4, "%s exploration should return to evolved idle" % evolution.name)
+	scene.profile_store.creatures = original_progress
 	scene.player_index = 1
 	scene._update_creature()
 	scene.player.position = animation_test_position
@@ -58,7 +74,7 @@ func _run() -> void:
 	var npc_start: Vector2 = scene.npc.position
 	scene._update_npc(2.5)
 	assert(scene.npc.position.distance_to(npc_start) > 0.0, "the grove animal should wander autonomously")
-	print("exploration_smoke: PASS (deterministic grove, four-species idle/run frames, movement, shared roster, arena gate, autonomous animal)")
+	print("exploration_smoke: PASS (deterministic grove, four-species and four-evolution idle/run frames, movement, shared roster, arena gate, autonomous animal)")
 	scene.queue_free()
 	await process_frame
 	assert(audio_settings._current_ambience_path.is_empty(), "leaving Mosslight should stop and clear its forest ambience")

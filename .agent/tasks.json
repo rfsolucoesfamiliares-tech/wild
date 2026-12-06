@@ -5378,6 +5378,26 @@
         ".agent/evidence/android-release-v0.1.0-alpha.50.md"
       ],
       "verification": "PASS: Godot 4.6.1 arena smoke and 126-strip provenance validator; four Godot 4.7.2/Mesa 640x360 landscape runtime captures reviewed at phone scale; frame selection and unchanged simulation hashes confirmed. Actions 47709719948 / 47710014544 published alpha50 with verified APK. PNGs were reviewed in an isolated desktop clone but not retained; HUD and global §12 audit remain open."
+    },
+    {
+      "id": "android.evolved_exploration_locomotion_alpha51",
+      "status": "in_progress",
+      "depends_on": [
+        "android.animation_texture_audit_v2"
+      ],
+      "files": [
+        "scripts/exploration.gd",
+        "tests/exploration_smoke.gd",
+        "tools/capture_android_exploration_move_frames.gd",
+        "assets/art/animation-provenance.json",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "acceptance": "Use the configured four-frame evolved idle and run strips in Android exploration for all four evolved forms; assert unlock, all frame selections and idle restoration without changing progression or movement simulation; record 800x360 runtime evidence; ship a verified landscape Android APK through Actions.",
+      "evidence": [
+        ".agent/evidence/android-evolved-exploration-locomotion-alpha51.md",
+        ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md"
+      ],
+      "verification": "Local Godot 4.6.1 exploration and Android landscape/menu/touch/pause smokes PASS; provenance validator PASS. Rendered runtime capture and GitHub Actions APK/release verification pending."
     }
   ]
 }

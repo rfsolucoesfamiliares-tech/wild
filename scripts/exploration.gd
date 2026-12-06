@@ -10,6 +10,18 @@ const BACKGROUND_HALF_SIZE := Vector2(320.0, 180.0)
 const ARENA_GATE := Vector2(232.0, -100.0)
 const ROSTER_PATH := "res://content/arena_roster.json"
 const MOSS_LIGHT_AMBIENCE_PATH := "res://assets/audio/ambience_mosslight.wav"
+const EVOLVED_IDLE_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-idle-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-idle-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-idle-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-idle-strip-v1.png"),
+}
+const EVOLVED_RUN_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-run-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-run-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-run-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-run-strip-v1.png"),
+}
 
 var roster: Array = []
 var evolutions: Dictionary = {}
@@ -327,20 +339,24 @@ func _update_creature() -> void:
 	get_node("/root/GameState").selected_creature_id = str(fighter.id)
 	var texture_path := str(fighter.texture)
 	var is_evolved := false
+	var evolution_id := str(fighter.get("evolution_id", ""))
 	var progress: Dictionary = profile_store.get_progress(str(fighter.id))
-	var evolution: Dictionary = evolutions.get(str(fighter.evolution_id), {})
+	var evolution: Dictionary = evolutions.get(evolution_id, {})
 	if not evolution.is_empty() and int(progress.level) >= int(evolution.get("level", 100)) and ResourceLoader.exists(str(evolution.get("texture", ""))):
 		texture_path = str(evolution.texture)
 		is_evolved = true
 	player_idle_texture = load(texture_path)
 	player_run_texture = null
-	if not is_evolved and fighter.has("idle_animation"):
+	if is_evolved:
+		player_idle_texture = EVOLVED_IDLE_STRIPS.get(evolution_id, player_idle_texture)
+		player_run_texture = EVOLVED_RUN_STRIPS.get(evolution_id)
+	elif fighter.has("idle_animation"):
 		player_idle_texture = load(str(fighter.idle_animation))
 		var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % str(fighter.id).replace("_", "-")
 		if ResourceLoader.exists(run_path):
 			player_run_texture = load(run_path)
 	player_sprite.texture = player_idle_texture
-	player_idle_hframes = 4 if not is_evolved and fighter.has("idle_animation") else 1
+	player_idle_hframes = 4 if is_evolved or fighter.has("idle_animation") else 1
 	player_sprite.hframes = player_idle_hframes
 	player_sprite.vframes = 1
 	player_sprite.frame = 0

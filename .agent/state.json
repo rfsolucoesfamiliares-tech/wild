@@ -260,8 +260,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0255-android-alpha50-landscape-kno.md",
-  "next_action": "Continue the highest-impact remaining PROJECT_SPEC.md §12 visual gap on Android: audit species/forms and all required action states/modes, preserve phone-scale runtime evidence in the repository where possible, then compile every new version through Actions and publish a verified landscape APK. Physical handset validation remains open.",
+  "last_checkpoint": ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
+  "next_action": "Run the GitHub Actions Android validation and publish alpha51 after this code slice. Next, capture and review evolved idle/run exploration at phone scale in a shared runtime desktop, then continue the open PROJECT_SPEC.md §12 species/state/mode audit; physical handset validation remains open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -783,7 +783,13 @@
     "GitHub Actions release 47710014544: Android APK compiled, landscape manifest gate passed and v0.1.0-alpha.50 published",
     "v0.1.0-alpha.50 downloaded APK: published SHA-256 matched; ZIP integrity passed; only latest APK/checksum/build manifest retained in build/",
     "Godot 4.7.2/Mesa evolved knockout runtime capture: four species reviewed at 640x360 landscape; distinct v2 poses visible at phone scale",
-    "tools/validate_assets.py after visual review metadata update: PASS (126 strips, 117 runtime-integrated, provenance hashes valid)"
+    "tools/validate_assets.py after visual review metadata update: PASS (126 strips, 117 runtime-integrated, provenance hashes valid)",
+    "Godot 4.6.1 tests/exploration_smoke.gd: four base species plus all four evolved idle/run cycles PASS",
+    "Godot 4.6.1 tests/android_mobile_screen_coverage_smoke.gd: project landscape and Android export landscape at 800x360 and 720x320 PASS",
+    "Godot 4.6.1 tests/android_small_screen_ui_smoke.gd: 800x360 PASS",
+    "Godot 4.6.1 tests/android_touch_controls_smoke.gd: right-side direction, left-side commands, multi-touch and haptics PASS",
+    "Godot 4.6.1 tests/android_pause_navigation_smoke.gd: pause, resume, system Back and route preservation PASS",
+    "tools/validate_assets.py: 126 strips and provenance hashes PASS (117 runtime-integrated)"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -3654,14 +3660,14 @@
     ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
-  "active_execution": "Alpha50 published and verified: Android export preset explicitly pins landscape, Actions inspected compiled APK manifest, and the evolved knockout v2 runtime captures were reviewed at 640x360. Continue the Android-only PROJECT_SPEC.md §12 species/state/mode animation and texture audit; physical handset validation and screenshot retention remain open.",
-  "updated_at": "2026-12-06T22:35:00Z",
-  "latest_operational_checkpoint": ".agent/checkpoints/0254-android-alpha49-low-pose-hud.md",
+  "active_execution": "Alpha51 candidate integrates evolved four-frame idle/run strips in exploration for all four forms. Godot 4.6.1 exploration, Android 800x360/720x320 landscape coverage, small-screen UI, touch controls, pause/navigation, asset provenance and git diff checks passed. The desktop used for OpenGL capture is isolated from the active clone, so runtime PNG evidence and handset review remain open. Release Actions pending.",
+  "updated_at": "2026-12-06T22:59:19Z",
+  "latest_operational_checkpoint": ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
   "operational_task": {
-    "id": "android.alpha50_landscape_and_knockout_revision",
-    "status": "complete",
-    "release_target": "v0.1.0-alpha.50",
-    "summary": "Pinned landscape in the Android export preset, integrated and reviewed evolved knockout v2 frames, passed Actions compiled-manifest checks and published a verified APK."
+    "id": "android.evolved_exploration_locomotion_alpha51",
+    "status": "in_progress",
+    "release_target": "v0.1.0-alpha.51",
+    "summary": "Integrated evolved idle and run strips into exploration for all four forms; focused Android tests pass; runtime screenshot and Actions release pending."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3964,6 +3970,6 @@
     "apk_size_bytes": 155790408,
     "apk_sha256": "66cbf91f1527e09e7bb296e21f43f6ac545ae447c1f1862a7580ba2a5296d316"
   },
-  "current_release_target": "v0.1.0-alpha.50",
+  "current_release_target": "v0.1.0-alpha.51",
   "artifact_validation": "PASS alpha50 Android arm64-v8a: Actions push validation 47709719948 and release run 47710014544 passed; compiled APK manifest explicitly declares landscape. Release APK downloaded; SHA-256 66cbf91f1527e09e7bb296e21f43f6ac545ae447c1f1862a7580ba2a5296d316 matched published checksum; ZIP integrity passed. build/ keeps only alpha50 APK/checksum/manifest."
 }
