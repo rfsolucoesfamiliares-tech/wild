@@ -47,7 +47,7 @@ func _run() -> void:
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false})
 	assert(arena.ended and arena.tournament_record.matches[0].status == "complete", "real arena knockout should be recorded as the human semifinal result")
 	assert(arena.profile_store.get_progress(human_id) == profile_before, "tournament match must not change XP, wins or match count")
-	assert(arena.ui.get_node("TournamentButton").text == "NEXT MATCH" and not arena.ui.get_node("TournamentButton").disabled, "verified result should enable bracket advancement")
+	assert(arena.ui.get_node("TournamentButton").text == "NEXT" and not arena.ui.get_node("TournamentButton").disabled, "verified result should enable bracket advancement")
 	arena.ui.get_node("TournamentButton").pressed.emit()
 	assert(arena.tournament_active and arena.tournament_current_match_id == "R1-M2" and arena.ai_only_mode, "next semifinal should launch as an actual AI-only arena match")
 	var ai_ticks := 0
@@ -74,7 +74,7 @@ func _run() -> void:
 	assert(saved_file != null and parser.parse(saved_file.get_as_text()) == OK and arena.tournament_bracket.validate_record(parser.data).ok, "persisted event record should independently verify after disk reload")
 	assert(arena.profile_store.get_progress(human_id) == profile_before, "winning the unranked local tournament must not grant progression rewards")
 	arena.ui.get_node("TournamentButton").pressed.emit()
-	assert(not arena.tournament_active and arena.ui.get_node("TournamentButton").text == "NEW CUP" and arena.ui.get_node("ArenaModeButton").text == "MODE 1v1", "finished event should restore the duel and allow a new cup")
+	assert(not arena.tournament_active and arena.ui.get_node("TournamentButton").text == "CUP" and arena.ui.get_node("ArenaModeButton").text == "TEAM 1V1", "finished event should restore the duel and allow a new cup")
 	assert(audio_settings._current_music_path.ends_with("music_arena_verdant_ring.wav"), "finishing tournament should restore the arena theme")
 	var tournament_path := ProjectSettings.globalize_path(arena.tournament_record_path)
 	arena.ambience_player.stop()

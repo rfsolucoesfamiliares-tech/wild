@@ -264,7 +264,7 @@ func _run_ai_match(suffix: String, blue_fighter_index: int = 0, red_fighter_inde
 	assert(arena.ai_only_mode and arena.ui.get_node("ArenaModeButton").text == "AI ONLY", "mode cycle should expose AI ONLY")
 	assert(arena.player_team[0].fighter_index != arena.rival_team[0].fighter_index, "AI-only teams should use separate roster creatures")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
-	assert(not arena.ai_only_mode and arena.ui.get_node("ArenaModeButton").text == "MODE 1v1", "mode cycle should return to the player duel")
+	assert(not arena.ai_only_mode and arena.ui.get_node("ArenaModeButton").text == "TEAM 1V1", "mode cycle should return to the player duel")
 	arena.ambience_player.stop()
 	arena.impact_player.stop()
 	arena.queue_free()

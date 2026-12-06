@@ -314,7 +314,7 @@ func _run() -> void:
 
 	var blue_support: Dictionary = arena.player_team[1]
 	var red_support: Dictionary = arena.rival_team[1]
-	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 2v2", "the local arena should expose its current team mode")
+	assert(arena.ui.get_node("ArenaModeButton").text == "TEAM 2V2", "the local arena should expose its current team mode")
 	arena.player.position = Vector2(80.0, 100.0)
 	arena.rival.position = Vector2(580.0, 100.0)
 	blue_support.node.position = Vector2(290.0, 250.0)
@@ -375,13 +375,13 @@ func _run() -> void:
 	arena._damage_combatant(blue_support, 100.0, 1.0, 0.0, "light")
 	assert(arena.ended, "eliminating the player's final teammate should end the match")
 	arena._set_arena_team_size(4)
-	assert(arena.player_team.size() == 4 and arena.rival_team.size() == 4 and arena.ui.get_node("ArenaModeButton").text == "MODE 4v4", "switching local mode should rebuild the arena as 4v4")
+	assert(arena.player_team.size() == 4 and arena.rival_team.size() == 4 and arena.ui.get_node("ArenaModeButton").text == "TEAM 4V4", "switching local mode should rebuild the arena as 4v4")
 	arena._set_arena_team_size(1)
-	assert(arena.player_team.size() == 1 and arena.rival_team.size() == 1 and arena.ui.get_node("ArenaModeButton").text == "MODE 1v1", "switching local mode should rebuild the arena as 1v1")
+	assert(arena.player_team.size() == 1 and arena.rival_team.size() == 1 and arena.ui.get_node("ArenaModeButton").text == "TEAM 1V1", "switching local mode should rebuild the arena as 1v1")
 	arena._set_arena_team_size(4)
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(arena.free_for_all_mode and arena.player_team.size() == 1 and arena.rival_team.size() == 7 and arena.all_combatants.size() == 8, "FFA should assemble eight individual participants")
-	assert(arena.ui.get_node("ArenaModeButton").text == "MODE FFA" and arena._team_max_health(arena.rival_team) == 700.0, "FFA should expose its mode and seven-opponent health pool")
+	assert(arena.ui.get_node("ArenaModeButton").text == "FFA" and arena._team_max_health(arena.rival_team) == 700.0, "FFA should expose its mode and seven-opponent health pool")
 	assert(arena.rival_team_label.text == "RIVALS · 7 / 7", "FFA should count adversaries without including the player")
 	var ffa_player: Dictionary = arena._combatant_for_node(arena.player)
 	var ffa_target: Dictionary = arena._nearest_enemy_combatant(ffa_player, arena.player.position)
@@ -402,7 +402,7 @@ func _run() -> void:
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(arena.survival_mode and arena.survival_wave_index == 1, "cycling from FFA should begin survival at wave one")
 	assert(arena.player_team.size() == 1 and arena.rival_team.size() == 2 and arena._team_max_health(arena.rival_team) == 200.0, "the first survival wave should start with the player and two enemies")
-	assert(arena.ui.get_node("ArenaModeButton").text == "SURVIVAL 01" and not arena.controls_hint_label.visible, "survival mode should expose its wave and hide local control hints")
+	assert(arena.ui.get_node("ArenaModeButton").text == "WAVE 01" and not arena.controls_hint_label.visible, "survival mode should expose its wave and hide local control hints")
 	arena.player_hp = 72.0
 	var first_wave_damage: float = arena.rival_team[1].attack_damage
 	for enemy in arena.rival_team.duplicate():
@@ -450,7 +450,7 @@ func _run() -> void:
 	assert(arena.boss_challenge_mode and arena.boss_phase == 1 and arena.rival_hp == 520.0, "boss rematch should restore phase one and full health")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(arena.free_training_mode and not arena.boss_challenge_mode and arena.rival_hp == 100.0, "cycling from boss mode should enter free training with a standard creature dummy")
-	assert(arena.ui.get_node("ArenaModeButton").text == "TRAINING" and arena.boss_warning_label.visible and "ENTER RESET" in arena.boss_warning_label.text, "training should expose practice metrics and its reset control")
+	assert(arena.ui.get_node("ArenaModeButton").text == "TRAIN" and arena.boss_warning_label.visible and "ENTER RESET" in arena.boss_warning_label.text, "training should expose practice metrics and its reset control")
 	var dummy_start: Vector2 = arena.rival.position
 	arena._update_rival(1.0)
 	assert(arena.rival.position == dummy_start and not arena.rival_attack_pending, "the training dummy should remain passive and stationary")
@@ -495,9 +495,9 @@ func _run() -> void:
 	assert(arena.ai_only_mode and arena.ui.get_node("ArenaModeButton").text == "AI ONLY", "co-op boss should cycle into AI-only exhibition")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
 	assert(not arena.free_for_all_mode and not arena.survival_mode and not arena.boss_challenge_mode and not arena.cooperative_boss_mode and not arena.ai_only_mode and not arena.free_training_mode and arena.all_combatants.size() == 2, "switching back should release special-mode state and restore duel mode")
-	assert(arena.ui.get_node("ArenaModeButton").text == "MODE 1v1" and arena.rival_sprite.texture.resource_path != "res://assets/bosses/crowned-rootback.png", "cycling from AI-only should restore the standard duel fighter")
+	assert(arena.ui.get_node("ArenaModeButton").text == "TEAM 1V1" and arena.rival_sprite.texture.resource_path != "res://assets/bosses/crowned-rootback.png", "cycling from AI-only should restore the standard duel fighter")
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
-	assert(arena.local_duel_mode and arena.arena_team_size == 1 and arena.ai_red_agent == null and arena.ui.get_node("ArenaModeButton").text == "LOCAL 1v1 · 2P", "local duel should enter a dedicated human-versus-human mode")
+	assert(arena.local_duel_mode and arena.arena_team_size == 1 and arena.ai_red_agent == null and arena.ui.get_node("ArenaModeButton").text == "LOCAL 1V1", "local duel should enter a dedicated human-versus-human mode")
 	var local_duel_start: Vector2 = arena.rival.position
 	for _tick in range(60):
 		arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.ZERO, "run":false, "guard":false, "rival_move":Vector2.LEFT})
@@ -580,7 +580,7 @@ func _run() -> void:
 	assert("PLAYER 1 WINS" in arena.message_label.text and int(arena.profile_store.get_progress(str(arena._current_fighter().id)).wins) == local_duel_wins_before, "local duel should show a local result without granting single-player profile progression")
 	arena._reset_match()
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
-	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 2v2", "local mixed mode should add one autonomous teammate to both human-controlled sides")
+	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 2V2", "local mixed mode should add one autonomous teammate to both human-controlled sides")
 	var mixed_blue_support: Dictionary = arena.player_team[1]
 	var mixed_red_support: Dictionary = arena.rival_team[1]
 	assert(mixed_blue_support.get("support_agent") != null and mixed_red_support.get("support_agent") != null, "both mixed teams should have deterministic AI support agents")
@@ -604,12 +604,12 @@ func _run() -> void:
 	arena._reset_match()
 	assert(arena.local_duel_mode and arena.arena_team_size == 2 and arena.player_team.size() == 2 and arena.rival_team.size() == 2 and arena._simulation_state_hash() != mixed_hash_before_reset, "mixed-team rematch should preserve the mode and reset both AI supports")
 	arena.ui.get_node("LocalDuelButton").pressed.emit()
-	assert(arena.local_duel_mode and arena.arena_team_size == 3 and arena.player_team.size() == 3 and arena.rival_team.size() == 3 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 3v3", "local mixed teams should expand to 3v3 with two human primaries and deterministic AI support slots")
+	assert(arena.local_duel_mode and arena.arena_team_size == 3 and arena.player_team.size() == 3 and arena.rival_team.size() == 3 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 3V3", "local mixed teams should expand to 3v3 with two human primaries and deterministic AI support slots")
 	for team in [arena.player_team, arena.rival_team]:
 		for slot in range(1, team.size()):
 			assert(team[slot].get("support_agent") != null and not team[slot].primary, "every non-primary local slot should be filled by an autonomous teammate")
 	arena.ui.get_node("ArenaModeButton").pressed.emit()
-	assert(arena.local_duel_mode and arena.arena_team_size == 4 and arena.player_team.size() == 4 and arena.rival_team.size() == 4 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 4v4", "the local mode selector should reach mixed 4v4")
+	assert(arena.local_duel_mode and arena.arena_team_size == 4 and arena.player_team.size() == 4 and arena.rival_team.size() == 4 and arena.ui.get_node("ArenaModeButton").text == "LOCAL 4V4", "the local mode selector should reach mixed 4v4")
 	var p1_before_4v4: Vector2 = arena.player.position
 	var p2_before_4v4: Vector2 = arena.rival.position
 	arena._simulate_tick(arena.COMBAT_TICK_DELTA, {"move":Vector2.RIGHT, "run":false, "guard":false, "rival_move":Vector2.LEFT})

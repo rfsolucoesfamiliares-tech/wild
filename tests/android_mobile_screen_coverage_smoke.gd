@@ -108,6 +108,29 @@ func _run() -> void:
 		current_scene = arena
 		await process_frame
 		await process_frame
+		var arena_button_controls: Array[Control] = [
+			arena.arena_ruleset_option,
+			arena.competitive_trial_button,
+			arena.tournament_button,
+			arena.arena_mode_button_ref,
+			arena.local_duel_button_ref,
+			arena.ui.get_node("ControlsButton"),
+			arena.ui.get_node("AudioSettingsButton"),
+		]
+		var furthest_button_bottom := 0.0
+		for left_index in range(arena_button_controls.size()):
+			var left_rect: Rect2 = arena_button_controls[left_index].get_global_rect()
+			_assert_rect_inside(left_rect, viewport_size, "arena top-row button")
+			assert(left_rect.size.x >= 44.0, "arena top-row button must remain a usable Android touch target")
+			furthest_button_bottom = maxf(furthest_button_bottom, left_rect.end.y)
+			for right_index in range(left_index + 1, arena_button_controls.size()):
+				var right_rect: Rect2 = arena_button_controls[right_index].get_global_rect()
+				assert(not left_rect.intersects(right_rect), "arena top-row buttons must not collide")
+		var status_rect: Rect2 = arena.tournament_status_label.get_global_rect()
+		assert(status_rect.position.y >= furthest_button_bottom + 4.0, "arena status copy must be separated from the touch button row")
+		var progress_rect: Rect2 = arena.progress_label.get_global_rect()
+		for button in arena_button_controls:
+			assert(not button.get_global_rect().intersects(progress_rect), "arena top-row buttons must not obscure progression copy")
 		arena._toggle_controls_panel()
 		await process_frame
 		_assert_control_inside(arena.controls_panel, viewport_size, "arena remap panel")

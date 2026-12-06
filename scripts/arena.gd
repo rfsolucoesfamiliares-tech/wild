@@ -2724,24 +2724,24 @@ func _cycle_arena_team_size(button: Button) -> void:
 
 func _arena_mode_label() -> String:
 	if local_duel_mode:
-		return "LOCAL 1v1 · 2P" if arena_team_size == 1 else "LOCAL %dv%d" % [arena_team_size, arena_team_size]
+		return "LOCAL 1V1" if arena_team_size == 1 else "LOCAL %dV%d" % [arena_team_size, arena_team_size]
 	if casual_arena_mode:
-		return "ARENA CASUAL"
+		return "CASUAL"
 	if free_arena_mode:
-		return "ARENA FREE · UNNORMALIZED"
+		return "FREE / RAW"
 	if free_training_mode:
-		return "TRAINING"
+		return "TRAIN"
 	if cooperative_boss_mode:
-		return "CO-OP BOSS"
+		return "COOP BOSS"
 	if ai_only_mode:
 		return "AI ONLY"
 	if boss_challenge_mode:
 		return "BOSS · P%d" % boss_phase
 	if survival_mode:
-		return "SURVIVAL %02d" % survival_wave_index
+		return "WAVE %02d" % survival_wave_index
 	if free_for_all_mode:
-		return "MODE FFA"
-	return "MODE %dv%d" % [arena_team_size, arena_team_size]
+		return "FFA"
+	return "TEAM %dV%d" % [arena_team_size, arena_team_size]
 
 
 func _toggle_local_duel_mode() -> void:
@@ -2764,7 +2764,7 @@ func _toggle_local_duel_mode() -> void:
 		rival.position = Vector2(435.0, 270.0)
 		rival_facing = -1.0
 	if is_instance_valid(local_duel_button_ref):
-		local_duel_button_ref.text = ("LOCAL %dv%d" % [arena_team_size + 1, arena_team_size + 1]) if local_duel_mode and arena_team_size < 4 else "EXIT LOCAL" if local_duel_mode else "LOCAL 2P"
+		local_duel_button_ref.text = "EXIT" if local_duel_mode else "2P"
 	if is_instance_valid(arena_mode_button_ref):
 		arena_mode_button_ref.text = _arena_mode_label()
 	if is_instance_valid(arena_ruleset_option):
@@ -3298,7 +3298,7 @@ func _start_competitive_trial() -> void:
 	player.position = Vector2(190.0, 270.0)
 	rival.position = Vector2(450.0, 270.0)
 	_close_competitive_loadout_popup()
-	competitive_trial_button.text = "EXIT TRIAL"
+	competitive_trial_button.text = "EXIT"
 	competitive_trial_button.disabled = false
 	tournament_button.disabled = true
 	if is_instance_valid(arena_ruleset_option):
@@ -3306,7 +3306,7 @@ func _start_competitive_trial() -> void:
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
 		mode_button.disabled = true
-	competitive_trial_button.text = "EXIT TRIAL"
+	competitive_trial_button.text = "EXIT"
 	var selected_equipment_name := "NO EQUIPMENT" if equipment_id.is_empty() else str(competitive_equipment_catalog[equipment_id].name).to_upper()
 	var progression_stratum := str(_progression_capacity_stratum(progression_level).id).to_upper()
 	tournament_status_label.text = "NORMALIZED · %s / %s · %s · %s · NO XP" % [_active_class_name().to_upper(), _active_element_name().to_upper(), selected_equipment_name, progression_stratum]
@@ -3326,7 +3326,7 @@ func _end_competitive_trial() -> void:
 	player_team[0].max_hp = float(arena_roster[player_species_index].max_hp)
 	_configure_rival_roster_fighter(competitive_trial_original_rival_index)
 	ai_red_agent = null
-	competitive_trial_button.text = "COMPETE"
+	competitive_trial_button.text = "TRIAL"
 	competitive_trial_button.disabled = false
 	tournament_button.disabled = false
 	if is_instance_valid(arena_ruleset_option):
@@ -3409,7 +3409,7 @@ func _advance_tournament() -> void:
 		message_label.visible = true
 		tournament_status_label.text = "LOCAL EXHIBITION · COMPLETE · RULES %s" % str(tournament_record.rules_version)
 		tournament_status_label.visible = true
-		tournament_button.text = "NEW CUP"
+		tournament_button.text = "CUP"
 		tournament_button.disabled = false
 		var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 		if mode_button != null:
@@ -3451,7 +3451,7 @@ func _launch_tournament_match(match_id: String) -> void:
 	var round_title := "SEMIFINAL" if match_id.begins_with("R1") else "FINAL"
 	tournament_status_label.text = "LOCAL EXHIBITION v%s · %s · %s VS %s" % [str(tournament_record.rules_version), round_title, str(_tournament_participant(blue_id).creature_id).replace("_", " ").to_upper(), str(_tournament_participant(red_id).creature_id).replace("_", " ").to_upper()]
 	tournament_status_label.visible = true
-	tournament_button.text = "TOURNAMENT LIVE"
+	tournament_button.text = "LIVE"
 	tournament_button.disabled = true
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
@@ -3481,7 +3481,7 @@ func _record_tournament_result(blue_won: bool) -> void:
 	var outcome := "WIN" if blue_won else "LOSS"
 	tournament_status_label.text = "LOCAL EXHIBITION · %s RECORDED · %s · PRESS ENTER OR NEXT MATCH" % [match_title, outcome]
 	tournament_status_label.visible = true
-	tournament_button.text = "FINISH CUP" if str(tournament_record.status) == "complete" else "NEXT MATCH"
+	tournament_button.text = "FINISH" if str(tournament_record.status) == "complete" else "NEXT"
 	tournament_button.disabled = false
 	var mode_button := ui.get_node_or_null("ArenaModeButton") as Button
 	if mode_button != null:
@@ -3980,26 +3980,28 @@ func _create_hud() -> void:
 	ui.add_child(top)
 	var controls_button := Button.new()
 	controls_button.name = "ControlsButton"
-	controls_button.text = "CONTROLS"
-	controls_button.position = Vector2(536.0, 82.0)
-	controls_button.size = Vector2(88.0, 22.0)
-	controls_button.add_theme_font_size_override("font_size", 9)
+	controls_button.text = "KEYS"
+	controls_button.tooltip_text = "Controls and key remapping"
+	controls_button.position = Vector2(435.0, 82.0)
+	controls_button.size = Vector2(64.0, 22.0)
+	controls_button.add_theme_font_size_override("font_size", 10)
 	controls_button.pressed.connect(_toggle_controls_panel)
 	ui.add_child(controls_button)
 	var audio_button := Button.new()
 	audio_button.name = "AudioSettingsButton"
-	audio_button.text = "SOUND F2"
-	audio_button.position = Vector2(536.0, 108.0)
-	audio_button.size = Vector2(86.0, 22.0)
-	audio_button.add_theme_font_size_override("font_size", 9)
+	audio_button.text = "SFX"
+	audio_button.tooltip_text = "Sound settings"
+	audio_button.position = Vector2(505.0, 82.0)
+	audio_button.size = Vector2(60.0, 22.0)
+	audio_button.add_theme_font_size_override("font_size", 10)
 	audio_button.pressed.connect(func(): get_node("/root/AudioSettings").toggle_panel())
 	ui.add_child(audio_button)
 	arena_ruleset_option = OptionButton.new()
 	arena_ruleset_option.name = "ArenaRulesetOption"
 	arena_ruleset_option.position = Vector2(17.0, 82.0)
-	arena_ruleset_option.size = Vector2(184.0, 22.0)
-	arena_ruleset_option.add_theme_font_size_override("font_size", 9)
-	for entry in [{"id":"exhibition","label":"ARENA: EXHIBITION"},{"id":"casual","label":"ARENA: CASUAL"},{"id":"free","label":"ARENA: FREE"}]:
+	arena_ruleset_option.size = Vector2(116.0, 22.0)
+	arena_ruleset_option.add_theme_font_size_override("font_size", 10)
+	for entry in [{"id":"exhibition","label":"EXHIBITION"},{"id":"casual","label":"CASUAL"},{"id":"free","label":"FREE"}]:
 		arena_ruleset_option.add_item(str(entry.label))
 		arena_ruleset_option.set_item_metadata(arena_ruleset_option.item_count - 1, str(entry.id))
 	arena_ruleset_option.select(0)
@@ -4016,35 +4018,39 @@ func _create_hud() -> void:
 	ui.add_child(free_arena_warning)
 	var mode_button := Button.new()
 	mode_button.name = "ArenaModeButton"
-	mode_button.text = "MODE %dv%d" % [arena_team_size, arena_team_size]
-	mode_button.position = Vector2(430.0, 82.0)
-	mode_button.size = Vector2(96.0, 22.0)
-	mode_button.add_theme_font_size_override("font_size", 9)
+	mode_button.text = "TEAM %dV%d" % [arena_team_size, arena_team_size]
+	mode_button.tooltip_text = "Cycle arena teams and modes"
+	mode_button.position = Vector2(271.0, 82.0)
+	mode_button.size = Vector2(92.0, 22.0)
+	mode_button.add_theme_font_size_override("font_size", 10)
 	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
 	arena_mode_button_ref = mode_button
 	ui.add_child(mode_button)
 	local_duel_button_ref = Button.new()
 	local_duel_button_ref.name = "LocalDuelButton"
-	local_duel_button_ref.text = "LOCAL 2P"
-	local_duel_button_ref.position = Vector2(530.0, 82.0)
-	local_duel_button_ref.size = Vector2(88.0, 22.0)
-	local_duel_button_ref.add_theme_font_size_override("font_size", 9)
+	local_duel_button_ref.text = "2P"
+	local_duel_button_ref.tooltip_text = "Enable local two-player mode"
+	local_duel_button_ref.position = Vector2(369.0, 82.0)
+	local_duel_button_ref.size = Vector2(60.0, 22.0)
+	local_duel_button_ref.add_theme_font_size_override("font_size", 10)
 	local_duel_button_ref.pressed.connect(_toggle_local_duel_mode)
 	ui.add_child(local_duel_button_ref)
 	tournament_button = Button.new()
 	tournament_button.name = "TournamentButton"
-	tournament_button.text = "TOURNAMENT"
-	tournament_button.position = Vector2(322.0, 82.0)
-	tournament_button.size = Vector2(100.0, 22.0)
-	tournament_button.add_theme_font_size_override("font_size", 9)
+	tournament_button.text = "CUP"
+	tournament_button.tooltip_text = "Tournament bracket"
+	tournament_button.position = Vector2(209.0, 82.0)
+	tournament_button.size = Vector2(56.0, 22.0)
+	tournament_button.add_theme_font_size_override("font_size", 10)
 	tournament_button.pressed.connect(_on_tournament_button_pressed)
 	ui.add_child(tournament_button)
 	competitive_trial_button = Button.new()
 	competitive_trial_button.name = "CompetitiveTrialButton"
-	competitive_trial_button.text = "COMPETE"
-	competitive_trial_button.position = Vector2(212.0, 82.0)
-	competitive_trial_button.size = Vector2(100.0, 22.0)
-	competitive_trial_button.add_theme_font_size_override("font_size", 9)
+	competitive_trial_button.text = "TRIAL"
+	competitive_trial_button.tooltip_text = "Competitive normalized trial"
+	competitive_trial_button.position = Vector2(139.0, 82.0)
+	competitive_trial_button.size = Vector2(64.0, 22.0)
+	competitive_trial_button.add_theme_font_size_override("font_size", 10)
 	competitive_trial_button.pressed.connect(_on_competitive_trial_button_pressed)
 	ui.add_child(competitive_trial_button)
 	_create_competitive_loadout_popup()
@@ -4131,7 +4137,7 @@ func _create_hud() -> void:
 	ui.add_child(loadout_label)
 
 	progress_label = Label.new()
-	progress_label.position = Vector2(20.0, 104.0)
+	progress_label.position = Vector2(20.0, 58.0)
 	progress_label.size = Vector2(600.0, 18.0)
 	progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	progress_label.add_theme_color_override("font_color", Color("#e5d6a3"))
@@ -5504,7 +5510,7 @@ func _finish_match(won: bool) -> void:
 		message_label.text = result_title + "\nTOURNAMENT RESULT SAVED · PRESS ENTER FOR NEXT MATCH"
 	elif competitive_trial_active:
 		message_label.text = result_title + "\nBorrowed normalized loadout · no XP or profile rewards"
-		competitive_trial_button.text = "EXIT TRIAL"
+		competitive_trial_button.text = "EXIT"
 		competitive_trial_button.disabled = false
 	elif local_duel_mode:
 		message_label.text = result_title + "\nLocal two-player exhibition · no profile XP · press ENTER to rematch"

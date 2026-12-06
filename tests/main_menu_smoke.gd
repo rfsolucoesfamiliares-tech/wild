@@ -99,7 +99,7 @@ func _run() -> void:
 	menu.buttons.combat_lab.pressed.emit()
 	await _wait_for_scene()
 	assert(current_scene.name == "AnimaWildsArena" and current_scene.free_training_mode, "Combat Lab should enter the existing free-training simulation")
-	assert(current_scene.rival_team_label.text == "TRAINING DUMMY" and current_scene.ui.get_node("ArenaModeButton").text == "TRAINING", "lab should visibly load its non-rewarding training dummy")
+	assert(current_scene.rival_team_label.text == "TRAINING DUMMY" and current_scene.ui.get_node("ArenaModeButton").text == "TRAIN", "lab should visibly load its non-rewarding training dummy")
 	var lab_creature_id := str(root.get_node("GameState").selected_creature_id)
 	var lab_profile_store = current_scene.profile_store
 	var lab_profile_before: Dictionary = lab_profile_store.get_progress(lab_creature_id).duplicate(true)
