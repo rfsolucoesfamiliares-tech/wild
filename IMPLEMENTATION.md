@@ -1205,3 +1205,8 @@ Foram criadas ilustrações RGBA e ciclos RUN de quatro poses para River Otter e
 ## Ataques básicos Tidecrest/Auricrystal — alpha31
 
 Tidecrest agora executa uma varredura lateral com a cauda e água; Auricrystal executa uma estocada com o chifre cristalino e suas seis pernas articuladas. Ambas as formas usam quatro quadros próprios de preparação, impacto e recuperação, com textura evoluída restaurada após o ataque. Smoke focado preserva determinismo; validators reportam 85 tiras/84 integradas e conteúdo válido. Capturas runtime 640×360: `.agent/evidence/android-evolved-tidecrest-auricrystal-basic-attacks-alpha31.md`. Restantes estados evoluídos continuam abertos.
+
+
+## Android alpha31 publicada — ataques básicos evoluídos
+
+`v0.1.0-alpha.31` publicada e verificada via GitHub Actions run `47655599077` (export `146101323039`, publish `146102073683`). APK arm64 de 121.687.314 bytes; SHA-256 `ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be`; checksum, ZIP, package e assinatura aprovados. Inclui ataques básicos em quatro quadros para Tidecrest/Auricrystal evoluídos e exclui folhas fonte. Evidência `.agent/evidence/android-release-v0.1.0-alpha.31.md`. A auditoria visual global §12 segue aberta; sem teste físico.

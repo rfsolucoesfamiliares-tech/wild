@@ -4907,9 +4907,11 @@
         ".agent/evidence/android-evolved-tidecrest-auricrystal-basic-attacks-alpha31.md",
         ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md",
         ".agent/evidence/android-tidecrest-basic-attack-640x360.png",
-        ".agent/evidence/android-auricrystal-basic-attack-640x360.png"
+        ".agent/evidence/android-auricrystal-basic-attack-640x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.31.md",
+        ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md"
       ],
-      "verification": "PASS alpha31 pré-publicação: Tidecrest/Auricrystal têm ataques básicos evoluídos de quatro quadros; smoke confirma seleção, textura restaurada e hashes determinísticos inalterados. Capturas Android viewport 640x360 revisadas; validate_assets confirma 85 strips/84 runtime, validate_content passa. Actions/APK pendentes; restante da auditoria PROJECT_SPEC.md §12 continua aberto."
+      "verification": "PASS alpha31 publicada: Tidecrest/Auricrystal têm ataques básicos evoluídos de quatro quadros; smoke confirma seleção, textura restaurada e hashes determinísticos inalterados. Capturas Android viewport 640x360 revisadas; validate_assets confirma 85 strips/84 runtime, validate_content passa. Actions run 47655599077: export 146101323039 e publish 146102073683 passaram. APK arm64 121687314 bytes, SHA-256 ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be, checksum e ZIP verificados; pacote/assinatura validados na Actions. Cobertura total PROJECT_SPEC.md §12 ainda aberta; sem handset físico."
     },
     {
       "id": "android.aquatic_race_texture_v1",

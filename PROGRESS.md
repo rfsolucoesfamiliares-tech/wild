@@ -975,3 +975,8 @@ Tidecrest e Auricrystal agora têm sprite evoluído e quatro quadros próprios d
 ## Android alpha31 em preparação — ataques evoluídos
 
 Tidecrest e Auricrystal agora têm quadros próprios de ataque básico; smoke verifica frames/restauração e hash de simulação, validator aceita 85 strips/84 runtime, e conteúdo passa. Duas capturas runtime 640×360 revisadas: `.agent/evidence/android-evolved-tidecrest-auricrystal-basic-attacks-alpha31.md`. Actions/release pendentes; demais estados das formas, handset e auditoria §12 continuam abertos.
+
+
+## Android alpha31 publicada — ataques básicos evoluídos
+
+`v0.1.0-alpha.31` publicada e verificada via GitHub Actions run `47655599077` (export `146101323039`, publish `146102073683`). APK arm64 de 121.687.314 bytes; SHA-256 `ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be`; checksum, ZIP, package e assinatura aprovados. Inclui ataques básicos em quatro quadros para Tidecrest/Auricrystal evoluídos e exclui folhas fonte. Evidência `.agent/evidence/android-release-v0.1.0-alpha.31.md`. A auditoria visual global §12 segue aberta; sem teste físico.
