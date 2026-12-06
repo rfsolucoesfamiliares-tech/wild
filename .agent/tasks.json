@@ -4858,8 +4858,11 @@
         ".agent/evidence/android-aquatic-race-texture-alpha18.md",
         ".agent/evidence/android-aquatic-race-background-alpha18-800x360.png",
         ".agent/evidence/android-moss-badger-swim-frames-alpha20.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.20.md"
-      ]
+        ".agent/evidence/android-release-v0.1.0-alpha.20.md",
+        ".agent/evidence/android-evolved-run-frames-alpha23.md",
+        ".agent/checkpoints/0229-android-evolved-run-frames.md"
+      ],
+      "verification": "Focused alpha23 slice: Godot 4.6.1 arena_attack_visual_smoke PASS (base/evolved frames, restoration, simulation hashes unchanged); tools/validate_assets.py PASS (63 creature strips, 62 integrated). Real 640x360 runtime capture remains blocked by the executor graphical backend and is not claimed. GitHub Actions APK build/release is the next required step; the global PROJECT_SPEC.md §12 audit remains in progress."
     },
     {
       "id": "android.aquatic_race_texture_v1",

@@ -14,6 +14,10 @@ const SPECIES_RUN_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-run-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-run-strip-v1.png"),
 }
+const EVOLVED_RUN_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-run-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-run-strip-v1.png"),
+}
 const SPECIES_AIRBORNE_STRIPS: Dictionary = {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-airborne-strip-v1.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-airborne-strip-v1.png"),
@@ -134,7 +138,11 @@ func _process(_delta: float) -> void:
 		float(arena.player_hit_elapsed),
 		0.18
 	)
-	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time))
+	var evolved_texture_path := ""
+	if bool(arena.player_is_evolved):
+		var evolution: Dictionary = arena.evolution_catalog.get(str(player_fighter.get("evolution_id", "")), {})
+		evolved_texture_path = str(evolution.get("texture", ""))
+	_apply_run_strip(arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time), evolved_texture_path)
 	_apply_airborne_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
 		float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0
@@ -251,7 +259,8 @@ func _process(_delta: float) -> void:
 	_apply_match_outcome_strip(arena, arena.rival_sprite, rival_fighter, false)
 	_apply_idle_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
-		bool(arena.ended) or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0 or bool(arena.player_guarding) or float(arena.player_dash_animation_timer) > 0.0
+		bool(arena.ended) or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0 or bool(arena.player_guarding) or float(arena.player_dash_animation_timer) > 0.0,
+		evolved_texture_path
 	)
 	_apply_idle_strip(
 		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
@@ -259,8 +268,14 @@ func _process(_delta: float) -> void:
 	)
 
 
-func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool) -> void:
+func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool, evolved_texture_path: String = "") -> void:
 	if sprite == null or animation_state != 0 or higher_priority_action: # FighterAnim.IDLE.
+		return
+	if not evolved_texture_path.is_empty():
+		sprite.texture = load(evolved_texture_path)
+		sprite.hframes = 1
+		sprite.vframes = 1
+		sprite.frame = 0
 		return
 	var strip: Texture2D = SPECIES_IDLE_STRIPS.get(str(fighter.get("id", "")))
 	if strip == null:
@@ -495,25 +510,30 @@ func _reaction_frame(elapsed: float, duration: float) -> int:
 	return mini(3, maxi(0, int(floor(elapsed / maxf(duration, 0.001) * 4.0))))
 
 
-func _apply_run_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float) -> void:
+func _apply_run_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, evolved_texture_path: String = "") -> void:
 	if sprite == null:
 		return
 	var sprite_id := sprite.get_instance_id()
 	var species_id := str(fighter.get("id", ""))
-	var run_strip: Texture2D = SPECIES_RUN_STRIPS.get(species_id)
+	var evolution_id := str(fighter.get("evolution_id", ""))
+	var run_strip: Texture2D = EVOLVED_RUN_STRIPS.get(evolution_id) if not evolved_texture_path.is_empty() else SPECIES_RUN_STRIPS.get(species_id)
 	if run_strip != null and animation_state in [1, 8]: # MOVE and RUN from Arena.FighterAnim.
 		sprite.texture = run_strip
 		sprite.hframes = 4
 		sprite.vframes = 1
 		var frame_duration := 0.12 if animation_state == 1 else 0.085
 		sprite.frame = posmod(floori(animation_time / frame_duration), 4)
-		_run_overridden_sprite_ids[sprite_id] = true
+		_run_overridden_sprite_ids[sprite_id] = {"strip": run_strip, "evolved_texture_path": evolved_texture_path}
 		return
 	if not _run_overridden_sprite_ids.has(sprite_id):
 		return
-	if sprite.texture == run_strip:
-		sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
-		sprite.hframes = 4 if fighter.has("idle_animation") else 1
+	var previous_override: Dictionary = _run_overridden_sprite_ids[sprite_id]
+	if sprite.texture == previous_override.strip:
+		var restore_path := str(previous_override.evolved_texture_path)
+		if restore_path.is_empty():
+			restore_path = str(fighter.get("idle_animation", fighter.get("texture", "")))
+		sprite.texture = load(restore_path)
+		sprite.hframes = 1 if not str(previous_override.evolved_texture_path).is_empty() else (4 if fighter.has("idle_animation") else 1)
 		sprite.vframes = 1
 		sprite.frame = 0
 	_run_overridden_sprite_ids.erase(sprite_id)

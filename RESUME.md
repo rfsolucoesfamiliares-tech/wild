@@ -800,3 +800,8 @@ Alpha21 em preparação: quatro ciclos de voo específicos para cada espécie-ba
 
 - Release `v0.1.0-alpha.22` está publicada; Actions `47638562334` e `47638714330` passaram. APK arm64 em `build/` com SHA/manifesto; assinatura, package ID, ZIP, recursos dos obstáculos e exclusão das folhas brutas foram conferidos. Evidência `.agent/evidence/android-release-v0.1.0-alpha.22.md`.
 - Próxima prioridade continua a auditoria global `PROJECT_SPEC.md` §12: ampliar quadros por espécie/forma/estado nos modos apropriados, elevar texturas simples e manter revisão em resolução Android. Goal ativo e incompleto.
+
+## Retomada — checkpoint 0229 / evolução de corrida
+
+- Cindercrest e Bramblefort agora usam quatro poses anatômicas próprias em MOVE/RUN e restauram a ilustração evoluída ao parar. Smokes visual e de proveniência passam; detalhes e hashes em `.agent/evidence/android-evolved-run-frames-alpha23.md`.
+- A tentativa de captura runtime Android 640×360 foi bloqueada pelo executor gráfico e não conta como prova visual. Próximo: enviar compilação ao Actions, publicar `v0.1.0-alpha.23`, validar o APK, remover caches e continuar o gate visual §12. Formas evoluídas em ações de combate, Tidecrest/Auricrystal e demais estados permanecem lacunas.

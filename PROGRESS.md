@@ -902,3 +902,7 @@ A trilha de obstáculos agora reproduz sete estados com quadros próprios para c
 ## 2026-12-06 — Android alpha22 publicada
 
 `v0.1.0-alpha.22` está publicada via Actions: `.agent/evidence/android-release-v0.1.0-alpha.22.md`. Os jobs de push (`47638562334`) e export/publicação (`47638714330`) passaram; APK arm64 98.085.380 bytes, checksum SHA-256 conferido, ZIP íntegro, package ID e assinatura validados no Actions. Quatro sprites e o fundo estão no APK; folhas brutas foram excluídas. `build/` guarda apenas APK/checksum/manifesto mais recentes. Continue a auditoria visual Android §12; Goal permanece aberto.
+
+## 2026-12-06 — Corrida das evoluções alpha23 em preparação
+
+Cindercrest e Bramblefort agora têm quatro quadros próprios de corrida integrados à arena; `arena_attack_visual_smoke` e `tools/validate_assets.py` passam, sem mudança dos hashes de simulação. A captura em runtime 640×360 não foi validada por falha do ambiente gráfico (backend dummy / X11 `BadShmSeg`); isso fica explicitado em `.agent/evidence/android-evolved-run-frames-alpha23.md`. Próximo: build Android Actions e novo Release alpha23, validar APK/assinatura/checksum/ZIP, limpar caches e seguir a auditoria §12. Formas evoluídas em outras ações, outras espécies/estados, leitura visual runtime e validação em handset seguem pendentes.
