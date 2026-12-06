@@ -44,6 +44,7 @@ var status_label: Label
 var course_label: Label
 var oxygen_label: Label
 var result_label: Label
+var hud_panel: PanelContainer
 var player_sprite: Sprite2D
 var rival_sprite: Sprite2D
 var start_signal: AudioStreamPlayer
@@ -239,28 +240,34 @@ func _reset_race() -> void:
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(16.0, 14.0)
-	panel.size = Vector2(608.0, 82.0)
+	hud_panel = PanelContainer.new()
+	hud_panel.name = "AquaticRaceHud"
+	hud_panel.anchor_right = 1.0
+	hud_panel.offset_left = 16.0
+	hud_panel.offset_top = 14.0
+	hud_panel.offset_right = -16.0
+	hud_panel.offset_bottom = 112.0
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#102a36e8")
 	style.border_color = Color("#84d2c8")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(8)
-	panel.add_theme_stylebox_override("panel", style)
-	layer.add_child(panel)
+	hud_panel.add_theme_stylebox_override("panel", style)
+	layer.add_child(hud_panel)
 	var stack := VBoxContainer.new()
-	panel.add_child(stack)
-	status_label = _new_label(stack, 12, Color("#e1f3e9"))
-	course_label = _new_label(stack, 10, Color("#a8e4d5"))
-	oxygen_label = _new_label(stack, 10, Color("#d8df8d"))
-	result_label = _new_label(stack, 11, Color("#f3dc99"))
+	hud_panel.add_child(stack)
+	status_label = _new_label(stack, 15, Color("#e1f3e9"))
+	course_label = _new_label(stack, 13, Color("#a8e4d5"))
+	oxygen_label = _new_label(stack, 13, Color("#d8df8d"))
+	result_label = _new_label(stack, 13, Color("#f3dc99"))
 
 
 func _new_label(parent: Control, size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_font_size_override("font_size", size)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	parent.add_child(label)
 	return label
 

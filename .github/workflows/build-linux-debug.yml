@@ -47,6 +47,9 @@ jobs:
       - name: Run Android viewport coverage smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/android-mobile-screen-coverage-smoke.log --headless --path . --script res://tests/android_mobile_screen_coverage_smoke.gd
 
+      - name: Run aquatic race phone HUD smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/aquatic-race-hud-mobile-smoke.log --headless --path . --script res://tests/aquatic_race_hud_mobile_smoke.gd
+
       - name: Run Android touch controls smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/android-touch-controls-smoke.log --headless --path . --script res://tests/android_touch_controls_smoke.gd
 

@@ -19,8 +19,13 @@ Generated a new transparent 4×1 Moss Badger strip with distinct foreleg reach, 
 
 - `python tools/validate_assets.py`: PASS, including RGBA transparency, four non-empty distinct frames, source reference and recorded hashes.
 - Godot 4.6.1 aquatic swim animation smoke: PASS; all four creatures load four frames, Moss Badger selects v3, player/rival frame timing works, and the simulation remains unchanged.
-- Android landscape runtime screenshots: not captured in this environment. The headless dummy renderer returned a null viewport texture; no graphical runtime visual review is claimed here. The strip itself was reviewed at source resolution.
+- Four runtime contact sheets were captured with the checked-out alpha45 source at an 800×360 viewport per frame, using the desktop OpenGL/Mesa renderer and Godot 4.7.2 (the Actions release build uses Godot 4.6.1). The capture script passed and displays all four swimmers with their offset river-otter rivals. Moss Badger paw reach, compression, kick and recovery read as different poses at phone scale; the rival remains in its separate lane. Visual limitation observed: creatures are small in the 800×360 race scene and HUD text remains tiny. No physical Android handset was tested.
 - Local `.godot` imports/caches and generated `.uid` files are transient and removed before checkpoint.
+- Runtime captures: `android-aquatic-race-moss_badger-swim-frames-alpha45-800x360.png`, plus the Ember Fox, River Otter and Amber Beetle sheets of the same name. Each is a 2×2 contact sheet containing four 800×360 runtime views.
 - Actions push validation `47694051630` and export/release `47694384252` passed. The exported APK manifest explicitly forces Android landscape; v3 texture was found in the APK. Release APK checksum/ZIP, package and signature passed. Full artifact details: `.agent/evidence/android-release-v0.1.0-alpha.45.md`.
+
+## Phone HUD readability follow-up
+
+Review of the runtime sheets found the race HUD too small. The panel now spans the landscape viewport with 16 px side margins, uses 15 px heading / 13 px body text, and wraps long instructions. Added `tests/aquatic_race_hud_mobile_smoke.gd` to verify the intro, race and results layouts at 800×360 and 720×320. Local Godot 4.7.2 headless smoke passed. Release Actions/Godot 4.6.1 validation and the next compiled APK are pending; the checked alpha45 artifact itself remains landscape by manifest.
 
 This slice improves one state for one base species in the aquatic minigame. It does not close the broader §12 animation and texture audit.

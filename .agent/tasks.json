@@ -4988,9 +4988,13 @@
         ".agent/checkpoints/0251-android-landscape-orientation.md",
         ".agent/evidence/android-release-v0.1.0-alpha.44.md",
         ".agent/evidence/android-moss-badger-swim-frames-alpha45.md",
-        ".agent/checkpoints/0252-android-moss-badger-swim-alpha45.md"
+        ".agent/checkpoints/0252-android-moss-badger-swim-alpha45.md",
+        ".agent/evidence/android-aquatic-race-ember_fox-swim-frames-alpha45-800x360.png",
+        ".agent/evidence/android-aquatic-race-moss_badger-swim-frames-alpha45-800x360.png",
+        ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha45-800x360.png",
+        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha45-800x360.png"
       ],
-      "verification": "PASS incremental alpha45: provenance and focused Godot 4.6.1 animation/simulation smoke; Actions 47694051630 push gate and 47694384252 Android export/release passed, including landscape APK manifest, checksum, ZIP, package and signing. Full §12 scope remains open.",
+      "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open.",
       "files": [
         "assets/art/animation_sources/moss-badger-swim-strip-v3.png",
         "assets/art/animation-provenance.json",
@@ -5227,6 +5231,21 @@
         ".agent/evidence/android-release-v0.1.0-alpha.44.md"
       ],
       "verification": "PASS: GitHub Actions 47692224568 asserted project setting SCREEN_LANDSCAPE and inspected exported APK AndroidManifest.xml with aapt; explicit landscape orientation gate passed. All Android smokes, package ID/signature, arm64 export and release passed. APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815; downloaded checksum and ZIP passed. No physical device claim."
+    },
+    {
+      "id": "android.aquatic_race_phone_hud_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.landscape_small_screen_ui_v1"
+      ],
+      "files": [
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_hud_mobile_smoke.gd",
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/android-moss-badger-swim-frames-alpha45.md"
+      ],
+      "acceptance": "Fit the aquatic race HUD to small landscape Android screens, keep essential text legible and wrapped, verify intro/race/result states at 800x360 and 720x320, then pass the Android Actions export and compiled manifest landscape gate.",
+      "evidence": ".agent/evidence/android-moss-badger-swim-frames-alpha45.md"
     }
   ]
 }

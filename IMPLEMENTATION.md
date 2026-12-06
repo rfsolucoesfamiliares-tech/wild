@@ -1321,3 +1321,11 @@ Moss Badger aquatic swim runtime now uses the provenance-recorded v3 four-frame 
 ## Android alpha45 — animação aquática do Moss Badger
 
 A tira v3 com quatro silhuetas anatômicas foi integrada e passou proveniência e smoke de seleção/isolamento da simulação. Release Android alpha45 publicada pelo Actions com manifesto landscape e APK validado. Captura runtime/handset permanecem abertos. Detalhes em `.agent/evidence/android-moss-badger-swim-frames-alpha45.md` e `.agent/evidence/android-release-v0.1.0-alpha.45.md`.
+
+## Capturas runtime Android alpha45
+
+Capturas gráficas dos quatro ciclos aquáticos revisadas a 800×360 por viewport, Godot 4.7.2/Mesa. O v3 do Moss Badger lê os quatro gestos das patas; o HUD e escala de criatura ainda têm lacunas de leitura em telefone. Essas capturas complementam, sem substituir, a validação de export Actions/Godot 4.6.1.
+
+## Android phone HUD follow-up
+
+The aquatic race HUD now expands to the landscape viewport, uses 15/13 px text and wraps long instructions. A focused smoke covers intro, race and result states at 800×360 and 720×320; local Godot 4.7.2 passed. Official Actions/Godot 4.6.1 and the next compiled APK manifest gate remain pending.

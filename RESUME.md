@@ -957,3 +957,11 @@ A orientação do APK compilado foi corrigida e comprovada em alpha44 (manifesto
 ## Android alpha45 publicada — retomada
 
 Release v0.1.0-alpha.45 publicada por Actions 47694384252; APK arm64 exportado com manifesto landscape, checksum/ZIP/package/assinatura aprovados. O nado do Moss Badger usa a tira v3. Manter o Goal aberto: sem teste em aparelho físico, sem captura runtime da nova tira neste ambiente e ainda há lacunas no escopo §12. Próximo: continuar auditoria visual Android e resolver a lacuna restante de maior impacto.
+
+## Capturas runtime alpha45
+
+A sessão desktop permitiu capturar e revisar os quatro ciclos aquáticos em runtime, cada viewport 800×360, com Godot 4.7.2 e OpenGL/Mesa; a release mantém smoke e build oficiais em Godot 4.6.1. O nado do Moss Badger v3 mostra patas com silhuetas de alcance/remo/chute/retorno distintas. HUD da corrida continua com texto pequeno e as criaturas ocupam pouca área na tela; aparelho físico não testado. Ver as quatro folhas em `.agent/evidence/android-aquatic-race-*-swim-frames-alpha45-800x360.png`.
+
+## Próxima fatia Android — HUD aquático
+
+O HUD aquático agora usa largura responsiva e fonte maior com quebra de linha. Smoke direcionado passou localmente em 800×360 e 720×320. Validar em Actions/Godot 4.6.1 e confirmar o manifesto landscape no próximo APK; a orientação do projeto já está em `SCREEN_LANDSCAPE=0`.

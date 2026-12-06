@@ -1086,3 +1086,11 @@ Revisão da lacuna de nado: os quadros do texugo mudavam pouco a silhueta das pa
 ## Android alpha45 publicada — nado do Moss Badger
 
 Actions `47694051630` validou o commit; Actions `47694384252` exportou e publicou [v0.1.0-alpha.45](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.45). O APK Android arm64 tem 149.865.106 bytes, SHA-256 `32ea994a7474a8745bb4855e97b4217cb6baae03bfab75e1e5697e9a7f02a6a1`; checksum e ZIP passaram. Log de export confirmou manifesto `landscape`; smokes, assets, pacote e assinatura passaram. Só o APK mais recente permanece local. Captura gráfica de runtime e teste físico continuam pendentes; auditoria §12 continua aberta. Evidências: `.agent/evidence/android-moss-badger-swim-frames-alpha45.md` e `.agent/evidence/android-release-v0.1.0-alpha.45.md`.
+
+## 2026-12-06 — Capturas de runtime alpha45
+
+Com o desktop gráfico disponível, gerei e revisei capturas OpenGL/Mesa das quatro espécies da Corrida Aquática a viewport 800×360 (quatro quadros por folha). Moss Badger v3 exibe mudanças de alcance, compressão e chute das patas; rivais permanecem em faixa separada. Godot 4.7.2 foi usado somente para revisão gráfica; Actions/Godot 4.6.1 continua sendo a validação de release e passou. As capturas mostraram uma lacuna restante: criaturas pequenas e texto do HUD miúdo nesta corrida em landscape telefone. PNGs e detalhes em `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.
+
+## Android aquatic HUD small-screen follow-up
+
+Expanded the aquatic race HUD to the landscape viewport, increased text to 15/13 px, and enabled wrapping. The focused phone smoke passes locally on Godot 4.7.2 at 800×360 and 720×320 for intro, race, and results states. The official Godot 4.6.1 Actions build and compiled APK landscape gate are pending. Evidence: `.agent/evidence/android-moss-badger-swim-frames-alpha45.md`.
