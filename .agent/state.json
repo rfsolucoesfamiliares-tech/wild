@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0205-android-knockout-outcome-frames.md",
-  "next_action": "Run GitHub Actions Android compile for alpha10, correct any failures and rerun, publish the validated APK as v0.1.0-alpha.10, then continue Android HUD readability and remaining per-species animation/procedural texture coverage.",
+  "last_checkpoint": ".agent/checkpoints/0206-android-alpha10-release.md",
+  "next_action": "Fix Android 800x360 arena HUD label compression; then continue per-species interaction/rest/channeling/transformation/evolution/swim/flight coverage and procedural texture quality review, with runtime evidence and an Actions APK release for the next compiling version.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1798,7 +1798,9 @@
     "tools/capture_knockdown_recovery_visuals.gd",
     ".agent/evidence/android-release-v0.1.0-alpha.9.md",
     ".agent/checkpoints/0204-android-alpha9-release.md",
-    ".agent/evidence/android-knockout-outcome-frames-alpha10.md"
+    ".agent/evidence/android-knockout-outcome-frames-alpha10.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.10.md",
+    ".agent/checkpoints/0206-android-alpha10-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3053,13 +3055,24 @@
     "artifact_validation": "PASS: Actions Android export, package/signature checks, downloaded release SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0200-android-alpha7-release.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0206-android-alpha10-release.md",
   "operational_task": {
     "id": "android.creature_animation_action_states_v1",
     "status": "in_progress",
-    "verification": "Alpha7 is published with four authored airborne frames per playable species, selected in arena for player and rival. Actions push run 47607313483 and release run 47607471244 passed Android small-screen UI, viewport, touch, pause/navigation, animation smokes, arm64 export, package/signature checks and release. APK SHA-256 52a1f835dba4d99d3dfbf79027ae4cfc43248eea59be5521db349b53d72ea357; downloaded checksum and ZIP passed. Four-state capture/contact sheet and deterministic hash-isolation smoke passed at 800×360. Remaining action states, other screens, procedural texture review and physical Android device validation are still open."
+    "verification": "PASS: four-species authored knockout and victory/defeat frame strips, visual Android 800x360 evidence and deterministic animation smoke. Actions push run 47612974517 and release run 47613110350 succeeded, including Android UI/touch/pause/animation checks and arm64 APK package/signature checks. Release v0.1.0-alpha.10 APK downloaded; checksum and ZIP integrity passed. Remaining: HUD overlap, broader species/state coverage, procedural texture audit, physical device.",
+    "release_tag": "v0.1.0-alpha.10",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10"
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"
+  },
+  "latest_android_release": {
+    "tag": "v0.1.0-alpha.10",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.10",
+    "source_commit": "36c7aaad559eb609b60f64e2924706551bd60d4d",
+    "actions_build_run": "47612974517",
+    "actions_release_run": "47613110350",
+    "apk_sha256": "640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90",
+    "apk_size_bytes": 83989649
   }
 }

@@ -4738,8 +4738,11 @@
         ".agent/evidence/android-animation-review-alpha10.png",
         ".agent/evidence/android-animation-review-alpha10.json",
         "tools/capture_android_knockout_outcome_visuals.gd",
-        ".agent/checkpoints/0205-android-knockout-outcome-frames.md"
-      ]
+        ".agent/checkpoints/0205-android-knockout-outcome-frames.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.10.md",
+        ".agent/checkpoints/0206-android-alpha10-release.md"
+      ],
+      "verification": "PASS: alpha10 Actions runs 47612974517 (build) and 47613110350 (Android release) succeeded. APK checksum 640bf5579a5afbbbf3c132be7b72b0af4c03aa2e19bcde3c0120a3e6635cda90; downloaded and ZIP-validated. Android small-screen, viewport, touch, pause and animation smokes passed. Visual and per-frame evidence added; HUD compression and remaining spec states are explicitly open."
     }
   ]
 }
