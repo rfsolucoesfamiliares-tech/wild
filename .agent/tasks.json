@@ -4983,7 +4983,10 @@
         ".agent/evidence/android-release-v0.1.0-alpha.41.md",
         ".agent/evidence/android-arena-phone-hud-alpha43.md",
         ".agent/checkpoints/0250-android-arena-phone-hud.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.43.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.43.md",
+        ".agent/evidence/android-landscape-orientation-alpha44.md",
+        ".agent/checkpoints/0251-android-landscape-orientation.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.44.md"
       ],
       "verification": "Android arena HUD touch targets/type increased and mobile-screen smoke assertions added; `git diff --check` passes. GitHub Actions and alpha43 release pending. No refreshed visual capture or handset verification claimed. Global §12 audit remains open for all other species/forms/states/modes/textures. Alpha43 additionally raises arena HUD touch targets/type; the global animation/texture audit and physical-device review remain open."
     },
@@ -5202,7 +5205,7 @@
     },
     {
       "id": "android.landscape_android_build_gate_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_small_screen_ui_v1"
       ],
@@ -5212,9 +5215,10 @@
         "tests/android_mobile_screen_coverage_smoke.gd",
         ".github/workflows/build-linux-debug.yml",
         ".agent/evidence/android-landscape-orientation-alpha44.md",
-        ".agent/checkpoints/0251-android-landscape-orientation.md"
+        ".agent/checkpoints/0251-android-landscape-orientation.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.44.md"
       ],
-      "verification": "Source config is corrected to SCREEN_LANDSCAPE=0; project-setting and APK-manifest gates added. GitHub Actions and alpha44 release pending."
+      "verification": "PASS: GitHub Actions 47692224568 asserted project setting SCREEN_LANDSCAPE and inspected exported APK AndroidManifest.xml with aapt; explicit landscape orientation gate passed. All Android smokes, package ID/signature, arm64 export and release passed. APK SHA-256 f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815; downloaded checksum and ZIP passed. No physical device claim."
     }
   ]
 }

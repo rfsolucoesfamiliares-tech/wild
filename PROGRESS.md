@@ -1073,3 +1073,9 @@ Esta entrega cobre somente a faixa HUD da arena; não há nova captura gráfica 
 A auditoria da configuração identificou que `project.godot` usava `window/handheld/orientation=1`; o valor da enumeração do Godot é `SCREEN_PORTRAIT`. Os testes anteriores ajustavam viewports para dimensões horizontais e não conferiam nem a configuração exportada nem o manifesto do APK, por isso não detectavam o erro. A configuração agora usa `0` (`SCREEN_LANDSCAPE`).
 
 Adicionei uma asserção da orientação ao smoke de cobertura móvel e um gate de export que lê `AndroidManifest.xml` do APK com `aapt` e rejeita manifesto sem orientação landscape explícita. Validação Actions e release alpha44 ainda pendentes; manter goal ativo até a Action comprovar a orientação compilada. A verificação física em dispositivo continua aberta.
+
+## Android alpha44 publicada — orientação paisagem corrigida
+
+A auditoria descobriu que `window/handheld/orientation=1` significa retrato no Godot; corrigi para `0` (`SCREEN_LANDSCAPE`). Actions `47692224568` passou no smoke do setting e no gate do `AndroidManifest.xml` compilado (`PASS: exported APK manifest forces Android landscape orientation`), além dos smokes, proveniência, export arm64, package e assinatura. Release [v0.1.0-alpha.44](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.44), APK 149.172.628 bytes, SHA-256 `f29740ef67066b12c0b22d9ac1349ad73f130b5cec5d24ab1b18070e23029815`; checksum e ZIP verificados após download. Evidência `.agent/evidence/android-landscape-orientation-alpha44.md`.
+
+Não houve teste em aparelho físico; a auditoria da seção 12, legibilidade dos menus e validação handset continuam abertas.
