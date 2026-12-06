@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0201-android-defense-dodge-frames.md",
-  "next_action": "Publish the current compiling Android build as alpha8 through GitHub Actions, then continue recovery/outcome animation frames, procedural texture review and remaining phone-scale species/state coverage.",
+  "last_checkpoint": ".agent/checkpoints/0202-android-alpha8-release.md",
+  "next_action": "Continue PROJECT_SPEC animation-state coverage beyond guard/dodge: recovery, knockdown and outcomes; audit procedural textures and exploration/minigames at Android phone scale, refining poses with weak silhouettes.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1785,7 +1785,9 @@
     ".agent/logs/android-touch-controls-smoke.log",
     ".agent/logs/android-pause-navigation-smoke.log",
     ".agent/logs/arena-attack-visual-smoke.log",
-    ".agent/logs/arena-guard-dodge-visual-smoke.log"
+    ".agent/logs/arena-guard-dodge-visual-smoke.log",
+    ".agent/evidence/android-release-v0.1.0-alpha.8.md",
+    ".agent/checkpoints/0202-android-alpha8-release.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3029,15 +3031,15 @@
     "status": "complete",
     "platform": "Android arm64-v8a debug APK",
     "artifact": "build/anima-wilds-android-debug.apk",
-    "artifact_sha256": "52a1f835dba4d99d3dfbf79027ae4cfc43248eea59be5521db349b53d72ea357",
-    "artifact_bytes": 65662529,
-    "actions_push_run": 47607313483,
-    "actions_build_run": 47607471244,
-    "actions_release_run": 47607471244,
-    "release_tag": "v0.1.0-alpha.7",
-    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.7",
-    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species attack, MOVE/RUN and airborne frame animation",
-    "artifact_validation": "PASS: Actions Android export, package/signature checks, release downloaded SHA-256 and ZIP archive integrity"
+    "artifact_sha256": "ae14a86c5b3d69c45df9873b2ba8d7240d5381a151c56ce92f6338836ae1c34e",
+    "artifact_bytes": 73315901,
+    "actions_push_run": 47609569036,
+    "actions_build_run": 47609678434,
+    "actions_release_run": 47609678434,
+    "release_tag": "v0.1.0-alpha.8",
+    "release_url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.8",
+    "smoke": "PASS: Android small-screen UI, viewport, touch controls, pause navigation and four-species attack, MOVE/RUN, airborne, guard and dodge frame animation",
+    "artifact_validation": "PASS: Actions Android export, package/signature checks, downloaded release SHA-256 and ZIP archive integrity"
   },
   "updated_at": "2026-12-06",
   "latest_operational_checkpoint": ".agent/checkpoints/0200-android-alpha7-release.md",

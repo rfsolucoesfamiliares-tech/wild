@@ -4721,7 +4721,9 @@
         ".agent/logs/android-touch-controls-smoke.log",
         ".agent/logs/android-pause-navigation-smoke.log",
         ".agent/logs/arena-attack-visual-smoke.log",
-        ".agent/logs/arena-guard-dodge-visual-smoke.log"
+        ".agent/logs/arena-guard-dodge-visual-smoke.log",
+        ".agent/evidence/android-release-v0.1.0-alpha.8.md",
+        ".agent/checkpoints/0202-android-alpha8-release.md"
       ]
     }
   ]
