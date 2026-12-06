@@ -985,3 +985,8 @@ Tidecrest e Auricrystal agora têm quadros próprios de ataque básico; smoke ve
 ## Android alpha32 em preparação — ataques pesados evoluídos
 
 Tidecrest/Auricrystal agora têm quatro poses próprias para ataque pesado. Smoke verifica fases e hashes distintos, arte restaurada e determinismo; validators/importação passam com 87 tiras (86 integradas). Capturas OpenGL runtime landscape 640×360 revisadas: `.agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md`. Actions/APK pendentes; demais estados e gate global §12 continuam abertos.
+
+
+## Android alpha32 publicada — ataques pesados evoluídos
+
+`v0.1.0-alpha.32` compilada/publicada pelo Actions `47657366317` (export `146106803626`, publish `146107460553`). APK arm64 123.236.138 bytes; SHA-256 `3a2e4c329aff41cc1b7448bb02af2ad4e9e290f397a345eca77f476c78842bc4`; checksum, ZIP, package e assinatura passam. Capturas runtime 640×360 e evidência `.agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md`. Gate §12 segue aberto.

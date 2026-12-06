@@ -3289,17 +3289,18 @@
     "assets/art/source_sheets/cindercrest-hit-reaction-source-v1.png.import": "9092da48f73e8d679d1408dab3bbe9a524f05dc14fcd50fc949d5ba350c949e4",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png": "bb1dfae14854bbde24257b13f6b6e3762de979dcf7b5cd5bbce244c9cc6ce2fe",
     "assets/art/source_sheets/bramblefort-hit-reaction-source-v1.png.import": "e1e255d62d1d437539559b883f87c3f10bbd0240852bb04aa37339839178c601",
-    "build/anima-wilds-android-debug.apk": "ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be",
-    "build/ANDROID-SHA256SUMS": "0c7f456e63ed1e3a017af3c0c67065878afd8c0a1a820a273cabcc907ccab716",
-    "build/ANDROID-BUILD-MANIFEST.txt": "698c0f6ba257aa6e19a81b8f59efa5260409dc3c72da855fb8988f28e0f11fe1",
+    "build/anima-wilds-android-debug.apk": "3a2e4c329aff41cc1b7448bb02af2ad4e9e290f397a345eca77f476c78842bc4",
+    "build/ANDROID-SHA256SUMS": "5eb604f9daffb6f99179a5b6fbbc9f7237d44ad4b9d503337bba4c5f0d48813b",
+    "build/ANDROID-BUILD-MANIFEST.txt": "9a97c8dd2ff81af03b20013e00374e088d125b87791708a147cdadfd5304ed16",
     ".agent/evidence/android-release-v0.1.0-alpha.31.md": "cbe7678eaf0f962ce558b8d200e3817e341240f07a0f99c66c02ba292fea2f11",
     ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md": "a33641582db97e872fafe1f7b4a7605b820795941aeb31371a44005ffeef1c7c",
     ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md": "e1fd072afba1ca6a12d51b06a55ba49cd5f71eec727126943a1438e42d59a458",
-    ".agent/checkpoints/0239-android-evolved-tidecrest-auricrystal-heavy-attacks.md": "04e9540be1212c92c87b3bcd2c9b9380df638fe8ead954466434b10a1b50ed5f",
+    ".agent/checkpoints/0239-android-evolved-tidecrest-auricrystal-heavy-attacks.md": "42c7c49655b5f4e477c80b80e78635db737c220c1251755d645b90aba4b7b173",
     ".agent/evidence/android-tidecrest-heavy-attack-640x360.png": "9496274620ee9ca9371c57c8242db3559fd27538c7700da9dc74726f502ed903",
     ".agent/evidence/android-auricrystal-heavy-attack-640x360.png": "56598071420f82d42bff18914c2ad4f510377f3bb860d9f3b059833a8a2a3f9b",
     "assets/art/animation_sources/tidecrest-heavy-attack-strip-v1.png": "977463c494cd8e03f0849dec49edd372b9c23ed579275bea4fc7cfeec654e70f",
-    "assets/art/animation_sources/auricrystal-heavy-attack-strip-v1.png": "342c7c87a8b3ea3ae18e2bfe021c18568814f6c53b6845863c97a7e677fa54b5"
+    "assets/art/animation_sources/auricrystal-heavy-attack-strip-v1.png": "342c7c87a8b3ea3ae18e2bfe021c18568814f6c53b6845863c97a7e677fa54b5",
+    ".agent/evidence/android-release-v0.1.0-alpha.32.md": "6876cf84bf65b4a7259a9d077219542a3ef600f6bc4a8b4a9041c84e75b6f7e1"
   },
   "active_execution": "alpha31: ataques básicos Tidecrest/Auricrystal integrados e revisados; publicação GitHub Actions pendente",
   "updated_at": "2026-12-06",
@@ -3461,17 +3462,17 @@
     ".agent/checkpoints/0235-android-evolved-recovery-outcome.md": "ef5237d1c82cb99df70eecf3c5a23058a574ff19622185a16af333908183f284"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.31",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.31",
-    "source_commit": "d71539c1f1baef188809dbf39e082e0266063620",
-    "actions_build_run": "47655599077",
-    "actions_release_run": "47655599077",
-    "export_job": "146101323039",
-    "publish_job": "146102073683",
-    "apk_sha256": "ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be",
-    "apk_size_bytes": 121687314,
+    "tag": "v0.1.0-alpha.32",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.32",
+    "source_commit": "5b28b976ea4b667de8ff5ef2fa2ae6a6289878d3",
+    "actions_build_run": "47657366317",
+    "actions_release_run": "47657366317",
+    "export_job": "146106803626",
+    "publish_job": "146107460553",
+    "apk_sha256": "3a2e4c329aff41cc1b7448bb02af2ad4e9e290f397a345eca77f476c78842bc4",
+    "apk_size_bytes": 123236138,
     "package": "com.rfsolucoesfamiliares.animawilds"
   },
-  "current_release_target": "v0.1.0-alpha.31",
-  "artifact_validation": "PASS alpha32 local: animações pesadas evoluídas Tidecrest/Auricrystal, smoke de frames/determinismo, validate_assets 87/86, validate_content e importação; capturas 640x360 revisadas. Actions/APK alpha32 pendentes; auditoria §12 segue ativa."
+  "current_release_target": "v0.1.0-alpha.32",
+  "artifact_validation": "PASS alpha32 publicada: Actions run 47657366317 (export 146106803626, publish 146107460553). APK arm64 123236138 bytes; SHA-256/ZIP conferidos, package/assinatura CI validados e strips pesados Tidecrest/Auricrystal presentes; source_sheets ausentes. build/ mantém somente APK/SHA/manifesto. Gate visual §12 segue aberto."
 }
