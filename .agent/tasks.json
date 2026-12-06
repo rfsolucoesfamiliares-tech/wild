@@ -4506,7 +4506,7 @@
     },
     {
       "id": "android.landscape_small_screen_ui_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "distribution.android_debug_prerelease_v1"
       ],
@@ -4528,13 +4528,15 @@
         ".agent/evidence/android-small-screen-ui-v1.md",
         ".agent/evidence/android-main-menu-800x360.png",
         ".agent/evidence/android-minigames-800x360.png",
-        ".agent/evidence/android-collection-800x360.png"
+        ".agent/evidence/android-collection-800x360.png",
+        ".agent/evidence/android-release-v0.1.0-alpha.2.md",
+        ".agent/checkpoints/0191-android-touch-controls.md"
       ],
-      "verification": "Local PASS: responsive landscape menu capture at 800x360 and android_small_screen_ui_smoke/main_menu_smoke. Android Actions APK validation is queued with the virtual-controls release commit."
+      "verification": "PASS: local full make test; focused 800x360 UI and multi-touch control smokes; GitHub Actions run 47595248898 imported resources, passed both Android smokes, exported/validated arm64 APK, and published v0.1.0-alpha.2. Physical handset testing is not claimed."
     },
     {
       "id": "android.virtual_controls_haptics_v1",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_small_screen_ui_v1"
       ],
@@ -4550,9 +4552,27 @@
       ],
       "acceptance": "Add reusable Android on-screen touch controls to playable modes: movement/directional control anchored bottom-right and command buttons bottom-left; preserve multi-touch/diagonal input and route through existing game actions. On touch begin, use brief subtle vibration when supported; degrade silently when unsupported/disabled. Verify touch routing and Android Actions APK build.",
       "evidence": [
-        ".agent/evidence/android-touch-controls-v1.md"
+        ".agent/evidence/android-touch-controls-v1.md",
+        ".agent/evidence/android-release-v0.1.0-alpha.2.md",
+        ".agent/checkpoints/0191-android-touch-controls.md"
       ],
-      "verification": "Local PASS: Android touch-controls smoke verifies bottom-right directional, bottom-left commands, multi-touch, diagonal movement, releases, arena command routing and haptic trigger count. Actions APK validation is queued with the release commit; no physical handset haptic test has been run."
+      "verification": "PASS: local full make test; focused 800x360 UI and multi-touch control smokes; GitHub Actions run 47595248898 imported resources, passed both Android smokes, exported/validated arm64 APK, and published v0.1.0-alpha.2. Physical handset testing is not claimed."
+    },
+    {
+      "id": "android.mobile_screen_coverage_v1",
+      "status": "in_progress",
+      "depends_on": [
+        "android.landscape_small_screen_ui_v1",
+        "android.virtual_controls_haptics_v1"
+      ],
+      "files": [
+        "scenes/",
+        "scripts/",
+        "tests/",
+        ".agent/OPERATING_ADDENDUM.md"
+      ],
+      "acceptance": "Audit all Android menu, settings, selection, pause and gameplay routes at representative small landscape viewports; fix clipping, unreadable text or inadequate touch targets; verify touch navigation and safe-area behavior in reusable smokes and ship the next compilable Android APK through Actions.",
+      "evidence": []
     }
   ]
 }

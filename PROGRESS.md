@@ -771,3 +771,9 @@ A terceira tentativa completou exportação e assinatura, mas a validação estr
 O proprietário direcionou todo o trabalho futuro exclusivamente ao Android e pediu que estes requisitos sejam prioridades explícitas do Goal: landscape, menus adaptados e legíveis em telas pequenas, direcional virtual no canto inferior direito, comandos no esquerdo e vibração tátil breve/sutil compatível com o dispositivo. O Goal nativo e `.agent/OPERATING_ADDENDUM.md` foram atualizados. O projeto já tem setting landscape, mas os demais critérios móveis ainda precisam ser implementados. Evidência de direção: checkpoint 0190.
 
 A coleta de combate não Android foi pausada por orientação do proprietário em 56.160 partidas/130 seeds contíguos; seu manifesto permanece disponível para retomada. Próxima unidade: `android.landscape_small_screen_ui_v1`.
+
+## 2026-12-06 — Android landscape e controles táteis publicados
+
+- Implementados layout landscape responsivo em 800×360, controles virtuais à direita/esquerda, multitouch/diagonal e pulso háptico curto em dispositivos Android compatíveis. Smokes focados e `make test` passaram.
+- Actions run `47595248898` publicou `v0.1.0-alpha.2` após validar import, APK arm64, package ID, ZIP e assinatura. Checksum `035e93d2e9e1710d1c82cc1d85ce73fb7c397077bc2b5d9daf7174ba671c08e6`; não houve teste físico em aparelho.
+- Foco permanece Android-only; próxima tarefa: ampliar auditoria de menus, configurações, seleção, pausa e navegação tátil em telas pequenas. Benchmark de combate segue pausado em 56.160 partidas.

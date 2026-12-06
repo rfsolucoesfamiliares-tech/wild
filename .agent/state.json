@@ -6,7 +6,7 @@
   "spec_sha256": "a8b8f1972bd850f7b267b602f464a83dbe839c297c5f7f75d656b440d59b0420",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.virtual_controls_haptics_v1",
+  "current_task": "android.mobile_screen_coverage_v1",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -218,7 +218,9 @@
     "arena.casual_free_player_input_routing_v1",
     "distribution.github_actions_build_0180",
     "phase1.main_menu_full_access",
-    "distribution.android_debug_prerelease_v1"
+    "distribution.android_debug_prerelease_v1",
+    "android.landscape_small_screen_ui_v1",
+    "android.virtual_controls_haptics_v1"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -229,8 +231,7 @@
     "arena.competitive_casual_free_modes",
     "equipment.pve_inventory_economy_v1",
     "audio.full_catalog_v1",
-    "android.landscape_small_screen_ui_v1",
-    "android.virtual_controls_haptics_v1"
+    "android.mobile_screen_coverage_v1"
   ],
   "dependencies": [
     "Godot 4.6.1 stable runtime",
@@ -239,7 +240,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0189-android-prerelease-published.md",
-  "next_action": "Validate the Android landscape menus and virtual touch controls on GitHub Actions, publish the alpha APK, then continue Android-only improvements to complete touch navigation and small-screen layouts.",
+  "next_action": "Continue Android-only adaptation by auditing remaining menus, settings, selection and pause screens at small landscape sizes, then extend touch navigation validation across gameplay routes and publish each compilable Android version via Actions.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1745,7 +1746,11 @@
     ".agent/checkpoints/0187-android-etc2-import.md",
     ".agent/checkpoints/0188-android-app-icon.md",
     ".agent/evidence/android-release-v0.1.0-alpha.1.md",
-    ".agent/checkpoints/0189-android-prerelease-published.md"
+    ".agent/checkpoints/0189-android-prerelease-published.md",
+    ".agent/evidence/android-small-screen-ui-v1.md",
+    ".agent/evidence/android-touch-controls-v1.md",
+    ".agent/evidence/android-release-v0.1.0-alpha.2.md",
+    ".agent/checkpoints/0191-android-touch-controls.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2950,11 +2955,11 @@
     "updated_at_epoch_seconds": 1796492539
   },
   "updated_at": "2026-12-06",
-  "latest_operational_checkpoint": ".agent/checkpoints/0190-android-priorities.md",
+  "latest_operational_checkpoint": ".agent/checkpoints/0191-android-touch-controls.md",
   "operational_task": {
-    "id": "android.virtual_controls_haptics_v1",
+    "id": "android.mobile_screen_coverage_v1",
     "status": "in_progress",
-    "verification": "Small-screen landscape UI and virtual controls/haptics are implemented; full make test and focused 800x360/multi-touch smokes pass locally. GitHub Actions Android build and release validation are pending."
+    "verification": "Owner-prioritized landscape UI and virtual controls are implemented, locally tested and shipped in v0.1.0-alpha.2. Continue the Android-only goal by auditing remaining small-screen routes and touch navigation."
   },
   "operational_hashes": {
     "build/anima-wilds-linux-debug.x86_64": "43393319d6d45ebb9d6ba7ee078c17865dcdc294d280a470b7420b5ba7b54355"

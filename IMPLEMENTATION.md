@@ -1049,3 +1049,9 @@ A Action `47590418923` gerou build Linux testada e APK arm64; validou package ID
 ## 2026-12-06 — Prioridade Android
 
 O Goal único ativo passou a priorizar exclusivamente Android. O jogo já configura orientação paisagem no projeto; isso não comprova adequação de menus, controles de toque ou haptics. Foram registradas as prioridades de menus legíveis em viewports pequenos, direcional virtual inferior direito, botões inferiores esquerdos e vibração curta/sutil em `.agent/OPERATING_ADDENDUM.md`. Benchmark fora do foco Android pausado no último lote completo (56.160/100.000), com manifesto preservado. Próxima unidade de implementação: `.agent/tasks.json`, `android.landscape_small_screen_ui_v1`.
+
+## 2026-12-06 — Android landscape e controles táteis alpha2
+
+- `window/handheld/orientation=1` mantém landscape; `window/stretch/aspect="expand"` permite adaptação do layout. Main menu, minigames hub e coleção centralizam conteúdo em landscape de 800×360 e usam alvos/fontes maiores. Capturas e smoke dedicado passam.
+- Overlay reutilizável oferece direcional inferior direito, seis botões inferiores esquerdos, movimento diagonal, multitouch, limpeza de ações e vibração curta/sutil por toque em Android compatível. Preset pede permissão VIBRATE.
+- `make test`, UI smoke 800×360 e touch smoke passaram. Actions run `47595248898` publicou APK `v0.1.0-alpha.2`; Actions verificou pacote, ZIP, assinatura e SHA-256. Sem alegação de teste físico. Evidência `.agent/evidence/android-release-v0.1.0-alpha.2.md`, checkpoint 0191.

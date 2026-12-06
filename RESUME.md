@@ -708,3 +708,9 @@ Benchmark v4 em 99.792/100.000, 231 lotes válidos, zero timeout; último lote c
 - O proprietário definiu Android como foco exclusivo a partir daqui. O Goal único continua Anima Wilds 1.0; o novo adendo prioritário exige landscape, menus legíveis/tocáveis em telas pequenas, direcional no canto inferior direito, botões de comando no inferior esquerdo e feedback háptico breve/sutil em hardware compatível.
 - O setting de orientação paisagem já existe; adaptação de menus/toque e controles ainda pendentes. Próxima unidade: `android.landscape_small_screen_ui_v1`; depois `android.virtual_controls_haptics_v1`. Builds Android compiláveis seguem pelo Actions.
 - Benchmark v5 fora do escopo foi parado no último lote: 130 seeds/56.160 partidas completas, manifesto `.agent/evidence/ai-combat-benchmark-100k-v5-progress.json` preservado para retomada.
+
+## Retomada — checkpoint 0191 Android landscape e toque
+
+- Implementadas e verificadas localmente as prioridades do proprietário: landscape, menus adaptados a 800×360, direcional virtual inferior direito, comandos inferiores esquerdos, multitouch/diagonal e pulso háptico curto em Android compatível.
+- `make test`, Android UI smoke, touch controls smoke e Actions run `47595248898` passaram. Release alpha `v0.1.0-alpha.2`: https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.2; APK arm64 57,811,763 bytes, SHA-256 `035e93d2e9e1710d1c82cc1d85ce73fb7c397077bc2b5d9daf7174ba671c08e6`. Dispositivo físico não testado.
+- Trabalho segue exclusivamente Android. Próxima unidade `android.mobile_screen_coverage_v1`: revisar demais telas e fluxos em landscape pequeno. Benchmark v5 continua pausado em 130 seeds/56.160 partidas com manifesto preservado.
