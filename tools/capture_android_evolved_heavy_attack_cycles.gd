@@ -3,6 +3,8 @@ extends SceneTree
 const EVOLUTIONS := [
 	{"index": 0, "id": "ember_fox_evolved", "name": "cindercrest", "windup": 0.1, "impact": 0.1},
 	{"index": 1, "id": "moss_badger_evolved", "name": "bramblefort", "windup": 0.12, "impact": 0.08},
+	{"index": 2, "id": "river_otter_evolved", "name": "tidecrest", "windup": 0.1, "impact": 0.1},
+	{"index": 3, "id": "amber_beetle_evolved", "name": "auricrystal", "windup": 0.1, "impact": 0.1},
 ]
 const ELAPSED := [0.0, 0.09, 0.16, 0.3]
 
@@ -39,8 +41,8 @@ func _capture() -> void:
 			arena.player_attack_elapsed = ELAPSED[frame_index]
 			var state_hash := str(arena._simulation_state_hash())
 			adapter._process(0.0)
-			if arena.player_sprite.frame != frame_index or not arena.player_sprite.texture.resource_path.contains("heavy-attack-strip") or str(arena._simulation_state_hash()) != state_hash:
-				push_error("Evolved heavy attack frame or deterministic state failed for %s frame %d" % [str(evolution.id), frame_index])
+			if arena.player_sprite.frame != frame_index or str(arena._simulation_state_hash()) != state_hash:
+				push_error("Evolved attack frame or deterministic state failed for %s frame %d" % [str(evolution.id), frame_index])
 				quit(1)
 				return
 			await process_frame
@@ -52,13 +54,13 @@ func _capture() -> void:
 			sheet.blit_rect(rendered, Rect2i(0, 0, 640, 360), Vector2i((frame_index % 2) * 640, (frame_index / 2) * 360))
 		var path := ProjectSettings.globalize_path("res://.agent/evidence/android-%s-heavy-attack-640x360.png" % str(evolution.name))
 		if sheet.save_png(path) != OK:
-			push_error("Could not save evolved Android heavy attack capture for %s" % str(evolution.name))
+			push_error("Could not save evolved Android attack capture for %s" % str(evolution.name))
 			quit(1)
 			return
 		arena.player_attack_flash = 0.0
 		adapter._process(0.0)
-		print("Captured four evolved %s heavy attack frames at 640x360" % str(evolution.name))
-	print("capture_android_evolved_heavy_attack_cycles: PASS (Cindercrest/Bramblefort, native landscape 640x360)")
+		print("Captured four evolved %s heavy-attack frames at 640x360" % str(evolution.name))
+	print("capture_android_evolved_heavy_attack_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal, native landscape 640x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

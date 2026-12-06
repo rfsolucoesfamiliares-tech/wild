@@ -2382,6 +2382,70 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_heavy_attack",
+      "asset": "assets/art/animation_sources/tidecrest-heavy-attack-strip-v1.png",
+      "asset_sha256": "977463c494cd8e03f0849dec49edd372b9c23ed579275bea4fc7cfeec654e70f",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-heavy-attack-source-v1.png",
+      "source_sheet_sha256": "36041cd1051ef449acf564692afcd12624a1a81307707a6e5352560618804764",
+      "prompt": "Four sequential evolved Tidecrest heavy water-tail-smash drawings: low coiled anticipation with tail raised, twisting hind-leg drive as water gathers, airborne crescent-water tail impact, and planted forepaw recovery as the wave falls. Preserve exact blue-gray river-otter anatomy, ivory muzzle/chest, cyan swirls, jeweled translucent water crest and long finned tail; each frame visibly redraws the spine, fore/hind legs, tail curl, face and water silhouette. Generated a transparent 2x2 pose atlas and normalized four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved water-tail-smash with distinct anticipation, drive, impact and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved heavy-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_heavy_attack",
+      "asset": "assets/art/animation_sources/auricrystal-heavy-attack-strip-v1.png",
+      "asset_sha256": "342c7c87a8b3ea3ae18e2bfe021c18568814f6c53b6845863c97a7e677fa54b5",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-heavy-attack-source-v1.png",
+      "source_sheet_sha256": "b6c1caee19bf0ad72a371efc4c380ffed1fcc2719b51e33275c376de2608142b",
+      "prompt": "Four sequential evolved Auricrystal heavy horn-charge drawings: low braced anticipation with horns lowered, six-leg forward drive, horn-first crystal shard impact with forelegs planted, and flexed-leg horn-lift recovery. Preserve exact amber beetle identity, six articulated legs, dark bronze underside, faceted gold shell and twin luminous crystal horns; each frame changes leg articulation, horn angle, body posture and crystal shard silhouette. Generated a transparent 2x2 pose atlas and normalized four aligned 543x724 runtime frames.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved crystal-horn-charge with distinct anticipation, drive, impact and recovery drawings",
+        "source_sheet_layout": "2x2 RGBA; each pose cropped and aligned to shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved heavy-attack pose sheet"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

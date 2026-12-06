@@ -980,3 +980,8 @@ Tidecrest e Auricrystal agora têm quadros próprios de ataque básico; smoke ve
 ## Android alpha31 publicada — ataques básicos evoluídos
 
 `v0.1.0-alpha.31` publicada e verificada via GitHub Actions run `47655599077` (export `146101323039`, publish `146102073683`). APK arm64 de 121.687.314 bytes; SHA-256 `ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be`; checksum, ZIP, package e assinatura aprovados. Inclui ataques básicos em quatro quadros para Tidecrest/Auricrystal evoluídos e exclui folhas fonte. Evidência `.agent/evidence/android-release-v0.1.0-alpha.31.md`. A auditoria visual global §12 segue aberta; sem teste físico.
+
+
+## Android alpha32 em preparação — ataques pesados evoluídos
+
+Tidecrest/Auricrystal agora têm quatro poses próprias para ataque pesado. Smoke verifica fases e hashes distintos, arte restaurada e determinismo; validators/importação passam com 87 tiras (86 integradas). Capturas OpenGL runtime landscape 640×360 revisadas: `.agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md`. Actions/APK pendentes; demais estados e gate global §12 continuam abertos.

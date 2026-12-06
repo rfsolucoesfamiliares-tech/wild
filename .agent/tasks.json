@@ -4909,9 +4909,13 @@
         ".agent/evidence/android-tidecrest-basic-attack-640x360.png",
         ".agent/evidence/android-auricrystal-basic-attack-640x360.png",
         ".agent/evidence/android-release-v0.1.0-alpha.31.md",
-        ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md"
+        ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md",
+        ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md",
+        ".agent/checkpoints/0239-android-evolved-tidecrest-auricrystal-heavy-attacks.md",
+        ".agent/evidence/android-tidecrest-heavy-attack-640x360.png",
+        ".agent/evidence/android-auricrystal-heavy-attack-640x360.png"
       ],
-      "verification": "PASS alpha31 publicada: Tidecrest/Auricrystal têm ataques básicos evoluídos de quatro quadros; smoke confirma seleção, textura restaurada e hashes determinísticos inalterados. Capturas Android viewport 640x360 revisadas; validate_assets confirma 85 strips/84 runtime, validate_content passa. Actions run 47655599077: export 146101323039 e publish 146102073683 passaram. APK arm64 121687314 bytes, SHA-256 ae2740df5371c6f1942974c935a9766950cc87da904f9169cc298d89608049be, checksum e ZIP verificados; pacote/assinatura validados na Actions. Cobertura total PROJECT_SPEC.md §12 ainda aberta; sem handset físico."
+      "verification": "PASS alpha32 local: Tidecrest/Auricrystal têm ataques pesados evoluídos em quatro poses anatomia-específicas. Smoke valida seleção temporal, transparência, distinção de frames, restauração da textura evoluída e hashes determinísticos preservados. Capturas OpenGL 640x360 revisadas; validate_assets confirma 87 strips/86 runtime e proveniência; validate_content/import passam. Actions e APK de alpha32 pendentes; gate visual PROJECT_SPEC.md §12 continua aberto."
     },
     {
       "id": "android.aquatic_race_texture_v1",

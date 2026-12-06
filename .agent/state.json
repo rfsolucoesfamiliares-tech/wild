@@ -3293,7 +3293,13 @@
     "build/ANDROID-SHA256SUMS": "0c7f456e63ed1e3a017af3c0c67065878afd8c0a1a820a273cabcc907ccab716",
     "build/ANDROID-BUILD-MANIFEST.txt": "698c0f6ba257aa6e19a81b8f59efa5260409dc3c72da855fb8988f28e0f11fe1",
     ".agent/evidence/android-release-v0.1.0-alpha.31.md": "cbe7678eaf0f962ce558b8d200e3817e341240f07a0f99c66c02ba292fea2f11",
-    ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md": "a33641582db97e872fafe1f7b4a7605b820795941aeb31371a44005ffeef1c7c"
+    ".agent/checkpoints/0238-android-evolved-tidecrest-auricrystal-basic-attacks.md": "a33641582db97e872fafe1f7b4a7605b820795941aeb31371a44005ffeef1c7c",
+    ".agent/evidence/android-evolved-heavy-attacks-tidecrest-auricrystal-alpha32.md": "e1fd072afba1ca6a12d51b06a55ba49cd5f71eec727126943a1438e42d59a458",
+    ".agent/checkpoints/0239-android-evolved-tidecrest-auricrystal-heavy-attacks.md": "04e9540be1212c92c87b3bcd2c9b9380df638fe8ead954466434b10a1b50ed5f",
+    ".agent/evidence/android-tidecrest-heavy-attack-640x360.png": "9496274620ee9ca9371c57c8242db3559fd27538c7700da9dc74726f502ed903",
+    ".agent/evidence/android-auricrystal-heavy-attack-640x360.png": "56598071420f82d42bff18914c2ad4f510377f3bb860d9f3b059833a8a2a3f9b",
+    "assets/art/animation_sources/tidecrest-heavy-attack-strip-v1.png": "977463c494cd8e03f0849dec49edd372b9c23ed579275bea4fc7cfeec654e70f",
+    "assets/art/animation_sources/auricrystal-heavy-attack-strip-v1.png": "342c7c87a8b3ea3ae18e2bfe021c18568814f6c53b6845863c97a7e677fa54b5"
   },
   "active_execution": "alpha31: ataques básicos Tidecrest/Auricrystal integrados e revisados; publicação GitHub Actions pendente",
   "updated_at": "2026-12-06",
@@ -3467,5 +3473,5 @@
     "package": "com.rfsolucoesfamiliares.animawilds"
   },
   "current_release_target": "v0.1.0-alpha.31",
-  "artifact_validation": "PASS alpha31 publicada: Actions run 47655599077; export 146101323039 e publish 146102073683 passaram, APK baixado, SHA-256/ZIP conferidos; assets Tidecrest/Auricrystal incluídos e source_sheets ausentes. build/ mantém APK/SHA/manifesto. Audit §12 permanece aberta."
+  "artifact_validation": "PASS alpha32 local: animações pesadas evoluídas Tidecrest/Auricrystal, smoke de frames/determinismo, validate_assets 87/86, validate_content e importação; capturas 640x360 revisadas. Actions/APK alpha32 pendentes; auditoria §12 segue ativa."
 }
