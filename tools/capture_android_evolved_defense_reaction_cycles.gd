@@ -29,7 +29,7 @@ func _capture() -> void:
 		arena.player_species_index = int(evolution.index)
 		arena.player_is_evolved = true
 		arena._update_player_appearance()
-		for state in ["guard", "hit-reaction"]:
+		for state in ["guard", "hit-reaction", "knockdown-recovery"]:
 			var asset := "%s-%s-strip-v1.png" % [str(evolution.name), str(state)]
 			var expected_path := "res://assets/art/animation_sources/%s" % asset
 			var sheet := Image.create(1280, 720, false, Image.FORMAT_RGBA8)
@@ -43,11 +43,24 @@ func _capture() -> void:
 					arena.player_guarding = true
 					arena.player_animation_state = 6 # FighterAnim.GUARD.
 					arena.player_animation_time = GUARD_TIMES[frame_index]
-				else:
+				elif state == "hit-reaction":
 					arena.player_guarding = false
 					arena.player_animation_state = 4 # FighterAnim.HIT.
 					arena.player_hit_flash = 0.18
 					arena.player_hit_elapsed = HIT_TIMES[frame_index]
+				else:
+					arena.player_guarding = false
+					var recovery_duration: float = float(arena._recovery_invulnerability_duration(arena._current_fighter()))
+					if frame_index == 0:
+						arena.player_animation_state = 13 # FighterAnim.KNOCKED_DOWN.
+						arena.player_knockdown_timer = 0.7
+						arena.player_recovery_invulnerability_timer = 0.0
+						arena.player_animation_time = 0.0
+					else:
+						arena.player_animation_state = 14 # FighterAnim.RECOVER.
+						arena.player_knockdown_timer = 0.0
+						arena.player_recovery_invulnerability_timer = recovery_duration * float(4 - frame_index) / 3.0
+						arena.player_animation_time = [0.0, 0.001, recovery_duration * 0.4, recovery_duration * 0.75][frame_index]
 				var state_hash := str(arena._simulation_state_hash())
 				adapter._process(0.0)
 				if arena.player_sprite.frame != frame_index or not arena.player_sprite.texture.resource_path.ends_with(asset) or str(arena._simulation_state_hash()) != state_hash:
@@ -71,7 +84,7 @@ func _capture() -> void:
 		arena.player_hit_flash = 0.0
 		arena.player_animation_state = 0
 		adapter._process(0.0)
-	print("capture_android_evolved_defense_reaction_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal guard and hit-reaction, native landscape 640x360)")
+	print("capture_android_evolved_defense_reaction_cycles: PASS (all evolved guard/hit-reaction; Cindercrest/Bramblefort and Tidecrest/Auricrystal recovery, native landscape 640x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

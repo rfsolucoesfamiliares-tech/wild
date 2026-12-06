@@ -671,6 +671,55 @@ func _run() -> void:
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 		adapter._process(0.0)
+	for evolved_form in [
+		{"index":2,"prefix":"tidecrest","id":"river_otter_evolved"},
+		{"index":3,"prefix":"auricrystal","id":"amber_beetle_evolved"},
+	]:
+		arena.player_species_index = int(evolved_form.index)
+		var recovery_fighter: Dictionary = arena._current_fighter()
+		var recovery_evolution_id := str(recovery_fighter.evolution_id)
+		assert(recovery_evolution_id == str(evolved_form.id), "recovery test should select the intended evolved form")
+		arena.player_is_evolved = true
+		arena._update_player_appearance()
+		var evolved_recovery_asset := "%s-knockdown-recovery-strip-v1.png" % str(evolved_form.prefix)
+		var evolved_recovery_image: Image = load("res://assets/art/animation_sources/%s" % evolved_recovery_asset).get_image()
+		assert(evolved_recovery_image.get_width() == 2172 and evolved_recovery_image.get_height() == 724 and evolved_recovery_image.get_format() == Image.FORMAT_RGBA8, "%s recovery strip should have four transparent 543x724 frames" % evolved_recovery_asset)
+		var evolved_recovery_hashes: Array[String] = []
+		for frame_index in range(4):
+			var frame_image := evolved_recovery_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+			var digest := HashingContext.new()
+			digest.start(HashingContext.HASH_SHA256)
+			digest.update(frame_image.get_data())
+			evolved_recovery_hashes.append(digest.finish().hex_encode())
+		for left in range(4):
+			for right in range(left + 1, 4):
+				assert(evolved_recovery_hashes[left] != evolved_recovery_hashes[right], "%s recovery frames must be distinct drawings" % evolved_recovery_asset)
+		var recovery_duration: float = float(arena._recovery_invulnerability_duration(recovery_fighter))
+		for recovery_case in [
+			{"state":13,"time":0.0,"frame":0,"knockdown":0.7,"recovery":0.0},
+			{"state":14,"time":0.001,"frame":1,"knockdown":0.0,"recovery":recovery_duration},
+			{"state":14,"time":recovery_duration * 0.4,"frame":2,"knockdown":0.0,"recovery":recovery_duration * 0.6},
+			{"state":14,"time":recovery_duration * 0.75,"frame":3,"knockdown":0.0,"recovery":recovery_duration * 0.25},
+		]:
+			arena.player_hit_flash = 0.0
+			arena.player_attack_flash = 0.0
+			arena.player_special_pending = false
+			arena.player_knockdown_timer = float(recovery_case.knockdown)
+			arena.player_recovery_invulnerability_timer = float(recovery_case.recovery)
+			arena.player_animation_state = int(recovery_case.state)
+			arena.player_animation_time = float(recovery_case.time)
+			var evolved_recovery_state_hash := str(arena._simulation_state_hash())
+			adapter._process(0.0)
+			assert(sprite.texture.resource_path.ends_with(evolved_recovery_asset) and sprite.hframes == 4 and sprite.frame == int(recovery_case.frame), "%s should select evolved recovery frame %d" % [recovery_evolution_id, recovery_case.frame])
+			assert(str(arena._simulation_state_hash()) == evolved_recovery_state_hash, "%s evolved recovery selection must preserve determinism" % recovery_evolution_id)
+		arena.player_knockdown_timer = 0.0
+		arena.player_recovery_invulnerability_timer = 0.0
+		arena.player_animation_state = 0
+		arena.player_animation_time = 0.0
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path == str(arena.evolution_catalog[recovery_evolution_id].texture) and sprite.hframes == 1, "%s recovery should restore evolved illustration" % recovery_evolution_id)
+		arena.player_is_evolved = false
+		arena._update_player_appearance()
 	for attack_form in [
 		{"index":2,"id":"river_otter_evolved","name":"tidecrest","asset":"tidecrest-basic-attack-strip-v1.png","heavy_asset":"tidecrest-heavy-attack-strip-v1.png","special_asset":"tidecrest-special-attack-strip-v1.png","windup":0.1,"impact":0.1},
 		{"index":3,"id":"amber_beetle_evolved","name":"auricrystal","asset":"auricrystal-basic-attack-strip-v1.png","heavy_asset":"auricrystal-heavy-attack-strip-v1.png","special_asset":"auricrystal-special-attack-strip-v1.png","windup":0.1,"impact":0.1},
@@ -790,7 +839,7 @@ func _run() -> void:
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy/special/guard/hit reaction and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack and heavy attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; evolved Cindercrest/Bramblefort basic/heavy/special/guard/hit/airborne/landing/recovery/outcome plus Tidecrest/Auricrystal basic/heavy/special/guard/hit reaction/knockdown recovery and all four forms MOVE/RUN; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame
