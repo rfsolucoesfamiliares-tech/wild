@@ -1025,3 +1025,7 @@ As formas evoluídas Tidecrest e Auricrystal receberam tiras de quatro quadros p
 ## Android alpha38 publicada
 
 `v0.1.0-alpha.38` compilada e publicada pelo Actions `47674439738` (export `146160844872`, publish `146161634191`). APK arm64 de 135.855.542 bytes, SHA-256 `32a043ba0f7954990ab1586d0a089fa5789c731a050ef81880cf94733882d5a9`; checksum publicado confere e o ZIP interno passou. `build/` contém APK/checksum/manifesto. Evidência `.agent/evidence/android-release-v0.1.0-alpha.38.md`. Goal permanece ativo para a auditoria completa de `PROJECT_SPEC.md`; handset, legibilidade final e arte/estados restantes ainda pendentes.
+
+## 2026-12-06 — Idle por quadros nas formas evoluídas
+
+- Corrigi a volta a imagem estática em repouso para as quatro evoluções com tiras próprias de quatro quadros. Seleção runtime, retorno de estados, hash determinístico, validação dos assets/conteúdo e quatro capturas 640×360 foram revisados. Evidência `.agent/evidence/android-evolved-idle-frames-alpha39.md`; checkpoint 0246. As variações de Cindercrest/Auricrystal são mais suaves, e a inspeção global de `PROJECT_SPEC.md` §12, menus pequenos e aparelho físico continuam pendentes.

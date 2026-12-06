@@ -2894,6 +2894,138 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "cindercrest_evolved_idle_breathing_v1",
+      "asset": "assets/art/animation_sources/cindercrest-idle-strip-v1.png",
+      "asset_sha256": "204693604cc903443f093bb0f0b8cb53d093994c909b9b5767ae3d4ba09df42d",
+      "source_reference": "assets/creatures/cindercrest.png",
+      "source_reference_sha256": "1848a73d581e32d38840fd10acb7ae48943b02becb829bee6eacc54b9776dfc5",
+      "source_sheet": "assets/art/source_sheets/cindercrest-idle-source-v1.png",
+      "source_sheet_sha256": "9476e8aaffdf55e8b52a167e6642040a8c4421117e5feb0790ab017cb03a9a53",
+      "prompt": "Four distinct evolved ember-fox idle poses in a transparent 2x2 sheet. Preserve Cindercrest orange/red quadruped anatomy, layered fire-plume tail, cream ruff, pointed ears, amber eyes and flame markings. Inhale expands ribcage and curls the flame tail; blink/lower head shifts paw and flame silhouette; exhale settles shoulders and tail. Each frame has real anatomy/fur/tail changes, not whole-sprite movement or scale.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved idle breathing; four anatomy-specific poses",
+        "source_sheet_layout": "transparent 2x2 generated sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved idle pose sheet",
+        "visual_review": "Selecionado em runtime e revisado em captura OpenGL paisagem 640x360 em escala de celular; quatro poses distintas verificadas por hash e composição. A variação de respiração é mais sutil em Cindercrest e Auricrystal; a auditoria global segue aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "bramblefort_evolved_idle_breathing_v1",
+      "asset": "assets/art/animation_sources/bramblefort-idle-strip-v1.png",
+      "asset_sha256": "f2183432eda2a6030ab020c19b63bac0f223e6d184fb8569abc93072a919fb20",
+      "source_reference": "assets/creatures/bramblefort.png",
+      "source_reference_sha256": "654ebebeabe9e9702f32762a3287fe44c6e615d211160552640f87678dd01eda",
+      "source_sheet": "assets/art/source_sheets/bramblefort-idle-source-v1.png",
+      "source_sheet_sha256": "c56f5505f822d77d0e7b808470a2b642c88fedb7cd956350de45d9527ca84f0f",
+      "prompt": "Four distinct evolved moss-badger idle poses in a transparent 2x2 sheet. Preserve Bramblefort broad low quadruped, striped badger face, amber eye, layered moss/leaf mantle. Breathing changes shoulders/body height; blink/sniff changes head and forepaw; individual leaf clusters and mantle silhouette respond and settle. Real anatomy/foliage drawing changes, not whole-sprite movement or scale.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved idle breathing; four anatomy-specific poses",
+        "source_sheet_layout": "transparent 2x2 generated sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved idle pose sheet",
+        "visual_review": "Selecionado em runtime e revisado em captura OpenGL paisagem 640x360 em escala de celular; quatro poses distintas verificadas por hash e composição. A variação de respiração é mais sutil em Cindercrest e Auricrystal; a auditoria global segue aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "tidecrest_evolved_idle_breathing_v1",
+      "asset": "assets/art/animation_sources/tidecrest-idle-strip-v1.png",
+      "asset_sha256": "daae35a32d25dce035b23e442065b5f9cfdb9e08177f7bea6d4551aebd512414",
+      "source_reference": "assets/creatures/tidecrest.png",
+      "source_reference_sha256": "d47c34c8a37ab04d0b9c6c4c7b61f2132c29c60f7063e74cb0fd2488c1c083e1",
+      "source_sheet": "assets/art/source_sheets/tidecrest-idle-source-v1.png",
+      "source_sheet_sha256": "997cdbd8785ca919619a4e2cb20a4b7889ad421b6f1b2544b711758e608f4250",
+      "prompt": "Four distinct evolved otter idle poses in a transparent 2x2 sheet. Preserve Tidecrest sleek slate-blue quadruped, cream chest, turquoise markings, webbed paws, aquatic crest and long finned tail. Inhale lifts shoulders and flexes forepaw; blink/sniff lowers head and curls tail; exhale settles crest and tail. Distinct anatomy and fin silhouette in each frame.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved idle breathing; four anatomy-specific poses",
+        "source_sheet_layout": "transparent 2x2 generated sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved idle pose sheet",
+        "visual_review": "Selecionado em runtime e revisado em captura OpenGL paisagem 640x360 em escala de celular; quatro poses distintas verificadas por hash e composição. A variação de respiração é mais sutil em Cindercrest e Auricrystal; a auditoria global segue aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
+    },
+    {
+      "asset_id": "auricrystal_evolved_idle_breathing_v1",
+      "asset": "assets/art/animation_sources/auricrystal-idle-strip-v1.png",
+      "asset_sha256": "f62b137a7a4ed9e9fcf3d761bc8bb2482995ff0f9bd13119d5a0273196e37c7c",
+      "source_reference": "assets/creatures/auricrystal.png",
+      "source_reference_sha256": "e26cf6a2f216beed6c84d92d6bbd2e480d2ddc4fb89a5fe3bff69efb56d0a99e",
+      "source_sheet": "assets/art/source_sheets/auricrystal-idle-source-v1.png",
+      "source_sheet_sha256": "2f557b42dcc1630863c6b3c855556c6cca8253f13188d6d1b65a468b0db09321",
+      "prompt": "Four distinct evolved amber-beetle idle poses in a transparent 2x2 sheet. Preserve Auricrystal low insect body, six articulated legs, faceted amber shell, bronze underbody, gold eyes and paired quartz horns. Breathing flexes thorax and forelegs; blink/head dip shifts middle leg and horn angle; shell plates/highlights and legs settle into different articulation. Real insect anatomy frame changes.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "evolved idle breathing; four anatomy-specific poses",
+        "source_sheet_layout": "transparent 2x2 generated sheet; connected-character cleanup; shared baseline"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "integrated": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "assembled_from": "generated transparent 2x2 evolved idle pose sheet",
+        "visual_review": "Selecionado em runtime e revisado em captura OpenGL paisagem 640x360 em escala de celular; quatro poses distintas verificadas por hash e composição. A variação de respiração é mais sutil em Cindercrest e Auricrystal; a auditoria global segue aberta."
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06",
+      "runtime_modes": [
+        "arena"
+      ]
     }
   ]
 }

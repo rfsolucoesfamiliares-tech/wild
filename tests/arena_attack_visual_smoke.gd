@@ -458,8 +458,7 @@ func _run() -> void:
 				assert(str(arena._simulation_state_hash()) == run_state_hash, "%s evolved run frames must preserve deterministic simulation" % evolution_id)
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
-		adapter._process(0.0)
-		assert(sprite.texture.resource_path == texture_path and sprite.hframes == 1, "%s should restore its evolved idle texture" % evolution_id)
+		_assert_evolved_idle(arena, adapter, sprite, _evolved_idle_prefix(evolution_id), evolution_id)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 	var evolved_attack_assets := {
@@ -486,7 +485,7 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s should restore its evolved illustration after movement" % evolution_id)
+		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % _evolved_idle_prefix(evolution_id)) and sprite.hframes == 4, "%s should restore its evolved idle cycle after movement" % evolution_id)
 		var evolved_attack_asset := str(evolved_attack_assets[evolution_id])
 		var evolved_attack_strip: Texture2D = load("res://assets/art/animation_sources/%s" % evolved_attack_asset)
 		var evolved_attack_image := evolved_attack_strip.get_image()
@@ -667,7 +666,7 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == evolved_texture_path and sprite.hframes == 1, "%s evolved guard/reaction/recovery/outcome should restore its illustration" % evolution_id)
+		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % evolved_prefix) and sprite.hframes == 4, "%s evolved guard/reaction/recovery/outcome should restore its idle cycle" % evolution_id)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 		adapter._process(0.0)
@@ -776,7 +775,7 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == str(arena.evolution_catalog[recovery_evolution_id].texture) and sprite.hframes == 1, "%s recovery should restore evolved illustration" % recovery_evolution_id)
+		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % str(evolved_form.prefix)) and sprite.hframes == 4, "%s recovery should restore evolved idle animation" % recovery_evolution_id)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 	for attack_form in [
@@ -853,7 +852,7 @@ func _run() -> void:
 		arena.player_animation_state = 0
 		arena.player_animation_time = 0.0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == str(arena.evolution_catalog[attack_evolution_id].texture), "%s should restore its evolved texture after attack" % str(attack_form.name))
+		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % str(attack_form.name)) and sprite.hframes == 4, "%s should restore its evolved idle cycle after attack" % str(attack_form.name))
 		var evolved_heavy_asset := str(attack_form.heavy_asset)
 		var evolved_heavy_strip: Texture2D = load("res://assets/art/animation_sources/%s" % evolved_heavy_asset)
 		var evolved_heavy_image := evolved_heavy_strip.get_image()
@@ -880,7 +879,7 @@ func _run() -> void:
 		arena.player_attack_flash = 0.0
 		arena.player_animation_state = 0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == str(arena.evolution_catalog[attack_evolution_id].texture), "%s should restore evolved art after heavy attack" % str(attack_form.name))
+		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % str(attack_form.name)) and sprite.hframes == 4, "%s should restore evolved idle art after heavy attack" % str(attack_form.name))
 		var evolved_special_asset := str(attack_form.special_asset)
 		arena.player_special_windup = 0.2
 		arena.player_special_impact = 0.12
@@ -894,7 +893,7 @@ func _run() -> void:
 		arena.player_special_pending = false
 		arena.player_animation_state = 0
 		adapter._process(0.0)
-		assert(sprite.texture.resource_path == str(arena.evolution_catalog[attack_evolution_id].texture), "%s should restore evolved art after special" % str(attack_form.name))
+		assert(sprite.texture.resource_path.ends_with("%s-idle-strip-v1.png" % str(attack_form.name)) and sprite.hframes == 4, "%s should restore evolved idle art after special" % str(attack_form.name))
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 	arena.player_animation_state = 0
@@ -917,9 +916,42 @@ func _run() -> void:
 	arena._update_hud()
 	assert(arena.cooldown_label.visible and arena.controls_hint_label.visible, "bottom HUD should return after the result state")
 	assert(not arena.player_is_evolved, "evolved animation checks should leave the roster in its base form")
-	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have basic/heavy/special/guard/hit/knockdown/recovery/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
+	print("arena_attack_visual_smoke: PASS (four species-specific attack/heavy/MOVE/RUN/airborne/guard/dodge/knockdown/recovery/knockout/result strips; all four evolved forms have four-frame idle/basic/heavy/special/guard/hit/knockdown/recovery/airborne/landing/result; distinct transparent frames; HUD clears low poses and loss results; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame
 	await create_timer(0.2).timeout
 	quit(0)
+
+
+func _assert_evolved_idle(arena: Node, adapter: Node, sprite: Sprite2D, prefix: String, evolution_id: String) -> void:
+	var idle_asset := "%s-idle-strip-v1.png" % prefix
+	var idle_image: Image = load("res://assets/art/animation_sources/%s" % idle_asset).get_image()
+	assert(idle_image.get_width() == 2172 and idle_image.get_height() == 724 and idle_image.get_format() == Image.FORMAT_RGBA8, "%s evolved idle must contain four transparent 543x724 frames" % evolution_id)
+	var frame_hashes: Array[String] = []
+	for frame_index in range(4):
+		var frame_image := idle_image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+		var digest := HashingContext.new()
+		digest.start(HashingContext.HASH_SHA256)
+		digest.update(frame_image.get_data())
+		frame_hashes.append(digest.finish().hex_encode())
+	for left in range(4):
+		for right in range(left + 1, 4):
+			assert(frame_hashes[left] != frame_hashes[right], "%s idle frames must be four distinct drawings" % evolution_id)
+	arena.ended = false
+	arena.player_attack_flash = 0.0
+	arena.player_special_pending = false
+	arena.player_hit_flash = 0.0
+	arena.player_guarding = false
+	arena.player_dash_animation_timer = 0.0
+	arena.player_animation_state = 0
+	for frame_index in range(4):
+		arena.player_animation_time = float(frame_index) * 0.22
+		var state_hash := str(arena._simulation_state_hash())
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path.ends_with(idle_asset) and sprite.hframes == 4 and sprite.frame == frame_index, "%s evolved idle should show authored frame %d" % [evolution_id, frame_index])
+		assert(str(arena._simulation_state_hash()) == state_hash, "%s idle frame selection must preserve deterministic combat state" % evolution_id)
+
+
+func _evolved_idle_prefix(evolution_id: String) -> String:
+	return str(evolution_id.trim_suffix("_evolved")).replace("ember_fox", "cindercrest").replace("moss_badger", "bramblefort").replace("river_otter", "tidecrest").replace("amber_beetle", "auricrystal")

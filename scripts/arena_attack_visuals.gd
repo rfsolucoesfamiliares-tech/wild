@@ -20,6 +20,12 @@ const EVOLVED_RUN_STRIPS: Dictionary = {
 	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-run-strip-v1.png"),
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-run-strip-v1.png"),
 }
+const EVOLVED_IDLE_STRIPS: Dictionary = {
+	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-idle-strip-v1.png"),
+	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-idle-strip-v1.png"),
+	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-idle-strip-v1.png"),
+	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-idle-strip-v1.png"),
+}
 const EVOLVED_ATTACK_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-basic-attack-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-basic-attack-strip-v2.png"),
@@ -189,6 +195,7 @@ func _process(_delta: float) -> void:
 	var evolved_outcome_strip: Texture2D
 	var evolved_airborne_strip: Texture2D
 	var evolved_landing_strip: Texture2D
+	var evolved_idle_strip: Texture2D
 	if bool(arena.player_is_evolved):
 		var evolution: Dictionary = arena.evolution_catalog.get(str(player_fighter.get("evolution_id", "")), {})
 		evolved_texture_path = str(evolution.get("texture", ""))
@@ -202,6 +209,7 @@ func _process(_delta: float) -> void:
 		evolved_outcome_strip = EVOLVED_MATCH_OUTCOME_STRIPS.get(evolution_id)
 		evolved_airborne_strip = EVOLVED_AIRBORNE_STRIPS.get(evolution_id)
 		evolved_landing_strip = EVOLVED_LANDING_STRIPS.get(evolution_id)
+		evolved_idle_strip = EVOLVED_IDLE_STRIPS.get(evolution_id)
 	_apply_combat_strip(
 		arena.player_sprite,
 		player_fighter,
@@ -346,7 +354,8 @@ func _process(_delta: float) -> void:
 	_apply_idle_strip(
 		arena.player_sprite, player_fighter, int(arena.player_animation_state), float(arena.player_animation_time),
 		bool(arena.ended) or float(arena.player_attack_flash) > 0.0 or bool(arena.player_special_pending) or float(arena.player_hit_flash) > 0.0 or bool(arena.player_guarding) or float(arena.player_dash_animation_timer) > 0.0,
-		evolved_texture_path
+		evolved_texture_path,
+		evolved_idle_strip
 	)
 	_apply_idle_strip(
 		arena.rival_sprite, rival_fighter, int(arena.rival_animation_state), float(arena.rival_animation_time),
@@ -354,10 +363,16 @@ func _process(_delta: float) -> void:
 	)
 
 
-func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool, evolved_texture_path: String = "") -> void:
+func _apply_idle_strip(sprite: Sprite2D, fighter: Dictionary, animation_state: int, animation_time: float, higher_priority_action: bool, evolved_texture_path: String = "", evolved_idle_strip: Texture2D = null) -> void:
 	if sprite == null or animation_state != 0 or higher_priority_action: # FighterAnim.IDLE.
 		return
 	if not evolved_texture_path.is_empty():
+		if evolved_idle_strip != null:
+			sprite.texture = evolved_idle_strip
+			sprite.hframes = 4
+			sprite.vframes = 1
+			sprite.frame = posmod(floori(animation_time / 0.22), 4)
+			return
 		sprite.texture = load(evolved_texture_path)
 		sprite.hframes = 1
 		sprite.vframes = 1
