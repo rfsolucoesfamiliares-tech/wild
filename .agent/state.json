@@ -244,8 +244,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0204-android-alpha9-release.md",
-  "next_action": "Continue PROJECT_SPEC §12 visual coverage: knockout, victory/defeat, interaction/rest, channeling/transformation/evolution, applicable swimming/flying; audit procedural textures and remaining Android routes at phone scale.",
+  "last_checkpoint": ".agent/checkpoints/0205-android-knockout-outcome-frames.md",
+  "next_action": "Run GitHub Actions Android compile for alpha10, correct any failures and rerun, publish the validated APK as v0.1.0-alpha.10, then continue Android HUD readability and remaining per-species animation/procedural texture coverage.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -1797,7 +1797,8 @@
     ".agent/logs/arena-recovery-visual-smoke.log",
     "tools/capture_knockdown_recovery_visuals.gd",
     ".agent/evidence/android-release-v0.1.0-alpha.9.md",
-    ".agent/checkpoints/0204-android-alpha9-release.md"
+    ".agent/checkpoints/0204-android-alpha9-release.md",
+    ".agent/evidence/android-knockout-outcome-frames-alpha10.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",

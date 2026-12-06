@@ -872,6 +872,190 @@
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_knockout_v1",
+      "asset": "assets/art/animation_sources/ember-fox-knockout-strip-v1.png",
+      "asset_sha256": "1ccaa4f1b11515ce0963bd4e64321184e496d949ee2b36059337d1c2a1d3fc70",
+      "source_reference": "assets/art/animation_sources/ember-fox-idle-strip.png",
+      "source_reference_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established Ember Fox. A compact ember fox quadruped with russet fur, cream chest and muzzle, pointed ears and a large flame-shaped tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific knockout sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "moss_badger_knockout_v1",
+      "asset": "assets/art/animation_sources/moss-badger-knockout-strip-v1.png",
+      "asset_sha256": "1213e8736a156c7fb21e41a9972ed4b1fc9cbe34070d7593f69039088251251c",
+      "source_reference": "assets/art/animation_sources/moss-badger-idle-strip.png",
+      "source_reference_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established Moss Badger. A broad low badger with dark eye stripes, cream face, thick limbs, brown coat and layered moss mantle. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific knockout sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "river_otter_knockout_v1",
+      "asset": "assets/art/animation_sources/river-otter-knockout-strip-v1.png",
+      "asset_sha256": "0fc6dfa66c939616eb6917a4e07abbe6289f1a269b85d971b4f818d79bda55cb",
+      "source_reference": "assets/art/animation_sources/river-otter-idle-strip.png",
+      "source_reference_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established River Otter. A sleek blue-gray otter quadruped with pale muzzle and belly, rounded ears, crest and long paddle tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific knockout sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "amber_beetle_knockout_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-knockout-strip-v1.png",
+      "asset_sha256": "30e5801136336cc26b97eb2159535f282c01791ed31d2e17ec84d05178a74ef3",
+      "source_reference": "assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "source_reference_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established Amber Beetle. A low six-legged beetle with domed segmented amber carapace, short antennae and crystal horns. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Draw a distinct readable knockout sequence: stagger and lose balance; buckle with anatomy-specific limb placement; collapse with a clear full-body impact pose; settle unconscious in a stable grounded pose. Each frame must be a new full-body drawing with meaningful pose, expression, limb, tail, crest, leaf, horn, wing or antenna changes; no single image warped or scaled between frames. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific knockout sequence"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "ember_fox_match_outcome_v1",
+      "asset": "assets/art/animation_sources/ember-fox-match-outcome-strip-v1.png",
+      "asset_sha256": "5d837b33083f88edf617f418be4fa2c692a7970fc0fb4f43668c233e714c6306",
+      "source_reference": "assets/art/animation_sources/ember-fox-idle-strip.png",
+      "source_reference_sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established Ember Fox. A compact ember fox quadruped with russet fur, cream chest and muzzle, pointed ears and a large flame-shaped tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "victory frames 0-1 and defeat frames 2-3"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "moss_badger_match_outcome_v1",
+      "asset": "assets/art/animation_sources/moss-badger-match-outcome-strip-v1.png",
+      "asset_sha256": "ff6e9a6b09f1f9202aaa36c7e344803a9d57b0e562bc77421619da6d4d4e66d4",
+      "source_reference": "assets/art/animation_sources/moss-badger-idle-strip.png",
+      "source_reference_sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established Moss Badger. A broad low badger with dark eye stripes, cream face, thick limbs, brown coat and layered moss mantle. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "victory frames 0-1 and defeat frames 2-3"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "river_otter_match_outcome_v1",
+      "asset": "assets/art/animation_sources/river-otter-match-outcome-strip-v1.png",
+      "asset_sha256": "a3fcd67c34ecd3791373437dfb547176845524cfcad960747b958a48ab5d367e",
+      "source_reference": "assets/art/animation_sources/river-otter-idle-strip.png",
+      "source_reference_sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established River Otter. A sleek blue-gray otter quadruped with pale muzzle and belly, rounded ears, crest and long paddle tail. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "victory frames 0-1 and defeat frames 2-3"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
+    },
+    {
+      "asset_id": "amber_beetle_match_outcome_v1",
+      "asset": "assets/art/animation_sources/amber-beetle-match-outcome-strip-v1.png",
+      "asset_sha256": "a803c73404f40036bf6091fd056f66a9a2800470b28fcd74af829e273a7a4c31",
+      "source_reference": "assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "source_reference_sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d",
+      "prompt": "Create polished, species-specific 2D game-art animation for the established Amber Beetle. A low six-legged beetle with domed segmented amber carapace, short antennae and crystal horns. Produce a horizontal RGBA sprite strip with exactly four equal 543x724 cells (2172x724), transparent background, the full creature centered consistently in each cell, no text, frame guides, shadows, effects, ground or scenery. Frames 1 and 2 are distinct confident victory poses with species-specific expression and body language. Frames 3 and 4 are distinct defeat poses with slumped, hurt or unconscious anatomy and subdued expression. All four are new drawings with substantial pose and expression variation, never only flips, translations, rotations or scaling of one sprite. Maintain character identity and finish, preserve anatomy and small-screen readability, avoid thin motion smears, retain genuine alpha transparency.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "victory frames 0-1 and defeat frames 2-3"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-06"
     }
   ]
 }

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "tool": "tools/build_animation_contact_sheet.py",
+  "source_manifest": "assets/art/animation-provenance.json",
+  "source_manifest_sha256": "ee64744b4b77430d6b34665820b63865f3f71c8877657795c249ff1c92518d65",
+  "matrix": {
+    "species": [
+      "ember_fox",
+      "moss_badger",
+      "river_otter",
+      "amber_beetle"
+    ],
+    "states": [
+      "idle",
+      "run",
+      "airborne",
+      "guard",
+      "dodge",
+      "attack",
+      "special",
+      "hit",
+      "recovery",
+      "knockout",
+      "outcome"
+    ],
+    "entries": 44
+  },
+  "canvas_size": [
+    3840,
+    868
+  ],
+  "sources": [
+    {
+      "asset_id": "ember_fox_idle_breathing_v1",
+      "path": "assets/art/animation_sources/ember-fox-idle-strip.png",
+      "sha256": "00fbf59732e8e4e451aa506e70fa97347bb37a31eb8f4b6245887f9610aa6ff5"
+    },
+    {
+      "asset_id": "ember_fox_run_cycle_v1",
+      "path": "assets/art/animation_sources/ember-fox-run-strip-v1.png",
+      "sha256": "317c0a13746faf98fdeb1d7018847db9c56598e0031553e4eb55a0ee9888c8d9"
+    },
+    {
+      "asset_id": "ember_fox_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/ember-fox-airborne-strip-v1.png",
+      "sha256": "edf9084f10f7d7bc85e8ef2bead984233b5db95f228773b71b97b9bda844c930"
+    },
+    {
+      "asset_id": "ember_fox_guard_cycle_v1",
+      "path": "assets/art/animation_sources/ember-fox-guard-strip-v1.png",
+      "sha256": "d7a593c42663e91029b0bd5f103fd8f37f427266d17d9c326906eda3b30fd6fa"
+    },
+    {
+      "asset_id": "ember_fox_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/ember-fox-dodge-strip-v1.png",
+      "sha256": "0edf3ba8248d250437066dbb5dd7ca464ea449e6cfc5beb9ab33559196756101"
+    },
+    {
+      "asset_id": "ember_fox_bite_attack_v1",
+      "path": "assets/art/animation_sources/ember-fox-bite-attack-strip-v1.png",
+      "sha256": "a2cc5bcba33316dbcc4caedc93e215ea7fb616e2c42560b2bed08e742a75cb92"
+    },
+    {
+      "asset_id": "ember_fox_fireburst_special_v1",
+      "path": "assets/art/animation_sources/ember-fox-fireburst-special-strip-v1.png",
+      "sha256": "f885bfd58c3ec22b01f32370c08e19676ac51a138e1a8239e24f29621448fe35"
+    },
+    {
+      "asset_id": "ember_fox_hit_reaction_v1",
+      "path": "assets/art/animation_sources/ember-fox-hit-reaction-strip-v1.png",
+      "sha256": "d23de97dea17c5ccdda5e6240655540c90363caca0e5bdd293537e65a4b8743f"
+    },
+    {
+      "asset_id": "ember_fox_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/ember-fox-knockdown-recovery-strip-v1.png",
+      "sha256": "7d0b33bedcc0fa84bc4f20120b3f3293521a9f266ac0286849823e004e46f1b0"
+    },
+    {
+      "asset_id": "ember_fox_knockout_v1",
+      "path": "assets/art/animation_sources/ember-fox-knockout-strip-v1.png",
+      "sha256": "1ccaa4f1b11515ce0963bd4e64321184e496d949ee2b36059337d1c2a1d3fc70"
+    },
+    {
+      "asset_id": "ember_fox_match_outcome_v1",
+      "path": "assets/art/animation_sources/ember-fox-match-outcome-strip-v1.png",
+      "sha256": "5d837b33083f88edf617f418be4fa2c692a7970fc0fb4f43668c233e714c6306"
+    },
+    {
+      "asset_id": "moss_badger_idle_breathing_v1",
+      "path": "assets/art/animation_sources/moss-badger-idle-strip.png",
+      "sha256": "cbd9e7fbd1145b0d0c8fe574983157ea6fd4b22e3e1a6d149ba462e0623c4774"
+    },
+    {
+      "asset_id": "moss_badger_run_gallop_v1",
+      "path": "assets/art/animation_sources/moss-badger-run-strip-v1.png",
+      "sha256": "466282b36a332e669e7e54a40f1a28b43037272330cddf94bf0b33bdc806d717"
+    },
+    {
+      "asset_id": "moss_badger_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/moss-badger-airborne-strip-v1.png",
+      "sha256": "16fca4bd6e3049779065763cdd3074e731ff5473d3d87d2389d97eeb662fb904"
+    },
+    {
+      "asset_id": "moss_badger_guard_cycle_v1",
+      "path": "assets/art/animation_sources/moss-badger-guard-strip-v1.png",
+      "sha256": "efe894921c83005542ba5bda28fd2d101aa7a2eaafdd3c7776ca6cfbd0398f6e"
+    },
+    {
+      "asset_id": "moss_badger_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/moss-badger-dodge-strip-v1.png",
+      "sha256": "8e9a797c9b18623d92ca3f07b505e61366ba6c3f4ac569c5fc3a10c7ed1de9e7"
+    },
+    {
+      "asset_id": "moss_badger_shoulder_ram_v1",
+      "path": "assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png",
+      "sha256": "95901aa7c2cf14a0c16c58324602fe394531e181e22811bcba6c68cf71279fa0"
+    },
+    {
+      "asset_id": "moss_badger_rootwave_special_v1",
+      "path": "assets/art/animation_sources/moss-badger-rootwave-special-strip-v1.png",
+      "sha256": "07b9bc05981d2774b5f89329cd1cc368191baafaad748e8f93a30cae17fd4130"
+    },
+    {
+      "asset_id": "moss_badger_hit_reaction_v1",
+      "path": "assets/art/animation_sources/moss-badger-hit-reaction-strip-v1.png",
+      "sha256": "dcf4bce4027ba7325060af0c239fad2104a274047ce4ed67b8d62bd19de54487"
+    },
+    {
+      "asset_id": "moss_badger_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/moss-badger-knockdown-recovery-strip-v1.png",
+      "sha256": "43ead69ee9ebdfa9575531d1d95611838c50e2b7922f1c52dbe0877c787adc52"
+    },
+    {
+      "asset_id": "moss_badger_knockout_v1",
+      "path": "assets/art/animation_sources/moss-badger-knockout-strip-v1.png",
+      "sha256": "1213e8736a156c7fb21e41a9972ed4b1fc9cbe34070d7593f69039088251251c"
+    },
+    {
+      "asset_id": "moss_badger_match_outcome_v1",
+      "path": "assets/art/animation_sources/moss-badger-match-outcome-strip-v1.png",
+      "sha256": "ff6e9a6b09f1f9202aaa36c7e344803a9d57b0e562bc77421619da6d4d4e66d4"
+    },
+    {
+      "asset_id": "river_otter_idle_breathing_v1",
+      "path": "assets/art/animation_sources/river-otter-idle-strip.png",
+      "sha256": "3e76a41a47f371c2afbfd9c1ee57ad198c3707abbc2caa5bbf1d5426993eab54"
+    },
+    {
+      "asset_id": "river_otter_run_gallop_v1",
+      "path": "assets/art/animation_sources/river-otter-run-strip-v1.png",
+      "sha256": "be3bb42915fb5c1ad63a8c097cf5c591e541ad9645201e7d08457f72fab7b047"
+    },
+    {
+      "asset_id": "river_otter_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/river-otter-airborne-strip-v1.png",
+      "sha256": "34997f50ad3d83989e5ec8a58c40b7aaa188be84a5b9f710049390fe957d4007"
+    },
+    {
+      "asset_id": "river_otter_guard_cycle_v1",
+      "path": "assets/art/animation_sources/river-otter-guard-strip-v1.png",
+      "sha256": "02d90670b64140674612a74f8d98506bc8866be568d1a533a1f6a9af9c5bfc14"
+    },
+    {
+      "asset_id": "river_otter_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/river-otter-dodge-strip-v1.png",
+      "sha256": "35748cd0585e8082c40f119fb47f39ad62f1dac3ad1d76cc32c438f5a2cce6c4"
+    },
+    {
+      "asset_id": "river_otter_water_tail_sweep_v1",
+      "path": "assets/art/animation_sources/river-otter-water-tail-sweep-strip-v1.png",
+      "sha256": "bf51fb244d826ca8fae50ce3f4c219e053a0d305f5aa7e3ffaf50d1a3207dabb"
+    },
+    {
+      "asset_id": "river_otter_water_ring_special_v1",
+      "path": "assets/art/animation_sources/river-otter-water-ring-special-strip-v1.png",
+      "sha256": "f57a374aab81867714f7b6d715b0dc891fb8db097167503cf1bb03f582dda8e0"
+    },
+    {
+      "asset_id": "river_otter_hit_reaction_v1",
+      "path": "assets/art/animation_sources/river-otter-hit-reaction-strip-v1.png",
+      "sha256": "58b7969a51749b67b6c8c563a25758c708343ef19ba2e301e841a5320e2ac1b5"
+    },
+    {
+      "asset_id": "river_otter_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/river-otter-knockdown-recovery-strip-v1.png",
+      "sha256": "44315dbd2277096fbd5c1e745e4c0eaeadaa4f3ad909a5eb94c55bc39594ff11"
+    },
+    {
+      "asset_id": "river_otter_knockout_v1",
+      "path": "assets/art/animation_sources/river-otter-knockout-strip-v1.png",
+      "sha256": "0fc6dfa66c939616eb6917a4e07abbe6289f1a269b85d971b4f818d79bda55cb"
+    },
+    {
+      "asset_id": "river_otter_match_outcome_v1",
+      "path": "assets/art/animation_sources/river-otter-match-outcome-strip-v1.png",
+      "sha256": "a3fcd67c34ecd3791373437dfb547176845524cfcad960747b958a48ab5d367e"
+    },
+    {
+      "asset_id": "amber_beetle_idle_breathing_v1",
+      "path": "assets/art/animation_sources/amber-beetle-idle-strip.png",
+      "sha256": "3ab077411742dd439345a0d3afd4cb2fac27fff080eb4616123385ff46a1349d"
+    },
+    {
+      "asset_id": "amber_beetle_run_gallop_v1",
+      "path": "assets/art/animation_sources/amber-beetle-run-strip-v1.png",
+      "sha256": "e079db6a9981f5febadb53b86ae4e8dade5f8f103c1f778d9bd4598286555758"
+    },
+    {
+      "asset_id": "amber_beetle_airborne_jump_fall_land_v1",
+      "path": "assets/art/animation_sources/amber-beetle-airborne-strip-v1.png",
+      "sha256": "48ea8d29090bc0ce0881952cba35ee9aeb5643a190ebf85bc7898205a8bb9487"
+    },
+    {
+      "asset_id": "amber_beetle_guard_cycle_v1",
+      "path": "assets/art/animation_sources/amber-beetle-guard-strip-v1.png",
+      "sha256": "bf55258752bfdffc1edd73a0c18e092875fd1495fcf4361075d2db4f506c4e43"
+    },
+    {
+      "asset_id": "amber_beetle_dodge_cycle_v1",
+      "path": "assets/art/animation_sources/amber-beetle-dodge-strip-v1.png",
+      "sha256": "a12f0735befea6cd3b42e6ad9083f9632a164137d28cb7582c4fe59b00944e6a"
+    },
+    {
+      "asset_id": "amber_beetle_horn_thrust_v1",
+      "path": "assets/art/animation_sources/amber-beetle-horn-thrust-strip-v1.png",
+      "sha256": "6a787b1bf22d61b310ed4e7939d4228994183fccc14b0544830cb311eafe5d9d"
+    },
+    {
+      "asset_id": "amber_beetle_amber_pulse_special_v1",
+      "path": "assets/art/animation_sources/amber-beetle-amber-pulse-special-strip-v1.png",
+      "sha256": "0c14e4be4ccaf02edf56a59b54ccfee1432c129735f2a127c0732b791de4cad5"
+    },
+    {
+      "asset_id": "amber_beetle_hit_reaction_v1",
+      "path": "assets/art/animation_sources/amber-beetle-hit-reaction-strip-v1.png",
+      "sha256": "72dc6137b63c69add5570336a7c084b1f1f4cc65457d55b31fb1a764bc9eda2a"
+    },
+    {
+      "asset_id": "amber_beetle_knockdown_recovery_v1",
+      "path": "assets/art/animation_sources/amber-beetle-knockdown-recovery-strip-v1.png",
+      "sha256": "a1a3fce481b1b054a8d1ad519cf4e90444ceb249815bd91f5fdff61805985b7b"
+    },
+    {
+      "asset_id": "amber_beetle_knockout_v1",
+      "path": "assets/art/animation_sources/amber-beetle-knockout-strip-v1.png",
+      "sha256": "30e5801136336cc26b97eb2159535f282c01791ed31d2e17ec84d05178a74ef3"
+    },
+    {
+      "asset_id": "amber_beetle_match_outcome_v1",
+      "path": "assets/art/animation_sources/amber-beetle-match-outcome-strip-v1.png",
+      "sha256": "a803c73404f40036bf6091fd056f66a9a2800470b28fcd74af829e273a7a4c31"
+    }
+  ],
+  "output": ".agent/evidence/android-animation-review-alpha10.png",
+  "output_sha256": "77fda59cd220554135f93c779939dafada6e108285d782691753b588e3a9326f"
+}

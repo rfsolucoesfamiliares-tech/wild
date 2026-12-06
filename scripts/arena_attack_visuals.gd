@@ -32,6 +32,18 @@ const SPECIES_KNOCKDOWN_RECOVERY_STRIPS: Dictionary = {
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-knockdown-recovery-strip-v1.png"),
 	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-knockdown-recovery-strip-v1.png"),
 }
+const SPECIES_KNOCKOUT_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-knockout-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-knockout-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-knockout-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-knockout-strip-v1.png"),
+}
+const SPECIES_MATCH_OUTCOME_STRIPS: Dictionary = {
+	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-match-outcome-strip-v1.png"),
+	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-match-outcome-strip-v1.png"),
+	"river_otter": preload("res://assets/art/animation_sources/river-otter-match-outcome-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-match-outcome-strip-v1.png"),
+}
 const SPECIES_ATTACK_STRIPS: Dictionary = {
 	"ember_fox": EMBER_FOX_BITE_STRIP,
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-shoulder-ram-strip-v1.png"),
@@ -80,6 +92,7 @@ var _run_overridden_sprite_ids: Dictionary = {}
 var _airborne_overridden_sprite_ids: Dictionary = {}
 var _defense_overridden_sprite_strips: Dictionary = {}
 var _recovery_overridden_sprite_strips: Dictionary = {}
+var _outcome_overridden_sprite_strips: Dictionary = {}
 
 
 func _process(_delta: float) -> void:
@@ -206,6 +219,39 @@ func _process(_delta: float) -> void:
 		float(arena.rival_knockdown_timer), arena._recovery_invulnerability_duration(rival_fighter),
 		float(arena.rival_hit_flash) > 0.0 or float(arena.rival_attack_flash) > 0.0 or bool(arena.rival_special_pending)
 	)
+	_apply_match_outcome_strip(arena, arena.player_sprite, player_fighter, true)
+	_apply_match_outcome_strip(arena, arena.rival_sprite, rival_fighter, false)
+
+
+func _apply_match_outcome_strip(arena: Node, sprite: Sprite2D, fighter: Dictionary, blue_side: bool) -> void:
+	if sprite == null:
+		return
+	var sprite_id := sprite.get_instance_id()
+	var selected_strip: Texture2D
+	var selected_frame := 0
+	if bool(arena.ended):
+		var won := bool(arena.match_won_for_blue) == blue_side
+		if not won and float(arena.match_end_visual_elapsed) < 0.68:
+			selected_strip = SPECIES_KNOCKOUT_STRIPS.get(str(fighter.get("id", "")))
+			selected_frame = mini(3, floori(float(arena.match_end_visual_elapsed) / 0.17))
+		else:
+			selected_strip = SPECIES_MATCH_OUTCOME_STRIPS.get(str(fighter.get("id", "")))
+			selected_frame = (posmod(floori(float(arena.match_end_visual_elapsed) / 0.32), 2) if won else 2 + posmod(floori((float(arena.match_end_visual_elapsed) - 0.68) / 0.32), 2))
+	if selected_strip == null:
+		if _outcome_overridden_sprite_strips.has(sprite_id):
+			var previous_strip: Texture2D = _outcome_overridden_sprite_strips[sprite_id]
+			if sprite.texture == previous_strip:
+				sprite.texture = load(str(fighter.get("idle_animation", fighter.get("texture", ""))))
+				sprite.hframes = 4 if fighter.has("idle_animation") else 1
+				sprite.vframes = 1
+				sprite.frame = 0
+			_outcome_overridden_sprite_strips.erase(sprite_id)
+		return
+	sprite.texture = selected_strip
+	sprite.hframes = 4
+	sprite.vframes = 1
+	sprite.frame = selected_frame
+	_outcome_overridden_sprite_strips[sprite_id] = selected_strip
 
 
 func _apply_knockdown_recovery_strip(

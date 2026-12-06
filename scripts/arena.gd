@@ -774,6 +774,8 @@ var special_flash: float:
 		_set_primary_combatant_field(player_team, "special_flash", value)
 var elapsed := 0.0
 var ended := false
+var match_won_for_blue := false
+var match_end_visual_elapsed := 0.0
 var particles: Array[Dictionary] = []
 var ui: CanvasLayer
 var controls_settings: Node
@@ -1567,6 +1569,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if ended:
+		match_end_visual_elapsed += delta
 	if hitstop_ticks_remaining <= 0:
 		elapsed += delta
 		_update_particles(delta)
@@ -4727,9 +4731,10 @@ func _update_fighter_animation(fighter: Node2D, sprite: Sprite2D, delta: float, 
 				sprite.position = Vector2(facing * 8.0 * settle, base_y - 5.0 * settle)
 				sprite.scale += Vector2(0.02, 0.02) * settle
 		FighterAnim.KNOCKOUT:
-			sprite.position = Vector2(0.0, base_y + 30.0)
-			sprite.scale.y = 0.19
-			sprite.rotation = -facing * 1.1
+			# KO artwork supplies anatomy-specific drawn poses; never flatten the idle art.
+			sprite.position = Vector2(0.0, base_y)
+			sprite.scale = Vector2(base_scale, base_scale)
+			sprite.rotation = 0.0
 
 
 func _player_attack(heavy: bool = false, vertical_direction: int = 0) -> void:
@@ -5461,6 +5466,8 @@ func _play_cue(file_name: String, volume_db: float = -8.0) -> void:
 
 func _finish_match(won: bool) -> void:
 	ended = true
+	match_won_for_blue = won
+	match_end_visual_elapsed = 0.0
 	_play_cue("victory_chime.wav" if won else "defeat_chime.wav", -8.0)
 	var vocal_file := "vocal_%s.wav" % str(_current_fighter().id)
 	_play_cue(vocal_file, -15.0)
@@ -5670,6 +5677,7 @@ func _reset_match() -> void:
 	player_is_evolved = false
 	_update_player_appearance()
 	ended = false
+	match_end_visual_elapsed = 0.0
 	message_label.visible = false
 	if survival_mode:
 		_spawn_survival_wave(1)

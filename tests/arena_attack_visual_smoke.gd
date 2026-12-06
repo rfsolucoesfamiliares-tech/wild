@@ -280,7 +280,57 @@ func _run() -> void:
 	arena.rival_animation_state = 0
 	arena.rival_animation_time = 0.0
 	adapter._process(0.0)
-	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
+	var knockout_assets := {
+		"ember_fox":"ember-fox-knockout-strip-v1.png",
+		"moss_badger":"moss-badger-knockout-strip-v1.png",
+		"river_otter":"river-otter-knockout-strip-v1.png",
+		"amber_beetle":"amber-beetle-knockout-strip-v1.png",
+	}
+	var outcome_assets := {
+		"ember_fox":"ember-fox-match-outcome-strip-v1.png",
+		"moss_badger":"moss-badger-match-outcome-strip-v1.png",
+		"river_otter":"river-otter-match-outcome-strip-v1.png",
+		"amber_beetle":"amber-beetle-match-outcome-strip-v1.png",
+	}
+	for species_index in range(arena.arena_roster.size()):
+		arena.player_species_index = species_index
+		var fighter: Dictionary = arena._current_fighter()
+		var species_id := str(fighter.id)
+		var knockout_path := "res://assets/art/animation_sources/%s" % str(knockout_assets[species_id])
+		var outcome_path := "res://assets/art/animation_sources/%s" % str(outcome_assets[species_id])
+		for asset_path in [knockout_path, outcome_path]:
+			var strip: Texture2D = load(asset_path)
+			var image := strip.get_image()
+			assert(image.get_width() == 2172 and image.get_height() == 724 and image.get_format() == Image.FORMAT_RGBA8, "%s should be a transparent four-frame RGBA strip" % asset_path)
+			assert(image.get_pixel(0, 0).a < 0.01, "%s should preserve transparent background alpha" % asset_path)
+			var frame_hashes: Array[String] = []
+			for frame_index in range(4):
+				var frame_image := image.get_region(Rect2i(frame_index * 543, 0, 543, 724))
+				var digest := HashingContext.new()
+				digest.start(HashingContext.HASH_SHA256)
+				digest.update(frame_image.get_data())
+				frame_hashes.append(digest.finish().hex_encode())
+			for left in range(4):
+				for right in range(left + 1, 4):
+					assert(frame_hashes[left] != frame_hashes[right], "%s frames %d and %d must be genuinely different images" % [asset_path, left, right])
+		arena.ended = true
+		arena.match_won_for_blue = true
+		arena.match_end_visual_elapsed = 0.34
+		arena.player_hp = 100.0
+		var result_state_hash := str(arena._simulation_state_hash())
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path.ends_with(str(outcome_assets[species_id])) and sprite.frame == 1, "%s winner should display its authored celebration frames" % species_id)
+		assert(arena.rival_sprite.texture.resource_path.ends_with(str(knockout_assets[str(arena.arena_roster[int(arena.rival_team[0].fighter_index)].id)])) and arena.rival_sprite.frame == 2, "loser should progress through a species-specific knockout strip")
+		assert(str(arena._simulation_state_hash()) == result_state_hash, "KO and result animation selection must not mutate deterministic combat state")
+		arena.match_end_visual_elapsed = 0.69
+		adapter._process(0.0)
+		assert(arena.rival_sprite.texture.resource_path.ends_with(str(outcome_assets[str(arena.arena_roster[int(arena.rival_team[0].fighter_index)].id)])) and arena.rival_sprite.frame == 2, "loser should show authored defeat frames after the KO sequence")
+		arena.ended = false
+		adapter._process(0.0)
+		assert(sprite.texture.resource_path == str(fighter.idle_animation) and sprite.hframes == 4, "%s outcome animation should restore idle when the match resets" % species_id)
+	arena.player_species_index = 0
+	arena.ended = false
+	print("arena_attack_visual_smoke: PASS (four species-specific attack, MOVE/RUN, airborne, guard, dodge and knockdown/recovery, knockout and victory/defeat strips; distinct transparent frames; priority and idle restore; rival selection; unchanged simulation hashes)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

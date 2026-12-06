@@ -658,6 +658,11 @@ Uma ave, um felino e uma serpente não poderão compartilhar indiscriminadamente
 
 As hitboxes e hurtboxes deverão ser independentes da simples dimensão da textura.
 
+### Critérios verificáveis de quadros de animação
+
+A cobertura de estados acima é um requisito por espécie e anatomia, não apenas por enumeração global. Para todos os estados previstos em cada espécie, quadros precisam mostrar variação visual substancial, pose legível e anatomia apropriada. Deslocamento, rotação, escala, squash/stretch ou troca de posição de um desenho não contam como quadros de animação suficientes. Estados de impacto e resultado (dano, derrubada, recuperação, nocaute, vitória e derrota) exigem poses desenhadas ou geradas distintas. Revisões devem incluir folhas de contato e capturas reais do jogo em escala de tela de celular Android, verificando cada espécie/estado e registrando lacunas com evidência. Texturas procedurais sem acabamento consistente e específico devem ser substituídas ou elevadas por arte definida. A cena de introdução isoladamente não comprova esse critério.
+
+
 # 13. ARENAS: NÚCLEO PRIORITÁRIO DO JOGO
 
 Desenvolva primeiro o sistema de combate em arena.
@@ -3295,3 +3300,8 @@ Não solicite intervenção artística ou técnica intermediária ao proprietár
 
 **Comece imediatamente.**
 
+
+
+# ADENDO PRIORITÁRIO DO GOAL — EXECUÇÃO EXCLUSIVA PARA ANDROID
+
+Este adendo orienta o Goal ativo e tem prioridade operacional sobre trechos antigos que chamem o produto de exclusivamente para PC. O alvo de entrega corrente é Android. O jogo deve iniciar em paisagem; menus precisam permanecer legíveis em telas pequenas; pausa e navegação devem funcionar; controles virtuais táteis devem fornecer vibrações curtas ao toque, com direcional no canto inferior direito e comandos no canto inferior esquerdo. Qualidade de arte e animação segue os critérios verificáveis de quadros acima em escala de tela Android. Toda nova versão compilável deve ser exportada e validada por GitHub Actions, publicada como novo GitHub Release com APK Android e mantida com resíduos e caches locais desnecessários removidos.

@@ -4693,7 +4693,7 @@
         "tools/",
         ".agent/evidence/"
       ],
-      "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent, visibly distinct frame animation for priority arena states, including airborne, attack, defense/dodge and continuing recovery/outcomes. Audit every stated animation state against PROJECT_SPEC.md, exploration/minigame integration, and procedural texture quality. Review actual rendered frame cycles at Android phone scale and keep unresolved pose/readability gaps explicit. Preserve deterministic combat, hitboxes and performance; keep broader 12 families and 120 archetypes open until covered. Publish each new compiling Android APK through Actions.",
+      "acceptance": "After baseline MOVE/RUN for all four playable species, add anatomy-consistent, visibly distinct drawn frames for every priority arena state; transformations alone do not count. Audit all PROJECT_SPEC §12 states by species, review Android phone-scale captures and procedural texture quality, and record gaps with evidence. Preserve deterministic combat, hitboxes and Android performance; keep broader 12 families and 120 archetypes open until covered. Publish each compiling Android APK through Actions.",
       "evidence": [
         ".agent/evidence/android-creature-run-cycle-roster-v1.md",
         ".agent/checkpoints/0197-android-run-cycle-roster.md",
@@ -4733,7 +4733,12 @@
         ".agent/logs/arena-recovery-visual-smoke.log",
         "tools/capture_knockdown_recovery_visuals.gd",
         ".agent/evidence/android-release-v0.1.0-alpha.9.md",
-        ".agent/checkpoints/0204-android-alpha9-release.md"
+        ".agent/checkpoints/0204-android-alpha9-release.md",
+        ".agent/evidence/android-knockout-outcome-frames-alpha10.md",
+        ".agent/evidence/android-animation-review-alpha10.png",
+        ".agent/evidence/android-animation-review-alpha10.json",
+        "tools/capture_android_knockout_outcome_visuals.gd",
+        ".agent/checkpoints/0205-android-knockout-outcome-frames.md"
       ]
     }
   ]
