@@ -1363,3 +1363,7 @@ Godot exploration smoke passed exact scale and idle/run frame assertions. Action
 ## Android alpha54 — landscape export gate
 
 The latest Android APK `v0.1.0-alpha.54` is verified as landscape. Both `project.godot` and the Android export preset select landscape, and GitHub Actions inspects the compiled APK manifest before publishing. Actions release `47723717880` passed export job `146317041262` and publish job `146318067846`. The downloaded APK matched SHA-256 `61525ff98224eaf1088f16814a881c92d7fa310d42fc665915ac90d3038c72ef` and passed ZIP integrity. An 800×360 runtime capture of the exploration HUD was reviewed; see `.agent/evidence/android-exploration-hud-alpha54.md`. Physical handset validation and the full §12 visual audit remain open.
+
+## Android alpha55 — textured Mossball field
+
+The Mossball football background now uses a detailed woodland pitch texture with grass, clover, leaves and a textured perimeter, replacing the flat field and repeated stripes. Tracked source art, deterministic processor, provenance hashes, runtime smoke and an exact 800×360 capture were added. Actions run 47726855250 passed validation; release run 47727223966 published [alpha55](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.55). The downloaded APK checksum and ZIP integrity passed, and the compiled manifest reports landscape. See `.agent/evidence/android-mossball-pitch-alpha55.md`. The full §12 roster audit and physical handset review remain open.

@@ -5462,6 +5462,29 @@
         ".agent/checkpoints/0258-android-exploration-hud-alpha54.md"
       ],
       "verification": "PASS: Actions run 47723231598 exported Android and passed the compiled AndroidManifest landscape gate; Actions release run 47723717880 published v0.1.0-alpha.54 (export 146317041262, publish 146318067846). Downloaded 155794504-byte arm64 APK matched SHA-256 61525ff98224eaf1088f16814a881c92d7fa310d42fc665915ac90d3038c72ef and passed unzip -t. Runtime HUD capture visually reviewed at 800x360; handset and full PROJECT_SPEC.md §12 audit remain open."
+    },
+    {
+      "id": "android.mossball_pitch_texture_alpha55",
+      "status": "complete",
+      "depends_on": [
+        "android.creature_football_v1",
+        "android.landscape_android_build_gate_v1"
+      ],
+      "files": [
+        "assets/backgrounds/mossball-pitch-source-v1.png",
+        "assets/backgrounds/mossball-pitch-background-v1.png",
+        "assets/backgrounds/mossball-pitch.provenance.json",
+        "tools/process_mossball_pitch_background.py",
+        "scripts/minigames/creature_football.gd",
+        "tests/mossball_pitch_visual_smoke.gd",
+        "tools/validate_assets.py",
+        "tools/capture_android_mossball_pitch.gd",
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/android-mossball-pitch-alpha55.md",
+        ".agent/evidence/android-mossball-pitch-alpha55-800x360.png"
+      ],
+      "acceptance": "Replace the flat Mossball football field with detailed, provenance-tracked procedural/source artwork integrated into the runtime; verify field and visual constraints with focused smoke, inspect exact 800x360 landscape capture, run Android Actions export and compiled-manifest landscape gate, publish release and verify downloaded APK checksum/ZIP.",
+      "evidence": ".agent/evidence/android-mossball-pitch-alpha55.md"
     }
   ]
 }
