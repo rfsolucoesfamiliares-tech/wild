@@ -1,6 +1,5 @@
 extends SceneTree
 
-const ProfileStore = preload("res://scripts/profile_store.gd")
 const FORMS := [
 	{"index":0,"evolution":"ember_fox_evolved","name":"cindercrest"},
 	{"index":1,"evolution":"moss_badger_evolved","name":"bramblefort"},
@@ -22,15 +21,22 @@ func _capture() -> void:
 	arena.set_physics_process(false)
 	var adapter: Node = arena.get_node("AttackAnimationVisuals")
 	adapter.set_process(false)
-	arena.profile_store = ProfileStore.new("user://evolution-transition-capture.json")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://.agent/evidence"))
 	for form in FORMS:
 		arena.player_species_index = int(form.index)
 		var fighter: Dictionary = arena._current_fighter()
-		arena.profile_store.grant_xp(str(fighter.id), 100000)
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
-		arena._toggle_evolution_form()
+		var transition_source: Texture2D = arena.player_sprite.texture
+		var transition_scale := arena.player_sprite.scale
+		var transition_hframes := arena.player_sprite.hframes
+		var transition_frame := arena.player_sprite.frame
+		arena.player_is_evolved = true
+		arena._update_player_appearance()
+		adapter.play_evolution_transition(
+			str(fighter.get("evolution_id", "")), true,
+			transition_source, transition_scale, transition_hframes, transition_frame
+		)
 		var contact := Image.create(2400, 720, false, Image.FORMAT_RGBA8)
 		for frame in range(5):
 			adapter._process(0.02 if frame == 0 else 0.14)
