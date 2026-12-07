@@ -5538,7 +5538,7 @@
     },
     {
       "id": "android.landscape_runtime_enforcement_alpha58",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_android_build_gate_v1"
       ],
@@ -5550,7 +5550,11 @@
         ".agent/checkpoints/0262-android-landscape-startup-alpha58.md"
       ],
       "acceptance": "Respond to the user-reported portrait launch despite landscape manifest by explicitly forcing Android runtime orientation before the main scene; assert startup enforcement; pass Godot 4.6.1 Android screen coverage smoke, Android Actions validation and compiled manifest check; publish alpha58 and verify the downloaded APK checksum and ZIP integrity. Physical handset confirmation remains a separate open goal item.",
-      "evidence": ".agent/evidence/android-landscape-startup-alpha58.md"
+      "evidence": [
+        ".agent/evidence/android-landscape-startup-alpha58.md",
+        ".agent/checkpoints/0262-android-landscape-startup-alpha58.md"
+      ],
+      "verification": "PASS: Godot 4.6.1 android_mobile_screen_coverage_smoke at 800x360/720x320 after clean import. Actions validation 47736427061 passed the Android/mobile smoke and provenance matrix. Actions release 47736834818 export job 146358732925 passed the compiled-manifest landscape gate and publish job 146359804527 published v0.1.0-alpha.58. Downloaded 157421850-byte arm64 APK matched SHA-256 cb3344036245e2f12bdd1fe26183ca3af39b843b171d5f62f0655856ad4520e; ZIP integrity passed. Physical handset behavior remains unverified."
     }
   ]
 }
