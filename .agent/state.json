@@ -6,7 +6,7 @@
   "spec_sha256": "343b404c01c569af455e49866fc57bacdd04ddd26ca7f497e65345c0dcdddb7a",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.animation_texture_audit_v2",
+  "current_task": "android.landscape_sensor_and_river_otter_swim_alpha61",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",

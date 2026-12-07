@@ -1,3 +1,18 @@
+# Retomada — Goal único Anima Wilds 1.0
+
+## Prioridade atual — Android paisagem e ciclo aquático do River Otter, alpha61
+
+- O proprietário relatou que as versões recentes iniciam em retrato apesar do manifesto Actions anterior estar em landscape. Reforcei projeto/preset para `sensorLandscape`, reassert no início, retomada e foco da janela; smoke Android verifica as três camadas. Actions agora exige o manifesto compilado `sensorLandscape` (Android enum 6).
+- River Otter recebeu strip de nado v2 com quatro poses distintas; jogador e rival já usam o strip. O teste verifica quatro hashes únicos, mudança de pelo menos 2,5% da silhueta entre quadros adjacentes e isolamento da simulação.
+- Validações locais Godot 4.6.1, smoke Android 800×360/720×320, smoke de nado e provenance de assets passaram. Ver `.agent/checkpoints/0265-android-landscape-sensor-alpha61.md`.
+- Próxima ação: commit/push; deixar GitHub Actions concluir o workflow de validação e então despachar o release `v0.1.0-alpha.61`; corrigir falhas e repetir se necessário; baixar APK, confirmar checksum/ZIP e registrar evidências. O desktop visual está usando um checkout diferente; depois do push, sincronizar o commit para captura OpenGL em 800×360.
+- O goal permanece ativo: validar o restante de `PROJECT_SPEC.md`, completar a auditoria visual da seção 12, e validar em aparelho Android físico ainda está pendente.
+
+## Estado geral
+
+Goal nativo `01a23e5c-67fe-7a61-b23f-4db0c543bf17` continua ativo. `PROJECT_SPEC.md` segue como fonte canônica; nenhuma aprovação de gate global foi inferida a partir desta unidade.
+
+
 ## Retomada atual — checkpoint 0247 / Android alpha40 publicada
 
 - Quatro formas evoluídas receberam esquiva com quatro quadros anatômicos selecionáveis. Smoke, validadores e quatro capturas OpenGL 640×360 revisados passaram; evidência `.agent/evidence/android-evolved-dodge-frames-alpha40.md`.

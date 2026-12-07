@@ -11,7 +11,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	for species_id in SPECIES:
-		var strip_version := "v3" if species_id == "moss_badger" else ("v2" if species_id in ["ember_fox", "amber_beetle"] else "v1")
+		var strip_version := "v3" if species_id == "moss_badger" else ("v2" if species_id in ["ember_fox", "river_otter", "amber_beetle"] else "v1")
 		var resource_path := "res://assets/art/animation_sources/%s-swim-strip-%s.png" % [species_id.replace("_", "-"), strip_version]
 		var texture: Texture2D = load(resource_path)
 		assert(texture != null and texture.get_size() == Vector2(4.0 * FRAME_WIDTH, FRAME_HEIGHT), "%s must have a 4x1 swim strip" % species_id)
@@ -28,6 +28,21 @@ func _run() -> void:
 			digest.update(frame.get_data())
 			frame_hashes[digest.finish().hex_encode()] = true
 		assert(frame_hashes.size() == 4, "%s must use four genuinely different swim drawings" % species_id)
+		if species_id == "river_otter":
+			var silhouettes: Array[PackedByteArray] = []
+			for frame_index in range(4):
+				var silhouette := PackedByteArray()
+				for y in range(FRAME_HEIGHT):
+					for x in range(FRAME_WIDTH):
+						silhouette.append(1 if image.get_pixel(frame_index * FRAME_WIDTH + x, y).a > 0.38 else 0)
+				silhouettes.append(silhouette)
+			for frame_index in range(4):
+				var changed := 0
+				var next_index := (frame_index + 1) % 4
+				for pixel_index in range(FRAME_WIDTH * FRAME_HEIGHT):
+					if silhouettes[frame_index][pixel_index] != silhouettes[next_index][pixel_index]:
+						changed += 1
+				assert(float(changed) / float(FRAME_WIDTH * FRAME_HEIGHT) >= 0.025, "River Otter adjacent swim frames need substantial anatomical silhouette changes")
 
 		root.get_node("GameState").selected_creature_id = species_id
 		var game = load("res://scenes/minigames/aquatic_race.tscn").instantiate()
@@ -38,7 +53,7 @@ func _run() -> void:
 		await process_frame
 		game.set_process(false)
 		assert(game.player_sprite.texture.resource_path == resource_path and game.player_sprite.hframes == 4, "%s player must use its species-specific swim strip" % species_id)
-		assert(game.rival_sprite.texture.resource_path.ends_with("river-otter-swim-strip-v1.png") and game.rival_sprite.hframes == 4, "the rival must use river otter swim frames")
+		assert(game.rival_sprite.texture.resource_path.ends_with("river-otter-swim-strip-v2.png") and game.rival_sprite.hframes == 4, "the rival must use the updated river otter swim frames")
 		assert(is_equal_approx(game.player_sprite.scale.x, 0.105 * 1.85 * game.AQUATIC_SWIM_VISUAL_SCALE_MULTIPLIER), "%s player swim art must use the Android phone-scale multiplier" % species_id)
 		assert(is_equal_approx(game.rival_sprite.scale.x, 0.09 * 1.85 * game.AQUATIC_SWIM_VISUAL_SCALE_MULTIPLIER), "the river-otter rival swim art must use the Android phone-scale multiplier")
 		game.race_started = true

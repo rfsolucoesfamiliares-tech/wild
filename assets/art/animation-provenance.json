@@ -1414,11 +1414,46 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "source_reference_match": "visual review against supplied species artwork",
-        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd"
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd",
+        "superseded_by": "river_otter_swim_cycle_v2"
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
       "created_at": "2026-12-06",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ]
+    },
+    {
+      "asset_id": "river_otter_swim_cycle_v2",
+      "asset": "assets/art/animation_sources/river-otter-swim-strip-v2.png",
+      "asset_sha256": "1fb84073e9bf000132a26df71a9ef01f241cc482240411e54d54c5fa5b3f3392",
+      "source_reference": "assets/creatures/river_otter.png",
+      "source_reference_sha256": "927d9d7ded16d82d3dc5e3c180d9053527e383355d27822f8c37dece6709a3f6",
+      "source_sheet": "assets/art/source_sheets/river-otter-swim-source-v2.png",
+      "source_sheet_sha256": "66941473f33728632ed3ceeacdfeba0f1c0119187bc77df9423dee7196261d47",
+      "prompt": "Four-frame aquatic swim cycle for the exact River Otter in the supplied creature and swim references. Preserve its sleek slate-blue fur, cream muzzle and chest, expressive blue eyes, whiskers, four webbed paws and long tapering tail. Right-facing full-body side view at a consistent scale and baseline. Draw four anatomically distinct consecutive strokes: (1) streamlined glide with forepaws reaching and hind feet tucked; (2) forepaw sweep with shoulders compressed and hind legs beginning to drive; (3) power kick with webbed rear feet spread, forepaws folded and body/tail curved; (4) recovery with forepaws gathering and tail sweeping down. Change limb articulation, spine curve, tail contour and silhouette in every pose while retaining one coherent identity and rich polished pixel-art fur highlights. Four equal cells in a transparent 2x2 sheet, full body in each cell, no water scene, shadow, labels, borders, text or UI.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "anatomy-specific swimming cycle",
+        "source_sheet_layout": "2x2 row-major; connected translucent neutral background removed, transparent RGBA frames centered and normalized to runtime strip"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "adjacent_silhouette_change_minimum_fraction": 0.025,
+        "source_reference_match": "visual review of normalized 4-frame contact sheet",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd",
+        "runtime_capture": ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha61-800x360.png"
+      },
+      "tool": "built-in image_gen with deterministic Pillow normalization",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-07",
       "runtime_modes": [
         "minigame_aquatic_race"
       ]

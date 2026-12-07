@@ -1165,3 +1165,8 @@ A orientação de paisagem já estava definida no projeto, no preset e no manife
 ## Android alpha60 — animação do comerciante Moss Badger
 
 Na exploração, o comerciante agora seleciona os quatro quadros de corrida específicos para a espécie ao vagar e os quatro quadros de repouso durante a loja; ele para de andar durante a conversa. A escala subiu de 0,14 para 0,20 para ficar legível em tela pequena, sem alterar movimento ou hitboxes. `exploration_smoke` e `validate_assets.py` passaram; capturas runtime OpenGL/Mesa 800×360 dos dois estados foram revisadas. Actions validation `47742535732` passou. Release `47742893975` publicou [v0.1.0-alpha.60](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.60); export job `146377968294` confirmou o manifesto Android em paisagem, publish job `146378918016` passou. APK baixado, SHA-256 `71ca27929ca63c9b872c084b734b309336dea1a5f0fba6734272f0fb23ae5620` conferiu e ZIP passou. Evidência `.agent/evidence/android-exploration-npc-animation-alpha60.md`, checkpoint 0264. Auditoria §12 e validação física permanecem abertas.
+
+
+## Candidata Android alpha61 — sensor landscape e nado do River Otter
+
+O relato sobre orientação levou ao reforço de `sensorLandscape` no projeto, preset, notificações de ciclo/foco e gate de manifesto do APK. O River Otter recebeu quatro fases de nado específicas; smoke Godot 4.6.1, cobertura de telas pequenas, validação de assets e teste de simulação passaram localmente. A publicação Actions e confirmação do artefato seguem pendentes; checkpoint 0265. O goal global e a auditoria visual §12 permanecem abertos.

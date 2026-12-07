@@ -2,6 +2,7 @@
 """Turn four reviewed transparent 2x2 aquatic swim sheets into runtime strips."""
 from pathlib import Path
 from PIL import Image
+from process_river_otter_swim_v2 import main as process_river_otter_v2
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECIES = ("ember-fox", "moss-badger", "river-otter", "amber-beetle")
@@ -65,6 +66,7 @@ def main() -> None:
     if image.mode != "RGBA" or image.size != (CELL[0] * 4, CELL[1]):
         raise SystemExit(f"invalid strip dimensions/mode: {output}")
     print(f"{output.relative_to(ROOT)}: PASS ({frames} cells, {image.size[0]}x{image.size[1]})")
+    process_river_otter_v2()
 
 
 if __name__ == "__main__":

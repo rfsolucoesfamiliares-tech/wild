@@ -2,6 +2,31 @@
   "schema_version": 1,
   "tasks": [
     {
+      "id": "android.landscape_sensor_and_river_otter_swim_alpha61",
+      "status": "in_progress",
+      "depends_on": [
+        "android.landscape_resume_enforcement_alpha59",
+        "android.amber_beetle_aquatic_swim_frames_alpha57"
+      ],
+      "acceptance": "Lock Android builds to sensorLandscape in the project, export preset, startup/resume/focus runtime behavior and compiled APK manifest. Replace River Otter swimming with four substantially varied anatomy-specific runtime frames, record source/provenance, pass smoke/asset checks, publish a verified Android APK through GitHub Actions, and keep the overall Android PROJECT_SPEC goal active.",
+      "files": [
+        "project.godot",
+        "export_presets.cfg",
+        "scripts/game_state.gd",
+        "tests/android_mobile_screen_coverage_smoke.gd",
+        ".github/workflows/build-linux-debug.yml",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "assets/art/animation_sources/river-otter-swim-strip-v2.png",
+        "assets/art/source_sheets/river-otter-swim-source-v2.png",
+        "assets/art/animation-provenance.json"
+      ],
+      "evidence": [
+        ".agent/checkpoints/0265-android-landscape-sensor-alpha61.md"
+      ],
+      "verification": "Local Godot 4.6.1 import, Android mobile coverage smoke (800x360/720x320), aquatic swim animation smoke, generated asset provenance validation all pass. Compiled APK Actions manifest gate and release are pending."
+    },
+    {
       "id": "quality.gate_progress_snapshot_v1",
       "status": "complete",
       "depends_on": [
