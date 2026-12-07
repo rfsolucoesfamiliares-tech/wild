@@ -5485,6 +5485,27 @@
       ],
       "acceptance": "Replace the flat Mossball football field with detailed, provenance-tracked procedural/source artwork integrated into the runtime; verify field and visual constraints with focused smoke, inspect exact 800x360 landscape capture, run Android Actions export and compiled-manifest landscape gate, publish release and verify downloaded APK checksum/ZIP.",
       "evidence": ".agent/evidence/android-mossball-pitch-alpha55.md"
+    },
+    {
+      "id": "android.ember_fox_aquatic_swim_frames_alpha56",
+      "status": "complete",
+      "depends_on": [
+        "android.swim_animation_frames_v1",
+        "android.landscape_android_build_gate_v1"
+      ],
+      "files": [
+        "assets/art/animation-provenance.json",
+        "assets/art/source_sheets/ember-fox-swim-source-v2.png",
+        "assets/art/animation_sources/ember-fox-swim-strip-v2.png",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "tools/capture_android_aquatic_swim_frames.gd",
+        ".agent/evidence/android-ember-fox-swim-frames-alpha56-800x360.png",
+        ".agent/evidence/android-ember-fox-swim-frames-alpha56.md",
+        ".agent/checkpoints/0260-android-ember-fox-swim-alpha56.md"
+      ],
+      "acceptance": "Replace the low-contrast Ember Fox aquatic cycle with four substantially distinct anatomy-specific frames; record generated source and deterministic processing provenance; verify runtime frame selection, simulation isolation and an 800x360 Android landscape capture; pass Actions Android export and compiled manifest landscape gate; publish and verify APK checksum/ZIP.",
+      "evidence": ".agent/evidence/android-ember-fox-swim-frames-alpha56.md"
     }
   ]
 }

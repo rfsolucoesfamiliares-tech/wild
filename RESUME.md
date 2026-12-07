@@ -1003,3 +1003,7 @@ A orientação foi confirmada no APK compilado alpha54: setting do projeto e pre
 ## Android alpha55 — campo Mossball texturizado
 
 A versão compilável mais recente está publicada em [v0.1.0-alpha.55](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.55). O APK foi validado após download (SHA-256 `974050bc2d5ebfec6843a032bdc520b8d1104a5c20ac40b87aca35c9c8dc75a8`, ZIP íntegro) e o manifesto exportado declara `orientation=landscape`. O Actions gate verificou também menus, controles, animações, fundos e assets. A lacuna do campo Mossball foi corrigida e revisada em captura 800×360. Continue a auditoria §12 priorizando a próxima lacuna de maior impacto; não feche o goal antes da cobertura global e da validação Android. Consulte `.agent/evidence/android-mossball-pitch-alpha55.md` e checkpoint `.agent/checkpoints/0259-android-mossball-pitch-alpha55.md`.
+
+## Android alpha56 — ciclo aquático da Ember Fox
+
+Release [v0.1.0-alpha.56](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.56) foi compilado e publicado pelo Actions. A nova tira de nado tem quatro poses anatômicas distintas; teste, proveniência e captura runtime 800×360 estão em `.agent/evidence/android-ember-fox-swim-frames-alpha56.md`. APK arm64 verificado: SHA-256 `a429951c433f4343daea7c6f244fc051e618d557f0dfc9aa9c87f3fc73184978`, ZIP íntegro; manifesto: `orientation=landscape`. Continue a auditoria de animações/texturas e não feche o goal enquanto houver lacunas de §12 ou validação Android física pendentes.
