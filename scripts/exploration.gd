@@ -22,6 +22,10 @@ const EVOLVED_RUN_STRIPS: Dictionary = {
 	"river_otter_evolved": preload("res://assets/art/animation_sources/tidecrest-run-strip-v1.png"),
 	"amber_beetle_evolved": preload("res://assets/art/animation_sources/auricrystal-run-strip-v1.png"),
 }
+const EVOLVED_PHONE_SCALE_MULTIPLIERS: Dictionary = {
+	"river_otter_evolved": 1.3,
+	"amber_beetle_evolved": 1.3,
+}
 
 var roster: Array = []
 var evolutions: Dictionary = {}
@@ -365,6 +369,8 @@ func _update_creature() -> void:
 	if player_idle_hframes == 4:
 		var base_texture: Texture2D = load(str(fighter.texture))
 		sprite_scale *= float(base_texture.get_height()) / float(player_idle_texture.get_height())
+	if is_evolved:
+		sprite_scale *= float(EVOLVED_PHONE_SCALE_MULTIPLIERS.get(evolution_id, 1.0))
 	player_sprite.scale = Vector2.ONE * sprite_scale
 	creature_label.text = "%s  ·  LV %02d  ·  SEED %d" % [str(fighter.title), int(progress.level), world_seed]
 

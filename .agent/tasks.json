@@ -5381,7 +5381,7 @@
     },
     {
       "id": "android.evolved_exploration_locomotion_alpha51",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.animation_texture_audit_v2"
       ],
@@ -5390,14 +5390,30 @@
         "tests/exploration_smoke.gd",
         "tools/capture_android_exploration_move_frames.gd",
         "assets/art/animation-provenance.json",
-        ".github/workflows/build-linux-debug.yml"
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/android-cindercrest-idle-frames-800x360.png",
+        ".agent/evidence/android-cindercrest-run-frames-800x360.png",
+        ".agent/evidence/android-bramblefort-idle-frames-800x360.png",
+        ".agent/evidence/android-bramblefort-run-frames-800x360.png",
+        ".agent/evidence/android-tidecrest-idle-frames-800x360.png",
+        ".agent/evidence/android-tidecrest-run-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-idle-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-run-frames-800x360.png"
       ],
       "acceptance": "Use the configured four-frame evolved idle and run strips in Android exploration for all four evolved forms; assert unlock, all frame selections and idle restoration without changing progression or movement simulation; record 800x360 runtime evidence; ship a verified landscape Android APK through Actions.",
       "evidence": [
         ".agent/evidence/android-evolved-exploration-locomotion-alpha51.md",
-        ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md"
+        ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
+        ".agent/evidence/android-cindercrest-idle-frames-800x360.png",
+        ".agent/evidence/android-cindercrest-run-frames-800x360.png",
+        ".agent/evidence/android-bramblefort-idle-frames-800x360.png",
+        ".agent/evidence/android-bramblefort-run-frames-800x360.png",
+        ".agent/evidence/android-tidecrest-idle-frames-800x360.png",
+        ".agent/evidence/android-tidecrest-run-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-idle-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-run-frames-800x360.png"
       ],
-      "verification": "PASS: Godot 4.6.1 evolved exploration smoke; Android landscape coverage 800x360/720x320; small-screen menu, touch, pause/navigation smokes; 126-strip provenance validation. GitHub Actions push run 47713459724 passed. Release run 47713786616 (export 146285287041, publish 146286327972) published alpha51. Downloaded APK SHA-256 95350af159be70a33db2bf4795582328ebbf07668e3debb5cb9c4ec7d8fe4d71 and ZIP integrity passed; compiled manifest explicitly declares landscape. This subtask stays open until runtime evolved exploration captures are reviewed at phone scale; global §12 audit also remains in progress."
+      "verification": "PASS: Godot 4.6.1 evolved exploration smoke; Android landscape coverage 800x360/720x320; small-screen menu, touch, pause/navigation smokes; 126-strip provenance validation. Godot 4.7.2/Mesa capture at exact 800x360 passed and all eight retained runtime sheets were visually reviewed; frames are visibly distinct and anatomy-specific. Actions run 47713459724 passed; alpha51 release run 47713786616 passed. Latest alpha52 release run 47716456459 passed the compiled APK landscape manifest gate; downloaded APK SHA-256 3b4232f2acc01a5a092dfcee43dac61df0989d0b53827161e9ca67ae0fe60209. Follow-up Actions 47718711218 passed after screenshot evidence was committed. This task is complete; global §12 audit remains open for low phone-scale sprite readability and physical handset validation."
     }
   ]
 }

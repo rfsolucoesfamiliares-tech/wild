@@ -262,7 +262,7 @@
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
   "last_checkpoint": ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
-  "next_action": "Capture all evolved idle/run exploration frames at 800x360 from the active clone in a shared OpenGL desktop, inspect them and retain the PNG evidence. Continue the broader PROJECT_SPEC.md §12 species/state/mode audit and physical handset validation.",
+  "next_action": "Continue the PROJECT_SPEC.md §12 audit: prioritize improving phone-scale sprite readability for the evolved Tidecrest and Auricrystal exploration forms, then capture and review the change at 800x360; keep physical handset validation open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -3662,14 +3662,14 @@
     ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
-  "active_execution": "Alpha51 published and verified: evolved idle/run strips for all four forms now play in exploration; Godot 4.6.1 and Android mobile smokes pass; Actions compiled APK and explicit landscape manifest gate pass; release APK checksum/ZIP pass. The runtime capture tool is ready but this executor desktop is isolated from the active checkout, so the rendered evolved exploration screenshots and phone-scale visual review remain pending. Continue the global §12 audit.",
-  "updated_at": "2026-12-06T23:09:00Z",
+  "active_execution": "Evolved exploration locomotion evidence completed: four evolved forms have retained 800x360 runtime idle/run sheets, visually reviewed for distinct anatomy-specific frame variation. Phone-scale sprite readability remains a gap, especially for Tidecrest and Auricrystal; physical handset review and the full PROJECT_SPEC.md §12 species/state/mode audit remain open. Latest alpha52 APK is Actions-built and its compiled manifest gate confirms landscape; validation run 47718711218 passed after the evidence commit.",
+  "updated_at": "2026-12-07T00:01:53Z",
   "latest_operational_checkpoint": ".agent/checkpoints/0256-android-evolved-exploration-locomotion.md",
   "operational_task": {
     "id": "android.evolved_exploration_locomotion_alpha51",
-    "status": "in_progress",
-    "release_target": "v0.1.0-alpha.51",
-    "summary": "Integrated evolved idle/run strips and published alpha51 landscape APK. Runtime phone-scale capture is still pending before the evolved exploration evidence subtask can close."
+    "status": "complete",
+    "release_target": "v0.1.0-alpha.52",
+    "summary": "Captured and reviewed eight exact-800x360 runtime sheets (idle/run for all four evolved forms); all poses visibly vary by frame and anatomy. Latest alpha52 APK is validated by Actions with landscape manifest gate. Broader §12 audit remains open due low phone-scale sprite readability and missing physical handset validation."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3959,19 +3959,25 @@
     "assets/art/source_sheets/bramblefort-evolution-source-v2.png.import": "7e81e6396a6f7cee706036b7f196729f5e8defff87780f4c580044fbaea85527",
     "assets/art/source_sheets/tidecrest-evolution-source-v2.png.import": "53102103b1e5aaf00967ab66413220cced6d4fdbc3534e0272130e720f1c74a2",
     "assets/art/source_sheets/auricrystal-evolution-source-v2.png.import": "c164877692056f236a97165250eee7c5fa96f3a308b24b128fb736f04f214c50",
-    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787"
+    ".agent/evidence/android-release-v0.1.0-alpha.42.md": "4c0615deeda099ab6aa9738fd618d570dcdf1a17e19b6fc141f7a4faf602d787",
+    ".agent/evidence/android-cindercrest-exploration-idle-frames-800x360.png": "cd257afcb8b91739247c9bf941711493c75b7eccef3b21553733e1b1d95b22b2",
+    ".agent/evidence/android-cindercrest-exploration-run-frames-800x360.png": "98ea2a6556b962f7bd25595039a6b429d24dd7e07080f28597731650a332ebe5",
+    ".agent/evidence/android-bramblefort-exploration-idle-frames-800x360.png": "a25a87aabaa2fbc2e07ed4b0b575fa4f7f394ce38738efc673c33ebf53c4ecca",
+    ".agent/evidence/android-bramblefort-exploration-run-frames-800x360.png": "49966e8bd810fe5e12b1b69c1972900f639db98cdafe30b56e8e008cd9019de7",
+    ".agent/evidence/android-tidecrest-exploration-idle-frames-800x360.png": "93f97b5d80e7537111795c018793b9e84edcbfa8d2748bd6f6adf292c4806328",
+    ".agent/evidence/android-tidecrest-exploration-run-frames-800x360.png": "08fe55f9cfe1ea72d907b0da0a1f91a9bd63d229ab89c6a9331069af9a200569",
+    ".agent/evidence/android-auricrystal-exploration-idle-frames-800x360.png": "c500bac665dc7bfc945a1928fb02c1330592f2f8740879bfff8f3841900c89eb",
+    ".agent/evidence/android-auricrystal-exploration-run-frames-800x360.png": "0259a2ea4b2422437ddfb15b7629dc8c9fd9b79ab30c07a8bef1925c3864a15a"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.51",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.51",
-    "source_commit": "0bcf55c2ec4a30289eff60771cb0e8b6e032c38e",
-    "actions_build_run": "47713786616",
-    "actions_validation_run": "47713459724",
-    "export_job": "146285287041",
-    "publish_job": "146286327972",
+    "tag": "v0.1.0-alpha.52",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.52",
+    "source_commit": "01984c5780dbf51de0660081affc7c271feeb9e1",
+    "actions_build_run": "47716456459",
+    "actions_validation_run": "47718711218",
     "apk_size_bytes": 155794504,
-    "apk_sha256": "95350af159be70a33db2bf4795582328ebbf07668e3debb5cb9c4ec7d8fe4d71"
+    "apk_sha256": "3b4232f2acc01a5a092dfcee43dac61df0989d0b53827161e9ca67ae0fe60209"
   },
-  "current_release_target": "v0.1.0-alpha.51",
-  "artifact_validation": "PASS alpha51 Android arm64-v8a: GitHub Actions push validation 47713459724 and release run 47713786616 passed; compiled APK manifest explicitly forces landscape. Release APK downloaded; SHA-256 95350af159be70a33db2bf4795582328ebbf07668e3debb5cb9c4ec7d8fe4d71 matched published checksum; ZIP integrity passed. Local build/ retains only latest APK/checksum/manifest."
+  "current_release_target": "v0.1.0-alpha.52",
+  "artifact_validation": "PASS alpha52 Android arm64-v8a: Actions run 47716456459 compiled and validated the exported APK manifest as landscape; APK downloaded and SHA-256 matched 3b4232f2acc01a5a092dfcee43dac61df0989d0b53827161e9ca67ae0fe60209. Evidence-only main commit 8b041966 was followed by Actions validation/export run 47718711218, which also passed."
 }

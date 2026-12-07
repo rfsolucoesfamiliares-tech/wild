@@ -38,6 +38,9 @@ func _run() -> void:
 		var idle_path := "res://assets/art/animation_sources/%s-idle-strip-v1.png" % str(evolution.name).to_lower()
 		var run_path := "res://assets/art/animation_sources/%s-run-strip-v1.png" % str(evolution.name).to_lower()
 		assert(scene.player_idle_texture.resource_path == idle_path and scene.player_sprite.hframes == 4, "%s exploration should select its evolved idle strip" % evolution.name)
+		var expected_scale := 0.19 * float(load(str(fighter.texture)).get_height()) / float(scene.player_idle_texture.get_height())
+		expected_scale *= float(scene.EVOLVED_PHONE_SCALE_MULTIPLIERS.get(evolution_id, 1.0))
+		assert(scene.player_sprite.scale.is_equal_approx(Vector2.ONE * expected_scale), "%s exploration sprite should use its phone-scale readability multiplier" % evolution.name)
 		for frame_index in range(4):
 			scene._move_player(Vector2.RIGHT, 0.12 if frame_index > 0 else 0.001)
 			assert(scene.player_sprite.texture.resource_path == run_path and scene.player_sprite.hframes == 4 and scene.player_sprite.frame == frame_index, "%s exploration should select evolved run frame %d" % [evolution.name, frame_index])
