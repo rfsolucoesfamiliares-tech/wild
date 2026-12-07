@@ -6,7 +6,7 @@
   "spec_sha256": "343b404c01c569af455e49866fc57bacdd04ddd26ca7f497e65345c0dcdddb7a",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.animation_texture_audit_v2",
+  "current_task": "android.landscape_runtime_enforcement_alpha58",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -265,8 +265,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md",
-  "next_action": "Continue the PROJECT_SPEC.md §12 species/form/state/mode audit by implementing the next highest-impact animation or texture gap; maintain Android landscape, small-screen UI and touch checks, Actions APK release gates, and retain physical handset review as an explicit open validation item.",
+  "last_checkpoint": ".agent/checkpoints/0262-android-landscape-startup-alpha58.md",
+  "next_action": "Validate the runtime-orientation change with Godot 4.6.1 Android Actions, publish alpha58, download and verify the APK; then resume the PROJECT_SPEC.md §12 visual audit. Keep physical handset behavior open until directly verified.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -800,7 +800,8 @@
     "Godot 4.6.1 project import and aquatic swim animation smoke",
     "Deterministic aquatic swim frame processing and generated asset provenance validation",
     "OpenGL/Mesa 800x360 landscape runtime contact-sheet capture",
-    "GitHub Actions Android UI/gameplay/asset/export validation and published APK manifest/checksum/ZIP inspection"
+    "GitHub Actions Android UI/gameplay/asset/export validation and published APK manifest/checksum/ZIP inspection",
+    "Godot 4.6.1 android_mobile_screen_coverage_smoke after importing project resources"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1393,7 +1394,8 @@
     "tools/process_aquatic_swim_frames.py reproduced Amber Beetle v2 strip",
     "tools/validate_assets.py: PASS (128 creature strips, 119 runtime-integrated)",
     "Godot 4.7.2/Mesa runtime capture of four Amber Beetle swim frames at 800x360",
-    "GitHub Actions validation and alpha57 Android landscape release; downloaded APK checksum and ZIP integrity passed"
+    "GitHub Actions validation and alpha57 Android landscape release; downloaded APK checksum and ZIP integrity passed",
+    "Godot 4.6.1 Android mobile screen coverage smoke passed at 800x360/720x320, including source assertion for Android runtime landscape enforcement"
   ],
   "tests_failed": [
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
@@ -2258,9 +2260,9 @@
     ".agent/evidence/ai-style-matrix-v1.md": "ac713b25ec19e4d1b7fc890096556fa66d8a3146c3943bd92a3f92e07091d227",
     ".agent/checkpoints/0024-combat-agent-styles.md": "39fa8f5c6d7ef7e711f468a0ec5a9cbb8923bf6b91c9a83c33ae423bb679790b",
     "IMPLEMENTATION.md": "9644cbd6e9f9879c4cf792ef56e7540a85141bf5c3d441a68255a2c1a4a84e8d",
-    "PROGRESS.md": "0b75f4925db49370e4fa368cfc867d4beb64bc77169f5e6c5a34a00e343123ba",
-    "RESUME.md": "f884c50a9d0cd20f54897a057a76a15d632399c3982cdf48522ac4d054e7198a",
-    ".agent/tasks.json": "e9849c4dfc85ea7c82a808d72d50b83681ebca46e75256a900b11cfe42cbaa5b",
+    "PROGRESS.md": "6b9cdf56f2bab13e9d048b9e3014b715163b30f4b3141e95bac219f9a8e26132",
+    "RESUME.md": "474780ec9596e8ededfdd1c30fb3804418dfc44e81c8d33c1e977815bf3698c3",
+    ".agent/tasks.json": "5a5d1401834d3e35fe22a97f5c30919a317d10c6ad239150dc05353c7c3a599c",
     ".agent/checkpoints/0025-combat-agent-styles-v2.md": "06b349a0a5d0709a28a8760b5073629ae8e2a9a92db8cd31b50a79f4df8c907c",
     ".agent/logs/ai-style-matrix.log": "1076c539b481c798840b24b4b9c4fac6d401d188c2a0652131187f7e90bd5dab",
     ".agent/checkpoints/0026-combat-agent-class-element-lab.md": "38a8a50a08439edff38b8918993c7dba8646ecdab5cd94e30401dc7807645d01",
@@ -2782,7 +2784,10 @@
     ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e",
     ".agent/checkpoints/0255-android-alpha50-landscape-kno.md": "b7ffc456244fd959e156a29f553ccb902595027af397d2244c7988802a1a6393",
-    "tests/android_mobile_screen_coverage_smoke.gd": "4f835e7be179310e791c35c6e4a6d7c123d9d5a59193d190ba16bc46a0a4c82e"
+    "tests/android_mobile_screen_coverage_smoke.gd": "caa6f34a8968605e1177bb2860c26d7293ab567751ccf0973d9c82f15d924287",
+    "scripts/game_state.gd": "131541defb117ecb6c62c4ad5ded4b7b6193adc47a8bd0dbf246d69182349a28",
+    ".agent/checkpoints/0262-android-landscape-startup-alpha58.md": "0159b9bdb990b476eb32a931ccec0ca54d4ee5986e68ab36bd033003e29c6f0c",
+    ".agent/evidence/android-landscape-startup-alpha58.md": "fc6119c17894c4e1e0713c32bc95986ceef3f61cfd793d4e27810fcb9ff2397d"
   },
   "last_implementation_commit": "938b360567aeccd8719e6b7a32fd401ca62a13a7",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
@@ -3683,13 +3688,13 @@
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
   "active_execution": "Alpha57 is published and verified. Amber Beetle aquatic cycle v2 now has four distinct six-leg stroke poses integrated into runtime; deterministic processing, Godot 4.6.1 smoke/import and asset provenance validation passed, and the Godot 4.7.2/Mesa 800x360 runtime capture was reviewed. Actions validation run 47733938088 and release run 47734350462 passed; compiled APK manifest explicitly forces landscape. Downloaded arm64 APK SHA-256 c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd matched the release checksum and ZIP integrity passed. Physical handset and full PROJECT_SPEC.md §12 animation/texture audit remain open.",
-  "updated_at": "2026-12-07T02:23:00Z",
-  "latest_operational_checkpoint": ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md",
+  "updated_at": "2026-12-07T00:00:00Z",
+  "latest_operational_checkpoint": ".agent/checkpoints/0262-android-landscape-startup-alpha58.md",
   "operational_task": {
-    "id": "android.amber_beetle_aquatic_swim_frames_alpha57",
-    "status": "complete",
-    "release_target": "v0.1.0-alpha.57",
-    "summary": "Replaced the visually repetitive Amber Beetle aquatic cycle with four distinct six-leg swimming poses; source, processor, runtime selection, phone-scale evidence and checksum-verified landscape Android Actions release are recorded."
+    "id": "android.landscape_runtime_enforcement_alpha58",
+    "status": "in_progress",
+    "release_target": "v0.1.0-alpha.58",
+    "summary": "Address portrait launch reports with a runtime landscape lock on Android; validate the smoke, compiled APK manifest and released APK before returning to the visual §12 audit."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",

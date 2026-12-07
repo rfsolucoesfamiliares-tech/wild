@@ -1153,3 +1153,7 @@ A captura em 800×360 mostrava um ciclo aquático que visualmente se repetia em 
 ## Android alpha57 — ciclo aquático do Amber Beetle
 
 A captura alpha47 mostrava o ciclo do Amber Beetle quase como duas poses. A nova sequência redesenha as seis patas em quatro fases legíveis: deslize, alcance/impulso traseiro, remada forte e recuperação. A carapaça permanece consistente. Proveniência, processador reproduzível, smoke e captura runtime 800×360 estão registrados. Actions validation `47733938088` passou; release `47734350462` publicou [v0.1.0-alpha.57](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.57). APK baixado, checksum SHA-256 `c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd` e ZIP passaram; manifesto confirma `orientation=landscape`. Evidência `.agent/evidence/android-amber-beetle-swim-frames-alpha57.md`, checkpoint 0261. Auditoria global §12 e verificação em handset permanecem abertas.
+
+## Reforço da orientação no arranque — alpha58 candidata
+
+Embora o preset e o manifesto da alpha57 declarem landscape, o usuário ainda observou o jogo em retrato. Adicionei uma trava complementar no arranque: o autoload `GameState` chama `DisplayServer.screen_set_orientation(SCREEN_LANDSCAPE)` no Android, antes da cena de menu. O smoke móvel verifica também esse caminho de runtime. Validar com Godot 4.6.1 no Actions, inspecionar o manifesto compilado e publicar alpha58. O comportamento em handset permanece sem confirmação física. Evidências `.agent/evidence/android-landscape-startup-alpha58.md` e checkpoint 0262.

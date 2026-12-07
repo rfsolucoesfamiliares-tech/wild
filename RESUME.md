@@ -1011,3 +1011,7 @@ Release [v0.1.0-alpha.56](https://github.com/rfsolucoesfamiliares-tech/wild/rele
 ## Android alpha57 — Amber Beetle aquatic animation
 
 Latest release [v0.1.0-alpha.57](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.57). Amber Beetle's aquatic cycle now uses four distinct six-leg poses with source and processor provenance. Local Godot 4.6.1 smoke, asset validation, and an 800×360 OpenGL runtime capture passed. Actions validation `47733938088` and release `47734350462` passed. Downloaded APK: SHA-256 `c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd`, ZIP intact, compiled manifest landscape. Local `build/` keeps only the latest APK/checksum/manifest. Evidence `.agent/evidence/android-amber-beetle-swim-frames-alpha57.md`, checkpoint 0261. Continue §12 audit and physical Android validation; the goal remains active.
+
+## Retomada — orientação Android no runtime
+
+O usuário continua vendo as versões recentes em retrato, apesar do preset e manifesto da alpha57 declararem paisagem. Acrescentei uma chamada explícita a `DisplayServer.screen_set_orientation(SCREEN_LANDSCAPE)` no `GameState._ready()` para Android, além de uma asserção no smoke móvel. Validar no Godot 4.6.1/Actions, publicar alpha58 e conferir o APK baixado. A confirmação do comportamento real depende de handset e permanece pendente. Checkpoint 0262.

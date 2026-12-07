@@ -5535,6 +5535,22 @@
       ],
       "verification": "PASS: Godot 4.6.1 resource import and aquatic swim smoke; deterministic aquatic frame processor and validate_assets.py (128 strips, 119 runtime-integrated); four-phase 800x360 Godot 4.7.2/Mesa runtime capture reviewed. Actions validation run 47733938088 and release run 47734350462 passed; export job 146350788251 verified compiled Android landscape orientation; publish job 146351811011 published v0.1.0-alpha.57. Downloaded arm64 APK size 157421850 bytes, SHA-256 c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd matched ANDROID-SHA256SUMS and ZIP integrity passed; imported Amber Beetle v2 texture confirmed in APK.",
       "evidence": ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md"
+    },
+    {
+      "id": "android.landscape_runtime_enforcement_alpha58",
+      "status": "in_progress",
+      "depends_on": [
+        "android.landscape_android_build_gate_v1"
+      ],
+      "files": [
+        "scripts/game_state.gd",
+        "tests/android_mobile_screen_coverage_smoke.gd",
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/android-landscape-startup-alpha58.md",
+        ".agent/checkpoints/0262-android-landscape-startup-alpha58.md"
+      ],
+      "acceptance": "Respond to the user-reported portrait launch despite landscape manifest by explicitly forcing Android runtime orientation before the main scene; assert startup enforcement; pass Godot 4.6.1 Android screen coverage smoke, Android Actions validation and compiled manifest check; publish alpha58 and verify the downloaded APK checksum and ZIP integrity. Physical handset confirmation remains a separate open goal item.",
+      "evidence": ".agent/evidence/android-landscape-startup-alpha58.md"
     }
   ]
 }
