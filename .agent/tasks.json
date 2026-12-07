@@ -5708,7 +5708,7 @@
     },
     {
       "id": "android.evolved_transformation_phone_review_alpha62",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.base_species_run_phone_review_alpha62"
       ],
@@ -5718,13 +5718,23 @@
         ".github/workflows/build-linux-debug.yml",
         "tests/arena_evolution_transition_smoke.gd",
         "assets/art/animation-provenance.json",
-        ".agent/evidence/android-evolved-transformations-alpha62.md"
+        ".agent/evidence/android-evolved-transformations-alpha62.md",
+        ".agent/evidence/android-evolution-transition-v2-cindercrest-alpha62-800x360.png",
+        ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha62-800x360.png",
+        ".agent/evidence/android-evolution-transition-v2-tidecrest-alpha62-800x360.png",
+        ".agent/evidence/android-evolution-transition-v2-auricrystal-alpha62-800x360.png",
+        ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md"
       ],
       "evidence": [
         ".agent/evidence/android-evolved-transformations-alpha62.md",
-        "GitHub Actions artifact: evolved transformation runtime PNGs"
+        "GitHub Actions artifact: evolved transformation runtime PNGs",
+        ".agent/evidence/android-evolution-transition-v2-cindercrest-alpha62-800x360.png",
+        ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha62-800x360.png",
+        ".agent/evidence/android-evolution-transition-v2-tidecrest-alpha62-800x360.png",
+        ".agent/evidence/android-evolution-transition-v2-auricrystal-alpha62-800x360.png",
+        ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md"
       ],
-      "verification": "Pending Godot 4.6.1 Actions capture at 800x360 and visual review. Existing transition smoke checks runtime form switching/reversal; existing alpha42 captures are only 640x360."
+      "verification": "PASS: Actions run 47756047191, job 146419538479; capture produced five 800x360 phone-runtime phases for all four evolved forms, transition smoke passed, provenance validation passed, and Android APK export verified fixed landscape. Four runtime sheets were visually reviewed and retained; v1 provenance points to v2 replacements. No new release was published because this run contained only evidence/workflow/capture-tool changes; global §12 remains in progress."
     }
   ]
 }

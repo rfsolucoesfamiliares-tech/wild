@@ -2809,7 +2809,7 @@
     ".agent/checkpoints/0262-android-landscape-startup-alpha58.md": "23f5884268f483135520e779ef62b319dc0e45b9ab30f6473386e65e0055a82c",
     ".agent/evidence/android-landscape-startup-alpha58.md": "20c4a057e65d51f4c3e4e9ee5c76dabda2ba3d1e0e1ff497a77f643474e68772"
   },
-  "last_implementation_commit": "938b360567aeccd8719e6b7a32fd401ca62a13a7",
+  "last_implementation_commit": "460948923c924ea3a2d59c83118088c387899688",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -2928,7 +2928,7 @@
     "ACCEPTANCE_CRITERIA.md": "6559650aa86dc29900b06b1eeeb6a55b3553e096fa0fc284af93db65885baa58",
     "IMPLEMENTATION.md": "7b1e908b0fbbb2cd60ad3492deb88ce21bdf36e435d9635bd5245c8a0388cdd1",
     "PROGRESS.md": "abd1951258d7d659fa24b46b351bae490dd2046b4307b91add26a56a81fa9951",
-    ".agent/tasks.json": "e0c755a578c7d52715720f08f1f7a9733142a99a2503ab28a923a175b056e517",
+    ".agent/tasks.json": "3fb2a2582888ac07b8e1be051b964803d51506ce238e6600eb8b67a37d50e991",
     ".agent/dependencies.json": "d872442184441636be948e93b5fc7b91ba25766acaa6e489ba23626f93f678c3",
     "assets/audio/flag_capture_start.wav": "fecb5c7d31a5e7f1f6cc21ea7ff2bd2621dfc035152a2b1a152830d65260759c",
     "assets/audio/flag_score.wav": "cd34d8d15cc96bf8e875017351a2b803db1119c6fe0a0d8d8f18d53f38cd62e2",
@@ -3481,7 +3481,7 @@
     "assets/art/animation_sources/amber-beetle-airborne-strip-v1.png": "48ea8d29090bc0ce0881952cba35ee9aeb5643a190ebf85bc7898205a8bb9487",
     "tests/android_touch_controls_smoke.gd": "ba77a3466b6bd7c889df8af4e26d4ea00dfb9839a39c58b39b6cfd2e0d546908",
     "tools/build_animation_contact_sheet.py": "a9c158c4fb1398493946741f04fdf911b6f8de712dda01086285e97b81fdc43a",
-    ".github/workflows/build-linux-debug.yml": "5791811bc205ec42b57b64574609efbc8bfe70ae954bccb448a8252ccdfaa92a",
+    ".github/workflows/build-linux-debug.yml": "1404157c42d7e84f998868bb6708ddf2ab133dcd292e1dbee4e229e9a5d9de8d",
     ".agent/evidence/arena-amber_beetle-fall-800x360.png": "5ff505cf78bd255edb891e93ea94e124f18898f01d4ac462a502228a67026ab6",
     ".agent/evidence/arena-amber_beetle-jump-800x360.png": "109f2a5e9d81b8d579454bf8dc01c9dcbdc15f194bac3e51298331e6044041ea",
     ".agent/evidence/arena-amber_beetle-jump-prepare-800x360.png": "0fbfe9824b4cfdc973eca901e57092028c6c382ac05d6e33e8bc919ca887322b",
@@ -3680,7 +3680,7 @@
     ".agent/evidence/android-evolution-transition-tidecrest-640x360.png": "e5eb5b3c1ab8375e5ba9a6ac6196e0e2d4627a4e19762e56a787ff822fbdbee5",
     ".agent/evidence/android-evolution-transition-auricrystal-640x360.png": "fa9a51a1872675455fd5f69660eed1ab876627433ab8ceec1a22ca6bc617ee33",
     "tests/arena_evolution_transition_smoke.gd": "68a932f500bcfa57bda4ed7be0f44fa37e97f9dd72e90f6cb6f1bad879d0c02c",
-    "tools/capture_android_evolution_transition.gd": "e606b851ea4915dafae044c9f3bb630f38387a17539737ba4360e3d09fc1ab72",
+    "tools/capture_android_evolution_transition.gd": "5d6a369d6d6e07fbee8d99b16134ffab0a4dd95f49edc8a5c9648802fb31d391",
     "tools/process_evolution_transition_art.py": "d83af79a16b79c8accd84a3c021dae257ce386d0a5f65ec19923155b2e339c0b",
     ".agent/evidence/android-release-v0.1.0-alpha.41.md": "9b5b7d0561f26d6ba06cb234b23092f62bb5d146528c271c529444a1becb4cc5",
     ".agent/checkpoints/0249-android-evolution-transition-v2.md": "4aa9348410edfa9872bd94c993b913dd31ee1eb5cc25b3d4b339e0008d2abdf0",
@@ -4074,5 +4074,5 @@
     "apk_sha256": "910a072ea84c933fff053e682488b48f8791c5cb7db4532c574da254115c7ac7"
   },
   "current_release_target": "v0.1.0-alpha.62",
-  "artifact_validation": "PASS: GitHub Actions validation 47749531252 and release 47749879558 succeeded. Godot 4.6.1 full Android/mobile smokes and provenance validation passed; export job 146400027344 confirmed fixed landscape in the compiled APK manifest; publish job 146401031812 released v0.1.0-alpha.62. Downloaded 158028525-byte APK SHA-256 910a072ea84c933fff053e682488b48f8791c5cb7db4532c574da254115c7ac7 matched ANDROID-SHA256SUMS and ZIP integrity passed. Local build/ contains only the current APK/checksum/manifest. Physical handset orientation and global PROJECT_SPEC §12 coverage remain open. Additional visual evidence: Actions run 47751116150 captured and reviewed four evolved knockout cycles at 800x360 per frame; PNG contact sheets and updated source provenance are retained. validate_assets.py passed with 129 creature animation strips and 120 runtime-integrated. The global §12 audit and physical handset remain open. Follow-up Actions 47752200450 passed base species run captures at 800x360, Android/mobile smokes, provenance, export and fixed-landscape gate; four runtime sheets are reviewed/retained. validate_assets.py passed; runtime linkage metadata updated. Global §12 audit and handset remain open. Follow-up Actions 47753308911 passou: quatro transformações v2 foram capturadas e revistas em 800x360, com evidência retida, proveniência reconciliada e manifesto Android fixed landscape validado. A auditoria global §12 e validação física continuam abertas."
+  "artifact_validation": "PASS: GitHub Actions validation 47749531252 and release 47749879558 succeeded. Godot 4.6.1 full Android/mobile smokes and provenance validation passed; export job 146400027344 confirmed fixed landscape in the compiled APK manifest; publish job 146401031812 released v0.1.0-alpha.62. Downloaded 158028525-byte APK SHA-256 910a072ea84c933fff053e682488b48f8791c5cb7db4532c574da254115c7ac7 matched ANDROID-SHA256SUMS and ZIP integrity passed. Local build/ contains only the current APK/checksum/manifest. Physical handset orientation and global PROJECT_SPEC §12 coverage remain open. Additional visual evidence: Actions run 47751116150 captured and reviewed four evolved knockout cycles at 800x360 per frame; PNG contact sheets and updated source provenance are retained. validate_assets.py passed with 129 creature animation strips and 120 runtime-integrated. The global §12 audit and physical handset remain open. Follow-up Actions 47752200450 passed base species run captures at 800x360, Android/mobile smokes, provenance, export and fixed-landscape gate; four runtime sheets are reviewed/retained. validate_assets.py passed; runtime linkage metadata updated. Global §12 audit and handset remain open. Follow-up Actions 47753308911 passou: quatro transformações v2 foram capturadas e revistas em 800x360, com evidência retida, proveniência reconciliada e manifesto Android fixed landscape validado. A auditoria global §12 e validação física continuam abertas. Latest Actions run 47756047191 passed after fixing capture cleanup: all four evolved transformation captures, mobile/gameplay smokes, provenance, Android APK export and fixed-landscape manifest gate passed. Workflow did not publish a release because only capture tooling/evidence/metadata changed; latest game release remains alpha62 (fixed landscape)."
 }
