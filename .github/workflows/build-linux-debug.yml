@@ -41,6 +41,9 @@ jobs:
       - name: Import project resources
         run: tools/run-godot-check.sh .agent/logs/editor-import.log --headless --editor --path . --quit
 
+      - name: Capture evolved knockout frames at Android phone scale
+        run: timeout 120s xvfb-run -a tools/run-godot-check.sh .agent/logs/evolved-knockout-capture.log --path . --resolution 800x360 --script res://tools/capture_android_evolved_knockout_cycles.gd
+
       - name: Run Android small-screen UI smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
 
@@ -190,6 +193,7 @@ jobs:
             build/anima-wilds-android-debug.apk
             build/ANDROID-SHA256SUMS
             build/ANDROID-BUILD-MANIFEST.txt
+            .agent/evidence/android-*-knockout-alpha62-800x360.png
           retention-days: 7
           if-no-files-found: error
 
