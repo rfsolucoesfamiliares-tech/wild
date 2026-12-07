@@ -55,7 +55,6 @@ func _capture() -> void:
 	arena = null
 	adapter = null
 	await process_frame
-	ResourceLoader.unload_unused_resources()
 	await process_frame
 	print("capture_android_evolution_transition: PASS (four evolved forms, five runtime phases, 800x360 landscape)")
 	quit(0)
