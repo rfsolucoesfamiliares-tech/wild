@@ -5734,7 +5734,8 @@
         ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha62-800x360.png",
         ".agent/evidence/android-evolution-transition-v2-tidecrest-alpha62-800x360.png",
         ".agent/evidence/android-evolution-transition-v2-auricrystal-alpha62-800x360.png",
-        ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md"
+        ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md",
+        ".agent/checkpoints/0271-android-evolved-transformations-capture-alpha62.md"
       ],
       "evidence": [
         ".agent/evidence/android-evolved-transformations-alpha62.md",
@@ -5743,9 +5744,10 @@
         ".agent/evidence/android-evolution-transition-v2-bramblefort-alpha62-800x360.png",
         ".agent/evidence/android-evolution-transition-v2-tidecrest-alpha62-800x360.png",
         ".agent/evidence/android-evolution-transition-v2-auricrystal-alpha62-800x360.png",
-        ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md"
+        ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md",
+        ".agent/checkpoints/0271-android-evolved-transformations-capture-alpha62.md"
       ],
-      "verification": "PASS: Actions run 47756047191, job 146419538479; capture produced five 800x360 phone-runtime phases for all four evolved forms, transition smoke passed, provenance validation passed, and Android APK export verified fixed landscape. Four runtime sheets were visually reviewed and retained; v1 provenance points to v2 replacements. No new release was published because this run contained only evidence/workflow/capture-tool changes; global §12 remains in progress."
+      "verification": "PASS: Actions run 47758929562, job 146428600363; capture produced five 800x360 phone-runtime phases for all four evolved forms, transition smoke passed, provenance validation passed, and Android APK export verified fixed landscape. Updated captures visually reviewed; capture bypasses audio while smoke covers the real reversible toggle. Evidence/capture tooling change only, so no new game release was published. Global §12 remains in progress."
     },
     {
       "id": "android.evolved_special_attack_phone_review_alpha62",
