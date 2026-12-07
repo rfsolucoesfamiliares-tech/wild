@@ -31,9 +31,9 @@ func _capture() -> void:
 		arena._update_player_appearance()
 		for state in ["guard", "hit-reaction", "knockdown-recovery", "match-outcome"]:
 			var asset := "%s-%s-strip-v1.png" % [str(evolution.name), str(state)]
-			var expected_path := "res://assets/art/animation_sources/%s" % asset
 			var sheet := Image.create(1600, 720, false, Image.FORMAT_RGBA8)
 			for frame_index in range(4):
+				var expected_asset := asset
 				arena.player_attack_flash = 0.0
 				arena.player_special_pending = false
 				arena.player_attack_heavy = false
@@ -67,11 +67,13 @@ func _capture() -> void:
 				else:
 					arena.ended = true
 					arena.match_won_for_blue = frame_index >= 2
-					arena.match_end_visual_elapsed = [0.0, 0.2, 0.7, 1.05][frame_index]
+					arena.match_end_visual_elapsed = [0.0, 0.7, 0.0, 0.32][frame_index]
+					if frame_index == 0:
+						expected_asset = "%s-knockout-strip-v2.png" % str(evolution.name)
 				arena._update_hud()
 				var state_hash := str(arena._simulation_state_hash())
 				adapter._process(0.0)
-				if arena.player_sprite.frame != frame_index or not arena.player_sprite.texture.resource_path.ends_with(asset) or str(arena._simulation_state_hash()) != state_hash:
+				if arena.player_sprite.frame != frame_index or not arena.player_sprite.texture.resource_path.ends_with(expected_asset) or str(arena._simulation_state_hash()) != state_hash:
 					push_error("Evolved %s frame %d or deterministic state failed for %s" % [str(state), frame_index, str(evolution.id)])
 					quit(1)
 					return
