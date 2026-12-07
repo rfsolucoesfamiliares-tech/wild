@@ -5659,7 +5659,7 @@
         ".agent/evidence/android-landscape-fixed-alpha62.md",
         ".agent/checkpoints/0266-android-fixed-landscape-alpha62.md"
       ],
-      "verification": "PASS: local Godot 4.7.2 Android mobile coverage (800x360/720x320), small-screen menu, touch control and pause/navigation smokes. GitHub Actions validation run 47749531252 passed the full Godot 4.6.1 Android/mobile and provenance suite. Release run 47749879558, export job 146400027344 and publish job 146401031812 passed; compiled APK manifest explicitly declared fixed landscape. Downloaded 158028525-byte arm64 APK SHA-256 910a072ea84c933fff053e682488b48f8791c5cb7db4532c574da254115c7ac7 matched ANDROID-SHA256SUMS and ZIP integrity passed. Physical handset and global §12 audit remain open."
+      "verification": "PASS: local Godot 4.7.2 Android mobile coverage (800x360/720x320), small-screen menu, touch control and pause/navigation smokes. GitHub Actions validation run 47749531252 passed the full Godot 4.6.1 Android/mobile and provenance suite. Release run 47749879558, export job 146400027344 and publish job 146401031812 passed; compiled APK manifest explicitly declared fixed landscape. Downloaded 158028525-byte arm64 APK SHA-256 910a072ea84c933fff053e682488b48f8791c5cb7db4532c574da254115c7ac7 matched ANDROID-SHA256SUMS and ZIP integrity passed. Physical handset and global §12 audit remain open. Revalidado no Actions run 47759646703, commit d4b5b3e110935cb2b24f29f982f3028b1a435c98, export job 146430897228: APK manifest confirmou fixed landscape; smokes de telefone, toque e pausa passaram. Sem publicação: nenhuma nova versão jogável neste commit de evidências."
     },
     {
       "id": "android.evolved_knockout_phone_capture_alpha62",
