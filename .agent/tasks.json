@@ -5004,7 +5004,9 @@
         ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha47-800x360.png",
         ".agent/evidence/android-evolved-knockout-frames-alpha48.md",
         ".agent/evidence/android-arena-loadout-hud-alpha49.md",
-        ".agent/evidence/android-release-v0.1.0-alpha.49.md"
+        ".agent/evidence/android-release-v0.1.0-alpha.49.md",
+        ".agent/evidence/android-evolved-phone-scale-alpha53.md",
+        ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md"
       ],
       "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open. Alpha47 candidate: reviewed four 800x360 4.7.2/Mesa runtime sheets after 30% swimmer scale increase; official Actions 4.6.1 release validation pending. Alpha47: 30% aquatic swimmer scale increase captured/reviewed for all four base species at 800x360; Actions 47699274662 passed all Android checks, animation scale smoke and compiled landscape APK release. Broader species/form/state/mode quality audit remains open.",
       "files": [
@@ -5414,6 +5416,33 @@
         ".agent/evidence/android-auricrystal-run-frames-800x360.png"
       ],
       "verification": "PASS: Godot 4.6.1 evolved exploration smoke; Android landscape coverage 800x360/720x320; small-screen menu, touch, pause/navigation smokes; 126-strip provenance validation. Godot 4.7.2/Mesa capture at exact 800x360 passed and all eight retained runtime sheets were visually reviewed; frames are visibly distinct and anatomy-specific. Actions run 47713459724 passed; alpha51 release run 47713786616 passed. Latest alpha52 release run 47716456459 passed the compiled APK landscape manifest gate; downloaded APK SHA-256 3b4232f2acc01a5a092dfcee43dac61df0989d0b53827161e9ca67ae0fe60209. Follow-up Actions 47718711218 passed after screenshot evidence was committed. This task is complete; global §12 audit remains open for low phone-scale sprite readability and physical handset validation."
+    },
+    {
+      "id": "android.evolved_phone_scale_readability_alpha53",
+      "status": "complete",
+      "depends_on": [
+        "android.evolved_exploration_locomotion_alpha51"
+      ],
+      "files": [
+        "scripts/exploration.gd",
+        "tests/exploration_smoke.gd",
+        ".agent/evidence/android-evolved-phone-scale-alpha53.md",
+        ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md",
+        ".agent/evidence/android-tidecrest-exploration-idle-frames-800x360.png",
+        ".agent/evidence/android-tidecrest-exploration-run-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-exploration-idle-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-exploration-run-frames-800x360.png"
+      ],
+      "acceptance": "Increase phone-scale readability for evolved Tidecrest and Auricrystal in exploration without changing hitboxes or simulation; capture and visually review revised 800x360 idle/run gameplay; validate the Android APK and landscape manifest in Actions; publish alpha53 and verify the APK checksum.",
+      "evidence": [
+        ".agent/evidence/android-evolved-phone-scale-alpha53.md",
+        ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md",
+        ".agent/evidence/android-tidecrest-exploration-idle-frames-800x360.png",
+        ".agent/evidence/android-tidecrest-exploration-run-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-exploration-idle-frames-800x360.png",
+        ".agent/evidence/android-auricrystal-exploration-run-frames-800x360.png"
+      ],
+      "verification": "PASS: Godot 4.7.2 exploration smoke with exact scale assertions and idle/run selection; four revised Godot 4.7.2/Mesa 800x360 runtime captures reviewed, improved legibility without HUD overlap. Actions run 47721669012 passed evidence commit; release run 47722035056 published alpha53. APK manifest explicitly forces landscape; downloaded APK SHA-256 e376b5fae2b41ee65c52b3e8afa87f593e8fcf3ba2f1898216646d3ea65e302b matched published checksum and ZIP integrity passed. Physical handset and global §12 audit remain open."
     }
   ]
 }
