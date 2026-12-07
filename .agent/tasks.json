@@ -5677,6 +5677,25 @@
         ".agent/checkpoints/0267-android-evolved-knockout-frames-alpha62.md"
       ],
       "verification": "PASS: GitHub Actions run 47751116150, Godot 4.6.1 Mesa/Xvfb captured four real arena frames per evolved form at exact 800x360, verified runtime frame selection and determinism, uploaded the contact sheets, and passed all Android/mobile, asset provenance, export, and fixed-landscape manifest checks. All four runtime sheets were visually reviewed at phone scale and retained in repository. Global §12 coverage and physical handset remain open."
+    },
+    {
+      "id": "android.base_species_run_phone_review_alpha62",
+      "status": "in_progress",
+      "depends_on": [
+        "android.evolved_knockout_phone_capture_alpha62"
+      ],
+      "acceptance": "Review four playable species run cycles in actual Android landscape arena runtime at exact 800x360 per frame. Verify the three provenance records previously missing runtime integration metadata against runtime selection and frame tests, and retain captures for every species. Continue the §12 visual audit if any pose fails phone-scale anatomy/readability criteria.",
+      "files": [
+        "tools/capture_android_species_run_cycles.gd",
+        ".github/workflows/build-linux-debug.yml",
+        ".agent/evidence/android-species-run-cycles-alpha62.md",
+        "assets/art/animation-provenance.json"
+      ],
+      "evidence": [
+        ".agent/evidence/android-species-run-cycles-alpha62.md",
+        "GitHub Actions artifact: base species run cycle runtime PNGs"
+      ],
+      "verification": "Pending Godot 4.6.1 Actions runtime capture and visual review; local headless renderer cannot provide screenshots."
     }
   ]
 }
