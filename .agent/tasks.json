@@ -5573,6 +5573,29 @@
         ".agent/checkpoints/0263-android-landscape-resume-alpha59.md"
       ],
       "verification": "PASS: Godot 4.6.1 Android coverage smoke at 800x360/720x320, exploration smoke, and asset provenance validation. Actions validation 47739940407 passed; release 47740330036 export 146369811855 and publish 146370907086 passed. Compiled Android manifest explicitly declares landscape. Downloaded 157421850-byte APK SHA-256 de0b42363b4f623cf56f0d5764d7b61c92cf2f0b3135712bfc41e0a152aa4ce0 matched the published checksum; ZIP integrity passed. Physical handset behavior remains unverified."
+    },
+    {
+      "id": "android.exploration_npc_animation_alpha60",
+      "status": "complete",
+      "depends_on": [
+        "android.animation_texture_audit_v2",
+        "android.landscape_runtime_enforcement_alpha58"
+      ],
+      "acceptance": "Integrate the Moss Badger merchant anatomy-specific four-frame run and idle animation into exploration; pause the merchant during shop interaction; keep the visual scale readable at 800x360; assert state/frame selection; review runtime phone-scale captures; pass Actions Android landscape export and publish a verified APK.",
+      "files": [
+        "scripts/exploration.gd",
+        "tests/exploration_smoke.gd",
+        "tools/capture_android_npc_exploration_animation.gd",
+        "assets/art/animation_sources/moss-badger-idle-strip.png",
+        "assets/art/animation_sources/moss-badger-run-strip-v1.png",
+        ".agent/evidence/android-exploration-npc-run-alpha60-800x360.png",
+        ".agent/evidence/android-exploration-npc-interaction-idle-alpha60-800x360.png"
+      ],
+      "evidence": [
+        ".agent/evidence/android-exploration-npc-animation-alpha60.md",
+        ".agent/checkpoints/0264-android-exploration-npc-alpha60.md"
+      ],
+      "verification": "PASS: Godot 4.6.1 exploration_smoke; asset provenance validation (128 strips, 119 integrated); reviewed 800x360 Godot 4.7.2/Mesa runtime sheets. Actions validation 47742535732 passed; release 47742893975 export 146377968294 and publish 146378918016 passed with compiled landscape manifest. Downloaded 157430255-byte arm64 APK SHA-256 71ca27929ca63c9b872c084b734b309336dea1a5f0fba6734272f0fb23ae5620 matched release checksum; ZIP integrity passed. Physical handset remains unverified."
     }
   ]
 }

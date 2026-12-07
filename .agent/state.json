@@ -244,7 +244,8 @@
     "android.ember_fox_aquatic_swim_frames_alpha56",
     "android.amber_beetle_aquatic_swim_frames_alpha57",
     "android.landscape_runtime_enforcement_alpha58",
-    "android.landscape_resume_enforcement_alpha59"
+    "android.landscape_resume_enforcement_alpha59",
+    "android.exploration_npc_animation_alpha60"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -267,8 +268,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0263-android-landscape-resume-alpha59.md",
-  "next_action": "Continue the Android-only PROJECT_SPEC.md §12 species/form/state/mode audit; resume the Moss Badger trader movement animation work, capture it at 800×360, and ship each compilable build through Actions as a verified Android Release. Keep physical handset validation open.",
+  "last_checkpoint": ".agent/checkpoints/0264-android-exploration-npc-alpha60.md",
+  "next_action": "Continue the Android-only PROJECT_SPEC.md §12 species/form/state/mode audit, selecting the next highest-impact visually poor or missing state and capturing it at phone scale. Use GitHub Actions to validate and publish each compilable landscape Android APK; keep the goal active while any spec or handset validation gap remains.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -810,7 +811,13 @@
     "tools/validate_assets.py: PASS (128 creature animation strips; 119 runtime-integrated)",
     "GitHub Actions validation run 47739940407: PASS",
     "GitHub Actions alpha59 release run 47740330036: export 146369811855 and publish 146370907086 PASS; compiled APK manifest landscape gate PASS",
-    "v0.1.0-alpha.59 APK downloaded; SHA-256 de0b42363b4f623cf56f0d5764d7b61c92cf2f0b3135712bfc41e0a152aa4ce0 matched; unzip integrity PASS"
+    "v0.1.0-alpha.59 APK downloaded; SHA-256 de0b42363b4f623cf56f0d5764d7b61c92cf2f0b3135712bfc41e0a152aa4ce0 matched; unzip integrity PASS",
+    "Godot 4.6.1 exploration_smoke: PASS (merchant idle/run strips, four frames per state, shop stop/resume, phone-scale sprite readability)",
+    "tools/validate_assets.py: PASS (128 creature animation strips; 119 runtime-integrated; provenance hashes valid)",
+    "Godot 4.7.2/Mesa NPC exploration runtime captures: PASS at 800x360; run and interaction idle sheets visually reviewed",
+    "GitHub Actions validation run 47742535732: PASS",
+    "GitHub Actions alpha60 release run 47742893975: export 146377968294 and publish 146378918016 PASS; compiled APK manifest landscape gate PASS",
+    "v0.1.0-alpha.60 APK downloaded; SHA-256 71ca27929ca63c9b872c084b734b309336dea1a5f0fba6734272f0fb23ae5620 matched; unzip integrity PASS"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
