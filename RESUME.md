@@ -1,11 +1,11 @@
 # Retomada — Goal único Anima Wilds 1.0
 
-## Prioridade atual — Android paisagem e ciclo aquático do River Otter, alpha61
+## Unidade concluída — Android paisagem e ciclo aquático do River Otter, alpha61
 
 - O proprietário relatou que as versões recentes iniciam em retrato apesar do manifesto Actions anterior estar em landscape. Reforcei projeto/preset para `SCREEN_SENSOR_LANDSCAPE`, reassert no início, retomada e foco da janela; smoke Android verifica as três camadas. O Godot 4.6.1 traduz esse enum para `userLandscape` (Android enum 11/`0xb`), valor que o gate Actions deve exigir do manifesto compilado.
 - River Otter recebeu strip de nado v2 com quatro poses distintas; jogador e rival já usam o strip. O teste verifica quatro hashes únicos, mudança de pelo menos 2,5% da silhueta entre quadros adjacentes e isolamento da simulação.
-- Validações locais Godot 4.6.1, smoke Android 800×360/720×320, smoke de nado e provenance de assets passaram. Ver `.agent/checkpoints/0265-android-landscape-sensor-alpha61.md`.
-- Próxima ação: commit/push; deixar GitHub Actions concluir o workflow de validação e então despachar o release `v0.1.0-alpha.61`; corrigir falhas e repetir se necessário; baixar APK, confirmar checksum/ZIP e registrar evidências. O desktop visual está usando um checkout diferente; depois do push, sincronizar o commit para captura OpenGL em 800×360.
+- Godot 4.6.1, smoke Android 800×360/720×320, smoke de nado, assets, captura runtime e manifesto compilado passaram. Release [v0.1.0-alpha.61](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.61): Actions validação `47746496101`, publicação `47746945541`; APK de 158.028.525 bytes, SHA-256 `806b28bdae90dab142095102d684f0174e3b922f5808ec812d31da569a02746d`, checksum/ZIP verificados. Ver `.agent/checkpoints/0265-android-landscape-sensor-alpha61.md` e `.agent/evidence/android-landscape-river-otter-swim-alpha61.md`.
+- Próxima ação: continuar a auditoria global da seção 12 em Android, atacando a maior lacuna de quadros/arte e mantendo os gates de exportação e release. O telefone físico ainda precisa ser verificado quando disponível.
 - O goal permanece ativo: validar o restante de `PROJECT_SPEC.md`, completar a auditoria visual da seção 12, e validar em aparelho Android físico ainda está pendente.
 
 ## Estado geral

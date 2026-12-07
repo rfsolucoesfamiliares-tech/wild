@@ -3,7 +3,7 @@
   "tasks": [
     {
       "id": "android.landscape_sensor_and_river_otter_swim_alpha61",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.landscape_resume_enforcement_alpha59",
         "android.amber_beetle_aquatic_swim_frames_alpha57"
@@ -19,12 +19,16 @@
         "tests/aquatic_race_swim_animation_smoke.gd",
         "assets/art/animation_sources/river-otter-swim-strip-v2.png",
         "assets/art/source_sheets/river-otter-swim-source-v2.png",
-        "assets/art/animation-provenance.json"
+        "assets/art/animation-provenance.json",
+        ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha61-800x360.png",
+        ".agent/evidence/android-landscape-river-otter-swim-alpha61.md"
       ],
       "evidence": [
-        ".agent/checkpoints/0265-android-landscape-sensor-alpha61.md"
+        ".agent/evidence/android-landscape-river-otter-swim-alpha61.md",
+        ".agent/checkpoints/0265-android-landscape-sensor-alpha61.md",
+        ".agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha61-800x360.png"
       ],
-      "verification": "Local Godot 4.6.1 import, Android mobile coverage smoke (800x360/720x320), aquatic swim animation smoke, generated asset provenance validation all pass. Compiled APK Actions manifest gate and release are pending."
+      "verification": "PASS: Godot 4.6.1 import; Android small-screen and landscape smoke at 800x360/720x320; aquatic swim frames/player-rival simulation isolation; asset validation. Actions validation run 47746496101 passed and its compiled AndroidManifest gate confirmed userLandscape (0xb). Release run 47746945541, export job 146390807756 and publish job 146391824830 passed. Published v0.1.0-alpha.61 APK size 158028525 bytes; SHA-256 806b28bdae90dab142095102d684f0174e3b922f5808ec812d31da569a02746d matched ANDROID-SHA256SUMS; unzip integrity passed. Runtime capture: .agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha61-800x360.png. Physical handset behavior and global PROJECT_SPEC §12 coverage remain unverified/open."
     },
     {
       "id": "quality.gate_progress_snapshot_v1",

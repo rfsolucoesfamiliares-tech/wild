@@ -22,7 +22,7 @@
 - `aquatic_race_swim_animation_smoke.gd`: PASS for four unique frames, at least 2.5% adjacent silhouette changes, runtime player/rival frame selection and simulation isolation.
 - `tools/process_aquatic_swim_frames.py`: PASS; River Otter strip SHA-256 `1fb84073e9bf000132a26df71a9ef01f241cc482240411e54d54c5fa5b3f3392`.
 - `tools/validate_assets.py`: PASS (129 creature animation strips, 120 runtime-integrated).
-- Reviewed the River Otter normalized swim contact sheet at phone-scale framing. Full game runtime capture, Actions manifest check, release and APK checksum are pending.
+- Reviewed the River Otter normalized swim contact sheet at phone-scale framing. The OpenGL/Mesa 800x360 runtime capture is reviewed at `.agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha61-800x360.png`. Actions validation `47746496101` passed and validated Android `userLandscape` (`0xb`) in the compiled APK. Release `v0.1.0-alpha.61` is published by Actions run `47746945541` (export `146390807756`, publish `146391824830`). Downloaded APK SHA-256 `806b28bdae90dab142095102d684f0174e3b922f5808ec812d31da569a02746d` matched the published checksum and ZIP integrity passed; `build/` now contains only alpha61 APK/checksum/manifest.
 
 ## Open limits
 
