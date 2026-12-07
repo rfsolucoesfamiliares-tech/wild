@@ -14,7 +14,7 @@ func _initialize() -> void:
 
 
 func _capture() -> void:
-	root.size = Vector2i(640, 360)
+	root.size = Vector2i(800, 360)
 	await process_frame
 	var arena = load("res://scenes/arena.tscn").instantiate()
 	root.add_child(arena)
@@ -36,7 +36,7 @@ func _capture() -> void:
 		arena.player_attack_flash = 0.4
 		arena.player_special_pending = false
 		arena.player_hit_flash = 0.0
-		var sheet := Image.create(1280, 720, false, Image.FORMAT_RGBA8)
+		var sheet := Image.create(1600, 720, false, Image.FORMAT_RGBA8)
 		for frame_index in range(4):
 			arena.player_attack_elapsed = ELAPSED[frame_index]
 			var state_hash := str(arena._simulation_state_hash())
@@ -47,20 +47,20 @@ func _capture() -> void:
 				return
 			await process_frame
 			var rendered := root.get_texture().get_image()
-			if rendered.get_width() != 640 or rendered.get_height() != 360:
-				push_error("Expected Android landscape viewport 640x360, got %dx%d" % [rendered.get_width(), rendered.get_height()])
+			if rendered.get_width() != 800 or rendered.get_height() != 360:
+				push_error("Expected Android landscape viewport 800x360, got %dx%d" % [rendered.get_width(), rendered.get_height()])
 				quit(1)
 				return
-			sheet.blit_rect(rendered, Rect2i(0, 0, 640, 360), Vector2i((frame_index % 2) * 640, (frame_index / 2) * 360))
-		var path := ProjectSettings.globalize_path("res://.agent/evidence/android-%s-heavy-attack-640x360.png" % str(evolution.name))
+			sheet.blit_rect(rendered, Rect2i(0, 0, 800, 360), Vector2i((frame_index % 2) * 800, (frame_index / 2) * 360))
+		var path := ProjectSettings.globalize_path("res://.agent/evidence/android-%s-heavy-attack-alpha62-800x360.png" % str(evolution.name))
 		if sheet.save_png(path) != OK:
 			push_error("Could not save evolved Android attack capture for %s" % str(evolution.name))
 			quit(1)
 			return
 		arena.player_attack_flash = 0.0
 		adapter._process(0.0)
-		print("Captured four evolved %s heavy-attack frames at 640x360" % str(evolution.name))
-	print("capture_android_evolved_heavy_attack_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal, native landscape 640x360)")
+		print("Captured four evolved %s heavy-attack frames at 800x360" % str(evolution.name))
+	print("capture_android_evolved_heavy_attack_cycles: PASS (Cindercrest/Bramblefort/Tidecrest/Auricrystal, native landscape 800x360)")
 	current_scene = null
 	arena.queue_free()
 	await process_frame

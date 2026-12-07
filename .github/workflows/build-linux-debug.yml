@@ -56,6 +56,15 @@ jobs:
       - name: Capture evolved special attacks at Android phone scale
         run: timeout 120s xvfb-run -a tools/run-godot-check.sh .agent/logs/evolved-special-attack-capture.log --audio-driver Dummy --path . --resolution 800x360 --script res://tools/capture_android_evolved_special_attack_cycles.gd
 
+      - name: Capture evolved basic attacks at Android phone scale
+        run: timeout 120s xvfb-run -a tools/run-godot-check.sh .agent/logs/evolved-basic-attack-capture.log --audio-driver Dummy --path . --resolution 800x360 --script res://tools/capture_android_evolved_attack_cycles.gd
+
+      - name: Capture evolved heavy attacks at Android phone scale
+        run: timeout 120s xvfb-run -a tools/run-godot-check.sh .agent/logs/evolved-heavy-attack-capture.log --audio-driver Dummy --path . --resolution 800x360 --script res://tools/capture_android_evolved_heavy_attack_cycles.gd
+
+      - name: Capture evolved defense, hit, recovery and outcomes at Android phone scale
+        run: timeout 120s xvfb-run -a tools/run-godot-check.sh .agent/logs/evolved-defense-reaction-capture.log --audio-driver Dummy --path . --resolution 800x360 --script res://tools/capture_android_evolved_defense_reaction_cycles.gd
+
       - name: Run Android small-screen UI smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/android-small-screen-ui-smoke.log --headless --path . --script res://tests/android_small_screen_ui_smoke.gd
 
@@ -209,6 +218,12 @@ jobs:
             .agent/evidence/android-run-cycle-*-800x360.png
             .agent/evidence/android-evolution-transition-v2-*-alpha62-800x360.png
             .agent/evidence/android-*-special-attack-alpha62-800x360.png
+            .agent/evidence/android-*-basic-attack-alpha62-800x360.png
+            .agent/evidence/android-*-heavy-attack-alpha62-800x360.png
+            .agent/evidence/android-*-guard-alpha62-800x360.png
+            .agent/evidence/android-*-hit-reaction-alpha62-800x360.png
+            .agent/evidence/android-*-knockdown-recovery-alpha62-800x360.png
+            .agent/evidence/android-*-match-outcome-alpha62-800x360.png
           retention-days: 7
           if-no-files-found: error
 
