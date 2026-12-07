@@ -5443,6 +5443,25 @@
         ".agent/evidence/android-auricrystal-exploration-run-frames-800x360.png"
       ],
       "verification": "PASS: Godot 4.7.2 exploration smoke with exact scale assertions and idle/run selection; four revised Godot 4.7.2/Mesa 800x360 runtime captures reviewed, improved legibility without HUD overlap. Actions run 47721669012 passed evidence commit; release run 47722035056 published alpha53. APK manifest explicitly forces landscape; downloaded APK SHA-256 e376b5fae2b41ee65c52b3e8afa87f593e8fcf3ba2f1898216646d3ea65e302b matched published checksum and ZIP integrity passed. Physical handset and global §12 audit remain open."
+    },
+    {
+      "id": "android.exploration_hud_legibility_alpha54",
+      "status": "complete",
+      "depends_on": [
+        "android.evolved_phone_scale_readability_alpha53"
+      ],
+      "files": [
+        "scripts/exploration.gd",
+        "tests/exploration_smoke.gd",
+        ".agent/evidence/android-exploration-hud-alpha54.md",
+        ".agent/checkpoints/0258-android-exploration-hud-alpha54.md"
+      ],
+      "acceptance": "Improve the exploration HUD for small landscape Android phones, review an exact 800x360 runtime capture, validate the compiled APK orientation through GitHub Actions, and publish/check the APK.",
+      "evidence": [
+        ".agent/evidence/android-exploration-hud-alpha54.md",
+        ".agent/checkpoints/0258-android-exploration-hud-alpha54.md"
+      ],
+      "verification": "PASS: Actions run 47723231598 exported Android and passed the compiled AndroidManifest landscape gate; Actions release run 47723717880 published v0.1.0-alpha.54 (export 146317041262, publish 146318067846). Downloaded 155794504-byte arm64 APK matched SHA-256 61525ff98224eaf1088f16814a881c92d7fa310d42fc665915ac90d3038c72ef and passed unzip -t. Runtime HUD capture visually reviewed at 800x360; handset and full PROJECT_SPEC.md §12 audit remain open."
     }
   ]
 }

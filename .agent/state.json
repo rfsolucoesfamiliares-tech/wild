@@ -238,7 +238,8 @@
     "android.arena_low_pose_loadout_hud_alpha49",
     "android.evolved_knockout_frames_alpha48",
     "android.landscape_preset_regression_alpha50",
-    "android.evolved_knockout_frames_alpha50"
+    "android.evolved_knockout_frames_alpha50",
+    "android.exploration_hud_legibility_alpha54"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -261,7 +262,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md",
+  "last_checkpoint": ".agent/checkpoints/0258-android-exploration-hud-alpha54.md",
   "next_action": "Continue the PROJECT_SPEC.md §12 species/form/state/mode audit by implementing the next highest-impact animation or texture gap; maintain Android landscape, small-screen UI and touch checks, Actions APK release gates, and retain physical handset review as an explicit open validation item.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -2066,7 +2067,9 @@
     ".agent/evidence/android-arena-loadout-hud-alpha49.md",
     ".agent/evidence/android-release-v0.1.0-alpha.49.md",
     ".agent/evidence/android-landscape-preset-alpha50.md",
-    ".agent/evidence/android-evolved-knockout-frames-alpha50.md"
+    ".agent/evidence/android-evolved-knockout-frames-alpha50.md",
+    ".agent/evidence/android-exploration-hud-alpha54.md",
+    ".agent/checkpoints/0258-android-exploration-hud-alpha54.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -3663,14 +3666,14 @@
     ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
-  "active_execution": "Alpha53 is published and verified. Evolved Tidecrest and Auricrystal exploration sprites now render at 1.3x visual scale; exact 800x360 OpenGL/Mesa idle/run captures for both forms were reviewed and show greater readability without HUD overlap. Local Godot exploration smoke and Actions run 47721669012 passed; Actions release run 47722035056 published alpha53. The compiled APK manifest gate confirmed landscape; downloaded APK checksum and ZIP integrity passed. Global PROJECT_SPEC.md §12 audit and physical handset review remain open.",
-  "updated_at": "2026-12-07T00:26:30Z",
-  "latest_operational_checkpoint": ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md",
+  "active_execution": "Alpha54 is published and verified. The exploration HUD was visually reviewed at exact 800x360 Android landscape; Actions run 47723231598 passed Android smokes and the compiled APK landscape manifest gate, and release run 47723717880 published alpha54. The downloaded arm64 APK matched SHA-256 61525ff98224eaf1088f16814a881c92d7fa310d42fc665915ac90d3038c72ef and passed ZIP integrity. Only the latest APK/checksum/manifest are retained locally. Full PROJECT_SPEC.md §12 audit and physical Android handset review remain open.",
+  "updated_at": "2026-12-07T00:46:21Z",
+  "latest_operational_checkpoint": ".agent/checkpoints/0258-android-exploration-hud-alpha54.md",
   "operational_task": {
-    "id": "android.evolved_phone_scale_readability_alpha53",
+    "id": "android.exploration_hud_legibility_alpha54",
     "status": "complete",
-    "release_target": "v0.1.0-alpha.53",
-    "summary": "Improved phone-scale readability of evolved Tidecrest/Auricrystal by 1.3x visual-only scaling, captured and reviewed four exact 800x360 idle/run runtime sheets, passed Android Actions validation, and published a checksum-verified landscape alpha53 APK. Global §12 audit remains active."
+    "release_target": "v0.1.0-alpha.54",
+    "summary": "Improved and visually reviewed the exploration HUD at exact 800x360 landscape phone scale; GitHub Actions exported, checked compiled Android landscape orientation and published a checksum-verified alpha54 APK. Physical handset review and the full §12 art audit remain open."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3970,19 +3973,21 @@
     ".agent/evidence/android-auricrystal-exploration-idle-frames-800x360.png": "3d2ed47a2ecb6b6db221f8f31492345b616522977a03e3f12c3d35d4e5d49089",
     ".agent/evidence/android-auricrystal-exploration-run-frames-800x360.png": "2f9d08be64e44bff841397635dffde6b571153ae4ce4d682d8fb24f89e38b9c4",
     ".agent/evidence/android-evolved-phone-scale-alpha53.md": "2ff1c452947468d0084391ac7285599623e4b3f03c11b1cdc33b1b8949bb348b",
-    ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md": "66a0a0551678ef70b3708698c70bb0f5a4a375615cb040903c9b58d021fb106b"
+    ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md": "66a0a0551678ef70b3708698c70bb0f5a4a375615cb040903c9b58d021fb106b",
+    ".agent/evidence/android-exploration-hud-alpha54.md": "6f59bb4a646f3054797e75aaca93420def3a9861b322093c74b20c9709e82c5d",
+    ".agent/checkpoints/0258-android-exploration-hud-alpha54.md": "965e54e46ae75d86d9ad82c0136f15f8dddcddc18ebe395cdc6171cd1386a326"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.53",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.53",
-    "source_commit": "ceda4c6063bdfd2e7bdabf7cd1169f0ae21a1053",
-    "actions_build_run": "47722035056",
-    "actions_validation_run": "47721669012",
-    "export_job": "146311663096",
-    "publish_job": "146312504474",
+    "tag": "v0.1.0-alpha.54",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.54",
+    "source_commit": "9cb615c14b76583f17ef78ddc68a05c01dc816da",
+    "actions_build_run": "47723717880",
+    "actions_validation_run": "47723231598",
+    "export_job": "146317041262",
+    "publish_job": "146318067846",
     "apk_size_bytes": 155794504,
-    "apk_sha256": "e376b5fae2b41ee65c52b3e8afa87f593e8fcf3ba2f1898216646d3ea65e302b"
+    "apk_sha256": "61525ff98224eaf1088f16814a881c92d7fa310d42fc665915ac90d3038c72ef"
   },
-  "current_release_target": "v0.1.0-alpha.53",
-  "artifact_validation": "PASS alpha53 Android arm64-v8a: Actions evidence validation 47721669012 and release build 47722035056 passed; compiled APK manifest explicitly forces landscape. Published APK downloaded; SHA-256 e376b5fae2b41ee65c52b3e8afa87f593e8fcf3ba2f1898216646d3ea65e302b matched ANDROID-SHA256SUMS and ZIP integrity passed. APK download and imported Godot caches were removed after verification."
+  "current_release_target": "v0.1.0-alpha.54",
+  "artifact_validation": "PASS alpha54 Android arm64-v8a: Actions validation run 47723231598 and release run 47723717880 passed; compiled APK manifest explicitly forces landscape. Published APK downloaded; SHA-256 61525ff98224eaf1088f16814a881c92d7fa310d42fc665915ac90d3038c72ef matched ANDROID-SHA256SUMS and ZIP integrity passed. Only the latest APK, checksum and build manifest remain in build/; temporary verification download removed."
 }

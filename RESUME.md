@@ -994,3 +994,8 @@ A orientação `SCREEN_LANDSCAPE` da aplicação não bastou para a confiança d
 Exploration now renders evolved Tidecrest and Auricrystal at 1.3x visual scale to improve recognition in the 800x360 Android landscape viewport. The adjustment is sprite-only; simulation, hitboxes, progression, movement and landscape export settings are unchanged. Godot 4.7.2/Mesa captures of idle and run for both forms were visually reviewed; anatomy-specific poses remain distinct and do not overlap the HUD. Physical handset review and the full PROJECT_SPEC.md section 12 audit remain open.
 
 Godot exploration smoke passed exact scale and idle/run frame assertions. Actions run 47721669012 passed the evidence commit; release run 47722035056 exported and published [v0.1.0-alpha.53](https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.53). The compiled APK manifest gate confirmed landscape. Downloaded arm64 APK: 155,794,504 bytes; SHA-256 e376b5fae2b41ee65c52b3e8afa87f593e8fcf3ba2f1898216646d3ea65e302b. Published checksum matched and unzip integrity passed. Evidence: .agent/evidence/android-evolved-phone-scale-alpha53.md and checkpoint 0257.
+
+
+## Retomada — após Android alpha54
+
+A orientação foi confirmada no APK compilado alpha54: setting do projeto e preset Android fixam landscape; Actions inspeciona o manifesto e bloqueia publicação se não for paisagem. Release `v0.1.0-alpha.54` publicada e APK/checksum/ZIP verificados. HUD de exploração revisado em 800×360. Artefato local `build/` contém somente a versão atual. Evidência `.agent/evidence/android-exploration-hud-alpha54.md`, checkpoint 0258. Continue a auditoria prioritária da seção 12 e deixe teste físico Android como validação aberta.
