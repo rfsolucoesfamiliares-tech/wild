@@ -1,5 +1,8 @@
-# Base species run cycles at Android phone scale — alpha62
+# Corrida das quatro espécies base no runtime de telefone — alpha62
 
-Three source-tracked four-frame locomotion strips are integrated in Arena, exploration and ground-race runtime code, but the provenance did not mark them runtime-integrated or retain runtime contact sheets. The existing capture tool renders all four playable species in the 800×360 arena viewport.
-
-GitHub Actions now captures and attaches the four runtime contact sheets. Visual review and provenance reconciliation are pending; the audit will verify selected texture/frame sequence, anatomy-specific stride differences and legibility with HUD context before setting any integration status.
+- A auditoria encontrou três tiras de corrida (Moss Badger, River Otter e Amber Beetle) sem o campo `runtime_integrated` nem uma revisão runtime, apesar de estarem mapeadas em `SPECIES_RUN_STRIPS` e verificadas pelo `arena_attack_visual_smoke.gd`/`ground_race_smoke.gd`. Agora as quatro entradas têm integração e visual-review explícitos.
+- Actions `47752200450`, job `146407388357`, capturou as quatro espécies no runtime Godot 4.6.1/Mesa/Xvfb a 800×360 por quadro. Todos os capturadores, smokes móveis, proveniência, export APK e manifesto `landscape` passaram.
+- As quatro folhas reais incluem HUD/rival e foram revisadas: Ember Fox alterna compressão, impulsos aéreos com troca das pernas e aterrissagem; Moss Badger mantém o corpo baixo e mostra alcance/recuperação das patas sob o manto; River Otter apresenta mudanças no alcance, impulso traseiro e cauda; Amber Beetle altera a articulação das seis pernas enquanto mantém o casco reconhecível. A diferença entre quadros continua legível em escala de telefone.
+- Capturas: [Ember Fox](android-run-cycle-ember_fox-800x360.png), [Moss Badger](android-run-cycle-moss_badger-800x360.png), [River Otter](android-run-cycle-river_otter-800x360.png), [Amber Beetle](android-run-cycle-amber_beetle-800x360.png). Cada imagem tem quatro painéis 800×360 (1600×720).
+- `python tools/validate_assets.py` passou: 129 tiras e 120 reconhecidas como runtime-integradas; as três entradas antes sem flag explícita agora registram proveniência e revisão, confirmadas pelo runtime/testes.
+- Esta revisão cobre a corrida das quatro formas base na arena. A auditoria de todos os estados/modos em `PROJECT_SPEC.md` §12 e validação física Android permanecem abertas.

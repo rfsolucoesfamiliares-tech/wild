@@ -1046,3 +1046,7 @@ Regressão rastreada: alpha61 trocou orientação fixa por `SCREEN_SENSOR_LANDSC
 ## Continuação do goal — evidência de nocaute evoluído
 
 Quatro capturas reais por evolução (Cindercrest, Bramblefort, Tidecrest e Auricrystal) foram geradas no runtime Godot 4.6.1 em 800×360 por quadro. Actions `47751116150` passou; sprites, HUD e oponente foram revistos em cada folha. Proveniência e PNGs runtime agora estão versionados; `validate_assets.py` passou (129 tiras, 120 runtime-integradas). Consulte `.agent/evidence/android-evolved-knockout-frames-alpha62.md`, PNGs correlatos e checkpoint 0267. A lacuna de retenção alfa50 está fechada. Próximo: continuar a matriz da `PROJECT_SPEC.md` §12 pela lacuna visual de maior impacto; o goal permanece ativo e falta teste em Android físico.
+
+## Continuação — locomoção base na arena Android
+
+Capturas runtime 800×360 das quatro espécies base foram revisadas; variações anatômicas no galope permanecem legíveis com HUD/rival. Actions `47752200450` passou e os quatro PNGs foram retidos. Corrigi metadados de integração explícita das três tiras que já eram selecionadas no runtime. `validate_assets.py` passou (129 tiras). Consulte `.agent/evidence/android-species-run-cycles-alpha62.md` e checkpoint 0268. Próximo: auditoria por forma/estado/modo da §12; não encerrar o goal antes da revisão visual completa e teste Android físico.

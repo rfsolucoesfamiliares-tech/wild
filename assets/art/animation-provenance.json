@@ -436,7 +436,7 @@
         "transparent_background": true,
         "runtime_integrated": true,
         "pixel_distinct_frames": true,
-        "visual_review": ".agent/evidence/android-ember-fox-run-cycle-800x360.png",
+        "visual_review": "Reviewed actual Godot 4.6.1 Android landscape arena runtime at 800x360 per frame; four anatomically distinct gallop poses remain legible with HUD/opponent context. Run-cycle capture retained at .agent/evidence/android-run-cycle-ember_fox-800x360.png (Actions 47752200450).",
         "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
       },
       "tool": "built-in image_gen",
@@ -468,7 +468,9 @@
         "integrated": true,
         "distinct_frame_count": 4,
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd",
+        "runtime_integrated": true,
+        "visual_review": "Reviewed actual Godot 4.6.1 Android landscape arena runtime at 800x360 per frame; four anatomically distinct gallop poses remain legible with HUD/opponent context. Run-cycle capture retained at .agent/evidence/android-run-cycle-amber_beetle-800x360.png (Actions 47752200450)."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -499,7 +501,9 @@
         "integrated": true,
         "distinct_frame_count": 4,
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd",
+        "runtime_integrated": true,
+        "visual_review": "Reviewed actual Godot 4.6.1 Android landscape arena runtime at 800x360 per frame; four anatomically distinct gallop poses remain legible with HUD/opponent context. Run-cycle capture retained at .agent/evidence/android-run-cycle-moss_badger-800x360.png (Actions 47752200450)."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -530,7 +534,9 @@
         "integrated": true,
         "distinct_frame_count": 4,
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd"
+        "ground_race_frame_selection_test": "tests/ground_race_smoke.gd",
+        "runtime_integrated": true,
+        "visual_review": "Reviewed actual Godot 4.6.1 Android landscape arena runtime at 800x360 per frame; four anatomically distinct gallop poses remain legible with HUD/opponent context. Run-cycle capture retained at .agent/evidence/android-run-cycle-river_otter-800x360.png (Actions 47752200450)."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",

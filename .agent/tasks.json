@@ -5680,7 +5680,7 @@
     },
     {
       "id": "android.base_species_run_phone_review_alpha62",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.evolved_knockout_phone_capture_alpha62"
       ],
@@ -5689,13 +5689,22 @@
         "tools/capture_android_species_run_cycles.gd",
         ".github/workflows/build-linux-debug.yml",
         ".agent/evidence/android-species-run-cycles-alpha62.md",
-        "assets/art/animation-provenance.json"
+        "assets/art/animation-provenance.json",
+        ".agent/evidence/android-run-cycle-ember_fox-800x360.png",
+        ".agent/evidence/android-run-cycle-moss_badger-800x360.png",
+        ".agent/evidence/android-run-cycle-river_otter-800x360.png",
+        ".agent/evidence/android-run-cycle-amber_beetle-800x360.png",
+        ".agent/checkpoints/0268-android-species-run-cycles-alpha62.md"
       ],
       "evidence": [
         ".agent/evidence/android-species-run-cycles-alpha62.md",
-        "GitHub Actions artifact: base species run cycle runtime PNGs"
+        ".agent/evidence/android-run-cycle-ember_fox-800x360.png",
+        ".agent/evidence/android-run-cycle-moss_badger-800x360.png",
+        ".agent/evidence/android-run-cycle-river_otter-800x360.png",
+        ".agent/evidence/android-run-cycle-amber_beetle-800x360.png",
+        ".agent/checkpoints/0268-android-species-run-cycles-alpha62.md"
       ],
-      "verification": "Pending Godot 4.6.1 Actions runtime capture and visual review; local headless renderer cannot provide screenshots."
+      "verification": "PASS: Actions run 47752200450 / job 146407388357 rendered four actual Godot 4.6.1 arena frames per base species at 800x360 and passed the capture, Android/mobile smokes, provenance validation, Android export and fixed-landscape manifest gate. All four sheets were visually reviewed with HUD/rival context and retained. Updated three missing runtime integration flags plus visual review. validate_assets.py passed (129 strips; 120 runtime-integrated). Global §12 and physical handset remain open."
     }
   ]
 }

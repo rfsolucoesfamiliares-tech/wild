@@ -1178,3 +1178,7 @@ O usuário reportou que os APKs recentes ainda abriam em retrato. A diferença e
 ## Android alpha62 — capturas runtime de nocaute evoluído
 
 Resolvi a lacuna de evidência herdada do alpha50. Godot 4.6.1/Mesa/Xvfb capturou as quatro evoluções reais no runtime, com quatro quadros de 800×360 para cada forma. Actions `47751116150` verificou os quadros v2 corretos e estado determinístico, capturou e anexou os PNGs; revisei as folhas em contexto de arena e HUD. Juba/cauda e membros de Cindercrest, manto de Bramblefort, patas membranosas/cauda de Tidecrest e casco/pernas de Auricrystal mostram estágios legíveis de colapso. `validate_assets.py` passou com 129 tiras, 120 integradas. Capturas e proveniência `.agent/evidence/android-evolved-knockout-frames-alpha62.md`, checkpoint 0267. Continuar a cobertura global de espécie/form/estado/modo da §12 e a validação física Android.
+
+## Android alpha62 — corrida das espécies base revisada
+
+Moss Badger, River Otter e Amber Beetle já usavam as tiras de corrida, mas a proveniência não registrava `runtime_integrated` nem revisão em captura. As quatro espécies foram capturadas e revisadas no runtime a 800×360 por quadro; mapeamento e seleções são verificados pelos smokes existentes. Actions `47752200450` passou captura Godot 4.6.1, smokes Android, proveniência, export e gate de manifesto paisagem. `validate_assets.py` passou com 129 tiras; PNGs e proveniência atualizada estão em `.agent/evidence/android-species-run-cycles-alpha62.md`. A matriz §12 completa e validação em handset permanecem abertas.
