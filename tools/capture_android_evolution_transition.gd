@@ -41,14 +41,21 @@ func _capture() -> void:
 				quit(1)
 				return
 			contact.blit_rect(rendered, Rect2i(0, 0, 800, 360), Vector2i((frame % 3) * 800, (frame / 3) * 360))
+			rendered = null
 		var path := ProjectSettings.globalize_path("res://.agent/evidence/android-evolution-transition-v2-%s-alpha62-800x360.png" % form.name)
 		if contact.save_png(path) != OK:
 			push_error("Failed to save %s" % path)
 			quit(1)
 			return
 		print("Captured %s evolution transition at Android phone scale 800x360" % form.name)
+		contact = null
 	current_scene = null
 	arena.queue_free()
+	await process_frame
+	arena = null
+	adapter = null
+	await process_frame
+	ResourceLoader.unload_unused_resources()
 	await process_frame
 	print("capture_android_evolution_transition: PASS (four evolved forms, five runtime phases, 800x360 landscape)")
 	quit(0)
