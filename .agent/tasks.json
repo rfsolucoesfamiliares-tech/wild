@@ -5038,7 +5038,13 @@
         ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md",
         ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md",
         ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha57-800x360.png",
-        ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md"
+        ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md",
+        ".agent/evidence/android-evolved-special-attacks-phone-scale-alpha62.md",
+        ".agent/checkpoints/0270-android-evolved-special-phone-scale-alpha62.md",
+        ".agent/evidence/android-cindercrest-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-bramblefort-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-tidecrest-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-auricrystal-special-attack-alpha62-800x360.png"
       ],
       "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open. Alpha47 candidate: reviewed four 800x360 4.7.2/Mesa runtime sheets after 30% swimmer scale increase; official Actions 4.6.1 release validation pending. Alpha47: 30% aquatic swimmer scale increase captured/reviewed for all four base species at 800x360; Actions 47699274662 passed all Android checks, animation scale smoke and compiled landscape APK release. Broader species/form/state/mode quality audit remains open.",
       "files": [
@@ -5048,7 +5054,12 @@
         "tests/aquatic_race_swim_animation_smoke.gd",
         "assets/art/source_sheets/amber-beetle-swim-source-v2.png",
         "assets/art/animation_sources/amber-beetle-swim-strip-v2.png",
-        "tools/process_aquatic_swim_frames.py"
+        "tools/process_aquatic_swim_frames.py",
+        "tools/capture_android_evolved_special_attack_cycles.gd",
+        ".github/workflows/build-linux-debug.yml"
+      ],
+      "completed_slices": [
+        "Android phone-scale capture of all four evolved special attacks (Actions 47757463850)"
       ]
     },
     {
@@ -5735,6 +5746,34 @@
         ".agent/checkpoints/0269-android-evolved-transformations-alpha62.md"
       ],
       "verification": "PASS: Actions run 47756047191, job 146419538479; capture produced five 800x360 phone-runtime phases for all four evolved forms, transition smoke passed, provenance validation passed, and Android APK export verified fixed landscape. Four runtime sheets were visually reviewed and retained; v1 provenance points to v2 replacements. No new release was published because this run contained only evidence/workflow/capture-tool changes; global §12 remains in progress."
+    },
+    {
+      "id": "android.evolved_special_attack_phone_review_alpha62",
+      "status": "complete",
+      "depends_on": [
+        "android.evolved_transformation_phone_review_alpha62"
+      ],
+      "acceptance": "Capture all four evolved special attacks in the actual Android landscape arena at 800x360, review anatomy-specific frame variation at phone scale, preserve deterministic combat state and register the evidence/provenance.",
+      "files": [
+        "tools/capture_android_evolved_special_attack_cycles.gd",
+        ".github/workflows/build-linux-debug.yml",
+        "tests/arena_attack_visual_smoke.gd",
+        ".agent/evidence/android-evolved-special-attacks-phone-scale-alpha62.md",
+        ".agent/checkpoints/0270-android-evolved-special-phone-scale-alpha62.md",
+        ".agent/evidence/android-cindercrest-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-bramblefort-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-tidecrest-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-auricrystal-special-attack-alpha62-800x360.png"
+      ],
+      "evidence": [
+        ".agent/evidence/android-evolved-special-attacks-phone-scale-alpha62.md",
+        ".agent/checkpoints/0270-android-evolved-special-phone-scale-alpha62.md",
+        ".agent/evidence/android-cindercrest-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-bramblefort-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-tidecrest-special-attack-alpha62-800x360.png",
+        ".agent/evidence/android-auricrystal-special-attack-alpha62-800x360.png"
+      ],
+      "verification": "PASS: Actions 47757463850, job 146423979972; capture, all Android/mobile and animation smokes, provenance, APK export and fixed-landscape manifest gate succeeded."
     }
   ]
 }
