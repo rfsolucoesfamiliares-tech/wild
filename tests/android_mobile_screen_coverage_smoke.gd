@@ -16,6 +16,7 @@ func _run() -> void:
 	assert(export_presets.contains("screen/orientation=0"), "Android export preset must explicitly pin landscape orientation")
 	var game_state_source := FileAccess.get_file_as_string("res://scripts/game_state.gd")
 	assert(game_state_source.contains("if OS.has_feature(\"android\"):") and game_state_source.contains("DisplayServer.screen_set_orientation(DisplayServer.SCREEN_LANDSCAPE)"), "Android startup must actively force landscape orientation")
+	assert(game_state_source.contains("NOTIFICATION_APPLICATION_RESUMED") and game_state_source.contains("_enforce_android_landscape()"), "Android foreground resume must reassert landscape orientation")
 	assert(ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", false), "Android Control taps should route to GUI buttons")
 	for test_size in VIEWPORTS:
 		root.size = test_size
