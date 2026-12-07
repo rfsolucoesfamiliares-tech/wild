@@ -28,9 +28,9 @@ func _capture() -> void:
 		arena.player_is_evolved = false
 		arena._update_player_appearance()
 		var transition_source: Texture2D = arena.player_sprite.texture
-		var transition_scale := arena.player_sprite.scale
-		var transition_hframes := arena.player_sprite.hframes
-		var transition_frame := arena.player_sprite.frame
+		var transition_scale: Vector2 = arena.player_sprite.scale
+		var transition_hframes: int = arena.player_sprite.hframes
+		var transition_frame: int = arena.player_sprite.frame
 		arena.player_is_evolved = true
 		arena._update_player_appearance()
 		adapter.play_evolution_transition(
