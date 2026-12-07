@@ -47,6 +47,7 @@ func _capture() -> void:
 			quit(1)
 			return
 		print("Captured %s evolution transition at Android phone scale 800x360" % form.name)
+	current_scene = null
 	arena.queue_free()
 	await process_frame
 	print("capture_android_evolution_transition: PASS (four evolved forms, five runtime phases, 800x360 landscape)")
