@@ -15,6 +15,16 @@ func _capture() -> void:
 	await process_frame
 	exploration.set_process(false)
 	exploration.set_physics_process(false)
+	var hud_frame := root.get_texture().get_image()
+	if hud_frame.get_width() != 800 or hud_frame.get_height() != 360:
+		push_error("Expected exact 800x360 exploration HUD capture, got %dx%d" % [hud_frame.get_width(), hud_frame.get_height()])
+		quit(1)
+		return
+	var hud_output := ProjectSettings.globalize_path("res://.agent/evidence/android-exploration-hud-alpha54-800x360.png")
+	if hud_frame.save_png(hud_output) != OK:
+		push_error("Could not save the Android exploration HUD capture")
+		quit(1)
+		return
 	for species_index in range(exploration.roster.size()):
 		exploration.player_index = species_index
 		exploration._update_creature()

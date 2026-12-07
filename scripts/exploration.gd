@@ -149,8 +149,10 @@ func _create_hud() -> void:
 	ui = CanvasLayer.new()
 	add_child(ui)
 	var panel := PanelContainer.new()
+	panel.name = "ExplorationHud"
 	panel.position = Vector2(18.0, 15.0)
-	panel.size = Vector2(385.0, 72.0)
+	var viewport_width := get_viewport_rect().size.x
+	panel.size = Vector2(minf(540.0, maxf(420.0, viewport_width - 196.0)), 124.0)
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#12251fdf")
 	style.border_color = Color("#87aa81")
@@ -162,12 +164,14 @@ func _create_hud() -> void:
 	panel.add_child(stack)
 	creature_label = Label.new()
 	creature_label.add_theme_color_override("font_color", Color("#f0d69b"))
-	creature_label.add_theme_font_size_override("font_size", 12)
+	creature_label.add_theme_font_size_override("font_size", 15)
 	stack.add_child(creature_label)
 	hint_label = Label.new()
-	hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  Y football  |  K ring  |  J co-op  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
+	hint_label.text = "Move WASD  |  Creature Q  |  Arena Enter\nGround M  |  Swim U  |  Flight F  |  Obstacles O  |  Waves V\nFootball Y  |  Knockout K  |  Co-op J  |  Flags C\nHunt N  |  Aim P  |  Puzzle L"
 	hint_label.add_theme_color_override("font_color", Color("#d7e5d2"))
-	hint_label.add_theme_font_size_override("font_size", 9)
+	hint_label.add_theme_font_size_override("font_size", 12)
+	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	stack.add_child(hint_label)
 	shop_panel = PanelContainer.new()
 	shop_panel.name = "AnimalCharmShop"
@@ -183,10 +187,13 @@ func _create_hud() -> void:
 	shop_panel.add_child(shop_label)
 	var audio_button := Button.new()
 	audio_button.name = "AudioSettingsButton"
-	audio_button.text = "SOUND F2"
-	audio_button.position = Vector2(532.0, 16.0)
-	audio_button.size = Vector2(92.0, 24.0)
-	audio_button.add_theme_font_size_override("font_size", 9)
+	audio_button.text = "AUDIO"
+	audio_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	audio_button.offset_left = -124.0
+	audio_button.offset_top = 16.0
+	audio_button.offset_right = -16.0
+	audio_button.offset_bottom = 48.0
+	audio_button.add_theme_font_size_override("font_size", 12)
 	audio_button.pressed.connect(func(): get_node("/root/AudioSettings").toggle_panel())
 	ui.add_child(audio_button)
 
@@ -272,9 +279,9 @@ func _process(delta: float) -> void:
 	elif _near_merchant():
 		hint_label.text = "B trade with the Moss Badger  |  G greet for a one-time friendship gift  |  Q creature"
 	elif _near_gate():
-		hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  Y football  |  K ring  |  J co-op  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
+		hint_label.text = "Move WASD  |  Creature Q  |  Arena Enter\nGround M  |  Swim U  |  Flight F  |  Obstacles O  |  Waves V\nFootball Y  |  Knockout K  |  Co-op J  |  Flags C\nHunt N  |  Aim P  |  Puzzle L"
 	else:
-		hint_label.text = "WASD walk  |  Q animal  |  M ground  |  U swim  |  F flight  |  V waves  |  Y football  |  K ring  |  J co-op  |  O obstacles  |  C flags  |  N hunt  |  P aim  |  L puzzle"
+		hint_label.text = "Move WASD  |  Creature Q  |  Arena Enter\nGround M  |  Swim U  |  Flight F  |  Obstacles O  |  Waves V\nFootball Y  |  Knockout K  |  Co-op J  |  Flags C\nHunt N  |  Aim P  |  Puzzle L"
 	_update_shop_panel()
 	queue_redraw()
 

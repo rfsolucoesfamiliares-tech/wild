@@ -6,6 +6,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	root.size = Vector2i(800, 360)
 	var scene = load("res://scenes/exploration.tscn").instantiate()
 	var profile_path := "user://exploration_smoke_profile.json"
 	root.get_node("GameState").selected_creature_id = "moss_badger"
@@ -15,6 +16,15 @@ func _run() -> void:
 	assert(scene.player != null and scene.npc != null and scene.camera.is_current(), "exploration should create player, autonomous animal and camera")
 	assert(scene.roster.size() == 4 and scene.player_index == 1, "exploration should share the four-creature roster and current selection")
 	assert(scene.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and scene.player_sprite.hframes == 4, "exploration should show the selected species-specific idle frames")
+	var hud_panel: PanelContainer = scene.ui.get_node("ExplorationHud")
+	var audio_button: Button = scene.ui.get_node("AudioSettingsButton")
+	assert(scene.creature_label.get_theme_font_size("font_size") >= 14, "exploration species HUD should remain legible at phone scale")
+	assert(scene.hint_label.get_theme_font_size("font_size") >= 12 and scene.hint_label.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART and scene.hint_label.text.split("\n").size() >= 4, "exploration controls should use readable wrapped lines")
+	assert(not hud_panel.get_global_rect().intersects(audio_button.get_global_rect()), "exploration HUD and audio touch target should not overlap at 800x360")
+	root.size = Vector2i(720, 320)
+	await process_frame
+	assert(not hud_panel.get_global_rect().intersects(audio_button.get_global_rect()), "exploration HUD and audio touch target should not overlap at 720x320")
+	root.size = Vector2i(800, 360)
 	var animation_test_position: Vector2 = scene.player.position
 	for species_index in range(scene.roster.size()):
 		scene.player_index = species_index
