@@ -1355,7 +1355,8 @@
       "created_at": "2026-12-06",
       "runtime_modes": [
         "minigame_aquatic_race"
-      ]
+      ],
+      "superseded_by": "ember_fox_swim_cycle_v2"
     },
     {
       "asset_id": "moss_badger_swim_cycle_v1",
@@ -3740,6 +3741,44 @@
       "runtime_modes": [
         "arena"
       ]
+    },
+    {
+      "asset_id": "ember_fox_swim_cycle_v2",
+      "asset": "assets/art/animation_sources/ember-fox-swim-strip-v2.png",
+      "asset_sha256": "7ef5d5ae640c585fa67ffd1d3a8052c39c539e9c1554d64db1d567acaa618d87",
+      "source_reference": "assets/creatures/ember_fox.png",
+      "source_reference_sha256": "a2d18f270e83eeae2b96cc9e45cf9bd5cbcc92ab1ab41f0c4cd71437f5f67c71",
+      "source_sheet": "assets/art/source_sheets/ember-fox-swim-source-v2.png",
+      "source_sheet_sha256": "9a534803c816e84d93ecbbeb0678658140e888e078fc4b5f532582efcc437ea3",
+      "prompt": "Use the attached Ember Fox only as identity and rendering-style reference. Create an original transparent 2-by-2 sprite sheet containing exactly four sequential frames for a polished game animation. IMPORTANT COMPOSITION: a strict regular grid of four separate equal-size cells, two columns and two rows; each cell contains exactly one complete Ember Fox facing right, with clear transparent gutter space between all cells and at least 8 percent transparent padding around the entire silhouette inside each cell. Never let a tail, paw, ear, nose, bubble or effect cross a cell edge or touch the image border. Keep identical scale and facing in every cell. Preserve the exact character identity: bright orange/russet fox, large ears, amber eye, cream muzzle and chest, flame-like orange crest, huge plume tail; polished richly shaded hand-painted pixel-art. Four distinct poses in row-major order: 1) streamlined glide, body elongated, all paws tucked, tail trailing low; 2) reaching paddle, one forepaw stretched forward, other forepaw sweeping behind, hind legs beginning an alternating kick, back slightly extended; 3) power stroke, chest lowered, shoulders compressed, forelegs press diagonally down/back, hind legs kick apart, tail raised in a tight countersteering curl; 4) recovery stroke, chest rising, forepaws fold back underneath at different angles, one hind paw tucked and one trailing, spine gently arches, tail relaxes forward/down. Redraw the limb angles, body pose, and tail silhouette clearly and substantially in every frame; do not repeat frame 1 in frame 3 or frame 2 in frame 4. Maintain detailed fur and flame markings without changing the character design. Add just a few tiny bubbles near active paws. Background truly transparent; no water, backdrop, drop shadow, labels, grid lines, borders, words, UI, extra animals, crop, motion blur, or duplicates.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "four anatomy-specific swim stroke phases with clear fore/hind limb cycles and tail steering",
+        "source_sheet_layout": "2x2 row-major; alpha threshold cleanup and aligned 543x724 runtime frame normalization"
+      },
+      "processing": {
+        "tool": "tools/process_aquatic_swim_frames.py",
+        "sha256": "d90ab082d7d537d2a55b7877443bd5d9332f63401fed8e2eec4afb80776e54e5"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "source_reference_match": "visually reviewed against source species art",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd",
+        "phone_scale_capture": ".agent/evidence/android-ember-fox-swim-frames-alpha56-800x360.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-07",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ],
+      "supersedes": "ember_fox_swim_cycle_v1"
     }
   ]
 }
