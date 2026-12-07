@@ -18,7 +18,8 @@ func _capture() -> void:
 	game.set_process(false)
 	game.player_position = Vector2(150.0, 205.0)
 	game.ally_position = Vector2(190.0, 270.0)
-	game.rival_positions = [Vector2(455.0, 202.0), Vector2(545.0, 198.0)]
+	game.rival_positions[0] = Vector2(455.0, 202.0)
+	game.rival_positions[1] = Vector2(545.0, 198.0)
 	game.ball_position = game.player_position + Vector2(22.0, 4.0)
 	game.queue_redraw()
 	await process_frame
