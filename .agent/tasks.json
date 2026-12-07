@@ -5652,22 +5652,31 @@
     },
     {
       "id": "android.evolved_knockout_phone_capture_alpha62",
-      "status": "in_progress",
+      "status": "complete",
       "depends_on": [
         "android.evolved_knockout_frames_alpha50",
-        "android.landscape_fixed_regression_alpha62"
+        "android.fixed_landscape_regression_alpha62"
       ],
       "acceptance": "Capture Cindercrest, Bramblefort, Tidecrest and Auricrystal v2 knockout animations from the runtime at exact 800x360 Android phone landscape. Preserve all four-state contact sheets as Actions evidence, review the captures for anatomy-led silhouette changes, and record their provenance/runtime linkage without claiming full §12 completion.",
       "files": [
         "tools/capture_android_evolved_knockout_cycles.gd",
         ".github/workflows/build-linux-debug.yml",
-        ".agent/evidence/android-evolved-knockout-frames-alpha62.md"
+        ".agent/evidence/android-evolved-knockout-frames-alpha62.md",
+        ".agent/evidence/android-cindercrest-knockout-alpha62-800x360.png",
+        ".agent/evidence/android-bramblefort-knockout-alpha62-800x360.png",
+        ".agent/evidence/android-tidecrest-knockout-alpha62-800x360.png",
+        ".agent/evidence/android-auricrystal-knockout-alpha62-800x360.png",
+        ".agent/checkpoints/0267-android-evolved-knockout-frames-alpha62.md"
       ],
       "evidence": [
         ".agent/evidence/android-evolved-knockout-frames-alpha62.md",
-        "GitHub Actions artifact: evolved knockout runtime PNGs"
+        ".agent/evidence/android-cindercrest-knockout-alpha62-800x360.png",
+        ".agent/evidence/android-bramblefort-knockout-alpha62-800x360.png",
+        ".agent/evidence/android-tidecrest-knockout-alpha62-800x360.png",
+        ".agent/evidence/android-auricrystal-knockout-alpha62-800x360.png",
+        ".agent/checkpoints/0267-android-evolved-knockout-frames-alpha62.md"
       ],
-      "verification": "Pending GitHub Actions capture and 800x360 phone-scale visual review. Local environment uses the Godot dummy headless renderer and cannot produce runtime screenshots."
+      "verification": "PASS: GitHub Actions run 47751116150, Godot 4.6.1 Mesa/Xvfb captured four real arena frames per evolved form at exact 800x360, verified runtime frame selection and determinism, uploaded the contact sheets, and passed all Android/mobile, asset provenance, export, and fixed-landscape manifest checks. All four runtime sheets were visually reviewed at phone scale and retained in repository. Global §12 coverage and physical handset remain open."
     }
   ]
 }

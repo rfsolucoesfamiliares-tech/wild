@@ -3667,7 +3667,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
+        "visual_review": "Reviewed actual Godot 4.6.1 arena runtime at exact Android phone landscape 800x360 per frame. Four anatomy-led poses remain visibly distinct in the battle/HUD context. Cindercrest: stagger, buckle, collapse and grounded rest. Capture from Actions run 47751116150 retained as .agent/evidence/android-cindercrest-knockout-alpha62-800x360.png."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3701,7 +3701,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
+        "visual_review": "Reviewed actual Godot 4.6.1 arena runtime at exact Android phone landscape 800x360 per frame. Four anatomy-led poses remain visibly distinct in the battle/HUD context. Bramblefort: stagger, buckle, collapse and grounded rest. Capture from Actions run 47751116150 retained as .agent/evidence/android-bramblefort-knockout-alpha62-800x360.png."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3735,7 +3735,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
+        "visual_review": "Reviewed actual Godot 4.6.1 arena runtime at exact Android phone landscape 800x360 per frame. Four anatomy-led poses remain visibly distinct in the battle/HUD context. Tidecrest: stagger, buckle, collapse and grounded rest. Capture from Actions run 47751116150 retained as .agent/evidence/android-tidecrest-knockout-alpha62-800x360.png."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3769,7 +3769,7 @@
         "distinct_frames": 4,
         "assembled_from": "generated species-specific transparent 2x2 pose sheet",
         "frame_selection_test": "tests/arena_attack_visual_smoke.gd",
-        "visual_review": "Reviewed in four Android-landscape 640x360 OpenGL runtime capture sheets at phone scale: the stagger, impact/collapse and final rest silhouettes are anatomically specific and visibly distinct. Capture PNGs were generated on an isolated desktop and are not retained in the repository; see .agent/evidence/android-evolved-knockout-frames-alpha50.md."
+        "visual_review": "Reviewed actual Godot 4.6.1 arena runtime at exact Android phone landscape 800x360 per frame. Four anatomy-led poses remain visibly distinct in the battle/HUD context. Auricrystal: stagger, buckle, collapse and grounded rest. Capture from Actions run 47751116150 retained as .agent/evidence/android-auricrystal-knockout-alpha62-800x360.png."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
