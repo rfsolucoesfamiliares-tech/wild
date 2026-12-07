@@ -7,7 +7,7 @@ const AQUATIC_SWIM_STRIPS := {
 	"ember_fox": preload("res://assets/art/animation_sources/ember-fox-swim-strip-v2.png"),
 	"moss_badger": preload("res://assets/art/animation_sources/moss-badger-swim-strip-v3.png"),
 	"river_otter": preload("res://assets/art/animation_sources/river-otter-swim-strip-v1.png"),
-	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-swim-strip-v1.png"),
+	"amber_beetle": preload("res://assets/art/animation_sources/amber-beetle-swim-strip-v2.png"),
 }
 const FINISH_DISTANCE := 3200.0
 const SWIM_FRAME_SECONDS := 0.16

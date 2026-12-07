@@ -60,6 +60,11 @@ def main() -> None:
     if image.mode != "RGBA" or image.size != (CELL[0] * 4, CELL[1]):
         raise SystemExit(f"invalid strip dimensions/mode: {output}")
     print(f"{output.relative_to(ROOT)}: PASS ({frames} cells, {image.size[0]}x{image.size[1]})")
+    output, frames = make_strip("amber-beetle", "v2")
+    image = Image.open(output)
+    if image.mode != "RGBA" or image.size != (CELL[0] * 4, CELL[1]):
+        raise SystemExit(f"invalid strip dimensions/mode: {output}")
+    print(f"{output.relative_to(ROOT)}: PASS ({frames} cells, {image.size[0]}x{image.size[1]})")
 
 
 if __name__ == "__main__":

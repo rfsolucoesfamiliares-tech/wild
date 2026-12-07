@@ -1453,7 +1453,8 @@
       "created_at": "2026-12-06",
       "runtime_modes": [
         "minigame_aquatic_race"
-      ]
+      ],
+      "superseded_by": "amber_beetle_swim_cycle_v2"
     },
     {
       "asset_id": "moss_badger_swim_cycle_v2",
@@ -3761,7 +3762,7 @@
       },
       "processing": {
         "tool": "tools/process_aquatic_swim_frames.py",
-        "sha256": "d90ab082d7d537d2a55b7877443bd5d9332f63401fed8e2eec4afb80776e54e5"
+        "sha256": "dc2fbf4b7e53afe4376014d02258316014fc93eade197b15f5157b1786655320"
       },
       "validation": {
         "mode": "RGBA",
@@ -3779,6 +3780,44 @@
         "minigame_aquatic_race"
       ],
       "supersedes": "ember_fox_swim_cycle_v1"
+    },
+    {
+      "asset_id": "amber_beetle_swim_cycle_v2",
+      "asset": "assets/art/animation_sources/amber-beetle-swim-strip-v2.png",
+      "asset_sha256": "7348e3d619088239421910c1476e2b22e17cec66dff6490b285ed83aea2aee77",
+      "source_reference": "assets/creatures/amber_beetle.png",
+      "source_reference_sha256": "8566b647bd95bcc4a94982bc628d587cf8e0e72a455af22c7433777111b3f0e2",
+      "source_sheet": "assets/art/source_sheets/amber-beetle-swim-source-v2.png",
+      "source_sheet_sha256": "0d9e1d312d9324436b7343706181df8690cdba4ea0e8f5f0516efb488830e994",
+      "prompt": "Create a clean production sprite sheet for the exact same Amber Beetle creature shown in the reference: a small, heavy, low-slung amber-gold aquatic beetle with faceted copper shell plates, six dark jointed legs, large gold eye, forward horn/mandibles and small pale bubbles/antennae details. Preserve the existing pixel-art rendering style, proportions, materials, warm copper palette and right-facing side view. Output a transparent RGBA canvas arranged as an exact 2 by 2 grid, with one complete isolated creature centered in each equal cell and ample transparent padding. Four clearly different anatomically coherent swim poses, in row-major order: (1) streamlined glide, six legs folded close under the shell and horn level; (2) forelegs reach forward while middle legs fold, rear legs fan back; (3) strongest paddle thrust with all six legs extended in staggered directions, shell subtly pitched, horn angled slightly down; (4) recovery with forelegs tucked and rear legs sweeping back inward. The shell stays rigid and same size; visual changes must come from clearly redrawn leg joints, limb angles, stance and small head/antenna movement. All poses need large distinct silhouette changes readable when scaled down. Keep identical camera, character identity, scale and lighting between cells. Strong clean pixel edges, detailed individual shell facets and highlights, refined leg segmentation, rich but consistent texture. No text, labels, borders, grid lines, shadows outside the creature, duplicate creature fragments, motion blur, trails, platform, water background, or clipping. Avoid generating near-duplicate poses.",
+      "layout": {
+        "columns": 4,
+        "rows": 1,
+        "frame_width": 543,
+        "frame_height": 724,
+        "animation": "distinct glide, reach, six-leg power paddle and recovery with fixed shell anatomy",
+        "source_sheet_layout": "2x2 row-major; alpha threshold cleanup and aligned 543x724 runtime frame normalization"
+      },
+      "processing": {
+        "tool": "tools/process_aquatic_swim_frames.py",
+        "sha256": "dc2fbf4b7e53afe4376014d02258316014fc93eade197b15f5157b1786655320"
+      },
+      "validation": {
+        "mode": "RGBA",
+        "transparent_background": true,
+        "runtime_integrated": true,
+        "distinct_frames": 4,
+        "source_reference_match": "visually reviewed against Amber Beetle source art",
+        "frame_selection_test": "tests/aquatic_race_swim_animation_smoke.gd",
+        "phone_scale_capture": ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha57-800x360.png"
+      },
+      "tool": "built-in image_gen",
+      "model": "not exposed by tool response",
+      "created_at": "2026-12-07",
+      "runtime_modes": [
+        "minigame_aquatic_race"
+      ],
+      "supersedes": "amber_beetle_swim_cycle_v1"
     }
   ]
 }
