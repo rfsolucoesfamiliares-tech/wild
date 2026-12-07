@@ -19,4 +19,4 @@ func _notification(what: int) -> void:
 
 func _enforce_android_landscape() -> void:
 	if OS.has_feature("android"):
-		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_LANDSCAPE)

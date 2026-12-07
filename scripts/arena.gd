@@ -3983,7 +3983,7 @@ func _create_hud() -> void:
 	controls_button.name = "ControlsButton"
 	controls_button.text = "KEYS"
 	controls_button.tooltip_text = "Controls and key remapping"
-	controls_button.position = Vector2(435.0, 82.0)
+	controls_button.position = Vector2(450.0, 82.0)
 	controls_button.size = Vector2(64.0, 44.0)
 	controls_button.add_theme_font_size_override("font_size", 12)
 	controls_button.pressed.connect(_toggle_controls_panel)
@@ -3992,7 +3992,7 @@ func _create_hud() -> void:
 	audio_button.name = "AudioSettingsButton"
 	audio_button.text = "SFX"
 	audio_button.tooltip_text = "Sound settings"
-	audio_button.position = Vector2(505.0, 82.0)
+	audio_button.position = Vector2(520.0, 82.0)
 	audio_button.size = Vector2(60.0, 44.0)
 	audio_button.add_theme_font_size_override("font_size", 12)
 	audio_button.pressed.connect(func(): get_node("/root/AudioSettings").toggle_panel())
@@ -4021,7 +4021,7 @@ func _create_hud() -> void:
 	mode_button.name = "ArenaModeButton"
 	mode_button.text = "TEAM %dV%d" % [arena_team_size, arena_team_size]
 	mode_button.tooltip_text = "Cycle arena teams and modes"
-	mode_button.position = Vector2(271.0, 82.0)
+	mode_button.position = Vector2(286.0, 82.0)
 	mode_button.size = Vector2(92.0, 44.0)
 	mode_button.add_theme_font_size_override("font_size", 12)
 	mode_button.pressed.connect(_cycle_arena_team_size.bind(mode_button))
@@ -4031,7 +4031,7 @@ func _create_hud() -> void:
 	local_duel_button_ref.name = "LocalDuelButton"
 	local_duel_button_ref.text = "2P"
 	local_duel_button_ref.tooltip_text = "Enable local two-player mode"
-	local_duel_button_ref.position = Vector2(369.0, 82.0)
+	local_duel_button_ref.position = Vector2(384.0, 82.0)
 	local_duel_button_ref.size = Vector2(60.0, 44.0)
 	local_duel_button_ref.add_theme_font_size_override("font_size", 12)
 	local_duel_button_ref.pressed.connect(_toggle_local_duel_mode)
@@ -4040,7 +4040,7 @@ func _create_hud() -> void:
 	tournament_button.name = "TournamentButton"
 	tournament_button.text = "CUP"
 	tournament_button.tooltip_text = "Tournament bracket"
-	tournament_button.position = Vector2(209.0, 82.0)
+	tournament_button.position = Vector2(224.0, 82.0)
 	tournament_button.size = Vector2(56.0, 44.0)
 	tournament_button.add_theme_font_size_override("font_size", 12)
 	tournament_button.pressed.connect(_on_tournament_button_pressed)
@@ -4049,7 +4049,7 @@ func _create_hud() -> void:
 	competitive_trial_button.name = "CompetitiveTrialButton"
 	competitive_trial_button.text = "TRIAL"
 	competitive_trial_button.tooltip_text = "Competitive normalized trial"
-	competitive_trial_button.position = Vector2(139.0, 82.0)
+	competitive_trial_button.position = Vector2(154.0, 82.0)
 	competitive_trial_button.size = Vector2(64.0, 44.0)
 	competitive_trial_button.add_theme_font_size_override("font_size", 12)
 	competitive_trial_button.pressed.connect(_on_competitive_trial_button_pressed)

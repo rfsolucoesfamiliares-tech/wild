@@ -2,7 +2,7 @@
 
 This is an Android arm64 debug build exported and validated by GitHub Actions. It is a test pre-release, not the finished Anima Wilds 1.0 or a Google Play production package.
 
-- Alpha61 pins the Android activity to `userLandscape` in the exported manifest and reapplies the landscape lock after resume and window-focus changes. Actions rejects the APK unless the compiled manifest contains `userLandscape`; this remains a landscape-only game while following the device's horizontal rotation preference.
+- Alpha62 pins the Android activity to fixed `landscape` in the exported manifest and reapplies the landscape lock after resume and window-focus changes. Actions rejects the APK unless the compiled manifest contains Android's fixed landscape orientation.
 - Alpha61 also updates the River Otter's aquatic race cycle to four authored swim poses with visible limb, body and tail silhouette changes. The same strip is used by player and rival.
 - Alpha44 corrects the prior orientation mismatch: alpha42/alpha43 used a portrait Godot enum despite landscape viewport tests. This APK explicitly forces landscape in `AndroidManifest.xml`, and GitHub Actions verifies the compiled manifest. It requires Android 7.0 (API 24) or newer.
 - Package ID: `com.rfsolucoesfamiliares.animawilds`.

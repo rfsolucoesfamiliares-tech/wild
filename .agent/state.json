@@ -6,7 +6,7 @@
   "spec_sha256": "343b404c01c569af455e49866fc57bacdd04ddd26ca7f497e65345c0dcdddb7a",
   "overall_status": "in_progress",
   "phase": 8,
-  "current_task": "android.animation_texture_audit_v2",
+  "current_task": "android.fixed_landscape_regression_alpha62",
   "completed_tasks": [
     "specification.persisted",
     "native_goal.activated",
@@ -4065,6 +4065,6 @@
     "apk_size_bytes": 158028525,
     "apk_sha256": "806b28bdae90dab142095102d684f0174e3b922f5808ec812d31da569a02746d"
   },
-  "current_release_target": "v0.1.0-alpha.61",
-  "artifact_validation": "PASS: Godot 4.6.1 import; Android small-screen and landscape smoke at 800x360/720x320; aquatic swim frames/player-rival simulation isolation; asset validation. Actions validation run 47746496101 passed and its compiled AndroidManifest gate confirmed userLandscape (0xb). Release run 47746945541, export job 146390807756 and publish job 146391824830 passed. Published v0.1.0-alpha.61 APK size 158028525 bytes; SHA-256 806b28bdae90dab142095102d684f0174e3b922f5808ec812d31da569a02746d matched ANDROID-SHA256SUMS; unzip integrity passed. Runtime capture: .agent/evidence/android-aquatic-race-river_otter-swim-frames-alpha61-800x360.png. Physical handset behavior and global PROJECT_SPEC §12 coverage remain unverified/open."
+  "current_release_target": "v0.1.0-alpha.62",
+  "artifact_validation": "PENDING: GitHub Actions Godot 4.6.1 validation/export, fixed-landscape AndroidManifest check, alpha62 release APK download/checksum/ZIP. Local Godot 4.7.2 Android small-screen coverage (800x360/720x320), menu, touch, and pause/navigation smokes passed. Full §12 audit and physical handset behavior remain open."
 }

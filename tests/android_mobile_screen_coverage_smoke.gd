@@ -11,11 +11,11 @@ func _initialize() -> void:
 func _run() -> void:
 	var original_size := root.size
 	_audio_settings = root.get_node("AudioSettings")
-	assert(ProjectSettings.get_setting("display/window/handheld/orientation") == DisplayServer.SCREEN_SENSOR_LANDSCAPE, "Android project orientation must be sensor landscape, not only the test viewport")
+	assert(ProjectSettings.get_setting("display/window/handheld/orientation") == DisplayServer.SCREEN_LANDSCAPE, "Android project orientation must be fixed landscape, not only the test viewport")
 	var export_presets := FileAccess.get_file_as_string("res://export_presets.cfg")
-	assert(export_presets.contains("screen/orientation=4"), "Android export preset must explicitly pin both landscape orientations")
+	assert(export_presets.contains("screen/orientation=0"), "Android export preset must explicitly force landscape")
 	var game_state_source := FileAccess.get_file_as_string("res://scripts/game_state.gd")
-	assert(game_state_source.contains("if OS.has_feature(\"android\"):") and game_state_source.contains("DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)"), "Android startup must actively force landscape orientation")
+	assert(game_state_source.contains("if OS.has_feature(\"android\"):") and game_state_source.contains("DisplayServer.screen_set_orientation(DisplayServer.SCREEN_LANDSCAPE)"), "Android startup must actively force fixed landscape orientation")
 	assert(game_state_source.contains("NOTIFICATION_APPLICATION_RESUMED") and game_state_source.contains("NOTIFICATION_WM_WINDOW_FOCUS_IN") and game_state_source.contains("_enforce_android_landscape()"), "Android foreground and focus transitions must reassert landscape orientation")
 	assert(ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch", false), "Android Control taps should route to GUI buttons")
 	for test_size in VIEWPORTS:
@@ -132,7 +132,7 @@ func _run() -> void:
 			furthest_button_bottom = maxf(furthest_button_bottom, left_rect.end.y)
 			for right_index in range(left_index + 1, arena_button_controls.size()):
 				var right_rect: Rect2 = arena_button_controls[right_index].get_global_rect()
-				assert(not left_rect.intersects(right_rect), "arena top-row buttons must not collide")
+				assert(not left_rect.intersects(right_rect), "arena top-row buttons must not collide: %s %s vs %s %s" % [arena_button_controls[left_index].name, left_rect, arena_button_controls[right_index].name, right_rect])
 		var status_rect: Rect2 = arena.tournament_status_label.get_global_rect()
 		assert(status_rect.position.y >= furthest_button_bottom + 4.0, "arena status copy must be separated from the touch button row")
 		var progress_rect: Rect2 = arena.progress_label.get_global_rect()
