@@ -12,7 +12,7 @@
 - `project.godot` and `export_presets.cfg` select sensor landscape (Godot enum value 4).
 - `scripts/game_state.gd` reapplies `SCREEN_SENSOR_LANDSCAPE` at startup, `NOTIFICATION_APPLICATION_RESUMED` and `NOTIFICATION_WM_WINDOW_FOCUS_IN`.
 - Android coverage smoke checks the project, preset, runtime behavior and compact 800x360/720x320 layouts.
-- Actions checks the exported APK manifest for Android `sensorLandscape` (enum value 6), then validates/signs and uploads that APK.
+- Godot 4.6.1 exports `SCREEN_SENSOR_LANDSCAPE` as Android `userLandscape` (enum value 11/`0xb`). Actions checks that exact compiled APK manifest value, then validates/signs and uploads the APK.
 - River Otter swim v2 is integrated for player and rival. Its source sheet is normalized with connected translucent background removal; provenance records hashes and generation process.
 
 ## Local verification

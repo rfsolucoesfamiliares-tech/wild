@@ -166,8 +166,8 @@ jobs:
           manifest = Path(".agent/logs/android-apk-manifest-tree.log").read_text()
           orientations = [line for line in manifest.splitlines() if "android:screenOrientation" in line]
           assert orientations, "APK AndroidManifest.xml must explicitly declare screen orientation"
-          assert all(re.search(r"=sensorLandscape\b|\(type 0x10\)0x6\b", line) for line in orientations), f"APK must force Android sensorLandscape; found {orientations}"
-          print("PASS: exported APK manifest forces Android sensorLandscape orientation")
+          assert all(re.search(r"=userLandscape\b|\(type 0x10\)0xb\b", line) for line in orientations), f"APK must force Android userLandscape; found {orientations}"
+          print("PASS: exported APK manifest forces Android userLandscape orientation")
           PY
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$apk" > .agent/logs/android-apk-signature.log
           cd build
@@ -176,7 +176,7 @@ jobs:
             echo "game=Anima Wilds"
             echo "godot=4.6.1.stable"
             echo "platform=Android arm64-v8a"
-            echo "orientation=sensorLandscape (landscape only)"
+            echo "orientation=userLandscape (landscape only)"
             echo "build=debug-signed test APK"
             echo "version=${ANDROID_BUILD_VERSION}"
             echo "commit=${GITHUB_SHA}"

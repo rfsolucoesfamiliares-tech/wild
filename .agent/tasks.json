@@ -8,7 +8,7 @@
         "android.landscape_resume_enforcement_alpha59",
         "android.amber_beetle_aquatic_swim_frames_alpha57"
       ],
-      "acceptance": "Lock Android builds to sensorLandscape in the project, export preset, startup/resume/focus runtime behavior and compiled APK manifest. Replace River Otter swimming with four substantially varied anatomy-specific runtime frames, record source/provenance, pass smoke/asset checks, publish a verified Android APK through GitHub Actions, and keep the overall Android PROJECT_SPEC goal active.",
+      "acceptance": "Lock Android builds to landscape in the project, export preset, startup/resume/focus runtime behavior and compiled APK manifest (Godot SCREEN_SENSOR_LANDSCAPE maps to Android userLandscape). Replace River Otter swimming with four substantially varied anatomy-specific runtime frames, record source/provenance, pass smoke/asset checks, publish a verified Android APK through GitHub Actions, and keep the overall Android PROJECT_SPEC goal active.",
       "files": [
         "project.godot",
         "export_presets.cfg",
