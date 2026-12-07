@@ -1,5 +1,8 @@
-# Evolution transitions in Android phone runtime — alpha62
+# Evoluções no runtime Android em escala de telefone — alpha62
 
-The v2 transition strips for Cindercrest, Bramblefort, Tidecrest and Auricrystal are runtime-integrated. Existing evidence from alpha42 was captured at 640×360 and did not retain the full transition contact sheets at the requested phone size.
-
-The capture script now uses five actual runtime snapshots per form at exact 800×360 and GitHub Actions retains the sheets. The review will compare each base/intermediate/evolved pose for anatomical continuity and scale, and confirm reversible form switching through `arena_evolution_transition_smoke.gd`. Update v1 supersession metadata and v2 provenance only after capture review.
+- Actions `47753308911`, export job `146410892197`: Godot 4.6.1/Mesa/Xvfb, captura, smokes Android/mobile, proveniência, exportação APK e gate do manifesto fixo `landscape` passaram.
+- Quatro folhas de contato foram capturadas no runtime a 800×360 por quadro, cinco fases por forma, com HUD e rival. Evidências: `android-evolution-transition-v2-{cindercrest,bramblefort,tidecrest,auricrystal}-alpha62-800x360.png`.
+- Revisão visual: Cindercrest amplia juba e cauda flamejantes; Bramblefort desenvolve manto vegetal e placas, preservando postura baixa; Tidecrest adiciona crista/nadadeiras e mudanças na cauda segmentada; Auricrystal forma casco facetado e articulações cristalinas. As poses intermediárias são legíveis em escala de telefone; os quadros-base e evoluídos mantêm identidade própria.
+- `arena_evolution_transition_smoke.gd` verifica os quatro quadros desenhados, a transição e reversão, e que animação não altera o hash determinístico do combate. `python tools/validate_assets.py` passou.
+- Proveniência histórica v1 aponta agora para a tira v2 correspondente; as quatro entradas v2 registram integração e revisão com capturas novas.
+- A auditoria global de estados/modos da §12 e validação em aparelho Android físico permanecem abertas.

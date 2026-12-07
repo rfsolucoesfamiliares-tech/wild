@@ -3242,7 +3242,8 @@
       "created_at": "2026-12-06",
       "runtime_modes": [
         "arena"
-      ]
+      ],
+      "superseded_by": "cindercrest_evolved_transformation_v2"
     },
     {
       "asset_id": "bramblefort_evolved_transformation_v1",
@@ -3275,7 +3276,8 @@
       "created_at": "2026-12-06",
       "runtime_modes": [
         "arena"
-      ]
+      ],
+      "superseded_by": "bramblefort_evolved_transformation_v2"
     },
     {
       "asset_id": "tidecrest_evolved_transformation_v1",
@@ -3308,7 +3310,8 @@
       "created_at": "2026-12-06",
       "runtime_modes": [
         "arena"
-      ]
+      ],
+      "superseded_by": "tidecrest_evolved_transformation_v2"
     },
     {
       "asset_id": "auricrystal_evolved_transformation_v1",
@@ -3341,7 +3344,8 @@
       "created_at": "2026-12-06",
       "runtime_modes": [
         "arena"
-      ]
+      ],
+      "superseded_by": "auricrystal_evolved_transformation_v2"
     },
     {
       "asset_id": "cindercrest_evolved_transformation_v2",
@@ -3367,7 +3371,7 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific four-pose transition sheet v2",
-        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+        "visual_review": "Capturado e revisado no runtime OpenGL/Mesa Godot 4.6.1 em 800x360 por painel, com HUD/rival. Cinco fases reais mostram origem e progressão para a anatomia evoluída; variações legíveis e específicas no telefone para esta forma. Captura Actions 47753308911 em .agent/evidence/android-evolution-transition-v2-cindercrest-alpha62-800x360.png; smoke de transição também verifica quadros distintos, determinismo do combate e reversão. A cobertura global §12 permanece aberta."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3400,7 +3404,7 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific four-pose transition sheet v2",
-        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+        "visual_review": "Capturado e revisado no runtime OpenGL/Mesa Godot 4.6.1 em 800x360 por painel, com HUD/rival. Cinco fases reais mostram origem e progressão para a anatomia evoluída; variações legíveis e específicas no telefone para esta forma. Captura Actions 47753308911 em .agent/evidence/android-evolution-transition-v2-bramblefort-alpha62-800x360.png; smoke de transição também verifica quadros distintos, determinismo do combate e reversão. A cobertura global §12 permanece aberta."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3433,7 +3437,7 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific four-pose transition sheet v2",
-        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+        "visual_review": "Capturado e revisado no runtime OpenGL/Mesa Godot 4.6.1 em 800x360 por painel, com HUD/rival. Cinco fases reais mostram origem e progressão para a anatomia evoluída; variações legíveis e específicas no telefone para esta forma. Captura Actions 47753308911 em .agent/evidence/android-evolution-transition-v2-tidecrest-alpha62-800x360.png; smoke de transição também verifica quadros distintos, determinismo do combate e reversão. A cobertura global §12 permanece aberta."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
@@ -3466,7 +3470,7 @@
         "runtime_integrated": true,
         "distinct_frames": 4,
         "assembled_from": "generated species-specific four-pose transition sheet v2",
-        "visual_review": "Revisado visualmente na strip v2: quatro poses desenhadas com progressão anatômica visível e escala central do corpo normalizada; integração runtime e captura OpenGL Android 640x360 alpha42 registradas em .agent/evidence/android-evolution-transitions-alpha42.md. Cobertura global §12 continua aberta."
+        "visual_review": "Capturado e revisado no runtime OpenGL/Mesa Godot 4.6.1 em 800x360 por painel, com HUD/rival. Cinco fases reais mostram origem e progressão para a anatomia evoluída; variações legíveis e específicas no telefone para esta forma. Captura Actions 47753308911 em .agent/evidence/android-evolution-transition-v2-auricrystal-alpha62-800x360.png; smoke de transição também verifica quadros distintos, determinismo do combate e reversão. A cobertura global §12 permanece aberta."
       },
       "tool": "built-in image_gen",
       "model": "not exposed by tool response",
