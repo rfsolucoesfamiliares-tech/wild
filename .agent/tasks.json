@@ -5555,6 +5555,24 @@
         ".agent/checkpoints/0262-android-landscape-startup-alpha58.md"
       ],
       "verification": "PASS: Godot 4.6.1 android_mobile_screen_coverage_smoke at 800x360/720x320 after clean import. Actions validation 47736427061 passed the Android/mobile smoke and provenance matrix. Actions release 47736834818 export job 146358732925 passed the compiled-manifest landscape gate and publish job 146359804527 published v0.1.0-alpha.58. Downloaded 157421850-byte arm64 APK matched SHA-256 cb3344036245e2f12bdd1fe26183ca3af39b843b171d5f62f0655856ad4520e; ZIP integrity passed. Physical handset behavior remains unverified."
+    },
+    {
+      "id": "android.landscape_resume_enforcement_alpha59",
+      "status": "complete",
+      "depends_on": [
+        "android.landscape_runtime_enforcement_alpha58"
+      ],
+      "acceptance": "Respond to the latest report of portrait Android versions by reasserting landscape on app resume, keep project/preset/compiled manifest gates, pass Android smokes and publish a verified landscape APK through Actions.",
+      "files": [
+        "scripts/game_state.gd",
+        "tests/android_mobile_screen_coverage_smoke.gd",
+        ".agent/evidence/android-landscape-resume-alpha59.md"
+      ],
+      "evidence": [
+        ".agent/evidence/android-landscape-resume-alpha59.md",
+        ".agent/checkpoints/0263-android-landscape-resume-alpha59.md"
+      ],
+      "verification": "PASS: Godot 4.6.1 Android coverage smoke at 800x360/720x320, exploration smoke, and asset provenance validation. Actions validation 47739940407 passed; release 47740330036 export 146369811855 and publish 146370907086 passed. Compiled Android manifest explicitly declares landscape. Downloaded 157421850-byte APK SHA-256 de0b42363b4f623cf56f0d5764d7b61c92cf2f0b3135712bfc41e0a152aa4ce0 matched the published checksum; ZIP integrity passed. Physical handset behavior remains unverified."
     }
   ]
 }

@@ -243,7 +243,8 @@
     "android.mossball_pitch_texture_alpha55",
     "android.ember_fox_aquatic_swim_frames_alpha56",
     "android.amber_beetle_aquatic_swim_frames_alpha57",
-    "android.landscape_runtime_enforcement_alpha58"
+    "android.landscape_runtime_enforcement_alpha58",
+    "android.landscape_resume_enforcement_alpha59"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -266,8 +267,8 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0262-android-landscape-startup-alpha58.md",
-  "next_action": "Continue the PROJECT_SPEC.md §12 species/form/state/mode animation and texture audit, selecting the next highest-impact visual gap. Keep handset confirmation for orientation and the full Android game as open validation items.",
+  "last_checkpoint": ".agent/checkpoints/0263-android-landscape-resume-alpha59.md",
+  "next_action": "Continue the Android-only PROJECT_SPEC.md §12 species/form/state/mode audit; resume the Moss Badger trader movement animation work, capture it at 800×360, and ship each compilable build through Actions as a verified Android Release. Keep physical handset validation open.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
     "Godot OpenGL render captures at 960x540, 1280x720 and 1920x1080",
@@ -803,7 +804,13 @@
     "OpenGL/Mesa 800x360 landscape runtime contact-sheet capture",
     "GitHub Actions Android UI/gameplay/asset/export validation and published APK manifest/checksum/ZIP inspection",
     "Godot 4.6.1 android_mobile_screen_coverage_smoke after importing project resources",
-    "GitHub Actions run 47736427061: Android small-screen, viewport/orientation, aquatic HUD, touch, pause, animation and asset provenance validation"
+    "GitHub Actions run 47736427061: Android small-screen, viewport/orientation, aquatic HUD, touch, pause, animation and asset provenance validation",
+    "Godot 4.6.1 android_mobile_screen_coverage_smoke: PASS at 800x360 and 720x320 after checking startup/resume landscape enforcement",
+    "Godot 4.6.1 exploration_smoke: PASS (Moss Badger merchant animation work in working tree)",
+    "tools/validate_assets.py: PASS (128 creature animation strips; 119 runtime-integrated)",
+    "GitHub Actions validation run 47739940407: PASS",
+    "GitHub Actions alpha59 release run 47740330036: export 146369811855 and publish 146370907086 PASS; compiled APK manifest landscape gate PASS",
+    "v0.1.0-alpha.59 APK downloaded; SHA-256 de0b42363b4f623cf56f0d5764d7b61c92cf2f0b3135712bfc41e0a152aa4ce0 matched; unzip integrity PASS"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
