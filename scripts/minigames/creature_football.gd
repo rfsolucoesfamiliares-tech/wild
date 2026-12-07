@@ -2,7 +2,7 @@ extends Node2D
 
 const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
-const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.png"
+const FOOTBALL_BACKGROUND_TEXTURE: Texture2D = preload("res://assets/backgrounds/mossball-pitch-background-v1.png")
 const DIFFICULTIES := ["Trilha", "Desafio", "Vendaval"]
 const WIN_SCORE := 3
 const MATCH_SECONDS := 120.0
@@ -379,19 +379,18 @@ func _sync_animals() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), Color("#20573f"))
-	for row in range(8):
-		var y := 82.0 + float(row) * 30.0
-		draw_rect(Rect2(Vector2(40.0, y), Vector2(560.0, 15.0)), Color("#3c9164") if row % 2 == 0 else Color("#37865e"))
-	draw_rect(FIELD, Color(0.0, 0.0, 0.0, 0.0), false, 2.0)
-	draw_line(Vector2(320.0, 86.0), Vector2(320.0, 320.0), Color("#d4ead3"), 2.0)
-	draw_arc(Vector2(320.0, 203.0), 42.0, 0.0, TAU, 48, Color("#d4ead3"), 2.0)
-	draw_rect(Rect2(40.0, 156.0, 45.0, 94.0), Color("#d4ead3"), false, 2.0)
-	draw_rect(Rect2(555.0, 156.0, 45.0, 94.0), Color("#d4ead3"), false, 2.0)
-	draw_rect(Rect2(22.0, 166.0, 18.0, 74.0), Color("#dce9df"), false, 3.0)
-	draw_rect(Rect2(600.0, 166.0, 18.0, 74.0), Color("#dce9df"), false, 3.0)
-	draw_line(Vector2(34.0, 170.0), Vector2(34.0, 236.0), Color("#b8d8c8"), 1.0)
-	draw_line(Vector2(606.0, 170.0), Vector2(606.0, 236.0), Color("#b8d8c8"), 1.0)
+	draw_texture_rect(FOOTBALL_BACKGROUND_TEXTURE, Rect2(Vector2.ZERO, Vector2(640.0, 360.0)), false)
+	draw_rect(Rect2(FIELD.position, FIELD.size), Color(0.012, 0.045, 0.025, 0.16), true)
+	var marking := Color("#f1efcf", 0.74)
+	draw_rect(FIELD, marking, false, 1.5)
+	draw_line(Vector2(320.0, 86.0), Vector2(320.0, 320.0), marking, 1.5, true)
+	draw_arc(Vector2(320.0, 203.0), 42.0, 0.0, TAU, 48, marking, 1.5, true)
+	draw_rect(Rect2(40.0, 156.0, 45.0, 94.0), marking, false, 1.5)
+	draw_rect(Rect2(555.0, 156.0, 45.0, 94.0), marking, false, 1.5)
+	draw_rect(Rect2(22.0, 166.0, 18.0, 74.0), Color("#f1efcf", 0.86), false, 2.0)
+	draw_rect(Rect2(600.0, 166.0, 18.0, 74.0), Color("#f1efcf", 0.86), false, 2.0)
+	draw_line(Vector2(34.0, 170.0), Vector2(34.0, 236.0), Color("#f1efcf", 0.86), 1.0, true)
+	draw_line(Vector2(606.0, 170.0), Vector2(606.0, 236.0), Color("#f1efcf", 0.86), 1.0, true)
 	draw_circle(ball_position + Vector2(1.0, 5.0), 9.0, Color(0.02, 0.07, 0.04, 0.45))
 	draw_circle(ball_position, 8.0, Color("#f6edcf"))
 	draw_circle(ball_position, 3.0, Color("#394653"))

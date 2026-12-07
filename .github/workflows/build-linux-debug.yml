@@ -83,6 +83,9 @@ jobs:
       - name: Run obstacle course animation and background smoke
         run: timeout 120s tools/run-godot-check.sh .agent/logs/obstacle-course-animation-smoke.log --headless --path . --script res://tests/obstacle_course_smoke.gd
 
+      - name: Run Mossball football background visual smoke
+        run: timeout 120s tools/run-godot-check.sh .agent/logs/mossball-pitch-visual-smoke.log --headless --path . --script res://tests/mossball_pitch_visual_smoke.gd
+
       - name: Set up Python for asset checks
         uses: actions/setup-python@v6
         with:

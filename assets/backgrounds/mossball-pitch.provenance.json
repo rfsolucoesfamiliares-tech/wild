@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "asset": "mossball-pitch-background-v1",
+  "generation": {
+    "tool": "OpenAI image generation tool available in Codex",
+    "generated_utc": "2026-12-07",
+    "prompt_summary": "Original 2D illustrated pixel-art woodland meadow football pitch with defined grass material and restrained peripheral ferns, rocks, roots and trunks; empty central play space, no markings or characters.",
+    "exact_prompt_preserved": true,
+    "exact_prompt": "Create an original premium 2D game background for a whimsical animal football mini-game in a lush woodland grove. Landscape 16:9 full-bleed composition, intended to downsample cleanly to 640x360. Match detailed illustrated pixel-art game environments with precise clustered texture, refined material shading, warm dappled sunlight and cool emerald shadows. Show a broad, level, playable meadow pitch viewed slightly from above, occupying the central 85 percent of the image. The grass must have rich but restrained fine blades, varied moss patches, tiny clover and small scattered leaves, with visible material depth and subtle wear from play; preserve a calm, even-contrast central playing area so small colorful animal sprites and HUD remain easy to read. Frame the outer edges with mossy stones, ferns, roots, small wildflowers and a few old woodland trunks; keep these edge details outside the main play zone. The pitch should read as a clear grassy field without painted soccer markings, stripes, goals, characters or animals. No text, no symbols, no logos, no ball, no border, no UI, no humans. Consistent hand-painted 16-bit-style pixel clusters, crisp and defined, commercially polished indie game environment.",
+    "rights_note": "No third-party source image was supplied. OpenAI Terms of Use accessed 2026-12-07 state that, as between user and OpenAI and to the extent permitted by applicable law, the user owns Output. No project redistribution license has yet been selected.",
+    "terms_url": "https://openai.com/policies/terms-of-use/",
+    "terms_reviewed_utc": "2026-12-07"
+  },
+  "source_file": "assets/backgrounds/mossball-pitch-source-v1.png",
+  "source_sha256": "38b988a64acd6e1fda54eaf1779f40e3d5376bbb625a80da1ffbdc93bffebab3",
+  "source_dimensions": [
+    1672,
+    941
+  ],
+  "generator_file": "tools/process_mossball_pitch_background.py",
+  "generator_sha256": "3bca8d801027ccfa457d251c416beae57a84fa4eb5c6fa9fe389ce7202d44e5c",
+  "processing": "Deterministic Pillow Lanczos resize to 640x360 followed by MEDIANCUT palette reduction to at most 192 colors with Floyd-Steinberg dithering; opaque RGB PNG for Android.",
+  "output_file": "assets/backgrounds/mossball-pitch-background-v1.png",
+  "output_sha256": "42f24c957081a37989dbeda24bcf2cd77080029dd6f957f8183a60986e3f1f58",
+  "dimensions": [
+    640,
+    360
+  ],
+  "palette_colors": 192,
+  "actual_unique_colors": 192,
+  "license": "Project redistribution license not yet assigned; assess under project-wide open-source license when selected."
+}
