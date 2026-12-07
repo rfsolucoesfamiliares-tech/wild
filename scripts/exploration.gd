@@ -4,12 +4,17 @@ const ProfileStoreScript = preload("res://scripts/profile_store.gd")
 const EquipmentInventoryScript = preload("res://scripts/equipment_inventory.gd")
 const TILE_SIZE := 32.0
 const EXPLORATION_RUN_FRAME_SECONDS := 0.12
+const EXPLORATION_IDLE_FRAME_SECONDS := 0.42
+const NPC_RUN_FRAME_SECONDS := 0.12
+const NPC_IDLE_FRAME_SECONDS := 0.42
 const FALLBACK_WORLD_SEED := 48317
 const BACKGROUND_PATH := "res://assets/backgrounds/mosslight-grove-background.png"
 const BACKGROUND_HALF_SIZE := Vector2(320.0, 180.0)
 const ARENA_GATE := Vector2(232.0, -100.0)
 const ROSTER_PATH := "res://content/arena_roster.json"
 const MOSS_LIGHT_AMBIENCE_PATH := "res://assets/audio/ambience_mosslight.wav"
+const NPC_IDLE_TEXTURE: Texture2D = preload("res://assets/art/animation_sources/moss-badger-idle-strip.png")
+const NPC_RUN_TEXTURE: Texture2D = preload("res://assets/art/animation_sources/moss-badger-run-strip-v1.png")
 const EVOLVED_IDLE_STRIPS: Dictionary = {
 	"ember_fox_evolved": preload("res://assets/art/animation_sources/cindercrest-idle-strip-v1.png"),
 	"moss_badger_evolved": preload("res://assets/art/animation_sources/bramblefort-idle-strip-v1.png"),
@@ -39,6 +44,8 @@ var player_run_elapsed := 0.0
 var camera: Camera2D
 var npc: Node2D
 var npc_sprite: Sprite2D
+var npc_animation_elapsed := 0.0
+var npc_animation_state := "idle"
 var npc_velocity := Vector2(36.0, 0.0)
 var npc_wander_timer := 2.0
 var ui: CanvasLayer
@@ -138,9 +145,11 @@ func _create_npc() -> void:
 	npc.position = Vector2(112.0, -90.0)
 	add_child(npc)
 	npc_sprite = Sprite2D.new()
-	npc_sprite.texture = load("res://assets/creatures/moss_badger.png")
+	npc_sprite.texture = NPC_IDLE_TEXTURE
+	npc_sprite.hframes = 4
+	npc_sprite.vframes = 1
 	npc_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	npc_sprite.scale = Vector2(0.14, 0.14)
+	npc_sprite.scale = Vector2(0.2, 0.2)
 	npc_sprite.position.y = -10.0
 	npc.add_child(npc_sprite)
 
@@ -309,7 +318,7 @@ func _move_player(direction: Vector2, delta: float) -> void:
 				player_sprite.hframes = player_idle_hframes
 				player_sprite.vframes = 1
 			if player_sprite.hframes == 4:
-				player_sprite.frame = posmod(floori(world_clock / 0.42), 4)
+				player_sprite.frame = posmod(floori(world_clock / EXPLORATION_IDLE_FRAME_SECONDS), 4)
 		player_sprite.position.y = -14.0 + sin(world_clock * 3.2) * 1.0
 
 
@@ -321,13 +330,35 @@ func _cycle_creature_selection() -> void:
 
 
 func _update_npc(delta: float) -> void:
+	if shop_open:
+		npc_velocity = Vector2.ZERO
+		npc_sprite.flip_h = player.global_position.x < npc.global_position.x
+		_set_npc_animation("idle", delta)
+		return
 	npc_wander_timer -= delta
 	if npc_wander_timer <= 0.0:
 		var angle := float(_coordinate_hash(int(world_clock * 0.2), int(npc.position.x), 23) % 628) / 100.0
 		npc_velocity = Vector2.RIGHT.rotated(angle) * (24.0 + float(_coordinate_hash(int(world_clock), int(npc.position.y), 91) % 18))
 		npc_wander_timer = 2.5 + float(_coordinate_hash(int(npc.position.x), int(world_clock), 13) % 25) / 10.0
 	npc.position += npc_velocity * delta
-	npc_sprite.flip_h = npc_velocity.x < 0.0
+	if absf(npc_velocity.x) > 0.05:
+		npc_sprite.flip_h = npc_velocity.x < 0.0
+	_set_npc_animation("run" if npc_velocity.length_squared() > 1.0 else "idle", delta)
+
+
+func _set_npc_animation(state: String, delta: float) -> void:
+	if state != npc_animation_state:
+		npc_animation_state = state
+		npc_animation_elapsed = 0.0
+	var texture: Texture2D = NPC_RUN_TEXTURE if state == "run" else NPC_IDLE_TEXTURE
+	if npc_sprite.texture != texture:
+		npc_sprite.texture = texture
+		npc_sprite.hframes = 4
+		npc_sprite.vframes = 1
+		npc_sprite.frame = 0
+	npc_animation_elapsed += delta
+	var frame_seconds := NPC_RUN_FRAME_SECONDS if state == "run" else NPC_IDLE_FRAME_SECONDS
+	npc_sprite.frame = posmod(floori(npc_animation_elapsed / frame_seconds), 4)
 
 
 func _tile_kind(tile_x: int, tile_y: int) -> int:

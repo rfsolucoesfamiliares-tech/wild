@@ -16,6 +16,8 @@ func _run() -> void:
 	assert(scene.player != null and scene.npc != null and scene.camera.is_current(), "exploration should create player, autonomous animal and camera")
 	assert(scene.roster.size() == 4 and scene.player_index == 1, "exploration should share the four-creature roster and current selection")
 	assert(scene.player_sprite.texture.resource_path.ends_with("moss-badger-idle-strip.png") and scene.player_sprite.hframes == 4, "exploration should show the selected species-specific idle frames")
+	assert(scene.npc_sprite.hframes == 4 and scene.npc_sprite.texture in [scene.NPC_IDLE_TEXTURE, scene.NPC_RUN_TEXTURE], "the wandering Moss Badger should use authored idle/run frames instead of a static sprite")
+	assert(is_equal_approx(scene.npc_sprite.scale.x, 0.2) and is_equal_approx(scene.npc_sprite.scale.y, 0.2), "merchant animation should remain legible beside the player at phone scale")
 	var hud_panel: PanelContainer = scene.ui.get_node("ExplorationHud")
 	var audio_button: Button = scene.ui.get_node("AudioSettingsButton")
 	assert(scene.creature_label.get_theme_font_size("font_size") >= 14, "exploration species HUD should remain legible at phone scale")
@@ -85,6 +87,26 @@ func _run() -> void:
 	scene._move_player(scene.ARENA_GATE - scene.player.position, 1.0)
 	assert(scene._near_gate(), "the player should be able to reach the arena gate")
 	var npc_start: Vector2 = scene.npc.position
+	scene.npc_wander_timer = 100.0
+	scene.npc_velocity = Vector2(36.0, 0.0)
+	scene.npc_animation_state = "run"
+	scene.npc_sprite.texture = scene.NPC_RUN_TEXTURE
+	for frame_index in range(4):
+		scene.npc_animation_elapsed = float(frame_index) * scene.NPC_RUN_FRAME_SECONDS + 0.001
+		scene._update_npc(0.001)
+		assert(scene.npc_sprite.texture == scene.NPC_RUN_TEXTURE and scene.npc_sprite.hframes == 4 and scene.npc_sprite.frame == frame_index, "the wandering trader should select anatomical run frame %d" % frame_index)
+	scene.player.position = scene.npc.position
+	scene._toggle_shop()
+	assert(scene.shop_open, "the player should be able to open the trader while nearby")
+	var npc_interaction_position: Vector2 = scene.npc.position
+	for frame_index in range(4):
+		scene.npc_animation_elapsed = float(frame_index) * scene.NPC_IDLE_FRAME_SECONDS + 0.001
+		scene._update_npc(0.001)
+		assert(scene.npc_sprite.texture == scene.NPC_IDLE_TEXTURE and scene.npc_sprite.hframes == 4 and scene.npc_sprite.frame == frame_index, "the trader should use a distinct idle frame while the player shops")
+	assert(scene.npc.position.is_equal_approx(npc_interaction_position), "the trader should pause its wandering during interaction")
+	scene._toggle_shop()
+	npc_start = scene.npc.position
+	scene.npc_wander_timer = 0.0
 	scene._update_npc(2.5)
 	assert(scene.npc.position.distance_to(npc_start) > 0.0, "the grove animal should wander autonomously")
 	print("exploration_smoke: PASS (deterministic grove, four-species and four-evolution idle/run frames, movement, shared roster, arena gate, autonomous animal)")
