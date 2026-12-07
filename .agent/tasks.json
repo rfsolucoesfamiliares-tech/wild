@@ -5006,14 +5006,20 @@
         ".agent/evidence/android-arena-loadout-hud-alpha49.md",
         ".agent/evidence/android-release-v0.1.0-alpha.49.md",
         ".agent/evidence/android-evolved-phone-scale-alpha53.md",
-        ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md"
+        ".agent/checkpoints/0257-android-evolved-phone-scale-alpha53.md",
+        ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md",
+        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha57-800x360.png",
+        ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md"
       ],
       "verification": "Incremental alpha45: provenance and focused Godot 4.6.1 frame-selection/simulation smoke; Actions 47694051630 and 47694384252 passed Android export/release including landscape APK manifest/checksum/ZIP/signature. Four 800x360-per-frame aquatic runtime contact sheets were captured/reviewed via Godot 4.7.2/Mesa. Global §12 audit remains open. Alpha47 candidate: reviewed four 800x360 4.7.2/Mesa runtime sheets after 30% swimmer scale increase; official Actions 4.6.1 release validation pending. Alpha47: 30% aquatic swimmer scale increase captured/reviewed for all four base species at 800x360; Actions 47699274662 passed all Android checks, animation scale smoke and compiled landscape APK release. Broader species/form/state/mode quality audit remains open.",
       "files": [
         "assets/art/animation_sources/moss-badger-swim-strip-v3.png",
         "assets/art/animation-provenance.json",
         "scripts/minigames/aquatic_race.gd",
-        "tests/aquatic_race_swim_animation_smoke.gd"
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "assets/art/source_sheets/amber-beetle-swim-source-v2.png",
+        "assets/art/animation_sources/amber-beetle-swim-strip-v2.png",
+        "tools/process_aquatic_swim_frames.py"
       ]
     },
     {
@@ -5506,6 +5512,29 @@
       ],
       "acceptance": "Replace the low-contrast Ember Fox aquatic cycle with four substantially distinct anatomy-specific frames; record generated source and deterministic processing provenance; verify runtime frame selection, simulation isolation and an 800x360 Android landscape capture; pass Actions Android export and compiled manifest landscape gate; publish and verify APK checksum/ZIP.",
       "evidence": ".agent/evidence/android-ember-fox-swim-frames-alpha56.md"
+    },
+    {
+      "id": "android.amber_beetle_aquatic_swim_frames_alpha57",
+      "status": "complete",
+      "depends_on": [
+        "android.swim_animation_frames_v1",
+        "android.landscape_android_build_gate_v1"
+      ],
+      "acceptance": "Replace the low-contrast Amber Beetle aquatic cycle with four substantially distinct six-leg swim poses; record generated source and deterministic processing provenance; verify runtime frame selection, simulation isolation and an 800x360 Android landscape capture; pass Actions Android export and compiled manifest landscape gate; publish and verify APK checksum/ZIP.",
+      "files": [
+        "assets/art/animation-provenance.json",
+        "assets/art/source_sheets/amber-beetle-swim-source-v2.png",
+        "assets/art/animation_sources/amber-beetle-swim-strip-v2.png",
+        "tools/process_aquatic_swim_frames.py",
+        "scripts/minigames/aquatic_race.gd",
+        "tests/aquatic_race_swim_animation_smoke.gd",
+        "tools/capture_android_aquatic_swim_frames.gd",
+        ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha57-800x360.png",
+        ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md",
+        ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md"
+      ],
+      "verification": "PASS: Godot 4.6.1 resource import and aquatic swim smoke; deterministic aquatic frame processor and validate_assets.py (128 strips, 119 runtime-integrated); four-phase 800x360 Godot 4.7.2/Mesa runtime capture reviewed. Actions validation run 47733938088 and release run 47734350462 passed; export job 146350788251 verified compiled Android landscape orientation; publish job 146351811011 published v0.1.0-alpha.57. Downloaded arm64 APK size 157421850 bytes, SHA-256 c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd matched ANDROID-SHA256SUMS and ZIP integrity passed; imported Amber Beetle v2 texture confirmed in APK.",
+      "evidence": ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md"
     }
   ]
 }

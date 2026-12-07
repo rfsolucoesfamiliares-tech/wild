@@ -241,7 +241,8 @@
     "android.evolved_knockout_frames_alpha50",
     "android.exploration_hud_legibility_alpha54",
     "android.mossball_pitch_texture_alpha55",
-    "android.ember_fox_aquatic_swim_frames_alpha56"
+    "android.ember_fox_aquatic_swim_frames_alpha56",
+    "android.amber_beetle_aquatic_swim_frames_alpha57"
   ],
   "pending_tasks": [
     "arena.combat_lab.current_source_100k_v5",
@@ -264,7 +265,7 @@
     "Pillow 10.2.0 for sprite separation",
     "Go 1.27.4 at /workspace/.local/toolchains/go; use absolute path because the directory is not on PATH"
   ],
-  "last_checkpoint": ".agent/checkpoints/0260-android-ember-fox-swim-alpha56.md",
+  "last_checkpoint": ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md",
   "next_action": "Continue the PROJECT_SPEC.md §12 species/form/state/mode audit by implementing the next highest-impact animation or texture gap; maintain Android landscape, small-screen UI and touch checks, Actions APK release gates, and retain physical handset review as an explicit open validation item.",
   "tests_executed": [
     "deterministic regeneration of base/evolved sprites, fusion catalogs and audio",
@@ -795,7 +796,11 @@
     "Godot 4.6.1 tests/android_pause_navigation_smoke.gd: pause, resume, system Back and route preservation PASS",
     "tools/validate_assets.py: 126 strips and provenance hashes PASS (117 runtime-integrated)",
     "GitHub Actions alpha51 release run 47713786616: export APK manifest explicitly declared landscape; release published and APK downloaded, checksum/ZIP verified.",
-    "Godot 4.7.2/Mesa runtime capture at exact 800x360 of evolved Tidecrest and Auricrystal idle/run after scale change; all four sheets visually reviewed; PASS, no HUD overlap"
+    "Godot 4.7.2/Mesa runtime capture at exact 800x360 of evolved Tidecrest and Auricrystal idle/run after scale change; all four sheets visually reviewed; PASS, no HUD overlap",
+    "Godot 4.6.1 project import and aquatic swim animation smoke",
+    "Deterministic aquatic swim frame processing and generated asset provenance validation",
+    "OpenGL/Mesa 800x360 landscape runtime contact-sheet capture",
+    "GitHub Actions Android UI/gameplay/asset/export validation and published APK manifest/checksum/ZIP inspection"
   ],
   "tests_passed": [
     "exploration_smoke: deterministic grove tiles, movement, shared selected creature, reachable gate and autonomous NPC",
@@ -1382,7 +1387,13 @@
     "GitHub Actions release 47710014544: Android APK compiled, landscape manifest gate passed and v0.1.0-alpha.50 published",
     "v0.1.0-alpha.50 downloaded APK: published SHA-256 matched; ZIP integrity passed; only latest APK/checksum/build manifest retained in build/",
     "Godot 4.7.2/Mesa evolved knockout runtime capture: four species reviewed at 640x360 landscape; distinct v2 poses visible at phone scale",
-    "tools/validate_assets.py after visual review metadata update: PASS (126 strips, 117 runtime-integrated, provenance hashes valid)"
+    "tools/validate_assets.py after visual review metadata update: PASS (126 strips, 117 runtime-integrated, provenance hashes valid)",
+    "Godot 4.6.1 project resource import for alpha57 aquatic cycle",
+    "Godot 4.6.1 aquatic_race_swim_animation_smoke: four unique frames, Amber Beetle v2 runtime selection, rival offset, phone scale and simulation isolation",
+    "tools/process_aquatic_swim_frames.py reproduced Amber Beetle v2 strip",
+    "tools/validate_assets.py: PASS (128 creature strips, 119 runtime-integrated)",
+    "Godot 4.7.2/Mesa runtime capture of four Amber Beetle swim frames at 800x360",
+    "GitHub Actions validation and alpha57 Android landscape release; downloaded APK checksum and ZIP integrity passed"
   ],
   "tests_failed": [
     "GitHub Actions alpha42 attempt 47688632635: evolved transition smoke stopped on Variant inference warnings for Array.min()/max(); explicitly cast results to int and repeated."
@@ -2071,7 +2082,10 @@
     ".agent/evidence/android-landscape-preset-alpha50.md",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md",
     ".agent/evidence/android-exploration-hud-alpha54.md",
-    ".agent/checkpoints/0258-android-exploration-hud-alpha54.md"
+    ".agent/checkpoints/0258-android-exploration-hud-alpha54.md",
+    ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md",
+    ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha57-800x360.png",
+    ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md"
   ],
   "known_issues": [
     "Arena background and animation are early slice quality, not final production art.",
@@ -2770,7 +2784,7 @@
     ".agent/checkpoints/0255-android-alpha50-landscape-kno.md": "b7ffc456244fd959e156a29f553ccb902595027af397d2244c7988802a1a6393",
     "tests/android_mobile_screen_coverage_smoke.gd": "4f835e7be179310e791c35c6e4a6d7c123d9d5a59193d190ba16bc46a0a4c82e"
   },
-  "last_implementation_commit": "dcdd4edef4fb964e2e75b0441fa505dffbce8f35",
+  "last_implementation_commit": "938b360567aeccd8719e6b7a32fd401ca62a13a7",
   "goal_id": "01a23e5c-67fe-7a61-b23f-4db0c543bf17",
   "artifact_hashes": {
     "content/competitive_trial_rules.json": "9d92e13ce765109330a5d3742e8d47e14a5918964e8773df66c6a319cdf06a60",
@@ -3668,14 +3682,14 @@
     ".agent/evidence/android-landscape-preset-alpha50.md": "b4aa8e9a3e5d86067f27370ed78f898235e86cab9390a35bb85d5ef675a57a63",
     ".agent/evidence/android-evolved-knockout-frames-alpha50.md": "2fccadab02caa31f61a95e24d47b983b6f30c953e66541cd12d9ebd8ec3d408e"
   },
-  "active_execution": "Alpha56 is published and verified. Ember Fox aquatic swim cycle v2 has four anatomy-specific poses integrated into runtime; local Godot 4.6.1 smoke/import and asset provenance checks passed, and the Godot 4.7.2/Mesa 800x360 runtime capture was reviewed. Actions validation run 47730775010 and release run 47731114194 passed; compiled APK manifest explicitly forces landscape. Downloaded arm64 APK SHA-256 a429951c433f4343daea7c6f244fc051e618d557f0dfc9aa9c87f3fc73184978 matched the release checksum and ZIP integrity passed. Physical handset and full PROJECT_SPEC.md animation/texture audit remain open.",
-  "updated_at": "2026-12-07T01:54:12Z",
-  "latest_operational_checkpoint": ".agent/checkpoints/0260-android-ember-fox-swim-alpha56.md",
+  "active_execution": "Alpha57 is published and verified. Amber Beetle aquatic cycle v2 now has four distinct six-leg stroke poses integrated into runtime; deterministic processing, Godot 4.6.1 smoke/import and asset provenance validation passed, and the Godot 4.7.2/Mesa 800x360 runtime capture was reviewed. Actions validation run 47733938088 and release run 47734350462 passed; compiled APK manifest explicitly forces landscape. Downloaded arm64 APK SHA-256 c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd matched the release checksum and ZIP integrity passed. Physical handset and full PROJECT_SPEC.md §12 animation/texture audit remain open.",
+  "updated_at": "2026-12-07T02:23:00Z",
+  "latest_operational_checkpoint": ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md",
   "operational_task": {
-    "id": "android.ember_fox_aquatic_swim_frames_alpha56",
+    "id": "android.amber_beetle_aquatic_swim_frames_alpha57",
     "status": "complete",
-    "release_target": "v0.1.0-alpha.56",
-    "summary": "Replaced the low-contrast Ember Fox aquatic swim loop with four anatomy-specific runtime poses; provenance, local smoke and 800x360 runtime review passed, and Actions published a checksum-verified landscape Android APK."
+    "release_target": "v0.1.0-alpha.57",
+    "summary": "Replaced the visually repetitive Amber Beetle aquatic cycle with four distinct six-leg swimming poses; source, processor, runtime selection, phone-scale evidence and checksum-verified landscape Android Actions release are recorded."
   },
   "operational_hashes": {
     ".agent/evidence/android-release-v0.1.0-alpha.17.md": "1e20bfe41e51272c91e4a7043f6d5f21d43456f0e9bc26fcff66a9d46c6b2e38",
@@ -3685,7 +3699,7 @@
     "assets/backgrounds/aquatic-race-background-v1.png": "246460a56d2256ed209ae6f2499b8bb08cf44b8202ae2fc50d9f87115f2610c5",
     "assets/backgrounds/aquatic-race-background-v1.png.import": "9a466f59c518fac9fc929c3e8d8758622ef1679e693b2db3c86a126da8fb6720",
     "assets/backgrounds/aquatic-race.provenance.json": "0c9d872c450bdf4cf52795b3eec381943da7290c405b6cb8c5a7931faa804313",
-    "scripts/minigames/aquatic_race.gd": "b23243d330fd83d1efa1f0678874d9373c4eb254991c5caf58b7bad48891ee88",
+    "scripts/minigames/aquatic_race.gd": "7b5214a94d35594f6ed64af579e2689bcd21122f09939691dc2e61489f168839",
     "tools/process_aquatic_race_background.sh": "2800404c81fc37843c154620e7378adf4a22c9aec0798c9bcb1f93933efd82e2",
     "tools/validate_assets.py": "bedc8e4ebecd2606756ec515be43306dd8c5b5b4c4f968570fcbc49d8c4542a8",
     "tests/aquatic_race_background_visual_smoke.gd": "d88afc43333ad82a5a4b00144d35a0d86c9d5860559286941a73b5a876afa2a7",
@@ -3716,7 +3730,7 @@
     "tests/aerial_circuit_smoke.gd": "26a6a211506c83fe446c706eb92fbc0c0c2fd7219d16908edc2e4e56ffe3f461",
     "tools/capture_android_aerial_flight_frames.gd": "d501e2bbdd1267191aae3e2c64175b9801ca97bcaa0a7fda0d2961cbbb91fee2",
     "tools/process_aerial_flight_art.py": "d6c58715bd0b39c76119381f260247af87a87293f942140bec2862abf743cffd",
-    "assets/art/animation-provenance.json": "3182f8f003022ba0dcbbdefff60111cfcf3421307ae71f20cf1ec10ac53955b8",
+    "assets/art/animation-provenance.json": "226c1a9d24d306a29476a25702966d4f8e2fc61bb0737481a8aa1dc0d76b801a",
     "assets/backgrounds/aerial-circuit.provenance.json": "9918e2404bedb2212656a3fe27a20163ed630b177b0de8b809dce1260419da53",
     "assets/backgrounds/aerial-circuit-background-v1.png": "74d0f52524463af0a760402256b322df2fcc504f514985cd924c162a75169acf",
     "assets/backgrounds/aerial-circuit-background-v1.png.import": "c06d492e9b903f3fef7ce539484f33982c04c01293d1da0522895440e1a7308f",
@@ -3732,7 +3746,7 @@
     "assets/art/animation_sources/amber-beetle-flight-strip-v1.png.import": "7079dc844c5b0ac4383d831cd1e3b35ad9577e5b43ce51829940b0b4ee80935e",
     ".agent/evidence/android-aerial-flight-animation-alpha21.md": "084e336837957584d015ab515d01163612f66260f482c9de4f222729f78969cb",
     ".agent/checkpoints/0227-android-aerial-flight-frames.md": "3fa4400dcfe0c07a8e7f93d619d45abef13a1d81dc29f24f86b8eedbb9c8bdb6",
-    ".agent/tasks.json": "50f9b367904ff336c2d43fa79049544b244963b34edca17ddb5c2290765b5f49",
+    ".agent/tasks.json": "9e9fbd5eaff1f14c1bfa978098ddd287953eb72ae320f39c3a9dd606e0cd2c3a",
     ".agent/evidence/android-aerial-ember_fox-flight-frames-alpha21-800x360.png": "68a025e55b0a5d0bcac60e7fc2d5ae2b9b755f6f74338751e2be305785cd80e9",
     ".agent/evidence/android-aerial-moss_badger-flight-frames-alpha21-800x360.png": "888040090e8f02bad805d7edc2d3369796cb1a1692985af0648a3ea5a9eeeb1d",
     ".agent/evidence/android-aerial-river_otter-flight-frames-alpha21-800x360.png": "4d800496290d304144e4716965bfb240bcd41bbfc83a770a6d794d437c70695b",
@@ -3746,9 +3760,9 @@
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png": "8e1d49e13055edd9c8bfb438dc0225ad00963439c39b72302f16794b06e7185d",
     "assets/art/source_sheets/amber-beetle-flight-source-v1.png.import": "344b4201b4acd37a8f6170bc5d8ad8294cc14f9f5b3c144b59be2b5f3dd0e445",
     ".agent/evidence/android-release-v0.1.0-alpha.21.md": "8070002532edf5fbf8d3ca9de5be553c13d272de2c5fd72fb03ea6e857aab7f7",
-    "PROGRESS.md": "227e6a72d274017c099feb28b63a833c9b23912baca246fcc36c5c2851e5f4a8",
-    "IMPLEMENTATION.md": "8ed4e91dc6e9e19b4c03193861590991d7b0e4119ed9e21554086f3b94cb5041",
-    "RESUME.md": "7396a49be0c64b7abb128de08e3481ca90e85130201e0f98edbf202c27d61efc",
+    "PROGRESS.md": "5d42a9e28c1ccd33bc98a213577b965c43de00f429330b706f524d58cd6125a7",
+    "IMPLEMENTATION.md": "0c0378d2f8f73157a0b89f4cfff963e07b729d1306629e8fcfdd62cd3a6f4ad1",
+    "RESUME.md": "9eca3c316a335847293f2b8a96f90fbefe6df6e5ca36f827d5a2235bec773384",
     "scripts/minigames/obstacle_course.gd": "94deb948dfc7ec86babe3efcc705d26fd857247637cd89064c52ef983d191cf3",
     "tests/obstacle_course_smoke.gd": "9d654c643cd8b0ed4290ec59093f0c255add710a69e389b834eaebb48e0ff8dd",
     "tools/capture_android_obstacle_course_states.gd": "d8d802900304e6df4525293cf50b5b91aec6e97d79251f5db59550b9b4408fd7",
@@ -3990,23 +4004,29 @@
     ".agent/checkpoints/0259-android-mossball-pitch-alpha55.md": "4c1f97f4bda4a7176660b48be81c02d8aa3c7ba80be24654de9c7a16af02e7ab",
     "assets/art/source_sheets/ember-fox-swim-source-v2.png": "9a534803c816e84d93ecbbeb0678658140e888e078fc4b5f532582efcc437ea3",
     "assets/art/animation_sources/ember-fox-swim-strip-v2.png": "7ef5d5ae640c585fa67ffd1d3a8052c39c539e9c1554d64db1d567acaa618d87",
-    "tests/aquatic_race_swim_animation_smoke.gd": "61f9aa1428a1961f1558f2a25a7af58d445ae8da353f12a6badd93b6eecfa773",
-    "tools/capture_android_aquatic_swim_frames.gd": "b6828761e05c3e3646a13e70a46e379552a979aca2778b74114fc35c9bd77500",
+    "tests/aquatic_race_swim_animation_smoke.gd": "ddb37f30352a7c56b7000dc3feb5c2a408945d43c2a1d86859c8f3971c96d421",
+    "tools/capture_android_aquatic_swim_frames.gd": "a916d58654854e86329454a08af7c0b7fc20bd522777fa28eba85d3127852874",
     ".agent/evidence/android-ember-fox-swim-frames-alpha56-800x360.png": "28538b2a464cfe9b58ae9a1c5f8ef25997342ed0cec7cdcfb97dfe903e19c957",
     ".agent/evidence/android-ember-fox-swim-frames-alpha56.md": "9d1b85a6b061f8c4a36745c9125623588fc52c309b2a6f26a2771d24aa654e51",
-    ".agent/checkpoints/0260-android-ember-fox-swim-alpha56.md": "acce08c3f5d856408b9d5c04ca3b5f0e003cbf974518b15a3d1bc0bdeff63c94"
+    ".agent/checkpoints/0260-android-ember-fox-swim-alpha56.md": "acce08c3f5d856408b9d5c04ca3b5f0e003cbf974518b15a3d1bc0bdeff63c94",
+    "assets/art/source_sheets/amber-beetle-swim-source-v2.png": "0d9e1d312d9324436b7343706181df8690cdba4ea0e8f5f0516efb488830e994",
+    "assets/art/animation_sources/amber-beetle-swim-strip-v2.png": "7348e3d619088239421910c1476e2b22e17cec66dff6490b285ed83aea2aee77",
+    "tools/process_aquatic_swim_frames.py": "dc2fbf4b7e53afe4376014d02258316014fc93eade197b15f5157b1786655320",
+    ".agent/evidence/android-aquatic-race-amber_beetle-swim-frames-alpha57-800x360.png": "258a63b6c6c6d597327a1a77af34500137107286769cba0f1ea612dbaae07a06",
+    ".agent/evidence/android-amber-beetle-swim-frames-alpha57.md": "d6c14da7b4f0760f8239ff6f3ab6558a2175195f7b043eacd328b538745e1e17",
+    ".agent/checkpoints/0261-android-amber-beetle-swim-alpha57.md": "06ed5beb9089fc2ae53aac3130983b7fb6ad8fb0f3e1444aac9364f50f2c3bcc"
   },
   "latest_android_release": {
-    "tag": "v0.1.0-alpha.56",
-    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.56",
-    "source_commit": "dcdd4edef4fb964e2e75b0441fa505dffbce8f35",
-    "actions_build_run": "47731114194",
-    "actions_validation_run": "47730775010",
-    "export_job": "146340460838",
-    "publish_job": "146341330675",
-    "apk_size_bytes": 156667930,
-    "apk_sha256": "a429951c433f4343daea7c6f244fc051e618d557f0dfc9aa9c87f3fc73184978"
+    "tag": "v0.1.0-alpha.57",
+    "url": "https://github.com/rfsolucoesfamiliares-tech/wild/releases/tag/v0.1.0-alpha.57",
+    "source_commit": "938b360567aeccd8719e6b7a32fd401ca62a13a7",
+    "actions_build_run": "47734350462",
+    "actions_validation_run": "47733938088",
+    "export_job": "146350788251",
+    "publish_job": "146351811011",
+    "apk_size_bytes": 157421850,
+    "apk_sha256": "c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd"
   },
-  "current_release_target": "v0.1.0-alpha.56",
-  "artifact_validation": "PASS alpha56 Android arm64-v8a: Actions validation run 47730775010 and release run 47731114194 passed; compiled APK manifest explicitly forces landscape. Published 156667930-byte APK downloaded; SHA-256 a429951c433f4343daea7c6f244fc051e618d557f0dfc9aa9c87f3fc73184978 matched ANDROID-SHA256SUMS and ZIP integrity passed. Only latest APK/checksum/manifest remain in build/."
+  "current_release_target": "v0.1.0-alpha.57",
+  "artifact_validation": "PASS alpha57 Android arm64-v8a: Actions validation run 47733938088 and release run 47734350462 passed; compiled APK manifest explicitly forces landscape. Published 157421850-byte APK downloaded; SHA-256 c1e4ac7b424989535f8b7fec3f325187312bebebb0c90382208f8be50c614ddd matched ANDROID-SHA256SUMS and ZIP integrity passed; APK contains imported Amber Beetle v2 runtime texture. Only latest APK/checksum/manifest remain in build/."
 }
