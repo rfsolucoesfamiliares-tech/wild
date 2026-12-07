@@ -5705,6 +5705,26 @@
         ".agent/checkpoints/0268-android-species-run-cycles-alpha62.md"
       ],
       "verification": "PASS: Actions run 47752200450 / job 146407388357 rendered four actual Godot 4.6.1 arena frames per base species at 800x360 and passed the capture, Android/mobile smokes, provenance validation, Android export and fixed-landscape manifest gate. All four sheets were visually reviewed with HUD/rival context and retained. Updated three missing runtime integration flags plus visual review. validate_assets.py passed (129 strips; 120 runtime-integrated). Global §12 and physical handset remain open."
+    },
+    {
+      "id": "android.evolved_transformation_phone_review_alpha62",
+      "status": "in_progress",
+      "depends_on": [
+        "android.base_species_run_phone_review_alpha62"
+      ],
+      "acceptance": "Review all four v2 evolved transformation sequences from the actual Android landscape arena runtime at exact 800x360 per frame. Confirm progressive anatomical continuity and consistent phone-scale size from base form through intermediate frames to evolution. Verify reversible switching with the evolution transition smoke, correct provenance supersession metadata for v1, and retain phone-scale evidence.",
+      "files": [
+        "tools/capture_android_evolution_transition.gd",
+        ".github/workflows/build-linux-debug.yml",
+        "tests/arena_evolution_transition_smoke.gd",
+        "assets/art/animation-provenance.json",
+        ".agent/evidence/android-evolved-transformations-alpha62.md"
+      ],
+      "evidence": [
+        ".agent/evidence/android-evolved-transformations-alpha62.md",
+        "GitHub Actions artifact: evolved transformation runtime PNGs"
+      ],
+      "verification": "Pending Godot 4.6.1 Actions capture at 800x360 and visual review. Existing transition smoke checks runtime form switching/reversal; existing alpha42 captures are only 640x360."
     }
   ]
 }
